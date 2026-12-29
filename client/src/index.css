@@ -5,14 +5,14 @@
    Nunito + Nunito Sans, SIL Open Font License 1.1. Files include Latin Extended and Cyrillic. */
 @font-face {
   font-family: "Nunito";
-  src: url("/fonts/Nunito-var.ttf") format("truetype");
+  src: url("/fonts/Nunito-var.woff2") format("woff2");
   font-weight: 200 1000;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nunito Sans";
-  src: url("/fonts/NunitoSans-var.ttf") format("truetype");
+  src: url("/fonts/NunitoSans-var.woff2") format("woff2");
   font-weight: 200 1000;
   font-style: normal;
   font-display: swap;
@@ -113,6 +113,7 @@
   --gold: #F3C64F;
   --gold-deep: #8A6410;
   --gold-soft: #FBEBC0;
+  --on-gold: #3B2A22;
   --green: #2F7A4B;
   --green-soft: #DDEEDD;
   --purple: #6D4C9A;
@@ -194,6 +195,7 @@
   --gold: #F3C64F;
   --gold-deep: #F3C64F;
   --gold-soft: #4A3D1E;
+  --on-gold: #3B2A22;
   --green: #8FD0A3;
   --green-soft: #2A4031;
   --purple: #CDB6EA;
@@ -227,8 +229,8 @@
   --brand-blue-strong-text: var(--blue-deep);
   --muted: #3A2E27;
   --muted-foreground: #D3C2B2;
-  --accent: #F3C64F;
-  --accent-foreground: #3B2A22;
+  --accent: #332820;
+  --accent-foreground: #F8EFE3;
   --destructive: #F08A84;
   --destructive-foreground: #2A1412;
   --border: #F1E3D2;

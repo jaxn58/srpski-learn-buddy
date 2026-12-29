@@ -2025,7 +2025,7 @@ export default function Home() {
                       </p>
                     </div>
                     <div className="rounded-[18px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] p-4">
-                      <Sparkles className="h-7 w-7 text-primary mb-2" />
+                      <BrainMark className="mb-2 h-7 w-8" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature2.title', HOME_BETA_SCOPE)}
                       </h5>
@@ -2146,7 +2146,7 @@ export default function Home() {
         <section id="beta-registration" className="container py-12 sm:py-16 md:py-20">
           <Card className="mx-auto max-w-2xl bg-[linear-gradient(180deg,var(--red-soft),var(--paper)_55%)]">
             <CardHeader className="text-center">
-              <div className="mb-4 inline-block rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--gold)] px-4 py-2 font-heading font-extrabold text-[color:var(--ink)]">
+              <div className="mb-4 inline-block rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--gold)] px-4 py-2 font-heading font-extrabold text-[color:var(--on-gold)]">
                 {t('home.beta.discount', HOME_BETA_SCOPE)}
               </div>
               <CardTitle className="text-2xl sm:text-3xl">

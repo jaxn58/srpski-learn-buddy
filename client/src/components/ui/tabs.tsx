@@ -49,9 +49,9 @@ function TabsTrigger({
           "text-foreground dark:text-muted-foreground",
           // Focus (avoid default bluish ring; align with gold active language)
           "focus-visible:outline-1 focus-visible:ring-[3px] focus-visible:ring-[color:var(--accent)]/25 focus-visible:border-[color:var(--accent)]/40",
-          // Active (gold + off-white)
-          "data-[state=active]:bg-[color:var(--accent)] data-[state=active]:text-white data-[state=active]:shadow-sm",
-          "data-[state=active]:border-[color:var(--accent)]/60",
+          // Active gold tab with dark text, including dark mode
+          "data-[state=active]:bg-[color:var(--gold)] data-[state=active]:text-[color:var(--on-gold)] data-[state=active]:shadow-sm",
+          "data-[state=active]:border-[color:var(--gold)]/60",
           // Icons follow text color automatically (currentColor)
           "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         ].join(" "),

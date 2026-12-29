@@ -304,7 +304,7 @@ export function ChatMobileSheet({
                     className={cn(
                       "group flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors",
                       isActive
-                        ? "bg-[color:var(--accent)] text-white"
+                        ? "bg-[color:var(--gold)] text-[color:var(--on-gold)]"
                         : "hover:bg-muted/40",
                       isProcessing && "opacity-60"
                     )}
@@ -312,7 +312,7 @@ export function ChatMobileSheet({
                     <MessageSquare
                       className={cn(
                         "h-4 w-4 shrink-0",
-                        isActive ? "text-white" : "text-muted-foreground"
+                        isActive ? "text-[color:var(--on-gold)]" : "text-muted-foreground"
                       )}
                     />
 
@@ -344,7 +344,7 @@ export function ChatMobileSheet({
                         <p
                           className={cn(
                             "text-xs",
-                            isActive ? "text-white/75" : "text-muted-foreground"
+                            isActive ? "text-[color:var(--on-gold)]" : "text-muted-foreground"
                           )}
                         >
                           {formatDateEU(session._creationTime)}
@@ -361,7 +361,7 @@ export function ChatMobileSheet({
                             className={cn(
                               "h-7 w-7 shrink-0",
                               isActive
-                                ? "text-white hover:bg-white/15"
+                                ? "text-[color:var(--on-gold)] hover:bg-[color:var(--on-gold)]/10"
                                 : "text-muted-foreground hover:bg-muted/40"
                             )}
                             disabled={isProcessing}

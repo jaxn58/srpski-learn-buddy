@@ -22,7 +22,7 @@ function RankBadge({ rank }: { rank: number }) {
   if (rank === 1) {
     return (
       <div
-        className={cn(base, "bg-[color:var(--accent)] text-white border-white/35")}
+        className={cn(base, "bg-[color:var(--gold)] text-[color:var(--on-gold)] border-[color:var(--ink)]")}
         aria-label={`Rank ${rank}`}
       >
         <Trophy className="h-4 w-4" aria-hidden="true" />
@@ -285,7 +285,7 @@ export default function Leaderboards() {
                               <div
                                 className={cn(
                                   "h-10 w-10 rounded-full flex items-center justify-center flex-shrink-0",
-                                  isLocked ? "bg-muted text-muted-foreground" : "bg-[color:var(--accent)] text-white"
+                                  isLocked ? "bg-muted text-muted-foreground" : "bg-[color:var(--gold)] text-[color:var(--on-gold)]"
                                 )}
                               >
                                 {isLocked ? (
@@ -330,7 +330,7 @@ export default function Leaderboards() {
                             <div
                               className={cn(
                                 "h-10 w-10 rounded-full flex items-center justify-center flex-shrink-0",
-                                isLocked ? "bg-muted text-muted-foreground" : "bg-[color:var(--accent)] text-white"
+                                isLocked ? "bg-muted text-muted-foreground" : "bg-[color:var(--gold)] text-[color:var(--on-gold)]"
                               )}
                             >
                               {isLocked ? <Lock className="h-4 w-4" /> : <span className="font-bold">{level}</span>}

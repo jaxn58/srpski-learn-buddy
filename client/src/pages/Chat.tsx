@@ -838,7 +838,7 @@ export default function Chat() {
                     ].map((s) => (
                       <AnimatedItem key={s.key}>
                         <Card
-                          className="p-4 hover:bg-accent cursor-pointer transition-colors h-full text-left"
+                          className="group p-4 hover:bg-accent cursor-pointer transition-colors h-full text-left"
                           onClick={() => void prefillExampleMessage(s.text)}
                         >
                           <div className="flex items-center gap-2 mb-2">
@@ -846,7 +846,7 @@ export default function Chat() {
                               {s.icon}
                             </div>
                           </div>
-                          <p className="text-xs text-primary font-medium leading-relaxed">
+                          <p className="text-xs text-primary font-medium leading-relaxed group-hover:text-[color:var(--accent-foreground)]">
                             {s.text}
                           </p>
                         </Card>

@@ -326,7 +326,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
                 className={cn(
                   "group flex items-center gap-2 px-2.5 py-2 rounded-lg transition-colors",
                   isActive
-                    ? "bg-[color:var(--accent)] text-white hover:brightness-95"
+                    ? "bg-[color:var(--gold)] text-[color:var(--on-gold)] hover:brightness-95"
                     : "hover:bg-muted/40 cursor-pointer",
                   isProcessing && "opacity-60"
                 )}
@@ -335,7 +335,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
                 <MessageSquare
                   className={cn(
                     "h-4 w-4 flex-shrink-0",
-                    isActive ? "text-white" : "text-muted-foreground"
+                    isActive ? "text-[color:var(--on-gold)]" : "text-muted-foreground"
                   )}
                 />
 
@@ -362,7 +362,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
                     <p
                       className={cn(
                         "text-[0.65rem] truncate leading-tight",
-                        isActive ? "text-white/70" : "text-muted-foreground/70"
+                        isActive ? "text-[color:var(--on-gold)]" : "text-muted-foreground/70"
                       )}
                     >
                       {formatDateEU(session._creationTime)}
@@ -381,7 +381,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
                           "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity",
                           isActive && "opacity-100",
                           isActive
-                            ? "text-white hover:bg-white/15"
+                            ? "text-[color:var(--on-gold)] hover:bg-[color:var(--on-gold)]/10"
                             : "text-muted-foreground hover:bg-muted/40"
                         )}
                         disabled={isProcessing}

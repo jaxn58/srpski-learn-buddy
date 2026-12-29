@@ -1,6 +1,8 @@
 import * as React from "react";
 import type { LandingCounts, LandingModuleCard } from "./landingData";
 import { FlagMark } from "../../components/illustrations/FlagMark";
+import { BrainMark } from "../../components/illustrations/BrainMark";
+import { IllustrationDefs } from "../../components/illustrations/IllustrationDefs";
 import { HomeHeroShapes } from "../../components/illustrations/marks";
 
 type TFunction = (key: string, options?: Record<string, any>) => string;
@@ -34,6 +36,7 @@ export function LandingSsg(props: {
 
   return (
     <div className="min-h-screen bg-background">
+      <IllustrationDefs />
       <header className="lw-nav w-full">
         <div className="container py-3 sm:py-4">
           <div className="flex items-center justify-between">
@@ -117,6 +120,7 @@ export function LandingSsg(props: {
                 </p>
               </div>
               <div className="rounded-[26px_22px_28px_20px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] p-6 shadow-[var(--shadow-ink)]">
+                <BrainMark className="mb-2 h-12 w-14" />
                 <h3 className="font-semibold">{t("home.features.aiProfessor.title")}</h3>
                 <p className="text-sm text-muted-foreground mt-2">{t("home.features.aiProfessor.desc")}</p>
               </div>

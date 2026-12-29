@@ -2,6 +2,7 @@ import { RedirectToSignIn, SignedIn, SignedOut, useAuth } from "@clerk/clerk-rea
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Loader2 } from "lucide-react";
+import { MotionConfig } from "framer-motion";
 import { lazy, Suspense, useEffect } from "react";
 import { Route, Switch } from "wouter";
 import { DashboardLayoutSkeleton } from "./components/DashboardLayoutSkeleton";
@@ -611,14 +612,16 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light" switchable={true}>
-        <LanguageProvider defaultLanguage={defaultLanguage}>
-          <TooltipProvider>
-            <IllustrationDefs />
-            <Toaster />
-            <LanguageSync />
-            <Router />
-          </TooltipProvider>
-        </LanguageProvider>
+        <MotionConfig reducedMotion="user">
+          <LanguageProvider defaultLanguage={defaultLanguage}>
+            <TooltipProvider>
+              <IllustrationDefs />
+              <Toaster />
+              <LanguageSync />
+              <Router />
+            </TooltipProvider>
+          </LanguageProvider>
+        </MotionConfig>
       </ThemeProvider>
     </ErrorBoundary>
   );

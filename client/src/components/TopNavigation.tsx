@@ -164,7 +164,7 @@ export function TopNavigation() {
     featureAccess !== undefined &&
     !featureAccess.features.learning &&
     featureAccess.features.buddyChat;
-  const activeClass = "bg-[color:var(--gold)] text-[color:var(--ink)] border-[2px] border-[color:var(--ink)] shadow-[2px_2px_0_var(--ink)] hover:bg-[color:var(--gold)] hover:text-[color:var(--ink)]";
+  const activeClass = "bg-[color:var(--gold)] text-[color:var(--on-gold)] border-[2px] border-[color:var(--ink)] shadow-[2px_2px_0_var(--ink)] hover:bg-[color:var(--gold)] hover:text-[color:var(--on-gold)]";
   const myAvatar = useQuery(api.users.getMyPublicAvatarUrl, user ? {} : "skip");
   const todayStart = useMemo(() => { const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); }, []);
   const stats = useQuery(api.progress.getDashboardStats, user ? { todayStart } : "skip");

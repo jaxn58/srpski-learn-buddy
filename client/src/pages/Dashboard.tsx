@@ -399,7 +399,7 @@ export default function Dashboard() {
 
   const completedBadgeClass =
     "bg-[color:var(--blue)] text-[color:var(--secondary-foreground)] border-[color:var(--ink)]";
-  const masteredBadgeClass = "bg-[color:var(--gold)] text-[color:var(--ink)] border-[color:var(--ink)] hover:bg-[color:var(--gold)]";
+  const masteredBadgeClass = "bg-[color:var(--gold)] text-[color:var(--on-gold)] border-[color:var(--ink)] hover:bg-[color:var(--gold)]";
 
   const weeklyXp = dashboardStats?.weeklyProgress?.xpSum ?? 0;
   const weeklyXpTarget = dashboardStats?.weeklyGoal?.xpTarget ?? WEEKLY_XP_TARGET;
@@ -479,7 +479,7 @@ export default function Dashboard() {
             <div className="rounded-[22px_18px_24px_18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--gold-soft)] p-3 shadow-[var(--shadow-ink)] md:p-4">
               <div className="flex items-start gap-2 md:gap-3">
                 <div className="flex-shrink-0 rounded-[14px] border-2 border-[color:var(--ink)] bg-[color:var(--gold)] p-1.5 md:p-2">
-                  <Gift className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--ink)]" />
+                  <Gift className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--on-gold)]" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2 mb-1 md:mb-2">
@@ -1256,7 +1256,7 @@ function RankPill({ rank }: { rank: number }) {
     "h-6 w-6 rounded-full flex items-center justify-center text-[11px] font-bold flex-shrink-0 border";
   if (rank === 1) {
     return (
-      <div className={`${base} border-[color:var(--ink)] bg-[color:var(--gold)] text-[color:var(--ink)]`} aria-label={`Rank ${rank}`}>
+      <div className={`${base} border-[color:var(--ink)] bg-[color:var(--gold)] text-[color:var(--on-gold)]`} aria-label={`Rank ${rank}`}>
         <TrophyMark className="h-3.5 w-3.5" />
       </div>
     );

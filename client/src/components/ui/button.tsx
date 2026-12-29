@@ -16,7 +16,7 @@ const buttonVariants = cva(
         outline:
           "border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] text-[color:var(--ink)] shadow-[3px_3px_0_var(--ink)] hover:bg-[color:var(--gold-soft)]",
         secondary:
-          "border-[2.5px] border-[color:var(--ink)] bg-[color:var(--gold)] text-[color:var(--accent-foreground)] shadow-[3px_3px_0_var(--ink)] hover:brightness-105",
+          "border-[2.5px] border-[color:var(--ink)] bg-[color:var(--gold)] text-[color:var(--on-gold)] shadow-[3px_3px_0_var(--ink)] hover:brightness-105",
         ghost:
           "border-[2.5px] border-transparent bg-transparent text-[color:var(--ink)] shadow-none hover:bg-[color:var(--gold-soft)]",
         link: "border-0 bg-transparent text-[color:var(--red-deep)] shadow-none underline-offset-4 hover:underline",
