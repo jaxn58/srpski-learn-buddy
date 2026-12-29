@@ -3182,7 +3182,7 @@ export default function ContentStudioAdmin() {
                           {/* Unfinished quality step: visible even from step 3. */}
                           {step === "review" && openFindingsCount > 0 && (
                             <span
-                              className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-amber-500 align-middle"
+                              className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[color:var(--gold-deep)] align-middle"
                               title={t("admin.contentStudio.page.openFindingsDot", {
                                 defaultValue: "{{n}} open finding(s)",
                                 n: openFindingsCount,
@@ -3197,13 +3197,13 @@ export default function ContentStudioAdmin() {
 
                 {/* Process Running Banner */}
                 {isBusy && (
-                  <div className="shrink-0 border-b bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 px-3 lg:px-4 py-2 flex flex-col gap-1.5">
+                  <div className="shrink-0 border-b bg-[color:var(--gold-soft)] dark:bg-[color:var(--gold-soft)] border-[color:var(--line-soft)] dark:border-[color:var(--line-soft)] px-3 lg:px-4 py-2 flex flex-col gap-1.5">
                     <div className="flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin text-amber-600 dark:text-amber-400 shrink-0" />
-                      <span className="text-sm font-medium text-amber-900 dark:text-amber-200 flex-1 truncate">
+                      <Loader2 className="h-4 w-4 animate-spin text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] shrink-0" />
+                      <span className="text-sm font-medium text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] flex-1 truncate">
                         {currentTaskLabel}
                       </span>
-                      <span className="text-xs text-amber-700 dark:text-amber-400 shrink-0 tabular-nums">
+                      <span className="text-xs text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] shrink-0 tabular-nums">
                         {elapsedSeconds}s
                       </span>
                     </div>
@@ -3211,7 +3211,7 @@ export default function ContentStudioAdmin() {
                       <Progress value={progressPercent} className="h-1.5" />
                     )}
                     {progressMessage && progressMessage !== currentTaskLabel && (
-                      <p className="text-xs text-amber-700 dark:text-amber-400 truncate">{progressMessage}</p>
+                      <p className="text-xs text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] truncate">{progressMessage}</p>
                     )}
                   </div>
                 )}
@@ -3379,7 +3379,7 @@ export default function ContentStudioAdmin() {
                   ) : null;
                 })()}
                 {creatorOverwriteConfirm?.reason === "approved_or_published" ? (
-                  <p className="text-amber-600 dark:text-amber-400 font-medium">
+                  <p className="text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] font-medium">
                     {t(
                       "admin.contentStudio.page.overwriteApprovedWarning",
                       "Warning: this unit has already been approved or published."

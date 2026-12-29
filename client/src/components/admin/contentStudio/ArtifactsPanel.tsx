@@ -237,7 +237,7 @@ export function ArtifactsPanel({
 
           <TabsContent value="markdown" className="mt-4 space-y-3">
             {markdownDirty && selectedDraftId && (
-              <div className="rounded border border-amber-500/60 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
+              <div className="rounded border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] px-3 py-2 text-xs text-[color:var(--ink)]">
                 {t("admin.contentStudio.artifacts.unsavedHintPrefix", "Unsaved changes — click")}{" "}
                 <strong>{t("admin.contentStudio.artifacts.saveMarkdown", "Save markdown")}</strong>{" "}
                 {t("admin.contentStudio.artifacts.unsavedHintMiddle", "or use")}{" "}
@@ -250,7 +250,7 @@ export function ArtifactsPanel({
                 size="sm"
                 onClick={onSaveMarkdown}
                 disabled={isBusy || !selectedDraftId || !markdownText.trim()}
-                className={markdownDirty ? "border-amber-500 ring-1 ring-amber-500" : ""}
+                className={markdownDirty ? "border-[color:var(--line-soft)] ring-1 ring-[color:var(--line-soft)]" : ""}
               >
                 {t("admin.contentStudio.artifacts.saveMarkdown", "Save markdown")}{markdownDirty ? " *" : ""}
               </Button>
@@ -260,7 +260,7 @@ export function ArtifactsPanel({
                 onClick={onCreatePreview}
                 disabled={isBusy || !selectedDraftId || !markdownText.trim()}
                 className={cn(
-                  reviewState === "attention" && "border-amber-500 ring-1 ring-amber-500 text-amber-700 dark:text-amber-400",
+                  reviewState === "attention" && "border-[color:var(--line-soft)] ring-1 ring-[color:var(--line-soft)] text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]",
                   reviewState === "failed" && "border-destructive ring-1 ring-destructive text-destructive",
                 )}
               >
@@ -292,7 +292,7 @@ export function ArtifactsPanel({
               <p
                 className={cn(
                   "text-xs font-medium leading-relaxed",
-                  reviewState === "failed" ? "text-destructive" : "text-amber-700 dark:text-amber-400",
+                  reviewState === "failed" ? "text-destructive" : "text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]",
                 )}
               >
                 {reviewHint}
@@ -361,7 +361,7 @@ export function ArtifactsPanel({
               <>
                 <div className="text-xs text-muted-foreground">
                   {markdownDirty ? (
-                    <span className="text-amber-600 dark:text-amber-400 font-medium">
+                    <span className="text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] font-medium">
                       {t("admin.contentStudio.artifacts.unsavedChanges", "Unsaved changes")}
                     </span>
                   ) : (
@@ -399,7 +399,7 @@ export function ArtifactsPanel({
                       <div className="flex flex-wrap items-center gap-2 pt-0.5">
                         <Button
                           size="sm"
-                          className="h-8 text-xs shadow-sm"
+                          className="h-8 text-xs shadow-none"
                           disabled={markdownDirty || adoptingChanges || !previewCurrent}
                           title={
                             markdownDirty
@@ -437,14 +437,14 @@ export function ArtifactsPanel({
                           </Button>
                         )}
                         {markdownDirty ? (
-                          <span className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                          <span className="text-[11px] text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] font-medium">
                             {t(
                               "admin.contentStudio.artifacts.saveMarkdownFirstHint",
                               "Save the markdown first — adoption reads the last saved draft, not unsaved edits.",
                             )}
                           </span>
                         ) : !previewCurrent ? (
-                          <span className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                          <span className="text-[11px] text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] font-medium">
                             {t("admin.contentStudio.artifacts.createPreviewFirstHint", "Create & review a preview of the current state first.")}
                           </span>
                         ) : null}
@@ -471,7 +471,7 @@ export function ArtifactsPanel({
                           data-section-id={block.id}
                           className={cn(
                             "rounded-lg border bg-card p-4 space-y-2",
-                            pending && "border-2 border-primary/60 shadow-md ring-1 ring-primary/20",
+                            pending && "border-2 border-primary/60 shadow-none ring-1 ring-primary/20",
                           )}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
@@ -658,11 +658,11 @@ export function ArtifactsPanel({
                       diffRows.map((row, idx) => {
                         const leftClass =
                           row.left?.op === "del"
-                            ? "bg-red-50 text-red-900 dark:bg-red-950/30 dark:text-red-200"
+                            ? "bg-[color:var(--red-soft)] text-[color:var(--ink)] dark:bg-[color:var(--red-soft)] dark:text-[color:var(--red-deep)]"
                             : "bg-transparent";
                         const rightClass =
                           row.right?.op === "add"
-                            ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
+                            ? "bg-[color:var(--green-soft)] text-[color:var(--ink)] dark:bg-[color:var(--green-soft)] dark:text-[color:var(--green)]"
                             : "bg-transparent";
                         return (
                           <div key={idx} className="grid grid-cols-2 gap-2">

@@ -885,10 +885,10 @@ export default function EmailTemplates() {
 
   const getCategoryColor = (category: TemplateCategory) => {
     switch (category) {
-      case 'transactional': return 'bg-blue-100 text-blue-800';
-      case 'subscription': return 'bg-green-100 text-green-800';
-      case 'marketing': return 'bg-purple-100 text-purple-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'transactional': return 'bg-[color:var(--blue-soft)] text-[color:var(--ink)]';
+      case 'subscription': return 'bg-[color:var(--green-soft)] text-[color:var(--ink)]';
+      case 'marketing': return 'bg-[color:var(--purple-soft)] text-[color:var(--ink)]';
+      default: return 'bg-[color:var(--bg)] text-[color:var(--ink-soft)]';
     }
   };
 
@@ -1170,14 +1170,14 @@ export default function EmailTemplates() {
                       </CardHeader>
                       <CardContent>
                         {!hasSignaturePlaceholder && (
-                          <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3">
+                          <div className="mb-4 rounded-lg border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-3">
                             <div className="flex items-start gap-3">
-                              <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5" />
+                              <AlertTriangle className="h-5 w-5 text-[color:var(--ink)] mt-0.5" />
                               <div className="flex-1">
-                                <p className="text-sm font-medium text-amber-900">
+                                <p className="text-sm font-medium text-[color:var(--ink)]">
                                   Signature placeholder is missing
                                 </p>
-                                <p className="text-sm text-amber-900/80 mt-1">
+                                <p className="text-sm text-[color:var(--ink)] mt-1">
                                   This template will <strong>not</strong> include the category signature unless you insert{" "}
                                   <code>{"{{EMAIL_SIGNATURE}}"}</code>.
                                 </p>
@@ -1358,7 +1358,7 @@ export default function EmailTemplates() {
                           <TabsContent value="wysiwyg" className="mt-4">
                             <div className="border rounded-lg overflow-hidden">
                               {editor && (
-                                <div className="border-b bg-gray-50 p-2 flex flex-wrap gap-1">
+                                <div className="border-b bg-[color:var(--bg)] p-2 flex flex-wrap gap-1">
                                   <Button
                                     type="button"
                                     variant={editor.isActive('bold') ? 'default' : 'ghost'}
@@ -1425,7 +1425,7 @@ export default function EmailTemplates() {
                                   </Button>
                                 </div>
                               )}
-                              <div className="bg-white min-h-[400px] [&_.ProseMirror]:outline-none [&_.ProseMirror]:p-4 [&_.ProseMirror]:min-h-[400px] [&_.ProseMirror_strong]:font-bold [&_.ProseMirror_em]:italic [&_.ProseMirror_h1]:text-2xl [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h2]:text-xl [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:ml-6 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:ml-6 [&_.ProseMirror_p]:mb-2 [&_.ProseMirror_code]:bg-gray-100 [&_.ProseMirror_code]:px-1 [&_.ProseMirror_code]:rounded [&_.ProseMirror_pre]:bg-gray-100 [&_.ProseMirror_pre]:p-4 [&_.ProseMirror_pre]:rounded [&_.ProseMirror_pre]:overflow-x-auto">
+                              <div className="bg-white min-h-[400px] [&_.ProseMirror]:outline-none [&_.ProseMirror]:p-4 [&_.ProseMirror]:min-h-[400px] [&_.ProseMirror_strong]:font-bold [&_.ProseMirror_em]:italic [&_.ProseMirror_h1]:text-2xl [&_.ProseMirror_h1]:font-bold [&_.ProseMirror_h2]:text-xl [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:ml-6 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:ml-6 [&_.ProseMirror_p]:mb-2 [&_.ProseMirror_code]:bg-[color:var(--bg)] [&_.ProseMirror_code]:px-1 [&_.ProseMirror_code]:rounded [&_.ProseMirror_pre]:bg-[color:var(--bg)] [&_.ProseMirror_pre]:p-4 [&_.ProseMirror_pre]:rounded [&_.ProseMirror_pre]:overflow-x-auto">
                                 <EditorContent editor={editor} />
                               </div>
                             </div>
@@ -1455,7 +1455,7 @@ export default function EmailTemplates() {
 
                             <div>
                               <Label>Email Preview (isolated)</Label>
-                              <div className="mt-2 rounded-lg border bg-gray-50 p-4">
+                              <div className="mt-2 rounded-lg border bg-[color:var(--bg)] p-4">
                                 <div className="mx-auto w-full max-w-[680px]">
                                   <iframe
                                     title="Email preview"
@@ -1665,7 +1665,7 @@ export default function EmailTemplates() {
 
                   <div>
                     <Label>Preview</Label>
-                    <div className="mt-2 rounded-lg border bg-gray-50 p-4">
+                    <div className="mt-2 rounded-lg border bg-[color:var(--bg)] p-4">
                       <div className="mx-auto w-full max-w-[680px]">
                         <iframe
                           title={`Signature preview ${category}`}
@@ -1706,7 +1706,7 @@ export default function EmailTemplates() {
               <CardTitle className="flex items-center gap-2">
                 Email Templates
                 {user.role === 'admin' && (
-                  <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-semibold">👁️ Read-Only</span>
+                  <span className="text-xs bg-[color:var(--blue-soft)] text-[color:var(--ink)] px-2 py-1 rounded-full font-semibold">👁️ Read-Only</span>
                 )}
               </CardTitle>
               <CardDescription>
@@ -1790,7 +1790,7 @@ export default function EmailTemplates() {
                             {hasDe && isDeOutdated && (
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <span className="text-[10px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded flex items-center gap-1 cursor-default">
+                                  <span className="text-[10px] font-semibold bg-[color:var(--gold-soft)] text-[color:var(--ink)] px-2 py-0.5 rounded flex items-center gap-1 cursor-default">
                                     <AlertTriangle className="h-3 w-3" />
                                     DE
                                   </span>
@@ -1809,12 +1809,12 @@ export default function EmailTemplates() {
                                 {template.category}
                               </Badge>
                               {template.isActive ? (
-                                <Badge className="bg-green-100 text-green-800">
+                                <Badge className="bg-[color:var(--green-soft)] text-[color:var(--ink)]">
                                   <CheckCircle className="h-3 w-3 mr-1" />
                                   Active
                                 </Badge>
                               ) : (
-                                <Badge className="bg-gray-100 text-gray-800">
+                                <Badge className="bg-[color:var(--bg)] text-[color:var(--ink-soft)]">
                                   <XCircle className="h-3 w-3 mr-1" />
                                   Inactive
                                 </Badge>
@@ -1849,7 +1849,7 @@ export default function EmailTemplates() {
                                       <DropdownMenuItem
                                         onClick={() => handleTranslateAndSaveTemplate(template._id)}
                                         disabled={translatingDeId === template._id}
-                                        className="text-amber-700 focus:text-amber-700"
+                                        className="text-[color:var(--ink)] focus:text-[color:var(--ink)]"
                                       >
                                         <AlertTriangle className="h-4 w-4 mr-2" />
                                         {translatingDeId === template._id
@@ -1859,7 +1859,7 @@ export default function EmailTemplates() {
                                     )}
                                     <DropdownMenuItem
                                       onClick={() => handleDelete(template._id)}
-                                      className="text-red-600 focus:text-red-600"
+                                      className="text-[color:var(--ink)] focus:text-[color:var(--ink)]"
                                     >
                                       <Trash2 className="h-4 w-4 mr-2" />
                                       Delete
@@ -1909,13 +1909,13 @@ export default function EmailTemplates() {
                           <TabsContent value="source" className="space-y-4">
                             <div>
                               <Label>Subject</Label>
-                              <pre className="text-xs bg-gray-100 p-2 rounded mt-1 overflow-x-auto">
+                              <pre className="text-xs bg-[color:var(--bg)] p-2 rounded mt-1 overflow-x-auto">
                                 {previewTemplate.subject}
                               </pre>
                             </div>
                             <div>
                               <Label>HTML Content</Label>
-                              <pre className="text-xs bg-gray-100 p-2 rounded mt-1 overflow-x-auto max-h-96">
+                              <pre className="text-xs bg-[color:var(--bg)] p-2 rounded mt-1 overflow-x-auto max-h-96">
                                 {previewTemplate.htmlContent}
                               </pre>
                             </div>

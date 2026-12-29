@@ -175,7 +175,7 @@ function StatusBadge({ status }: { status: ValidatorMemoryEntry["status"] }) {
   }
   if (status === "active") {
     return (
-      <Badge className="bg-emerald-600 hover:bg-emerald-600">
+      <Badge className="bg-[color:var(--green-soft)] px-2 py-0.5 text-[color:var(--ink)] hover:bg-[color:var(--green-soft)]">
         {t("admin.contentStudio.validatorMemory.statusActive", "Active")}
       </Badge>
     );

@@ -604,9 +604,9 @@ function ArticleRow({
           <Badge
             variant="outline"
             className={
-              article.language === "en" ? "bg-blue-50 text-blue-700 border-blue-200"
-              : article.language === "sr" ? "bg-red-50 text-red-700 border-red-200"
-              : "bg-amber-50 text-amber-700 border-amber-200"
+              article.language === "en" ? "bg-[color:var(--blue-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]"
+              : article.language === "sr" ? "bg-[color:var(--red-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]"
+              : "bg-[color:var(--gold-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]"
             }
           >
             {LANG_LABELS[article.language] ?? article.language.toUpperCase()}
@@ -653,7 +653,7 @@ function ArticleRow({
             title="Publish"
             disabled={isPlaceholder}
           >
-            <Send className="h-4 w-4 text-green-600" />
+            <Send className="h-4 w-4 text-[color:var(--ink)]" />
           </Button>
         ) : (
           <Button

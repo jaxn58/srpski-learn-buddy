@@ -37,7 +37,7 @@ export const InfoBox = Node.create<InfoBoxOptions>({
           const element = node as HTMLElement
           const classes = element.className
           // Match the small info boxes (not the blue ones)
-          return classes.includes('p-3') && classes.includes('border') && !classes.includes('bg-blue-50') ? {} : false
+          return classes.includes('p-3') && classes.includes('border') && !classes.includes('bg-[color:var(--blue-soft)]') ? {} : false
         },
       },
     ]

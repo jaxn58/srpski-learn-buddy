@@ -322,19 +322,19 @@ export default function AdminUserDetail({ userId }: Props) {
             </div>
             <div className="flex flex-wrap gap-2">
               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                userDetail.role === 'superadmin' ? 'bg-purple-100 text-purple-800' :
-                userDetail.role === 'admin' ? 'bg-blue-100 text-blue-800' :
-                'bg-green-100 text-green-800'
+                userDetail.role === 'superadmin' ? 'bg-[color:var(--purple-soft)] text-[color:var(--ink)]' :
+                userDetail.role === 'admin' ? 'bg-[color:var(--blue-soft)] text-[color:var(--ink)]' :
+                'bg-[color:var(--green-soft)] text-[color:var(--ink)]'
               }`}>
                 {userDetail.role}
               </span>
               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                userDetail.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                userDetail.isActive ? 'bg-[color:var(--green-soft)] text-[color:var(--ink)]' : 'bg-[color:var(--red-soft)] text-[color:var(--ink)]'
               }`}>
                 {userDetail.isActive ? 'Active' : 'Inactive'}
               </span>
               {userDetail.isBetaTester && (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[color:var(--gold-soft)] text-[color:var(--ink)]">
                   Beta
                 </span>
               )}
@@ -379,7 +379,7 @@ export default function AdminUserDetail({ userId }: Props) {
               <p className="text-muted-foreground text-xs mb-0.5">Leaderboard</p>
               <p className="font-medium">
                 {(userDetail as any).leaderboardPublicEnabled === true
-                  ? <span className="text-green-600">Enabled</span>
+                  ? <span className="text-[color:var(--ink)]">Enabled</span>
                   : <span className="text-muted-foreground">Disabled</span>
                 }
               </p>
@@ -388,9 +388,9 @@ export default function AdminUserDetail({ userId }: Props) {
               <p className="text-muted-foreground text-xs mb-0.5">Email updates</p>
               <p className="font-medium">
                 {(userDetail as any).newsletterStatus?.subscribed
-                  ? <span className="text-green-600">Subscribed</span>
+                  ? <span className="text-[color:var(--ink)]">Subscribed</span>
                   : (userDetail as any).newsletterStatus?.pending
-                    ? <span className="text-yellow-600">Pending waitlist confirmation</span>
+                    ? <span className="text-[color:var(--ink)]">Pending waitlist confirmation</span>
                     : <span className="text-muted-foreground">Not subscribed</span>
                 }
               </p>
@@ -521,7 +521,7 @@ export default function AdminUserDetail({ userId }: Props) {
                   <div>
                     <p className="text-sm font-medium">Account Status</p>
                     <p className="text-xs text-muted-foreground">
-                      Currently: <span className={userDetail.isActive ? 'text-green-600' : 'text-red-600'}>
+                      Currently: <span className={userDetail.isActive ? 'text-[color:var(--ink)]' : 'text-[color:var(--ink)]'}>
                         {userDetail.isActive ? 'Active' : 'Inactive'}
                       </span>
                     </p>

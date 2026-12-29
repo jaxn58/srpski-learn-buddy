@@ -133,7 +133,7 @@ export default function Admin() {
             <div>
               <p className="text-sm font-medium">
                 Status:{" "}
-                <span className={platformConfig?.betaPhaseActive ? "text-green-600" : "text-muted-foreground"}>
+                <span className={platformConfig?.betaPhaseActive ? "text-[color:var(--ink)]" : "text-muted-foreground"}>
                   {platformConfig === undefined
                     ? "Loading…"
                     : platformConfig.betaPhaseActive

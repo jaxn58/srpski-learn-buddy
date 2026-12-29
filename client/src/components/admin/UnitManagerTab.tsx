@@ -127,8 +127,8 @@ interface VerifierReportClient {
 function langDot(version: LangVersion | undefined) {
   if (!version) return <span className="inline-block h-2 w-2 rounded-full bg-muted-foreground/25" title="missing" />;
   if (version.isOffline) return <span className="inline-block h-2 w-2 rounded-full bg-muted-foreground/40" title="offline" />;
-  if (version.releaseStatus === "preview") return <span className="inline-block h-2 w-2 rounded-full bg-amber-500" title="preview" />;
-  return <span className="inline-block h-2 w-2 rounded-full bg-green-600" title="published" />;
+  if (version.releaseStatus === "preview") return <span className="inline-block h-2 w-2 rounded-full bg-[color:var(--gold-deep)]" title="preview" />;
+  return <span className="inline-block h-2 w-2 rounded-full bg-[color:var(--green)]" title="published" />;
 }
 
 function statusBadge(status: string | undefined, isOffline: boolean) {
@@ -137,13 +137,13 @@ function statusBadge(status: string | undefined, isOffline: boolean) {
   }
   switch (status) {
     case "published":
-      return <Badge className="bg-green-600/90 hover:bg-green-600 text-white">published</Badge>;
+      return <Badge className="bg-[color:var(--green-soft)] px-2 py-0.5 text-[color:var(--ink)] hover:bg-[color:var(--green-soft)]">published</Badge>;
     case "preview":
-      return <Badge className="bg-amber-500/90 hover:bg-amber-500 text-white">preview</Badge>;
+      return <Badge className="bg-[color:var(--gold-soft)] px-2 py-0.5 text-[color:var(--ink)] hover:bg-[color:var(--gold-soft)]">preview</Badge>;
     case "offline":
       return <Badge variant="outline" className="text-muted-foreground">offline</Badge>;
     default:
-      return <Badge className="bg-green-600/90 hover:bg-green-600 text-white">published</Badge>;
+      return <Badge className="bg-[color:var(--green-soft)] px-2 py-0.5 text-[color:var(--ink)] hover:bg-[color:var(--green-soft)]">published</Badge>;
   }
 }
 
@@ -888,10 +888,10 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                           : <Badge variant="outline" className="text-muted-foreground text-[10px]">missing</Badge>
                         }
                         {u.deTranslationStale && (
-                          <AlertTriangle className="h-3 w-3 text-amber-500 shrink-0" aria-label="DE translation outdated" />
+                          <AlertTriangle className="h-3 w-3 text-[color:var(--ink)] shrink-0" aria-label="DE translation outdated" />
                         )}
                         {isRecent && (
-                          <Badge variant="outline" className="text-[10px] px-1 py-0 border-green-500 text-green-600">NEW</Badge>
+                          <Badge variant="outline" className="text-[10px] px-1 py-0 border-[color:var(--line-soft)] text-[color:var(--ink)]">NEW</Badge>
                         )}
                       </div>
                     </td>
@@ -1013,7 +1013,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                                 <span className="font-medium">{i + 1}. {q.question}</span>
                                 <Badge variant="outline" className="text-[10px] shrink-0">{q.questionType}</Badge>
                               </div>
-                              <div className="text-xs text-green-700 dark:text-green-400">
+                              <div className="text-xs text-[color:var(--ink)] dark:text-[color:var(--green)]">
                                 Answer: {q.correctAnswer}
                               </div>
                               {q.options && q.options.length > 0 && (
@@ -1061,9 +1061,9 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
           </DialogHeader>
 
           {/* Info block: explain the trilingual flow + verifier */}
-          <div className="rounded border border-blue-200 dark:border-blue-900 bg-blue-50/60 dark:bg-blue-950/30 p-3 text-xs space-y-1">
-            <div className="font-medium text-blue-900 dark:text-blue-200">How this translation works</div>
-            <ul className="list-disc pl-4 space-y-0.5 text-blue-900/80 dark:text-blue-200/80">
+          <div className="rounded border border-[color:var(--line-soft)] dark:border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] dark:bg-[color:var(--blue-soft)] p-3 text-xs space-y-1">
+            <div className="font-medium text-[color:var(--ink)] dark:text-[color:var(--blue)]">How this translation works</div>
+            <ul className="list-disc pl-4 space-y-0.5 text-[color:var(--ink)] dark:text-[color:var(--blue)]">
               <li><strong>Serbian</strong> (vocabulary, test answers, embedded phrases) is the primary meaning anchor.</li>
               <li><strong>English</strong> is only a bridge reference — if EN and SR disagree, the German follows the Serbian meaning.</li>
               <li>A <strong>SR↔DE verifier</strong> checks semantic alignment after translation and will auto-retry once with feedback for critical issues.</li>
@@ -1124,7 +1124,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                   {Array.isArray((translatePreviewInfo as any).warnings) && (translatePreviewInfo as any).warnings.length > 0 && (
                     <div className="space-y-0.5">
                       {(translatePreviewInfo as any).warnings.map((w: string, i: number) => (
-                        <div key={i} className="text-amber-700 dark:text-amber-400 flex items-start gap-1">
+                        <div key={i} className="text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] flex items-start gap-1">
                           <AlertTriangle className="h-3 w-3 shrink-0 mt-0.5" />
                           {w}
                         </div>
@@ -1197,7 +1197,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                     {translateReport.totalThinkingTokens > 0 && (
                       <span>
                         Thinking:{" "}
-                        <span className="font-medium text-blue-600">
+                        <span className="font-medium text-[color:var(--ink)]">
                           {translateReport.totalThinkingTokens.toLocaleString()} tok
                         </span>
                       </span>
@@ -1222,7 +1222,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                     );
                     if (partitioned.other.length === 0 && partitioned.pendingCognate.length === 0) {
                       return (
-                    <div className="text-green-700 dark:text-green-400 font-medium">
+                    <div className="text-[color:var(--ink)] dark:text-[color:var(--green)] font-medium">
                       No open quality issues.
                     </div>
                       );
@@ -1235,7 +1235,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                       );
                     }
                     return (
-                    <div className="text-amber-700 dark:text-amber-400 font-medium">
+                    <div className="text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] font-medium">
                       {partitioned.other.length} quality issue(s) detected — review before publishing.
                     </div>
                     );
@@ -1286,9 +1286,9 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                       .map((s, i) => (
                         <div
                           key={i}
-                          className="text-xs bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded p-2 space-y-1"
+                          className="text-xs bg-[color:var(--gold-soft)] dark:bg-[color:var(--gold-soft)] border border-[color:var(--line-soft)] dark:border-[color:var(--line-soft)] rounded p-2 space-y-1"
                         >
-                          <div className="font-medium text-amber-800 dark:text-amber-300 font-mono">
+                          <div className="font-medium text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] font-mono">
                             {s.step}
                           </div>
                           {s.qualityIssues.map((issue, j) => {
@@ -1301,7 +1301,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                             return (
                               <div
                                 key={j}
-                                className="text-amber-700 dark:text-amber-400 flex items-start gap-2"
+                                className="text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] flex items-start gap-2"
                               >
                                 <AlertTriangle className="h-3 w-3 shrink-0 mt-0.5" />
                                 <div className="flex-1 min-w-0 space-y-1">
@@ -1349,14 +1349,14 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                           {(s.totalTokens ?? 0).toLocaleString()} tok
                         </span>
                         {s.thinkingTokens != null && s.thinkingTokens > 0 ? (
-                          <span className="text-blue-600 w-20 text-right shrink-0">
+                          <span className="text-[color:var(--ink)] w-20 text-right shrink-0">
                             {s.thinkingTokens.toLocaleString()} think
                           </span>
                         ) : (
                           <span className="w-20 shrink-0" />
                         )}
                         {s.qualityIssues.length > 0 && (
-                          <AlertTriangle className="h-3 w-3 text-amber-500 shrink-0" />
+                          <AlertTriangle className="h-3 w-3 text-[color:var(--ink)] shrink-0" />
                         )}
                       </div>
                     ))}
@@ -1488,7 +1488,7 @@ function PublishRemovalsPreview({
   }
 
   return (
-    <div className="flex flex-col gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-500/10 rounded p-2">
+    <div className="flex flex-col gap-1.5 text-xs text-[color:var(--ink)] bg-[color:var(--gold-soft)] rounded p-2">
       <div className="flex items-center gap-1.5 font-medium">
         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
         <span>
@@ -1627,16 +1627,16 @@ function InlineDetailCard({
       )}
 
       {selectedOverview.deTranslationStale && (
-        <div className="mx-6 mb-2 flex items-center justify-between gap-2 rounded border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm">
+        <div className="mx-6 mb-2 flex items-center justify-between gap-2 rounded border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] px-3 py-2 text-sm text-[color:var(--ink)]">
           <div className="flex items-center gap-2">
-            <span className="inline-block h-2 w-2 rounded-full bg-amber-500" />
+            <span className="inline-block h-2 w-2 rounded-full bg-[color:var(--gold-deep)]" />
             <span>EN content has been updated since the last DE translation.</span>
           </div>
           {selectedOverview.versions.en && (
             <Button
               variant="outline"
               size="sm"
-              className="border-amber-500/50 text-amber-700 hover:bg-amber-500/10 shrink-0"
+              className="border-[color:var(--line-soft)] text-[color:var(--ink)] hover:bg-[color:var(--gold-soft)] shrink-0"
               onClick={() => {
                 const enVersion = selectedOverview.versions.en;
                 onOpenTranslate(enVersion?.releaseStatus === "preview" ? "preview" : "published");
@@ -1650,8 +1650,8 @@ function InlineDetailCard({
       )}
 
       {recentTranslationInfo && (
-        <div className="mx-6 mb-2 flex items-center gap-2 rounded border border-green-500/30 bg-green-500/10 px-3 py-2 text-sm">
-          <span className="inline-block h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+        <div className="mx-6 mb-2 flex items-center gap-2 rounded border border-[color:var(--line-soft)] bg-[color:var(--green-soft)] px-3 py-2 text-sm text-[color:var(--ink)]">
+          <span className="inline-block h-2 w-2 rounded-full bg-[color:var(--green)] animate-pulse" />
           <span>DE translation completed <strong>{recentTranslationInfo}</strong></span>
         </div>
       )}
@@ -1774,13 +1774,13 @@ function InlineDetailCard({
                         <Separator />
                         <div className="space-y-3">
                           {langVersion.isOffline ? (
-                            <div className="rounded border border-green-500/40 bg-green-500/5 p-4 space-y-3">
+                            <div className="rounded border border-[color:var(--line-soft)] bg-[color:var(--green-soft)] p-4 space-y-3">
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2 text-sm font-medium">
-                                  <Wifi className="h-4 w-4 text-green-600" />
+                                  <Wifi className="h-4 w-4 text-[color:var(--ink)]" />
                                   Unit wieder online schalten
                                 </div>
-                                <Badge className="bg-green-600/80 hover:bg-green-600 text-white text-[10px]">Reversibel</Badge>
+                                <Badge className="bg-[color:var(--green-soft)] px-2 py-0.5 text-[color:var(--ink)] hover:bg-[color:var(--green-soft)] text-[10px]">Reversibel</Badge>
                               </div>
                               <p className="text-xs text-muted-foreground">
                                 Unit {selectedOverview.unitNumber} ist derzeit <strong>offline</strong> und fuer Nutzer nicht sichtbar. Alle Daten sind intakt.
@@ -1794,7 +1794,7 @@ function InlineDetailCard({
                               />
                               <Button
                                 size="sm"
-                                className="bg-green-600 hover:bg-green-700 text-white"
+                                className="bg-[color:var(--green-soft)] text-[color:var(--ink)] hover:bg-[color:var(--green-soft)]"
                                 disabled={running || unitOfflineConfirm !== `ONLINE UNIT ${selectedOverview.unitNumber}`}
                                 onClick={() => onSetUnitOffline(selectedOverview.unitNumber, false)}
                               >
@@ -1803,13 +1803,13 @@ function InlineDetailCard({
                               </Button>
                             </div>
                           ) : (
-                            <div className="rounded border border-amber-500/40 bg-amber-500/5 p-4 space-y-3">
+                            <div className="rounded border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-4 space-y-3">
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2 text-sm font-medium">
-                                  <WifiOff className="h-4 w-4 text-amber-600" />
+                                  <WifiOff className="h-4 w-4 text-[color:var(--ink)]" />
                                   Unit offline schalten
                                 </div>
-                                <Badge className="bg-amber-500/80 hover:bg-amber-500 text-white text-[10px]">Reversibel</Badge>
+                                <Badge className="bg-[color:var(--gold-soft)] px-2 py-0.5 text-[color:var(--ink)] hover:bg-[color:var(--gold-soft)] text-[10px]">Reversibel</Badge>
                               </div>
                               <p className="text-xs text-muted-foreground">
                                 Die Unit wird fuer alle Nutzer ausgeblendet. Alle Daten bleiben erhalten und der Schritt ist jederzeit rueckgaengig zu machen.
@@ -1824,7 +1824,7 @@ function InlineDetailCard({
                               <Button
                                 size="sm"
                                 variant="outline"
-                                className="border-amber-500/60 text-amber-700 hover:bg-amber-500/10"
+                                className="border-[color:var(--line-soft)] text-[color:var(--ink)] hover:bg-[color:var(--gold-soft)]"
                                 disabled={running || unitOfflineConfirm !== `OFFLINE UNIT ${selectedOverview.unitNumber}`}
                                 onClick={() => onSetUnitOffline(selectedOverview.unitNumber, true)}
                               >
@@ -1906,9 +1906,9 @@ function InlineDetailCard({
                         <>
                           <Separator />
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <div className="rounded border border-amber-500/30 bg-amber-500/5 p-3 space-y-2">
+                            <div className="rounded border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-3 space-y-2">
                               <div className="flex items-center gap-2 text-sm font-medium">
-                                <ArrowUpCircle className="h-4 w-4 text-amber-600" />
+                                <ArrowUpCircle className="h-4 w-4 text-[color:var(--ink)]" />
                                 Publish {langFlag(lang)} Preview
                               </div>
 
@@ -1941,7 +1941,7 @@ function InlineDetailCard({
                               )}
 
                               {publishMode === "replace" && (
-                                <div className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-500/10 rounded p-2">
+                                <div className="flex items-start gap-1.5 text-xs text-[color:var(--ink)] bg-[color:var(--gold-soft)] rounded p-2">
                                   <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                                   <span>Replace mode will archive old content and <strong>reset all user progress</strong> (XP, mastery) for this unit.</span>
                                 </div>
@@ -2196,7 +2196,7 @@ function DiffTestColumn({ label, tests }: { label: string; tests: any[] }) {
                         <span className="font-medium text-xs">{i + 1}. {q.question}</span>
                         <Badge variant="outline" className="text-[10px] shrink-0">{q.questionType}</Badge>
                       </div>
-                      <div className="text-xs text-green-700 dark:text-green-400">
+                      <div className="text-xs text-[color:var(--ink)] dark:text-[color:var(--green)]">
                         Answer: {q.correctAnswer}
                       </div>
                       {q.options && q.options.length > 0 && (
@@ -2318,11 +2318,11 @@ function VerifierReportPanel({
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-semibold text-foreground">SR → DE Verifier</span>
         {hasError ? (
-          <Badge variant="outline" className="text-amber-700 border-amber-400">
+          <Badge variant="outline" className="text-[color:var(--ink)] border-[color:var(--line-soft)]">
             Verifier error
           </Badge>
         ) : allGreen ? (
-          <Badge variant="outline" className="text-green-700 border-green-400">
+          <Badge variant="outline" className="text-[color:var(--ink)] border-[color:var(--line-soft)]">
             All checks passed
           </Badge>
         ) : (
@@ -2331,12 +2331,12 @@ function VerifierReportPanel({
               <Badge variant="destructive">{finalCriticalCount} critical</Badge>
             )}
             {finalWarningCount > 0 && (
-              <Badge variant="outline" className="text-amber-700 border-amber-400">
+              <Badge variant="outline" className="text-[color:var(--ink)] border-[color:var(--line-soft)]">
                 {finalWarningCount} warning
               </Badge>
             )}
             {finalCriticalCount === 0 && finalWarningCount === 0 && (
-              <Badge variant="outline" className="text-green-700 border-green-400">
+              <Badge variant="outline" className="text-[color:var(--ink)] border-[color:var(--line-soft)]">
                 No issues
               </Badge>
             )}
@@ -2348,7 +2348,7 @@ function VerifierReportPanel({
       </div>
 
       {pass1.error && (
-        <div className="text-amber-700 dark:text-amber-400">
+        <div className="text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]">
           Verifier run failed: {shortVerifierErrorMessage(pass1.error)}
         </div>
       )}
@@ -2458,7 +2458,7 @@ function VerifierReportPanel({
               </SelectContent>
             </Select>
             {!canTargetPreview && retryTargetReleaseStatus === "preview" && (
-              <span className="text-[11px] text-amber-700 dark:text-amber-400">
+              <span className="text-[11px] text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]">
                 No preview unitVersion from last translation — select "Published".
               </span>
             )}
@@ -2518,15 +2518,15 @@ function VerifierIssueList({
 }) {
   const borderCls =
     tone === "critical"
-      ? "border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/30"
+      ? "border-[color:var(--line-soft)] dark:border-[color:var(--line-soft)] bg-[color:var(--red-soft)] dark:bg-[color:var(--red-soft)]"
       : tone === "warning"
-      ? "border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30"
+      ? "border-[color:var(--line-soft)] dark:border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] dark:bg-[color:var(--gold-soft)]"
       : "border-muted bg-muted/20";
   const titleCls =
     tone === "critical"
-      ? "text-red-800 dark:text-red-300"
+      ? "text-[color:var(--ink)] dark:text-[color:var(--red-deep)]"
       : tone === "warning"
-      ? "text-amber-800 dark:text-amber-300"
+      ? "text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]"
       : "text-muted-foreground";
 
   return (

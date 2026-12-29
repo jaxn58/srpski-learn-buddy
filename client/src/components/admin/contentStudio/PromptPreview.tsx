@@ -54,16 +54,16 @@ function PromptStatusRow({ icon, label, dbKey, source, charCount }: PromptStatus
           {t("admin.contentStudio.promptPreview.chars", { defaultValue: "{{n}} chars", n: charCount.toLocaleString() })}
         </span>
         {isDb ? (
-          <Badge variant="outline" className="text-[10px] border-green-300 text-green-700 bg-green-50">
+          <Badge variant="outline" className="text-[10px] border-[color:var(--line-soft)] text-[color:var(--ink)] bg-[color:var(--green-soft)]">
             {t("admin.contentStudio.promptPreview.active", "Active")}
           </Badge>
         ) : isMissing ? (
-          <Badge variant="outline" className="text-[10px] border-red-300 text-red-700 bg-red-50 flex items-center gap-1">
+          <Badge variant="outline" className="text-[10px] border-[color:var(--line-soft)] text-[color:var(--ink)] bg-[color:var(--red-soft)] flex items-center gap-1">
             <AlertTriangle className="h-2.5 w-2.5" />
             {t("admin.contentStudio.promptPreview.missing", "Missing")}
           </Badge>
         ) : (
-          <Badge variant="outline" className="text-[10px] border-amber-300 text-amber-700 bg-amber-50 flex items-center gap-1">
+          <Badge variant="outline" className="text-[10px] border-[color:var(--line-soft)] text-[color:var(--ink)] bg-[color:var(--gold-soft)] flex items-center gap-1">
             <AlertTriangle className="h-2.5 w-2.5" />
             {t("admin.contentStudio.promptPreview.unknown", "Unknown")}
           </Badge>
@@ -103,7 +103,7 @@ export function PromptPreview({ promptPreview }: PromptPreviewProps) {
   return (
     <div className="space-y-4">
       {hasMissing && (
-        <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+        <div className="flex items-start gap-2 rounded-lg border border-[color:var(--line-soft)] bg-[color:var(--red-soft)] p-3 text-xs text-[color:var(--ink)]">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
           <span>
             {t(

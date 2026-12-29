@@ -31,11 +31,11 @@ export const AlertBox = Node.create<AlertBoxOptions>({
   parseHTML() {
     return [
       {
-        tag: 'div[class*="bg-red-50"]',
+        tag: 'div[class*="bg-[color:var(--red-soft)]"]',
         getAttrs: (node) => {
           if (typeof node === 'string') return false
           const element = node as HTMLElement
-          return element.classList.contains('bg-red-50') ? {} : false
+          return element.classList.contains('bg-[color:var(--red-soft)]') ? {} : false
         },
       },
     ]
@@ -45,7 +45,7 @@ export const AlertBox = Node.create<AlertBoxOptions>({
     return [
       'div',
       mergeAttributes(this.options.HTMLAttributes, HTMLAttributes, {
-        class: 'p-4 border rounded-lg bg-red-50 border-red-200',
+        class: 'p-4 border rounded-lg bg-[color:var(--red-soft)] border-[color:var(--line-soft)]',
       }),
       0,
     ]

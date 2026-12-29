@@ -237,7 +237,7 @@ function ReviewContent(props: InspectorPanelProps) {
       )}
 
       {lectorStale && !failedRun && (
-        <div className="rounded-md border border-amber-400/60 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 text-xs leading-relaxed">
+        <div className="rounded-md border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] dark:bg-[color:var(--gold-soft)] px-3 py-2 text-xs leading-relaxed">
           {t(
             "admin.contentStudio.inspector.lectorStale",
             "The content changed after the last Lector run. Run the Lector again before creating a preview.",
@@ -263,7 +263,7 @@ function ReviewContent(props: InspectorPanelProps) {
           if (errorFindings.length === 0 && warningFindings.length === 0) {
             return (
               <Badge variant="outline" className="text-[10px]">
-                <CheckCircle className="mr-1 h-3 w-3 text-emerald-500" />
+                <CheckCircle className="mr-1 h-3 w-3 text-[color:var(--ink)]" />
                 {infoCount > 0
                   ? t("admin.contentStudio.inspector.noIssuesWithInfo", { defaultValue: "No issues ({{n}} info)", n: infoCount })
                   : t("admin.contentStudio.inspector.noIssues", "No issues")}
@@ -272,7 +272,7 @@ function ReviewContent(props: InspectorPanelProps) {
           }
           if (infoCount > 0) {
             return (
-              <Badge variant="outline" className="text-[10px] border-blue-300/60 text-blue-600 dark:text-blue-400">
+              <Badge variant="outline" className="text-[10px] border-[color:var(--line-soft)] text-[color:var(--ink)] dark:text-[color:var(--blue)]">
                 {t("admin.contentStudio.inspector.infoCount", { defaultValue: "{{n}} info", n: infoCount })}
               </Badge>
             );
@@ -389,8 +389,8 @@ function ReviewContent(props: InspectorPanelProps) {
                   className={cn(
                     "rounded border p-2 text-xs min-w-0",
                     f.dismissed ? "opacity-40" : "",
-                    f.severity === "error" ? "border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-950/30" :
-                    f.severity === "warning" ? "border-yellow-300 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/30" :
+                    f.severity === "error" ? "border-[color:var(--line-soft)] bg-[color:var(--red-soft)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--red-soft)]" :
+                    f.severity === "warning" ? "border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--gold-soft)]" :
                     "border-muted"
                   )}
                 >
@@ -425,14 +425,14 @@ function ReviewContent(props: InspectorPanelProps) {
                 <div key={String(r._id || i)} className="rounded border p-2 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1 min-w-0">
-                      {r.status === "success" ? <CheckCircle className="h-3 w-3 text-emerald-500 shrink-0" /> : <XCircle className="h-3 w-3 text-red-500 shrink-0" />}
+                      {r.status === "success" ? <CheckCircle className="h-3 w-3 text-[color:var(--ink)] shrink-0" /> : <XCircle className="h-3 w-3 text-[color:var(--ink)] shrink-0" />}
                       <span className="font-medium">{stageLabel(r.stage)}</span>
                       <span className="text-muted-foreground truncate">{r.model}</span>
                     </div>
                     <span className="text-muted-foreground text-xs shrink-0">{formatAiRunTimestamp(r)}</span>
                   </div>
                   <AiRunTokenLine run={r} className="text-muted-foreground text-xs mt-0.5" />
-                  {r.error && <div className="text-red-600 mt-0.5">{String(r.error).slice(0, 100)}</div>}
+                  {r.error && <div className="text-[color:var(--ink)] mt-0.5">{String(r.error).slice(0, 100)}</div>}
                 </div>
               ))}
             </AccordionContent>
@@ -487,7 +487,7 @@ function CreatePreviewContent(props: InspectorPanelProps) {
       {/* Danger Zone */}
       <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="danger" className="border-none">
-          <AccordionTrigger className="text-xs font-semibold py-1 text-red-600">
+          <AccordionTrigger className="text-xs font-semibold py-1 text-[color:var(--ink)]">
             {t("admin.contentStudio.inspector.dangerZone", "Danger zone")}
           </AccordionTrigger>
           <AccordionContent className="space-y-2 pt-2">

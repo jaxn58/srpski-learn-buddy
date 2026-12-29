@@ -132,15 +132,15 @@ const QUOTA_FIELDS: FieldDef[] = [
 
 /** Color-code margins: >=85% green, 70-85% amber, <70% red. */
 function marginColorClasses(marginPercent: number): string {
-  if (marginPercent >= 85) return "border-emerald-200 bg-emerald-50";
-  if (marginPercent >= 70) return "border-amber-200 bg-amber-50";
-  return "border-red-200 bg-red-50";
+  if (marginPercent >= 85) return "border-[color:var(--line-soft)] bg-[color:var(--green-soft)]";
+  if (marginPercent >= 70) return "border-[color:var(--line-soft)] bg-[color:var(--gold-soft)]";
+  return "border-[color:var(--line-soft)] bg-[color:var(--red-soft)]";
 }
 
 function marginTextColor(marginPercent: number): string {
-  if (marginPercent >= 85) return "text-emerald-700";
-  if (marginPercent >= 70) return "text-amber-700";
-  return "text-red-700";
+  if (marginPercent >= 85) return "text-[color:var(--ink)]";
+  if (marginPercent >= 70) return "text-[color:var(--ink)]";
+  return "text-[color:var(--ink)]";
 }
 
 function formatUsd(value: number): string {
@@ -385,8 +385,8 @@ export function EnergyConfigCard() {
               className={cn(
                 "rounded-lg border p-3 text-sm",
                 economics.pricingFreshness.status === "alert"
-                  ? "border-red-300 bg-red-50 text-red-900"
-                  : "border-amber-300 bg-amber-50 text-amber-900"
+                  ? "border-[color:var(--line-soft)] bg-[color:var(--red-soft)] text-[color:var(--ink)]"
+                  : "border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] text-[color:var(--ink)]"
               )}
             >
               <div className="flex items-start gap-2">
@@ -429,8 +429,8 @@ export function EnergyConfigCard() {
                 className={cn(
                   "rounded-lg border p-3 text-sm",
                   economics.ledgerHealth.capReached
-                    ? "border-red-300 bg-red-50 text-red-900"
-                    : "border-amber-300 bg-amber-50 text-amber-900"
+                    ? "border-[color:var(--line-soft)] bg-[color:var(--red-soft)] text-[color:var(--ink)]"
+                    : "border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] text-[color:var(--ink)]"
                 )}
               >
                 <div className="flex items-start gap-2">
@@ -466,7 +466,7 @@ export function EnergyConfigCard() {
                   Input ${economics.activeModel.inputUsdPer1M.toFixed(2)} / Output ${economics.activeModel.outputUsdPer1M.toFixed(2)} per 1M tokens
                 </p>
                 {!economics.activeModel.pricingVerified && (
-                  <p className="text-xs text-amber-700 mt-1 flex items-center gap-1">
+                  <p className="text-xs text-[color:var(--ink)] mt-1 flex items-center gap-1">
                     <AlertTriangle className="h-3 w-3" />
                     Pricing for "{economics.activeModel.modelName}" not in pricing table — using fallback.
                   </p>
@@ -540,7 +540,7 @@ export function EnergyConfigCard() {
               ))}
             </div>
             {draft && livePreview && (
-              <div className="mt-3 text-xs text-muted-foreground border-l-2 border-amber-300 bg-amber-50/50 pl-3 py-1.5">
+              <div className="mt-3 text-xs text-muted-foreground border-l-2 border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] pl-3 py-1.5">
                 Typical balanced + RAG message currently costs{" "}
                 <span className="font-mono font-semibold">{livePreview.typicalCost} Energy</span>{" "}
                 ({formatUsd(livePreview.typicalCost * livePreview.usdWorstCase)} worst case).
@@ -808,14 +808,14 @@ export function EnergyConfigCard() {
             <div className="space-y-4 text-sm">
               {/* Soft warnings */}
               {livePreview.warnings.length > 0 && (
-                <div className="rounded-md border border-amber-300 bg-amber-50 p-3">
+                <div className="rounded-md border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-3">
                   <div className="flex items-center gap-2 mb-2">
-                    <AlertTriangle className="h-4 w-4 text-amber-600" />
-                    <span className="font-medium text-amber-900">
+                    <AlertTriangle className="h-4 w-4 text-[color:var(--ink)]" />
+                    <span className="font-medium text-[color:var(--ink)]">
                       {livePreview.warnings.length} warning(s)
                     </span>
                   </div>
-                  <ul className="list-disc pl-5 space-y-1 text-xs text-amber-900">
+                  <ul className="list-disc pl-5 space-y-1 text-xs text-[color:var(--ink)]">
                     {livePreview.warnings.map((w, i) => <li key={i}>{w}</li>)}
                   </ul>
                 </div>

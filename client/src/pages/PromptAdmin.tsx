@@ -358,7 +358,7 @@ export default function PromptAdmin() {
                         className={cn(
                           "w-full flex items-start gap-3 p-2.5 rounded-lg text-left transition-all group",
                           isActive
-                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+                            ? "bg-primary text-primary-foreground shadow-none"
                             : "hover:bg-muted text-foreground"
                         )}
                       >
@@ -414,27 +414,27 @@ export default function PromptAdmin() {
               {!showHistory ? (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
                   {/* Editor Card */}
-                  <Card className="border-2 shadow-sm">
+                  <Card className="border-2 shadow-none">
                     <CardHeader className="pb-3 border-b bg-muted/10">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-4">
                           <div className="flex items-center gap-2">
                             <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Prompt Status:</Label>
                             {currentPrompt ? (
-                              <span className="text-[10px] bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-bold uppercase">Active</span>
+                              <span className="text-[10px] bg-[color:var(--green-soft)] text-[color:var(--ink)] px-2 py-0.5 rounded-full font-bold uppercase">Active</span>
                             ) : (
-                              <span className="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold uppercase">Not configured</span>
+                              <span className="text-[10px] bg-[color:var(--gold-soft)] text-[color:var(--ink)] px-2 py-0.5 rounded-full font-bold uppercase">Not configured</span>
                             )}
                           </div>
                         </div>
                         {user.role === 'admin' && (
-                          <span className="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-bold uppercase">👁️ Read-Only</span>
+                          <span className="text-[10px] bg-[color:var(--blue-soft)] text-[color:var(--ink)] px-2 py-0.5 rounded-full font-bold uppercase">👁️ Read-Only</span>
                         )}
                       </div>
                     </CardHeader>
                     <CardContent className="p-0">
-                      <div className="bg-amber-50/50 border-b border-amber-100 p-3">
-                        <p className="text-[11px] text-amber-800 flex items-center gap-2 leading-relaxed">
+                      <div className="bg-[color:var(--gold-soft)] border-b border-[color:var(--line-soft)] p-3">
+                        <p className="text-[11px] text-[color:var(--ink)] flex items-center gap-2 leading-relaxed">
                           <HelpCircle className="h-3.5 w-3.5 shrink-0" />
                           <span>
                             <strong>Best Practice:</strong> System instructions should preferably be written in <strong>English</strong>. 

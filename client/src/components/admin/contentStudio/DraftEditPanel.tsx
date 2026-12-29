@@ -589,7 +589,7 @@ function EditForm(props: EditFormProps) {
           </span>
         )}
         {metaAutosaveStatus === "error" && (
-          <span className="text-red-600">{t("admin.contentStudio.workflow.autosaveFailed", "Automatic save failed")}</span>
+          <span className="text-[color:var(--ink)]">{t("admin.contentStudio.workflow.autosaveFailed", "Automatic save failed")}</span>
         )}
         {metaAutosavedAt && metaAutosaveStatus === "idle" && (
           <span>{t("admin.contentStudio.workflow.autosavedAt", { defaultValue: "Saved automatically at {{time}}", time: new Date(metaAutosavedAt).toLocaleTimeString() })}</span>

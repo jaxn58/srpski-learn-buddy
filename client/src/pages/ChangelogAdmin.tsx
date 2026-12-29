@@ -59,10 +59,10 @@ interface TranslationPreviewEntry {
 }
 
 const categoryColors: Record<CategoryType, string> = {
-  added: "bg-green-100 text-green-800 border-green-300",
-  changed: "bg-blue-100 text-blue-800 border-blue-300",
-  fixed: "bg-orange-100 text-orange-800 border-orange-300",
-  removed: "bg-red-100 text-red-800 border-red-300",
+  added: "bg-[color:var(--green-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]",
+  changed: "bg-[color:var(--blue-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]",
+  fixed: "bg-[color:var(--gold-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]",
+  removed: "bg-[color:var(--red-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]",
 };
 
 const categoryLabels: Record<CategoryType, string> = {
@@ -323,7 +323,7 @@ export default function ChangelogAdmin() {
                       </div>
                     </div>
                     {version.isCurrent && (
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-[color:var(--ink)]" />
                     )}
                   </div>
                   <div className="text-xs text-muted-foreground mt-1">
@@ -584,7 +584,7 @@ export default function ChangelogAdmin() {
                 </div>
 
                 <div className="flex items-center gap-2 pt-2">
-                  <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0" />
+                  <AlertTriangle className="h-4 w-4 text-[color:var(--ink)] shrink-0" />
                   <p className="text-xs text-muted-foreground">
                     Saving will replace all existing German entries for this version.
                   </p>

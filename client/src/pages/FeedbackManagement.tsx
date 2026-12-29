@@ -160,12 +160,12 @@ export default function FeedbackManagement() {
 
   const getStatusBadgeClass = (status: FeedbackStatus | string) => {
     switch (status) {
-      case "new":         return "border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-100";
-      case "reviewed":    return "border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100";
-      case "answered":    return "border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-100";
-      case "in_progress": return "border-violet-200 bg-violet-50 text-violet-950 dark:border-violet-800 dark:bg-violet-950/30 dark:text-violet-100";
-      case "completed":   return "border-green-200 bg-green-50 text-green-950 dark:border-green-800 dark:bg-green-950/30 dark:text-green-100";
-      case "rejected":    return "border-red-200 bg-red-50 text-red-950 dark:border-red-900 dark:bg-red-950/30 dark:text-red-100";
+      case "new":         return "border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] text-[color:var(--ink)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--blue-soft)] dark:text-[color:var(--blue)]";
+      case "reviewed":    return "border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] text-[color:var(--ink)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--gold-soft)] dark:text-[color:var(--gold-deep)]";
+      case "answered":    return "border-[color:var(--line-soft)] bg-[color:var(--green-soft)] text-[color:var(--ink)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--green-soft)] dark:text-[color:var(--green)]";
+      case "in_progress": return "border-[color:var(--line-soft)] bg-[color:var(--purple-soft)] text-[color:var(--ink)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--purple-soft)] dark:text-[color:var(--purple)]";
+      case "completed":   return "border-[color:var(--line-soft)] bg-[color:var(--green-soft)] text-[color:var(--ink)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--green-soft)] dark:text-[color:var(--green)]";
+      case "rejected":    return "border-[color:var(--line-soft)] bg-[color:var(--red-soft)] text-[color:var(--ink)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--red-soft)] dark:text-[color:var(--red-deep)]";
       default:            return "border-border bg-muted text-foreground";
     }
   };
@@ -222,14 +222,14 @@ export default function FeedbackManagement() {
       </header>
 
       <div className="flex-1 overflow-auto p-6">
-        <Card className="overflow-hidden rounded-2xl border shadow-sm">
+        <Card className="overflow-hidden rounded-2xl border shadow-none">
           <CardHeader className="border-b bg-muted/30">
             <CardTitle className="flex flex-wrap items-center gap-2 text-lg font-semibold">
               {t("admin.feedback.cardTitle")}
               {user.role === "admin" && (
                 <Badge
                   variant="outline"
-                  className="rounded-full border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-100"
+                  className="rounded-full border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] text-[color:var(--ink)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--blue-soft)] dark:text-[color:var(--blue)]"
                 >
                   <Eye className="mr-1 h-3 w-3" aria-hidden />
                   {t("admin.feedback.readOnlyBadge")}
@@ -366,7 +366,7 @@ export default function FeedbackManagement() {
                               </Button>
                             </DialogTrigger>
                             <DialogContent
-                              className="max-h-[min(92vh,900px)] w-[calc(100vw-1.5rem)] max-w-2xl gap-0 overflow-hidden rounded-3xl border-0 p-0 shadow-lg sm:max-w-2xl"
+                              className="max-h-[min(92vh,900px)] w-[calc(100vw-1.5rem)] max-w-2xl gap-0 overflow-hidden rounded-3xl border-0 p-0 shadow-none sm:max-w-2xl"
                               onInteractOutside={(e) => {
                                 if (
                                   selectedFeedback &&
@@ -391,7 +391,7 @@ export default function FeedbackManagement() {
                                 <div className="border-b bg-muted/50 px-5 py-4 md:px-6">
                                   <DialogHeader className="space-y-0 text-left">
                                     <div className="flex gap-3">
-                                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border bg-card shadow-sm">
+                                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border bg-card shadow-none">
                                         <TypeGlyph type={feedback.type} />
                                       </div>
                                       <div className="min-w-0 flex-1 space-y-2">
@@ -458,26 +458,26 @@ export default function FeedbackManagement() {
                                                 className={cn(
                                                   "absolute -left-[21px] top-2 flex h-2.5 w-2.5 rounded-full ring-4 ring-background",
                                                   m.isInternal
-                                                    ? "bg-amber-500"
+                                                    ? "bg-[color:var(--gold-deep)]"
                                                     : isLearner
                                                       ? "bg-primary"
-                                                      : "bg-blue-500"
+                                                      : "bg-[color:var(--blue)]"
                                                 )}
                                                 aria-hidden
                                               />
                                               <div
                                                 className={cn(
-                                                  "rounded-2xl border px-4 py-3 text-sm shadow-sm",
+                                                  "rounded-2xl border px-4 py-3 text-sm shadow-none",
                                                   m.isInternal &&
-                                                    "border-amber-200/80 bg-amber-50/90 dark:border-amber-800 dark:bg-amber-950/25",
+                                                    "border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--gold-soft)]",
                                                   isLearner && "border-border bg-card",
                                                   isTeam &&
-                                                    "border-blue-200/80 bg-blue-50/90 dark:border-blue-800 dark:bg-blue-950/20"
+                                                    "border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] dark:border-[color:var(--line-soft)] dark:bg-[color:var(--blue-soft)]"
                                                 )}
                                               >
                                                 <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
                                                   {m.isInternal ? (
-                                                    <span className="inline-flex items-center gap-1 font-semibold text-amber-900 dark:text-amber-100">
+                                                    <span className="inline-flex items-center gap-1 font-semibold text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]">
                                                       <Lock className="h-3 w-3" aria-hidden />
                                                       {t("admin.feedback.thread.internalBadge")}
                                                     </span>
@@ -515,7 +515,7 @@ export default function FeedbackManagement() {
 
                                       {/* Workflow status */}
                                       <section
-                                        className="rounded-2xl border bg-card p-4 shadow-sm"
+                                        className="rounded-2xl border bg-card p-4 shadow-none"
                                         aria-labelledby="fb-workflow-heading"
                                       >
                                         <h3
@@ -571,7 +571,7 @@ export default function FeedbackManagement() {
 
                                       {/* Reply to user */}
                                       <section
-                                        className="rounded-2xl border bg-card p-4 shadow-sm"
+                                        className="rounded-2xl border bg-card p-4 shadow-none"
                                         aria-labelledby="fb-reply-heading"
                                       >
                                         <h3
@@ -773,8 +773,8 @@ export default function FeedbackManagement() {
                                       </section>
                                     </>
                                   ) : (
-                                    <div className="rounded-2xl border border-blue-200 bg-blue-50/80 p-4 dark:border-blue-900 dark:bg-blue-950/30">
-                                      <p className="text-sm text-blue-900 dark:text-blue-100">
+                                    <div className="rounded-2xl border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4 dark:border-[color:var(--line-soft)] dark:bg-[color:var(--blue-soft)]">
+                                      <p className="text-sm text-[color:var(--ink)] dark:text-[color:var(--blue)]">
                                         <span className="font-semibold">{t("admin.feedback.readOnlyMode.title")}</span>{" "}
                                         {t("admin.feedback.readOnlyMode.body")}
                                       </p>
@@ -792,7 +792,7 @@ export default function FeedbackManagement() {
                               className="rounded-full"
                               onClick={() => handleDelete(feedback._id)}
                             >
-                              <Trash2 className="h-4 w-4 text-red-600" />
+                              <Trash2 className="h-4 w-4 text-[color:var(--ink)]" />
                             </Button>
                           )}
                         </div>

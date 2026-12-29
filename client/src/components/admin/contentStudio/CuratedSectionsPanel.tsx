@@ -129,7 +129,7 @@ export function CuratedSectionsPanel({
       </div>
 
       {pending.length > 0 && (
-        <div className="rounded-md border border-amber-400/60 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 text-sm space-y-2">
+        <div className="rounded-md border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] dark:bg-[color:var(--gold-soft)] px-3 py-2 text-sm space-y-2">
           <div className="font-medium">
             {t("admin.contentStudio.curated.pendingTitle", {
               defaultValue: "{{n}} revised section(s) not yet in the Briefing",

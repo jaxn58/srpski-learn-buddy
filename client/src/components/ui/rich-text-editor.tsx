@@ -177,7 +177,7 @@ export function RichTextEditor({ value, onChange, placeholder, className }: Rich
           title="Blue Callout Box"
           aria-label="Blue callout box"
         >
-          <Box className="h-4 w-4 text-blue-600" />
+          <Box className="h-4 w-4 text-[color:var(--ink)]" />
         </Button>
 
         <Button
@@ -189,7 +189,7 @@ export function RichTextEditor({ value, onChange, placeholder, className }: Rich
           title="Green Go Box"
           aria-label="Green go box"
         >
-          <CheckCircle className="h-4 w-4 text-green-600" />
+          <CheckCircle className="h-4 w-4 text-[color:var(--ink)]" />
         </Button>
 
         <Button
@@ -201,7 +201,7 @@ export function RichTextEditor({ value, onChange, placeholder, className }: Rich
           title="Red Alert Box"
           aria-label="Red alert box"
         >
-          <AlertTriangle className="h-4 w-4 text-red-600" />
+          <AlertTriangle className="h-4 w-4 text-[color:var(--ink)]" />
         </Button>
 
         <Button

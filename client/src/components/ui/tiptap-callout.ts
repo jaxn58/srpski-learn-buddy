@@ -32,11 +32,11 @@ export const Callout = Node.create<CalloutOptions>({
   parseHTML() {
     return [
       {
-        tag: 'div[class*="bg-blue-50"]',
+        tag: 'div[class*="bg-[color:var(--blue-soft)]"]',
         getAttrs: (node) => {
           if (typeof node === 'string') return false
           const element = node as HTMLElement
-          return element.classList.contains('bg-blue-50') ? {} : false
+          return element.classList.contains('bg-[color:var(--blue-soft)]') ? {} : false
         },
       },
     ]
@@ -46,7 +46,7 @@ export const Callout = Node.create<CalloutOptions>({
     return [
       'div',
       mergeAttributes(this.options.HTMLAttributes, HTMLAttributes, {
-        class: 'p-4 border rounded-lg bg-blue-50',
+        class: 'p-4 border rounded-lg bg-[color:var(--blue-soft)]',
       }),
       0,
     ]

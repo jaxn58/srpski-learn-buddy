@@ -176,9 +176,9 @@ export default function SubscriptionAnalytics() {
                   <span className="text-sm font-medium">Intensive (€69 / 3 months)</span>
                   <span className="text-sm font-bold">{analytics?.usersByPlan?.intensive || 0} users</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-[color:var(--bg)] rounded-full h-2">
                   <div
-                    className="bg-blue-600 h-2 rounded-full"
+                    className="bg-[color:var(--blue)] h-2 rounded-full"
                     style={{
                       width: `${((analytics?.usersByPlan?.intensive || 0) / (analytics?.activeUsers || 1)) * 100}%`,
                     }}
@@ -192,9 +192,9 @@ export default function SubscriptionAnalytics() {
                   <span className="text-sm font-medium">Balanced (€79 / 6 months)</span>
                   <span className="text-sm font-bold">{analytics?.usersByPlan?.balanced || 0} users</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-[color:var(--bg)] rounded-full h-2">
                   <div
-                    className="bg-green-600 h-2 rounded-full"
+                    className="bg-[color:var(--green)] h-2 rounded-full"
                     style={{
                       width: `${((analytics?.usersByPlan?.balanced || 0) / (analytics?.activeUsers || 1)) * 100}%`,
                     }}
@@ -208,9 +208,9 @@ export default function SubscriptionAnalytics() {
                   <span className="text-sm font-medium">Standard (€95 / 9 months)</span>
                   <span className="text-sm font-bold">{analytics?.usersByPlan?.standard || 0} users</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-[color:var(--bg)] rounded-full h-2">
                   <div
-                    className="bg-orange-600 h-2 rounded-full"
+                    className="bg-[color:var(--gold-deep)] h-2 rounded-full"
                     style={{
                       width: `${((analytics?.usersByPlan?.standard || 0) / (analytics?.activeUsers || 1)) * 100}%`,
                     }}
@@ -224,9 +224,9 @@ export default function SubscriptionAnalytics() {
                   <span className="text-sm font-medium">Relaxed (€119 / 12 months)</span>
                   <span className="text-sm font-bold">{analytics?.usersByPlan?.relaxed || 0} users</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-[color:var(--bg)] rounded-full h-2">
                   <div
-                    className="bg-purple-600 h-2 rounded-full"
+                    className="bg-[color:var(--purple)] h-2 rounded-full"
                     style={{
                       width: `${((analytics?.usersByPlan?.relaxed || 0) / (analytics?.activeUsers || 1)) * 100}%`,
                     }}

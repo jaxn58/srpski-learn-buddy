@@ -116,17 +116,17 @@ export function PreviewStatusBanner({
     return (
       <div
         className={cn(
-          "px-4 py-2.5 border-b bg-blue-50 dark:bg-blue-950/30 shrink-0",
+          "px-4 py-2.5 border-b bg-[color:var(--blue-soft)] dark:bg-[color:var(--blue-soft)] shrink-0",
           className,
         )}
       >
         <div className="flex items-center gap-2.5 text-sm">
-          <Loader2 className="h-4 w-4 animate-spin text-blue-600 dark:text-blue-400 shrink-0" />
+          <Loader2 className="h-4 w-4 animate-spin text-[color:var(--ink)] dark:text-[color:var(--blue)] shrink-0" />
           <div className="flex-1 min-w-0">
-            <div className="font-medium text-blue-900 dark:text-blue-100">
+            <div className="font-medium text-[color:var(--ink)] dark:text-[color:var(--blue)]">
               {t("admin.contentStudio.previewBanner.creating", { defaultValue: "Creating preview — {{stage}}", stage: stageLabel })}
               {hasProgress && (
-                <span className="text-blue-700 dark:text-blue-300 font-normal">
+                <span className="text-[color:var(--ink)] dark:text-[color:var(--blue)] font-normal">
                   {" "}
                   {t("admin.contentStudio.previewBanner.batch", {
                     defaultValue: "(batch {{i}} / {{total}})",
@@ -136,7 +136,7 @@ export function PreviewStatusBanner({
                 </span>
               )}
             </div>
-            <div className="text-xs text-blue-700/80 dark:text-blue-300/80">
+            <div className="text-xs text-[color:var(--ink)] dark:text-[color:var(--blue)]">
               {t("admin.contentStudio.previewBanner.startedAt", {
                 defaultValue: "started at {{time}}",
                 time: formatTime(previewState.startedAt),
@@ -153,17 +153,17 @@ export function PreviewStatusBanner({
     return (
       <div
         className={cn(
-          "px-4 py-2.5 border-b bg-emerald-50 dark:bg-emerald-950/30 shrink-0",
+          "px-4 py-2.5 border-b bg-[color:var(--green-soft)] dark:bg-[color:var(--green-soft)] shrink-0",
           className,
         )}
       >
         <div className="flex items-center gap-2.5 text-sm">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <CheckCircle2 className="h-4 w-4 text-[color:var(--ink)] dark:text-[color:var(--green)] shrink-0" />
           <div className="flex-1 min-w-0">
-            <div className="font-medium text-emerald-900 dark:text-emerald-100">
+            <div className="font-medium text-[color:var(--ink)] dark:text-[color:var(--green)]">
               {t("admin.contentStudio.previewBanner.success", "Preview created successfully")}
             </div>
-            <div className="text-xs text-emerald-700/80 dark:text-emerald-300/80">
+            <div className="text-xs text-[color:var(--ink)] dark:text-[color:var(--green)]">
               {formatTime(previewState.startedAt)} → {formatTime(finishedAt)}
               {" · "}
               {formatDuration(previewState.startedAt, finishedAt)}
@@ -179,20 +179,20 @@ export function PreviewStatusBanner({
   return (
     <div
       className={cn(
-        "px-4 py-2.5 border-b bg-red-50 dark:bg-red-950/30 shrink-0",
+        "px-4 py-2.5 border-b bg-[color:var(--red-soft)] dark:bg-[color:var(--red-soft)] shrink-0",
         className,
       )}
     >
       <div className="flex items-start gap-2.5 text-sm">
-        <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+        <AlertCircle className="h-4 w-4 text-[color:var(--ink)] dark:text-[color:var(--red-deep)] shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
-          <div className="font-medium text-red-900 dark:text-red-100">
+          <div className="font-medium text-[color:var(--ink)] dark:text-[color:var(--red-deep)]">
             {t("admin.contentStudio.previewBanner.failedAtStage", {
               defaultValue: 'Preview creation failed at stage "{{stage}}"',
               stage: stageLabel,
             })}
             {hasProgress && (
-              <span className="text-red-700 dark:text-red-300 font-normal">
+              <span className="text-[color:var(--ink)] dark:text-[color:var(--red-deep)] font-normal">
                 {" "}
                 {t("admin.contentStudio.previewBanner.batch", {
                   defaultValue: "(batch {{i}} / {{total}})",
@@ -202,7 +202,7 @@ export function PreviewStatusBanner({
               </span>
             )}
           </div>
-          <div className="text-xs text-red-700/80 dark:text-red-300/80 mt-0.5 break-words">
+          <div className="text-xs text-[color:var(--ink)] dark:text-[color:var(--red-deep)] mt-0.5 break-words">
             {showDetails
               ? errText
               : errText.slice(0, 180) + (errText.length > 180 ? "…" : "")}

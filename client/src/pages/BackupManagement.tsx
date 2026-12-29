@@ -301,7 +301,7 @@ export default function BackupManagement() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4 text-green-500" />
+              <CheckCircle className="h-4 w-4 text-[color:var(--ink)]" />
               <span className="text-2xl font-bold">{completedBackups}</span>
             </div>
           </CardContent>
@@ -315,7 +315,7 @@ export default function BackupManagement() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <XCircle className="h-4 w-4 text-red-500" />
+              <XCircle className="h-4 w-4 text-[color:var(--ink)]" />
               <span className="text-2xl font-bold">{failedBackups}</span>
             </div>
           </CardContent>
@@ -506,7 +506,7 @@ export default function BackupManagement() {
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button size="sm" variant="ghost">
-                                <AlertCircle className="h-3 w-3 text-red-500" />
+                                <AlertCircle className="h-3 w-3 text-[color:var(--ink)]" />
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
@@ -535,7 +535,7 @@ export default function BackupManagement() {
       </Card>
 
       {/* Info Box */}
-      <Card className="mt-6 border-blue-200 bg-blue-50 dark:bg-blue-950 dark:border-blue-800">
+      <Card className="mt-6 border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] dark:bg-[color:var(--blue-soft)] dark:border-[color:var(--line-soft)]">
         <CardHeader>
           <CardTitle className="text-sm flex items-center gap-2">
             <AlertCircle className="h-4 w-4" />

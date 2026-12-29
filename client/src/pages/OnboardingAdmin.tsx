@@ -433,7 +433,7 @@ export default function OnboardingAdmin() {
                           {hasDe && isDeOutdated && (
                             <Tooltip>
                               <TooltipTrigger asChild>
-                                <span className="text-xs font-semibold bg-amber-100 text-amber-800 px-2 py-1 rounded flex items-center gap-1 cursor-default">
+                                <span className="text-xs font-semibold bg-[color:var(--gold-soft)] text-[color:var(--ink)] px-2 py-1 rounded flex items-center gap-1 cursor-default">
                                   <AlertTriangle className="h-3 w-3" />
                                   DE
                                 </span>
@@ -461,12 +461,12 @@ export default function OnboardingAdmin() {
                       </TableCell>
                       <TableCell>
                         {step.isActive ? (
-                          <span className="inline-flex items-center gap-1 text-green-600">
+                          <span className="inline-flex items-center gap-1 text-[color:var(--ink)]">
                             <ToggleRight className="h-4 w-4" />
                             Active
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-gray-400">
+                          <span className="inline-flex items-center gap-1 text-[color:var(--ink-soft)]">
                             <ToggleLeft className="h-4 w-4" />
                             Inactive
                           </span>
@@ -511,7 +511,7 @@ export default function OnboardingAdmin() {
                               setDeleteDialogOpen(true);
                             }}
                           >
-                            <Trash2 className="h-4 w-4 text-red-500" />
+                            <Trash2 className="h-4 w-4 text-[color:var(--ink)]" />
                           </Button>
                         </div>
                       </TableCell>
@@ -811,7 +811,7 @@ export default function OnboardingAdmin() {
               
               <TabsContent value="de" className="space-y-4">
                 {editingStepIsDeOutdated && (
-                  <div className="flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+                  <div className="flex items-center gap-2 rounded-md border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] px-3 py-2 text-sm text-[color:var(--ink)]">
                     <AlertTriangle className="h-4 w-4 shrink-0" />
                     DE translation is outdated – EN content was updated after the last DE save.
                   </div>
@@ -943,7 +943,7 @@ export default function OnboardingAdmin() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-red-600">
+            <AlertDialogAction onClick={handleDelete} className="bg-[color:var(--red-deep)]">
               Delete
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -961,7 +961,7 @@ export default function OnboardingAdmin() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Continue Editing</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmCloseDialog} className="bg-red-600">
+            <AlertDialogAction onClick={confirmCloseDialog} className="bg-[color:var(--red-deep)]">
               Discard Changes
             </AlertDialogAction>
           </AlertDialogFooter>

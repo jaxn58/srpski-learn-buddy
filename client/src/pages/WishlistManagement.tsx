@@ -42,21 +42,21 @@ function statusBadgeClass(status: string) {
   switch (status) {
     case "pending":
     case "submitted":
-      return "bg-blue-100 text-blue-800";
+      return "bg-[color:var(--blue-soft)] text-[color:var(--ink)]";
     case "in_review":
-      return "bg-yellow-100 text-yellow-800";
+      return "bg-[color:var(--gold-soft)] text-[color:var(--ink)]";
     case "on_todo_list":
-      return "bg-purple-100 text-purple-800";
+      return "bg-[color:var(--purple-soft)] text-[color:var(--ink)]";
     case "im_working_on_it":
-      return "bg-emerald-100 text-emerald-800";
+      return "bg-[color:var(--green-soft)] text-[color:var(--ink)]";
     case "shipped":
-      return "bg-green-100 text-green-800";
+      return "bg-[color:var(--green-soft)] text-[color:var(--ink)]";
     case "duplicate":
-      return "bg-gray-100 text-gray-800";
+      return "bg-[color:var(--bg)] text-[color:var(--ink-soft)]";
     case "rejected":
-      return "bg-red-100 text-red-800";
+      return "bg-[color:var(--red-soft)] text-[color:var(--ink)]";
     default:
-      return "bg-gray-100 text-gray-800";
+      return "bg-[color:var(--bg)] text-[color:var(--ink-soft)]";
   }
 }
 
@@ -169,7 +169,7 @@ export default function WishlistManagement() {
                 type="checkbox"
                 checked={showAll}
                 onChange={(e) => setShowAll(e.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                className="h-4 w-4 rounded border-[color:var(--line-soft)] text-primary focus:ring-primary"
               />
             </div>
           </CardHeader>

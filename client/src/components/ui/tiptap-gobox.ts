@@ -31,11 +31,11 @@ export const GoBox = Node.create<GoBoxOptions>({
   parseHTML() {
     return [
       {
-        tag: 'div[class*="bg-green-50"]',
+        tag: 'div[class*="bg-[color:var(--green-soft)]"]',
         getAttrs: (node) => {
           if (typeof node === 'string') return false
           const element = node as HTMLElement
-          return element.classList.contains('bg-green-50') ? {} : false
+          return element.classList.contains('bg-[color:var(--green-soft)]') ? {} : false
         },
       },
     ]
@@ -45,7 +45,7 @@ export const GoBox = Node.create<GoBoxOptions>({
     return [
       'div',
       mergeAttributes(this.options.HTMLAttributes, HTMLAttributes, {
-        class: 'p-4 border rounded-lg bg-green-50 border-green-200',
+        class: 'p-4 border rounded-lg bg-[color:var(--green-soft)] border-[color:var(--line-soft)]',
       }),
       0,
     ]

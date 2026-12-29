@@ -589,7 +589,7 @@ function CampaignEditorView({
       editable,
       editorProps: {
         attributes: {
-          class: "outline-none p-4 min-h-[400px] [&_strong]:font-bold [&_em]:italic [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:ml-6 [&_ol]:list-decimal [&_ol]:ml-6 [&_p]:mb-2 [&_code]:bg-gray-100 [&_code]:px-1 [&_code]:rounded [&_pre]:bg-gray-100 [&_pre]:p-4 [&_pre]:rounded [&_pre]:overflow-x-auto",
+          class: "outline-none p-4 min-h-[400px] [&_strong]:font-bold [&_em]:italic [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:ml-6 [&_ol]:list-decimal [&_ol]:ml-6 [&_p]:mb-2 [&_code]:bg-[color:var(--bg)] [&_code]:px-1 [&_code]:rounded [&_pre]:bg-[color:var(--bg)] [&_pre]:p-4 [&_pre]:rounded [&_pre]:overflow-x-auto",
         },
       },
       onUpdate: ({ editor: ed }) => setActiveHtml(ed.getHTML()),
@@ -993,12 +993,12 @@ function CampaignEditorView({
               </CardHeader>
               <CardContent>
                 {!hasSignaturePlaceholder && (
-                  <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3">
+                  <div className="mb-4 rounded-lg border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-3">
                     <div className="flex items-start gap-3">
-                      <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5" />
+                      <AlertTriangle className="h-5 w-5 text-[color:var(--ink)] mt-0.5" />
                       <div className="flex-1">
-                        <p className="text-sm font-medium text-amber-900">Signature placeholder missing</p>
-                        <p className="text-sm text-amber-900/80 mt-1">
+                        <p className="text-sm font-medium text-[color:var(--ink)]">Signature placeholder missing</p>
+                        <p className="text-sm text-[color:var(--ink)] mt-1">
                           Insert <code>{"{{EMAIL_SIGNATURE}}"}</code> to include the marketing signature.
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
@@ -1132,7 +1132,7 @@ function CampaignEditorView({
                   <TabsContent value="wysiwyg" className="mt-4">
                     <div className="border rounded-lg overflow-hidden">
                       {editor && (
-                        <div className="border-b bg-gray-50 p-2 flex flex-wrap gap-1">
+                        <div className="border-b bg-[color:var(--bg)] p-2 flex flex-wrap gap-1">
                           <Button type="button" variant={editor.isActive("bold") ? "default" : "ghost"} size="sm"
                             disabled={!editable} onClick={() => editor.chain().focus().toggleBold().run()}>
                             <strong>B</strong>
@@ -1230,7 +1230,7 @@ function CampaignEditorView({
 
                     <div>
                       <Label>Email Preview (isolated)</Label>
-                      <div className="mt-2 rounded-lg border bg-gray-50 p-4">
+                      <div className="mt-2 rounded-lg border bg-[color:var(--bg)] p-4">
                         <div className="mx-auto w-full max-w-[680px]">
                           <iframe
                             title="Email preview"
@@ -1327,14 +1327,14 @@ function ContactsTab() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Subscribed</CardTitle>
-            <UserCheck className="h-4 w-4 text-green-600" />
+            <UserCheck className="h-4 w-4 text-[color:var(--ink)]" />
           </CardHeader>
           <CardContent><div className="text-2xl font-bold">{stats.subscribed}</div></CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Unsubscribed</CardTitle>
-            <UserX className="h-4 w-4 text-red-600" />
+            <UserX className="h-4 w-4 text-[color:var(--ink)]" />
           </CardHeader>
           <CardContent><div className="text-2xl font-bold">{stats.unsubscribed}</div></CardContent>
         </Card>
@@ -1392,7 +1392,7 @@ function ContactsTab() {
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-medium">{contact.email}</p>
                       {contact.subscribed
-                        ? <Badge variant="default" className="bg-green-600">Subscribed</Badge>
+                        ? <Badge variant="default" className="bg-[color:var(--green-soft)] px-2 py-0.5 text-[color:var(--ink)]">Subscribed</Badge>
                         : <Badge variant="secondary">Unsubscribed</Badge>}
                       <Badge variant="outline">{contact.source}</Badge>
                     </div>

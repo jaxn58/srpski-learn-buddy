@@ -55,14 +55,14 @@ function DashboardBannerLivePreview({
     );
   }
   return (
-    <div className="border border-yellow-400 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg p-3 md:p-4">
+    <div className="border border-[color:var(--line-soft)] bg-gradient-to-r from-[color:var(--gold-soft)] to-[color:var(--gold-soft)] rounded-lg p-3 md:p-4">
       <div className="flex items-start gap-2 md:gap-3">
-        <div className="bg-yellow-400 rounded-full p-1.5 md:p-2 flex-shrink-0">
-          <Gift className="h-4 w-4 md:h-5 md:w-5 text-yellow-900" />
+        <div className="bg-[color:var(--gold-soft)] rounded-full p-1.5 md:p-2 flex-shrink-0">
+          <Gift className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--ink)]" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2 mb-1 md:mb-2">
-            <h3 className="font-bold text-base md:text-lg text-gray-900">{title.trim() || "—"}</h3>
+            <h3 className="font-bold text-base md:text-lg text-[color:var(--ink-soft)]">{title.trim() || "—"}</h3>
             <button
               type="button"
               tabIndex={-1}
@@ -73,11 +73,11 @@ function DashboardBannerLivePreview({
             </button>
           </div>
           {intro.trim() ? (
-            <p className="text-xs md:text-sm text-gray-700 mb-1 md:mb-2">{intro}</p>
+            <p className="text-xs md:text-sm text-[color:var(--ink-soft)] mb-1 md:mb-2">{intro}</p>
           ) : null}
           {body.trim() ? (
-            <div className="bg-white/80 rounded-md p-1.5 md:p-2 border border-yellow-300">
-              <p className="text-xs md:text-sm text-gray-600 whitespace-pre-wrap">{body}</p>
+            <div className="bg-white/80 rounded-md p-1.5 md:p-2 border border-[color:var(--line-soft)]">
+              <p className="text-xs md:text-sm text-[color:var(--ink-soft)] whitespace-pre-wrap">{body}</p>
             </div>
           ) : null}
         </div>
@@ -477,7 +477,7 @@ export default function DashboardAnnouncementsAdmin() {
             </Tabs>
           </div>
           {previewData.showFallback ? (
-            <p className="rounded-md border border-amber-200 bg-amber-50 px-2 py-1.5 text-xs text-amber-900">
+            <p className="rounded-md border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] px-2 py-1.5 text-xs text-[color:var(--ink)]">
               {t("admin.dashboardAnnouncements.preview.fallbackNote")}
             </p>
           ) : null}

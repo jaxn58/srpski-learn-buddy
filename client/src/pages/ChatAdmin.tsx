@@ -256,7 +256,7 @@ export default function ChatAdmin() {
         <div className="max-w-3xl mx-auto space-y-6">
 
           {/* AI Model Configuration */}
-          <Card className="border-2 shadow-sm">
+          <Card className="border-2 shadow-none">
             <CardHeader className="pb-3 border-b bg-muted/10">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -268,11 +268,11 @@ export default function ChatAdmin() {
                 </div>
                 <div className="flex items-center gap-2">
                   {aiConfig ? (
-                    <span className="text-[10px] bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-bold uppercase">
+                    <span className="text-[10px] bg-[color:var(--green-soft)] text-[color:var(--ink)] px-2 py-0.5 rounded-full font-bold uppercase">
                       Custom Config Active
                     </span>
                   ) : (
-                    <span className="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-bold uppercase">
+                    <span className="text-[10px] bg-[color:var(--blue-soft)] text-[color:var(--ink)] px-2 py-0.5 rounded-full font-bold uppercase">
                       Using Defaults
                     </span>
                   )}
@@ -296,7 +296,7 @@ export default function ChatAdmin() {
             </CardHeader>
             <CardContent className="p-6 space-y-6">
               {catalogNote && (
-                <p className="text-xs text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+                <p className="text-xs text-[color:var(--ink)] bg-[color:var(--gold-soft)] border border-[color:var(--line-soft)] rounded-lg px-3 py-2">
                   {catalogNote}
                 </p>
               )}
@@ -353,8 +353,8 @@ export default function ChatAdmin() {
 
               {/* Failover */}
               <div className="border-t pt-6">
-                <div className="bg-amber-50/50 border border-amber-100 p-3 rounded-lg mb-4">
-                  <p className="text-[11px] text-amber-800 flex items-center gap-2 leading-relaxed">
+                <div className="bg-[color:var(--gold-soft)] border border-[color:var(--line-soft)] p-3 rounded-lg mb-4">
+                  <p className="text-[11px] text-[color:var(--ink)] flex items-center gap-2 leading-relaxed">
                     <HelpCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>
                       <strong>Failover:</strong> If the primary provider fails or is unavailable, the system automatically
@@ -638,13 +638,13 @@ export default function ChatAdmin() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Thumbs Up</span>
-                      <ThumbsUp className="h-4 w-4 text-green-600" />
+                      <ThumbsUp className="h-4 w-4 text-[color:var(--ink)]" />
                     </div>
                     <div className="flex items-end gap-2">
-                      <span className="text-2xl font-bold text-green-600">{feedbackStats.totalUp}</span>
+                      <span className="text-2xl font-bold text-[color:var(--ink)]">{feedbackStats.totalUp}</span>
                       <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-green-500 rounded-full transition-all"
+                          className="h-full bg-[color:var(--green)] rounded-full transition-all"
                           style={{ width: `${feedbackStats.total > 0 ? (feedbackStats.totalUp / feedbackStats.total) * 100 : 0}%` }}
                         />
                       </div>
@@ -655,13 +655,13 @@ export default function ChatAdmin() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Thumbs Down</span>
-                      <ThumbsDown className="h-4 w-4 text-red-500" />
+                      <ThumbsDown className="h-4 w-4 text-[color:var(--ink)]" />
                     </div>
                     <div className="flex items-end gap-2">
-                      <span className="text-2xl font-bold text-red-500">{feedbackStats.totalDown}</span>
+                      <span className="text-2xl font-bold text-[color:var(--ink)]">{feedbackStats.totalDown}</span>
                       <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-red-500 rounded-full transition-all"
+                          className="h-full bg-[color:var(--red-deep)] rounded-full transition-all"
                           style={{ width: `${feedbackStats.total > 0 ? (feedbackStats.totalDown / feedbackStats.total) * 100 : 0}%` }}
                         />
                       </div>
@@ -672,7 +672,7 @@ export default function ChatAdmin() {
             )}
 
             {/* Feedback Detail Table */}
-            <Card className="border-2 shadow-sm">
+            <Card className="border-2 shadow-none">
               <CardHeader className="pb-3 border-b bg-muted/10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -729,9 +729,9 @@ export default function ChatAdmin() {
                           <TableRow key={fb._id}>
                             <TableCell>
                               {fb.rating === "up" ? (
-                                <ThumbsUp className="h-4 w-4 text-green-600" />
+                                <ThumbsUp className="h-4 w-4 text-[color:var(--ink)]" />
                               ) : (
-                                <ThumbsDown className="h-4 w-4 text-red-500" />
+                                <ThumbsDown className="h-4 w-4 text-[color:var(--ink)]" />
                               )}
                             </TableCell>
                             <TableCell className="text-xs">{formatDateTimeEU(fb.createdAt)}</TableCell>
@@ -786,12 +786,12 @@ function ModelChoiceNotes({
         </a>
       </p>
       {selected?.missingFromApi && (
-        <p className="text-[10px] text-amber-700">
+        <p className="text-[10px] text-[color:var(--ink)]">
           This saved model was not returned by the provider. Confirm it is still available before relying on it.
         </p>
       )}
       {selected?.thinkingAlwaysOn && (
-        <p className="text-[10px] text-amber-700">
+        <p className="text-[10px] text-[color:var(--ink)]">
           Thinking stays on for this model and is billed as output tokens. The Energy charge follows measured usage and can exceed the chat preview.
         </p>
       )}
@@ -814,9 +814,9 @@ function StatsCard({ label, value, icon, accent }: {
         </div>
         <span className={cn(
           "text-xl font-bold",
-          accent === "green" && "text-green-600",
-          accent === "amber" && "text-amber-600",
-          accent === "red" && "text-red-500",
+          accent === "green" && "text-[color:var(--ink)]",
+          accent === "amber" && "text-[color:var(--ink)]",
+          accent === "red" && "text-[color:var(--ink)]",
         )}>
           {value}
         </span>

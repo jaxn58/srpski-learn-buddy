@@ -117,9 +117,9 @@ export function DraftList({
     const status = String(d.status || "draft");
     const statusDot =
       status === "published" || status === "ready_to_publish" || status === "qc_passed"
-        ? "bg-emerald-500"
+        ? "bg-[color:var(--green)]"
         : status === "qc_failed" || status === "audit_failed"
-          ? "bg-red-500"
+          ? "bg-[color:var(--red-deep)]"
           : "bg-muted-foreground/50";
     const statusShort: Record<string, string> = {
       draft: t("admin.contentStudio.unitList.statusShort.draft", "In progress"),
@@ -158,14 +158,14 @@ export function DraftList({
               U{d.unitNumber}
               {briefingConsistent && (
                 <span title={briefingConsistentLabel}>
-                  <Check className="h-3 w-3 text-emerald-500" aria-label={briefingConsistentLabel} />
+                  <Check className="h-3 w-3 text-[color:var(--ink)]" aria-label={briefingConsistentLabel} />
                 </span>
               )}
             </span>
             <div className="flex min-w-0 items-center justify-end gap-1">
               {lectorStale && (
                 <span
-                  className="truncate text-[9px] text-amber-600 dark:text-amber-400"
+                  className="truncate text-[9px] text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]"
                   title={t("admin.contentStudio.unitList.lectorStaleHint", "Content changed after the last Lector run")}
                 >
                   {t("admin.contentStudio.unitList.lectorStaleShort", "Lector outdated")}

@@ -65,7 +65,7 @@ export function QAFindingsPanel({
               {t("admin.contentStudio.findings.warningsCount", { defaultValue: "{{n}} warnings", n: warningFindings.length })}
             </Badge>
             {findings.filter((f: any) => f.severity === "info").length > 0 && (
-              <Badge variant="outline" className="border-blue-300/60 text-blue-600 dark:text-blue-400">
+              <Badge variant="outline" className="border-[color:var(--line-soft)] text-[color:var(--ink)] dark:text-[color:var(--blue)]">
                 {t("admin.contentStudio.findings.infoCount", {
                   defaultValue: "{{n}} info",
                   n: findings.filter((f: any) => f.severity === "info").length,
@@ -78,10 +78,10 @@ export function QAFindingsPanel({
                 className={cn(
                   "border",
                   (latestReport as any).variety.score >= 8
-                    ? "border-emerald-300/60 text-emerald-700 dark:text-emerald-300"
+                    ? "border-[color:var(--line-soft)] text-[color:var(--ink)] dark:text-[color:var(--green)]"
                     : (latestReport as any).variety.score >= 7
-                      ? "border-amber-300/60 text-amber-700 dark:text-amber-300"
-                      : "border-red-300/60 text-red-700 dark:text-red-300"
+                      ? "border-[color:var(--line-soft)] text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]"
+                      : "border-[color:var(--line-soft)] text-[color:var(--ink)] dark:text-[color:var(--red-deep)]"
                 )}
               >
                 {t("admin.contentStudio.findings.variety", {
@@ -99,9 +99,9 @@ export function QAFindingsPanel({
             <div className="flex items-center justify-between">
               <span>{t("admin.contentStudio.findings.latestReport", "Latest Validator report")}</span>
               {latestReport.ok ? (
-                <span className="text-emerald-600 font-semibold">{t("admin.contentStudio.findings.ok", "OK")}</span>
+                <span className="text-[color:var(--ink)] font-semibold">{t("admin.contentStudio.findings.ok", "OK")}</span>
               ) : (
-                <span className="text-red-600 font-semibold">{t("admin.contentStudio.findings.notOk", "NOT OK")}</span>
+                <span className="text-[color:var(--ink)] font-semibold">{t("admin.contentStudio.findings.notOk", "NOT OK")}</span>
               )}
             </div>
             <div className="mt-1">
@@ -139,9 +139,9 @@ export function QAFindingsPanel({
                       )}
                     >
                       {f.severity === "error" ? (
-                        <XCircle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
+                        <XCircle className="h-4 w-4 text-[color:var(--ink)] mt-0.5 shrink-0" />
                       ) : (
-                        <CheckCircle className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
+                        <CheckCircle className="h-4 w-4 text-[color:var(--ink)] mt-0.5 shrink-0" />
                       )}
                       <div className="min-w-0 flex-1">
                         <div className="font-medium flex items-center gap-1 flex-wrap">
@@ -157,7 +157,7 @@ export function QAFindingsPanel({
                                 "admin.contentStudio.findings.persistsTitle",
                                 "This finding survived multiple Fix findings attempts. Author notes are unlikely to help here - consider editing manually or dismissing."
                               )}
-                              className="text-[10px] px-1.5 py-0.5 rounded border border-amber-500/60 text-amber-700 dark:text-amber-400 font-normal leading-none"
+                              className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--line-soft)] text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] font-normal leading-none"
                             >
                               {t("admin.contentStudio.findings.persists", { defaultValue: "persists x{{n}}", n: f.persistCount })}
                             </span>
@@ -171,7 +171,7 @@ export function QAFindingsPanel({
                         </div>
                         <div className="[overflow-wrap:anywhere] text-muted-foreground">{f.message}</div>
                         {typeof f.persistCount === "number" && f.persistCount >= 2 && (
-                          <div className="mt-0.5 text-[11px] text-amber-700 dark:text-amber-400">
+                          <div className="mt-0.5 text-[11px] text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]">
                             {t("admin.contentStudio.findings.persistsHint", {
                               defaultValue: "Fix findings did not resolve this entry {{n}} times. Edit it manually or dismiss the entry.",
                               n: f.persistCount,
@@ -205,7 +205,7 @@ export function QAFindingsPanel({
                     <AccordionItem value="info-findings" className="border-0">
                       <AccordionTrigger className="py-1.5 text-xs text-muted-foreground hover:no-underline">
                         <span className="flex items-center gap-1.5">
-                          <Info className="h-3.5 w-3.5 text-blue-500" />
+                          <Info className="h-3.5 w-3.5 text-[color:var(--ink)]" />
                           {infoFindings.length === 1
                             ? t("admin.contentStudio.findings.infoNoteOne", "1 informational note (review words used etc.)")
                             : t("admin.contentStudio.findings.infoNotes", {
@@ -221,7 +221,7 @@ export function QAFindingsPanel({
                               key={f._id ?? `i-${idx}`}
                               className="flex gap-2 text-xs items-start text-muted-foreground"
                             >
-                              <Info className="h-3.5 w-3.5 text-blue-400 mt-0.5 shrink-0" />
+                              <Info className="h-3.5 w-3.5 text-[color:var(--blue)] mt-0.5 shrink-0" />
                               <div className="min-w-0 flex-1">
                                 <div className="break-words">{f.message}</div>
                               </div>
@@ -281,7 +281,7 @@ export function QAFindingsPanel({
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <span className="font-medium">{stageLabel(r.stage)}</span>
-                            <span className={r.status === "success" ? "text-emerald-600" : "text-red-600"}>
+                            <span className={r.status === "success" ? "text-[color:var(--ink)]" : "text-[color:var(--ink)]"}>
                               {r.status}
                             </span>
                           </div>
@@ -295,7 +295,7 @@ export function QAFindingsPanel({
                           <div className="truncate">{String(r.outputSummary).slice(0, 160)}</div>
                         ) : null}
                         {r.error ? (
-                          <div className="text-red-600 break-words">{String(r.error).slice(0, 240)}</div>
+                          <div className="text-[color:var(--ink)] break-words">{String(r.error).slice(0, 240)}</div>
                         ) : null}
                       </div>
                     ))}

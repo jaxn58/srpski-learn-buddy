@@ -236,7 +236,7 @@ export function BriefBuilder({
       {mode === "raw" ? (
         <div className="space-y-3">
           {legacyText && !parseBriefText(legacyText).recognized && (
-            <div className="rounded-md border border-amber-300/60 bg-amber-50 dark:bg-amber-900/20 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-md border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] dark:bg-[color:var(--gold-soft)] px-4 py-3 text-sm text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <span>{t(`${I18N}.legacyHint`)}</span>
               <Button size="sm" variant="outline" onClick={switchToForm} disabled={disabled} className="shrink-0">
                 {t(`${I18N}.convertToForm`, "Convert to form")}
@@ -269,7 +269,7 @@ export function BriefBuilder({
                     <span className="text-sm font-semibold flex items-center gap-2">
                       {texts.group(group.id, group.fallbackTitle)}
                       {hasMissing && (
-                        <Badge variant="outline" className="text-xs font-normal border-amber-400/70 text-amber-700 dark:text-amber-300">
+                        <Badge variant="outline" className="text-xs font-normal border-[color:var(--line-soft)] text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]">
                           {t(`${I18N}.incomplete`, "incomplete")}
                         </Badge>
                       )}
@@ -322,7 +322,7 @@ export function BriefBuilder({
 
       {/* Status line: length, limit warnings, missing required fields */}
       <div className="flex items-center gap-3 flex-wrap text-sm text-muted-foreground">
-        <span className={cn("font-medium", overLimit && "text-destructive", nearLimit && "text-amber-700 dark:text-amber-400")}>
+        <span className={cn("font-medium", overLimit && "text-destructive", nearLimit && "text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]")}>
           {t(`${I18N}.charCount`, {
             defaultValue: "{{chars}} / {{max}} characters",
             chars: length.toLocaleString(numberLocale),
@@ -419,7 +419,7 @@ function TextField({ def, value, onChange, disabled, idPrefix, notice }: FieldPr
         />
       )}
       <p className="text-xs text-muted-foreground leading-snug">{texts.help(def)}</p>
-      {notice && <p className="text-xs text-amber-700 dark:text-amber-400 leading-snug" role="status">{notice}</p>}
+      {notice && <p className="text-xs text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] leading-snug" role="status">{notice}</p>}
     </div>
   );
 }

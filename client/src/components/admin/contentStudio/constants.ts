@@ -104,11 +104,11 @@ export const MODEL_META: Record<Provider, ModelEntry[]> = {
 };
 
 export const TIER_BADGE_CONFIG: Record<ModelTier, { label: string; className: string }> = {
-  "ultra-budget": { label: "Ultra-Budget", className: "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300" },
-  "budget":       { label: "Budget",       className: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300" },
-  "balanced":     { label: "Balanced",     className: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300" },
-  "premium":      { label: "Premium",      className: "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300" },
-  "flagship":     { label: "Flagship",     className: "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300" },
+  "ultra-budget": { label: "Ultra-Budget", className: "bg-[color:var(--green-soft)] text-[color:var(--ink)] dark:bg-[color:var(--green-soft)] dark:text-[color:var(--green)]" },
+  "budget":       { label: "Budget",       className: "bg-[color:var(--blue-soft)] text-[color:var(--ink)] dark:bg-[color:var(--blue-soft)] dark:text-[color:var(--blue)]" },
+  "balanced":     { label: "Balanced",     className: "bg-[color:var(--gold-soft)] text-[color:var(--ink)] dark:bg-[color:var(--gold-soft)] dark:text-[color:var(--gold-deep)]" },
+  "premium":      { label: "Premium",      className: "bg-[color:var(--gold-soft)] text-[color:var(--ink)] dark:bg-[color:var(--gold-soft)] dark:text-[color:var(--gold-deep)]" },
+  "flagship":     { label: "Flagship",     className: "bg-[color:var(--purple-soft)] text-[color:var(--ink)] dark:bg-[color:var(--purple-soft)] dark:text-[color:var(--purple)]" },
 };
 
 export const STAGE_HELP: Record<StageKey, string> = {

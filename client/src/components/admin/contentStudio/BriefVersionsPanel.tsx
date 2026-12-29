@@ -307,11 +307,11 @@ export function BriefVersionsPanel({
                 diffRows.map((row, idx) => {
                   const leftClass =
                     row.left?.op === "del"
-                      ? "bg-red-50 text-red-900 dark:bg-red-950/30 dark:text-red-200"
+                      ? "bg-[color:var(--red-soft)] text-[color:var(--ink)] dark:bg-[color:var(--red-soft)] dark:text-[color:var(--red-deep)]"
                       : "bg-transparent";
                   const rightClass =
                     row.right?.op === "add"
-                      ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200"
+                      ? "bg-[color:var(--green-soft)] text-[color:var(--ink)] dark:bg-[color:var(--green-soft)] dark:text-[color:var(--green)]"
                       : "bg-transparent";
                   return (
                     <div key={idx} className="grid grid-cols-2 gap-2">

@@ -173,11 +173,11 @@ export default function AdminWaitlist() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "pending":
-        return <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-300"><Clock className="h-3 w-3 mr-1" />Pending</Badge>;
+        return <Badge variant="outline" className="bg-[color:var(--gold-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]"><Clock className="h-3 w-3 mr-1" />Pending</Badge>;
       case "confirmed":
-        return <Badge variant="outline" className="bg-green-50 text-green-700 border-green-300"><CheckCircle className="h-3 w-3 mr-1" />Confirmed</Badge>;
+        return <Badge variant="outline" className="bg-[color:var(--green-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]"><CheckCircle className="h-3 w-3 mr-1" />Confirmed</Badge>;
       case "notified":
-        return <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-300"><Bell className="h-3 w-3 mr-1" />Notified</Badge>;
+        return <Badge variant="outline" className="bg-[color:var(--blue-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]"><Bell className="h-3 w-3 mr-1" />Notified</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
@@ -252,7 +252,7 @@ export default function AdminWaitlist() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Pending</CardTitle>
-            <Clock className="h-4 w-4 text-yellow-600" />
+            <Clock className="h-4 w-4 text-[color:var(--ink)]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats?.pending || 0}</div>
@@ -263,7 +263,7 @@ export default function AdminWaitlist() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Confirmed</CardTitle>
-            <CheckCircle className="h-4 w-4 text-green-600" />
+            <CheckCircle className="h-4 w-4 text-[color:var(--ink)]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats?.confirmed || 0}</div>
@@ -274,7 +274,7 @@ export default function AdminWaitlist() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Notified</CardTitle>
-            <Bell className="h-4 w-4 text-blue-600" />
+            <Bell className="h-4 w-4 text-[color:var(--ink)]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats?.notified || 0}</div>
@@ -322,7 +322,7 @@ export default function AdminWaitlist() {
                       <TableCell>{getStatusBadge(entry.status)}</TableCell>
                       <TableCell>
                         {entry.wantsWaitlistUpdates ? (
-                          <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-300">
+                          <Badge variant="outline" className="bg-[color:var(--purple-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]">
                             Yes
                           </Badge>
                         ) : (
@@ -374,7 +374,7 @@ export default function AdminWaitlist() {
                               variant="ghost"
                               size="sm"
                               disabled={deletingId === entry._id}
-                              className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                              className="text-[color:var(--ink)] hover:text-[color:var(--ink)] hover:bg-[color:var(--red-soft)]"
                             >
                               {deletingId === entry._id ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -395,7 +395,7 @@ export default function AdminWaitlist() {
                               <AlertDialogCancel>Cancel</AlertDialogCancel>
                               <AlertDialogAction
                                 onClick={() => handleDelete(entry._id, entry.email)}
-                                className="bg-red-600 hover:bg-red-700"
+                                className="bg-[color:var(--red-deep)] hover:bg-[color:var(--red-deep)]"
                               >
                                 Yes, Delete
                               </AlertDialogAction>

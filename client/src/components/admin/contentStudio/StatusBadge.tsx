@@ -19,10 +19,10 @@ function DraftStatusPill({ status }: { status: string }) {
   const label = statusLabel(s);
   const className =
     s === "ready_to_publish" || s === "published" || s === "qc_passed"
-      ? "bg-emerald-600 text-white"
+      ? "bg-[color:var(--green-soft)] text-[color:var(--ink)]"
       : s === "qc_failed" || s === "audit_failed"
-        ? "bg-red-600 text-white"
-        : "bg-muted-foreground text-white";
+        ? "bg-[color:var(--red-soft)] text-[color:var(--ink)]"
+        : "bg-[color:var(--bg)] text-[color:var(--ink)]";
   return (
     <span className={cn("inline-flex items-center rounded px-2 py-0.5 text-[11px] font-medium", className)}>
       {label}
@@ -43,12 +43,12 @@ export function DraftStatusBadge({ status }: { status: string | undefined }) {
   if (!status) return null;
   const color =
     status === "ready_to_publish" || status === "published" || status === "qc_passed"
-      ? "bg-emerald-500"
+      ? "bg-[color:var(--green-soft)] text-[color:var(--ink)]"
       : status === "qc_failed" || status === "audit_failed"
-        ? "bg-red-500"
-        : "bg-muted-foreground";
+        ? "bg-[color:var(--red-soft)] text-[color:var(--ink)]"
+        : "bg-[color:var(--bg)] text-[color:var(--ink)]";
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-white text-xs ${color}`}>
+    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs ${color}`}>
       {statusLabel(status)}
     </span>
   );

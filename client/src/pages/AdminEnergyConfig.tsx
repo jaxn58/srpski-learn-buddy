@@ -54,8 +54,8 @@ export default function AdminEnergyConfig() {
   return (
     <div className="container mx-auto p-4 sm:p-6 max-w-5xl">
       <div className="flex items-center gap-3 mb-6">
-        <div className="h-10 w-10 rounded-full bg-amber-100 flex items-center justify-center">
-          <Zap className="h-5 w-5 text-amber-600" />
+        <div className="h-10 w-10 rounded-full bg-[color:var(--gold-soft)] flex items-center justify-center">
+          <Zap className="h-5 w-5 text-[color:var(--ink)]" />
         </div>
         <div>
           <h1 className="text-2xl font-bold">

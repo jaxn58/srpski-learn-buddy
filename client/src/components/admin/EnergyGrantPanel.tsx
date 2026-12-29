@@ -99,7 +99,7 @@ export function EnergyGrantPanel({ userId, subscription, isSuperadmin }: Props) 
             </div>
             <div>
               <p className="text-muted-foreground">Available</p>
-              <p className="font-medium tabular-nums text-green-600">{available}</p>
+              <p className="font-medium tabular-nums text-[color:var(--ink)]">{available}</p>
             </div>
           </div>
           {resetAt && (
