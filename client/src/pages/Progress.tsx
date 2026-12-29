@@ -76,9 +76,9 @@ const getAchievementIcon = (badgeId: string): AchievementIconComponent => {
 };
 
 const achievementToneEmblemClass = (tone: AchievementTone) => {
-  if (tone === "units") return "bg-serbian-blue";
-  if (tone === "xp") return "bg-gradient-to-br from-amber-400 to-amber-600";
-  return "bg-gradient-to-br from-slate-500 to-slate-700";
+  if (tone === "units") return "bg-[color:var(--blue)] text-primary-foreground";
+  if (tone === "xp") return "bg-[color:var(--gold)] text-[color:var(--on-gold)]";
+  return "bg-[color:var(--ink-soft)] text-[color:var(--paper)]";
 };
 
 export default function Progress() {
@@ -320,12 +320,12 @@ export default function Progress() {
   const activity30ActiveDaysFromChart = activity30Chart.reduce((s: number, d: any) => s + ((d?.xp ?? 0) > 0 ? 1 : 0), 0);
   const activity30MaxXp = activity30Chart.reduce((max: number, d: any) => Math.max(max, d?.xp ?? 0), 0);
   const heatClassForXp = (xp: number) => {
-    if (xp <= 0) return "bg-slate-100";
-    if (activity30MaxXp <= 0) return "bg-blue-200";
+    if (xp <= 0) return "bg-[color:var(--muted)]";
+    if (activity30MaxXp <= 0) return "bg-[color:color-mix(in_srgb,var(--blue)_28%,var(--paper))]";
     const ratio = xp / activity30MaxXp;
-    if (ratio < 0.34) return "bg-blue-200";
-    if (ratio < 0.67) return "bg-blue-400";
-    return "bg-blue-600";
+    if (ratio < 0.34) return "bg-[color:color-mix(in_srgb,var(--blue)_28%,var(--paper))]";
+    if (ratio < 0.67) return "bg-[color:color-mix(in_srgb,var(--blue)_55%,var(--paper))]";
+    return "bg-[color:var(--blue)]";
   };
 
   // Accuracy
@@ -421,34 +421,25 @@ export default function Progress() {
       <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-8">
           {/* HERO SECTION: STORY + NEXT WIN */}
           <motion.div variants={itemVariants}>
-            {/* Use the exact same Serbian Blue gradient as the Level card (`bg-serbian-blue`) */}
-            <Card className="border-none shadow-lg overflow-hidden bg-serbian-blue text-white relative">
-              <div className="absolute inset-0 opacity-10">
-                <div className="absolute -top-10 -right-10">
-                  <Trophy className="w-72 h-72" />
-                </div>
-                <div className="absolute -bottom-14 -left-14">
-                  <Flame className="w-72 h-72" />
-                </div>
-              </div>
-              <CardContent className="p-6 md:p-8 relative z-10">
+            <Card className="lw-hero overflow-hidden">
+              <CardContent className="relative z-10 p-6 md:p-8">
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                   <div className="space-y-3">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <Badge className="bg-white/10 text-white border-white/20">
+                      <Badge variant="outline" className="border-[color:var(--line-soft)] bg-[color:var(--paper)] text-[color:var(--ink)]">
                         {t("progress.hero.levelBadge", { level: currentLevel })}
                       </Badge>
-                      <Badge className="bg-white/10 text-white border-white/20">
+                      <Badge variant="outline" className="border-[color:var(--line-soft)] bg-[color:var(--paper)] text-[color:var(--ink)]">
                         {t("progress.hero.activeDaysBadge", { count: stats?.activeDaysCurrentStreak || 0 })}
                       </Badge>
-                      <Badge className="bg-white/10 text-white border-white/20">
+                      <Badge variant="outline" className="border-[color:var(--line-soft)] bg-[color:var(--paper)] text-[color:var(--ink)]">
                         {t("progress.hero.badgesBadge", { count: userBadges?.length ?? 0 })}
                       </Badge>
                     </div>
-                    <div className="text-3xl md:text-4xl font-bold leading-tight">
+                    <div className="font-heading text-3xl md:text-4xl font-bold leading-tight text-[color:var(--ink)]">
                       {t("progress.hero.headline", { xp: xpToNextLevel, nextLevel: currentLevel + 1 })}
                     </div>
-                    <div className="text-sm md:text-base text-blue-100 max-w-2xl">
+                    <div className="text-sm md:text-base text-[color:var(--ink-soft)] max-w-2xl">
                       {t("progress.hero.weekSummary", {
                         xp: weeklyProgress.xpSum,
                         xpTarget: weeklyGoal.xpTarget,
@@ -456,7 +447,7 @@ export default function Progress() {
                         daysTarget: weeklyGoal.activeDaysTarget,
                       })}
                       {weeklyXpRemaining === 0 && weeklyDaysRemaining === 0 ? (
-                        <span className="ml-2 text-green-200 font-semibold">
+                        <span className="ml-2 font-semibold text-[color:var(--green)]">
                           {t("progress.hero.weeklyGoalAchieved")}
                         </span>
                       ) : (
@@ -466,13 +457,13 @@ export default function Progress() {
                       )}
                     </div>
                     <div className="space-y-2 pt-2">
-                      <div className="flex justify-between text-xs text-blue-100">
+                      <div className="flex justify-between text-sm text-[color:var(--ink-soft)]">
                         <span>{t("progress.hero.progressToNextLevel")}</span>
                         <span>{Math.round(levelProgress)}%</span>
                       </div>
-                      <div className="h-2 bg-black/20 rounded-full overflow-hidden">
+                      <div className="h-2 overflow-hidden rounded-full bg-[color:var(--muted)]">
                         <div
-                          className="h-full bg-white/90 rounded-full transition-all duration-1000 ease-out"
+                          className="h-full rounded-full bg-[color:var(--gold)] transition-all duration-1000 ease-out"
                           style={{ width: `${levelProgress}%` }}
                         />
                       </div>
@@ -481,13 +472,13 @@ export default function Progress() {
 
                   <div className="flex flex-col sm:flex-row gap-3">
                     <Link href={`/unit/${currentUnitNumber}`}>
-                      <Button className="gap-2 bg-white text-slate-900 hover:bg-white/90">
+                      <Button className="lw-continue min-h-11 gap-2">
                         {t("progress.cta.continueUnit", { unit: currentUnitNumber })}
                         <ArrowRight className="h-4 w-4" />
                       </Button>
                     </Link>
                     <Link href="/vocabulary">
-                      <Button variant="outline" className="gap-2 border-white/30 text-white hover:bg-white/10">
+                      <Button variant="outline" className="min-h-11 gap-2">
                         {t("progress.cta.practiceVocabulary")}
                         <Star className="h-4 w-4" />
                       </Button>
@@ -501,69 +492,63 @@ export default function Progress() {
           {/* MOMENTUM ROW */}
           <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Level Card */}
-            <Card className="bg-serbian-blue text-white overflow-hidden relative border-none shadow-lg h-full">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                <Trophy className="w-32 h-32" />
-              </div>
-              <CardContent className="p-6 relative z-10 flex items-center justify-between h-full">
+            <Card className="h-full overflow-hidden">
+              <CardContent className="flex h-full items-center justify-between p-6">
                 <div>
-                  <div className="text-blue-100 text-sm font-medium mb-1">{t("progress.cards.currentLevel.title")}</div>
-                  <div className="text-4xl font-bold mb-2">
+                  <div className="mb-1 text-sm font-medium text-[color:var(--ink-soft)]">{t("progress.cards.currentLevel.title")}</div>
+                  <div className="mb-2 font-heading text-4xl font-bold text-[color:var(--ink)]">
                     {t("progress.cards.currentLevel.levelValue", { level: currentLevel })}
                   </div>
-                  <div className="text-blue-100 text-sm mb-4">{t("progress.cards.currentLevel.totalXp", { xp: totalXP })}</div>
+                  <div className="mb-4 text-sm text-[color:var(--ink-soft)]">{t("progress.cards.currentLevel.totalXp", { xp: totalXP })}</div>
                   <div className="space-y-1">
-                    <div className="flex justify-between text-xs text-blue-100">
+                    <div className="flex justify-between text-sm text-[color:var(--ink-soft)]">
                       <span>{t("progress.cards.currentLevel.progressToLevel", { level: currentLevel + 1 })}</span>
                       <span>{Math.round(levelProgress)}%</span>
                     </div>
-                    <div className="h-2 bg-black/20 rounded-full overflow-hidden">
+                    <div className="h-2 overflow-hidden rounded-full bg-[color:var(--muted)]">
                       <div
-                        className="h-full bg-white/90 rounded-full transition-all duration-1000 ease-out"
+                        className="h-full rounded-full bg-[color:var(--gold)] transition-all duration-1000 ease-out"
                         style={{ width: `${levelProgress}%` }}
                       />
                     </div>
-                    <div className="text-xs text-blue-100 pt-2">{t("progress.cards.currentLevel.xpToNext", { xp: xpToNextLevel })}</div>
+                    <div className="pt-2 text-sm text-[color:var(--ink-soft)]">{t("progress.cards.currentLevel.xpToNext", { xp: xpToNextLevel })}</div>
                   </div>
                 </div>
-                <div className="h-20 w-20 rounded-full bg-white/10 flex items-center justify-center border-4 border-white/20">
-                  <Zap className="h-10 w-10 text-yellow-300 fill-yellow-300" />
+                <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)]">
+                  <Zap className="h-10 w-10 text-[color:var(--gold-deep)]" />
                 </div>
               </CardContent>
             </Card>
 
             {/* Active Days Card */}
-            <Card className="bg-serbian-red text-white overflow-hidden relative border-none shadow-lg h-full">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                <Flame className="w-32 h-32" />
-              </div>
-              <CardContent className="p-6 relative z-10 flex items-center justify-between h-full">
+            <Card className="h-full overflow-hidden">
+              <CardContent className="flex h-full items-center justify-between p-6">
                 <div>
-                  <div className="text-orange-100 text-sm font-medium mb-1">{t("progress.cards.activeDays.title")}</div>
-                  <div className="text-4xl font-bold mb-2">
+                  <div className="mb-1 text-sm font-medium text-[color:var(--ink-soft)]">{t("progress.cards.activeDays.title")}</div>
+                  <div className="mb-2 font-heading text-4xl font-bold text-[color:var(--ink)]">
                     {t("progress.cards.activeDays.daysValue", { count: stats?.activeDaysCurrentStreak || 0 })}
                   </div>
-                  <div className="text-orange-100 text-sm space-y-1">
+                  <div className="space-y-1 text-sm text-[color:var(--ink-soft)]">
                     <div>{t("progress.cards.activeDays.keepItUp")}</div>
-                    <div className="text-xs">
+                    <div className="text-sm">
                       {t("progress.cards.activeDays.longest", { count: stats?.activeDaysLongestStreak || 0 })}
                     </div>
-                    <div className="text-xs">
+                    <div className="text-sm">
                       {t("progress.cards.activeDays.last30d", { count: stats?.activeDays30d || 0 })}
                     </div>
                   </div>
                 </div>
-                <div className="h-20 w-20 rounded-full bg-white/10 flex items-center justify-center border-4 border-white/20 animate-pulse">
-                  <Flame className="h-10 w-10 text-white fill-white" />
+                <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--red-soft)]">
+                  <Flame className="h-10 w-10 text-[color:var(--red-deep)]" />
                 </div>
               </CardContent>
             </Card>
 
             {/* Weekly Goal Card */}
-            <Card className="bg-white border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <CardContent className="p-6 flex flex-col justify-center h-full">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 bg-green-100 text-green-600 rounded-lg">
+            <Card>
+              <CardContent className="flex h-full flex-col justify-center p-6">
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="rounded-[10px] bg-[color:var(--green-soft)] p-3 text-[color:var(--green)]">
                     <Target className="h-6 w-6" />
                   </div>
                   <div>
@@ -602,7 +587,7 @@ export default function Progress() {
                       className="h-2"
                     />
                   </div>
-                  <div className="pt-1 text-xs text-muted-foreground">
+                  <div className="pt-1 text-sm text-muted-foreground">
                     {weeklyXpRemaining === 0 && weeklyDaysRemaining === 0
                       ? t("progress.cards.weeklyGoal.momentumAchieved")
                       : t("progress.cards.weeklyGoal.nextWin", { xp: weeklyXpRemaining, days: weeklyDaysRemaining })}
@@ -610,7 +595,7 @@ export default function Progress() {
                   <div className="pt-3 border-t flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">{t("progress.cards.weeklyGoal.howXpCalculated")}</span>
                     <GamificationModal trigger={
-                      <Button variant="ghost" size="sm" className="gap-2 h-8">
+                      <Button variant="ghost" size="sm" className="min-h-11 gap-2">
                         <Info className="h-4 w-4" />
                         {t("progress.cards.weeklyGoal.learnMore")}
                       </Button>
@@ -633,7 +618,7 @@ export default function Progress() {
                     </div>
                     <div className="flex justify-between text-sm mt-2">
                       <span className="text-muted-foreground flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-green-600" />
+                        <CheckCircle2 className="h-4 w-4 text-[color:var(--green)]" />
                         {t("progress.cards.summary.masteryEfficiency")}
                       </span>
                       <span className="font-medium">{masteryEfficiencyLabel}</span>
@@ -674,7 +659,7 @@ export default function Progress() {
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-muted-foreground">{t("progress.activity.heatmap.toggle")}</span>
+                        <span className="text-sm text-muted-foreground">{t("progress.activity.heatmap.toggle")}</span>
                         <Switch checked={showHeatmap} onCheckedChange={setShowHeatmap} />
                       </div>
                       <Tabs value={activityRange} onValueChange={(v) => setActivityRange(v as any)}>
@@ -692,20 +677,22 @@ export default function Progress() {
                     <div className="h-[260px] w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={activityData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--line)" />
                           <XAxis
                             dataKey="name"
                             axisLine={false}
                             tickLine={false}
-                            tick={{ fill: "#64748b", fontSize: 12 }}
+                            tick={{ fill: "var(--ink-soft)", fontSize: 14 }}
                             dy={10}
                           />
-                          <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 12 }} />
+                          <YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--ink-soft)", fontSize: 14 }} />
                           <RechartsTooltip
                             contentStyle={{
-                              borderRadius: "8px",
-                              border: "none",
-                              boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+                              borderRadius: "10px",
+                              border: "1px solid var(--line-soft)",
+                              background: "var(--paper)",
+                              color: "var(--ink)",
+                              boxShadow: "none",
                             }}
                             cursor={false}
                             formatter={(value: any) => [t("progress.activity.tooltipXp", { xp: value }), "XP"]}
@@ -716,7 +703,7 @@ export default function Progress() {
                           />
                           <Bar
                             dataKey="xp"
-                            fill="#3b82f6"
+                            fill="var(--blue)"
                             radius={[4, 4, 0, 0]}
                             barSize={activityData.length > 16 ? 18 : 40}
                             animationDuration={1200}
@@ -726,34 +713,34 @@ export default function Progress() {
                     </div>
 
                     {(selectedActivity as any)?.loading && (
-                      <div className="w-full rounded-lg border bg-slate-50 p-4">
+                      <div className="w-full rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--bg)] p-4">
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-lg bg-white flex items-center justify-center border">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--paper)]">
                             <Calendar className="h-5 w-5 text-muted-foreground" />
                           </div>
                           <div className="space-y-1">
-                            <div className="text-sm font-semibold text-slate-800">{t("progress.activity.loading.title")}</div>
-                            <div className="text-xs text-muted-foreground">{t("progress.activity.loading.desc")}</div>
+                            <div className="text-sm font-semibold text-[color:var(--ink)]">{t("progress.activity.loading.title")}</div>
+                            <div className="text-sm text-muted-foreground">{t("progress.activity.loading.desc")}</div>
                           </div>
                         </div>
                       </div>
                     )}
 
                     {!hasAnyActivity && !(selectedActivity as any)?.loading && (
-                      <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border bg-slate-50 p-4">
+                      <div className="flex w-full flex-col gap-4 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--bg)] p-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-lg bg-white flex items-center justify-center border shrink-0">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--paper)]">
                             <Calendar className="h-5 w-5 text-muted-foreground" />
                           </div>
                           <div>
-                            <div className="text-sm font-semibold text-slate-800">
+                            <div className="text-sm font-semibold text-[color:var(--ink)]">
                               {activityRange === "7d"
                                 ? t("progress.activity.empty.title.7d")
                                 : activityRange === "30d"
                                   ? t("progress.activity.empty.title.30d")
                                   : t("progress.activity.empty.title.lifetime")}
                             </div>
-                            <div className="text-xs text-muted-foreground">
+                            <div className="text-sm text-muted-foreground">
                               {activityRange === "7d"
                                 ? t("progress.activity.empty.desc.7d")
                                 : activityRange === "30d"
@@ -764,13 +751,13 @@ export default function Progress() {
                         </div>
                         <div className="flex gap-2">
                           <Link href={`/unit/${currentUnitNumber}`}>
-                            <Button size="sm" className="gap-2">
+                            <Button size="sm" className="min-h-11 gap-2">
                               {t("progress.activity.cta.continue")}
                               <ArrowRight className="h-4 w-4" />
                             </Button>
                           </Link>
                           <Link href="/vocabulary">
-                            <Button size="sm" variant="outline">
+                            <Button size="sm" variant="outline" className="min-h-11">
                               {t("progress.activity.cta.practice")}
                             </Button>
                           </Link>
@@ -778,15 +765,15 @@ export default function Progress() {
                       </div>
                     )}
 
-                    <div className="flex items-center justify-end text-xs text-muted-foreground">
+                    <div className="flex items-center justify-end text-sm text-muted-foreground">
                       {t("progress.activity.last30Days.meta", { xp: selectedXpSum })}
                     </div>
 
                     {showHeatmap && (
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <div className="text-sm font-semibold text-slate-800">{t("progress.activity.heatmap.title")}</div>
-                          <div className="text-xs text-muted-foreground">
+                          <div className="text-sm font-semibold text-[color:var(--ink)]">{t("progress.activity.heatmap.title")}</div>
+                          <div className="text-sm text-muted-foreground">
                             {activityRange === "7d"
                               ? t("progress.activity.heatmap.subtitle.7d")
                               : activityRange === "30d"
@@ -829,12 +816,12 @@ export default function Progress() {
                             })()}
                           </div>
                         )}
-                        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <span>{t("progress.activity.legend.less")}</span>
-                          <span className="h-3 w-3 rounded bg-slate-100 border" />
-                          <span className="h-3 w-3 rounded bg-blue-200" />
-                          <span className="h-3 w-3 rounded bg-blue-400" />
-                          <span className="h-3 w-3 rounded bg-blue-600" />
+                          <span className="h-3 w-3 rounded border border-[color:var(--line-soft)] bg-[color:var(--muted)]" />
+                          <span className="h-3 w-3 rounded bg-[color:color-mix(in_srgb,var(--blue)_28%,var(--paper))]" />
+                          <span className="h-3 w-3 rounded bg-[color:color-mix(in_srgb,var(--blue)_55%,var(--paper))]" />
+                          <span className="h-3 w-3 rounded bg-[color:var(--blue)]" />
                           <span>{t("progress.activity.legend.more")}</span>
                         </div>
                       </div>
@@ -871,8 +858,8 @@ export default function Progress() {
                           >
                             <defs>
                               <linearGradient id="accuracyGradient" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stopColor="#22c55e" />
-                                <stop offset="100%" stopColor="#16a34a" />
+                                <stop offset="0%" stopColor="var(--green)" />
+                                <stop offset="100%" stopColor="var(--green)" />
                               </linearGradient>
                             </defs>
                             <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
@@ -881,23 +868,23 @@ export default function Progress() {
                         </ResponsiveContainer>
 
                         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                          <div className="text-4xl font-extrabold text-slate-900 tracking-tight">{accuracyPercent}%</div>
-                          <div className="text-xs text-muted-foreground">{t("progress.accuracy.correctLabel")}</div>
+                          <div className="font-heading text-4xl font-extrabold tracking-tight text-[color:var(--ink)]">{accuracyPercent}%</div>
+                          <div className="text-sm text-muted-foreground">{t("progress.accuracy.correctLabel")}</div>
                         </div>
                       </div>
 
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-lg border bg-white p-3">
-                          <div className="text-xs text-muted-foreground">{t("progress.correct")}</div>
-                          <div className="text-xl font-bold text-slate-900">{totalCorrect}</div>
+                        <div className="rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-3">
+                          <div className="text-sm text-muted-foreground">{t("progress.correct")}</div>
+                          <div className="text-xl font-bold text-[color:var(--ink)]">{totalCorrect}</div>
                         </div>
-                        <div className="rounded-lg border bg-white p-3">
-                          <div className="text-xs text-muted-foreground">{t("progress.incorrect")}</div>
-                          <div className="text-xl font-bold text-slate-900">{totalIncorrect}</div>
+                        <div className="rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-3">
+                          <div className="text-sm text-muted-foreground">{t("progress.incorrect")}</div>
+                          <div className="text-xl font-bold text-[color:var(--ink)]">{totalIncorrect}</div>
                         </div>
                       </div>
 
-                      <div className="text-xs text-muted-foreground">
+                      <div className="text-sm text-muted-foreground">
                         {t("progress.accuracy.totalAttempts", { count: totalAttempts })}
                       </div>
                     </div>
@@ -948,10 +935,10 @@ export default function Progress() {
                       <div key={`module-${module.number}-${module.id}`} className="space-y-2">
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex items-center gap-3 min-w-0">
-                            <Badge variant="outline" className="text-sm bg-slate-50 shrink-0">
+                            <Badge variant="outline" className="shrink-0 bg-[color:var(--bg)] text-sm">
                               {t("units.module", { number: module.number })}
                             </Badge>
-                            <span className="font-semibold text-slate-700">{moduleTitle}</span>
+                            <span className="font-semibold text-[color:var(--ink)]">{moduleTitle}</span>
                           </div>
                           <span className="text-sm text-muted-foreground shrink-0">
                             {t("progress.lessonsCompleted", { completed, total })}
@@ -971,10 +958,10 @@ export default function Progress() {
 
           {/* Achievements Section (Badges) */}
           <motion.div variants={itemVariants}>
-            <Card className="bg-gradient-to-r from-yellow-50 to-amber-50 border-amber-200">
+            <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-amber-800">
-                  <Award className="h-5 w-5 text-amber-600" />
+                <CardTitle className="flex items-center gap-2 text-[color:var(--ink)]">
+                  <Award className="h-5 w-5 text-[color:var(--gold-deep)]" />
                   {t("progress.achievements")}
                 </CardTitle>
                 <CardDescription>{t("progress.achievements.desc")}</CardDescription>
@@ -1026,44 +1013,44 @@ export default function Progress() {
                         return (
                           <div
                             key={b.id}
-                            className={`rounded-xl border p-4 transition-all ${
+                            className={`rounded-[16px] border border-[color:var(--line-soft)] p-4 ${
                               isUnlocked
-                                ? "bg-white border-amber-100 shadow-sm hover:shadow-md hover:-translate-y-0.5"
-                                : "bg-slate-50 border-slate-100"
+                                ? "bg-[color:var(--paper)]"
+                                : "bg-[color:var(--bg)]"
                             }`}
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="flex items-start gap-3">
                                 <div className="relative">
                                   <div
-                                    className={`h-12 w-12 rounded-2xl flex items-center justify-center border shadow-sm ring-1 ring-black/5 ${achievementToneEmblemClass(
+                                    className={`flex h-12 w-12 items-center justify-center rounded-[10px] border border-[color:var(--line-soft)] ${achievementToneEmblemClass(
                                       tone
-                                    )} ${isUnlocked ? "" : "grayscale opacity-60"}`}
+                                    )} ${isUnlocked ? "" : "opacity-60"}`}
                                   >
-                                    <Icon className="h-6 w-6 text-white" />
+                                    <Icon className="h-6 w-6" />
                                   </div>
                                   {!isUnlocked && (
-                                    <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-full bg-white border shadow-sm flex items-center justify-center">
-                                      <Lock className="h-3.5 w-3.5 text-slate-500" />
+                                    <div className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--paper)]">
+                                      <Lock className="h-3.5 w-3.5 text-[color:var(--ink-soft)]" />
                                     </div>
                                   )}
                                 </div>
                                 <div className="min-w-0">
-                                  <div className="font-bold text-sm text-slate-900 flex items-center gap-2">
+                                  <div className="flex items-center gap-2 text-sm font-bold text-[color:var(--ink)]">
                                     <span className="truncate">{b.title}</span>
                                     {isUnlocked && (
-                                      <Badge className="bg-amber-100 text-amber-800 border-amber-200">
+                                      <Badge className="border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] text-[color:var(--gold-deep)]">
                                         {t("progress.badges.unlocked")}
                                       </Badge>
                                     )}
                                   </div>
-                                  <div className="text-xs text-muted-foreground mt-1">{b.description}</div>
+                                  <div className="mt-1 text-sm text-muted-foreground">{b.description}</div>
                                 </div>
                               </div>
                             </div>
 
                             <div className="mt-3 space-y-2">
-                              <div className="flex items-center justify-between text-xs">
+                              <div className="flex items-center justify-between text-sm">
                                 <span className="text-muted-foreground">{b.requirement}</span>
                                 <span className="text-muted-foreground">{b.progressText ?? ""}</span>
                               </div>
