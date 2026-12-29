@@ -205,7 +205,7 @@ function UnitStepButtons({
           <Button
             variant="outline"
             size="sm"
-            className="h-11 px-2 text-xs md:h-8 md:px-3 md:text-sm"
+            className="h-11 px-2 text-sm md:h-8 md:px-3"
           >
             {t("unit.previousUnit", { number: prevUnit })}
           </Button>
@@ -216,7 +216,7 @@ function UnitStepButtons({
           <Button
             variant="outline"
             size="sm"
-            className="h-11 px-2 text-xs md:h-8 md:px-3 md:text-sm"
+            className="h-11 px-2 text-sm md:h-8 md:px-3"
           >
             {t("unit.nextUnit", { number: nextUnit })}
           </Button>
@@ -503,9 +503,9 @@ export default function UnitView() {
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-6 w-64" />
         <div className="space-y-4">
-          <Skeleton className="h-40 w-full rounded-xl" />
-          <Skeleton className="h-32 w-full rounded-xl" />
-          <Skeleton className="h-32 w-full rounded-xl" />
+          <Skeleton className="h-40 w-full rounded-[16px]" />
+          <Skeleton className="h-32 w-full rounded-[16px]" />
+          <Skeleton className="h-32 w-full rounded-[16px]" />
         </div>
       </div>
     );
@@ -535,7 +535,7 @@ export default function UnitView() {
         )}
       >
         <div className="hidden md:flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center text-xs md:text-sm text-muted-foreground">
+          <div className="flex items-center text-sm text-muted-foreground">
             <Link href="/dashboard" className="hover:text-foreground transition-colors">
               {t("sidebar.dashboard")}
             </Link>
@@ -569,7 +569,7 @@ export default function UnitView() {
         <div className="flex w-full min-w-0 items-center gap-2 md:hidden">
           <Link
             href={moduleSlug ? `/units#module-${moduleSlug}` : "/dashboard"}
-            className="flex shrink-0 items-center gap-0.5 text-xs text-muted-foreground hover:text-foreground"
+            className="flex min-h-11 shrink-0 items-center gap-0.5 text-sm text-muted-foreground hover:text-foreground"
             aria-label={moduleTitle || t("sidebar.dashboard")}
           >
             <ChevronLeft className="h-4 w-4 shrink-0" />
@@ -588,10 +588,10 @@ export default function UnitView() {
       {previewOverlay?.isSuperadmin && previewOverlay.hasActivePreview && (
         <AnimatedItem>
           <div
-            className={`mb-6 rounded-xl border px-4 py-3 shadow-sm ${
+            className={`mb-6 rounded-[16px] border border-[color:var(--line-soft)] px-4 py-3 ${
               preferPublished
-                ? "border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-100"
-                : "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
+                ? "bg-[color:var(--blue-soft)] text-[color:var(--ink)]"
+                : "bg-[color:var(--gold-soft)] text-[color:var(--ink)]"
             }`}
             role="status"
             aria-live="polite"
@@ -609,11 +609,11 @@ export default function UnitView() {
                       ? "Live view (published release)"
                       : "Preview mode (draft release)"}
                   </div>
-                  <div className="mt-0.5 text-xs opacity-90">
+                  <div className="mt-0.5 text-sm opacity-90">
                     Only superadmins see this banner. Regular learners always
                     get the published release.
                   </div>
-                  <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                  <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                     <span>
                       <span className="font-medium">Preview:</span>{" "}
                       v{previewOverlay.previewUnitVersion ?? "?"} — vocab {previewOverlay.vocabPreviewCount}, content {previewOverlay.contentPreviewCount}, tests {previewOverlay.testsPreviewCount}
@@ -688,12 +688,12 @@ export default function UnitView() {
       <AnimatedItem className="max-md:!transform-none">
         <Tabs defaultValue="overview" className="w-full">
           <TabsList className="grid h-auto w-full grid-cols-3 gap-1 bg-muted p-1 md:grid-cols-6">
-            <TabsTrigger value="overview" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-xs md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><Lightbulb className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.overview")}</span></TabsTrigger>
-            <TabsTrigger value="vocabulary" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-xs md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><BookOpen className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.vocabulary")}</span></TabsTrigger>
-            <TabsTrigger value="grammar" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-xs md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><BrainMark className="h-5 w-6 shrink-0 md:h-6 md:w-7"/> <span className="md:truncate">{tUnit("unit.tab.grammar")}</span></TabsTrigger>
-            <TabsTrigger value="phrases" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-xs md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><MessageSquare className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.phrases")}</span></TabsTrigger>
-            <TabsTrigger value="dialogues" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-xs md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><Mic className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.dialogues")}</span></TabsTrigger>
-            <TabsTrigger value="test" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-xs md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><PenTool className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.exercises")}</span></TabsTrigger>
+            <TabsTrigger value="overview" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><Lightbulb className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.overview")}</span></TabsTrigger>
+            <TabsTrigger value="vocabulary" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><BookOpen className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.vocabulary")}</span></TabsTrigger>
+            <TabsTrigger value="grammar" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><BrainMark className="h-5 w-6 shrink-0 md:h-6 md:w-7"/> <span className="md:truncate">{tUnit("unit.tab.grammar")}</span></TabsTrigger>
+            <TabsTrigger value="phrases" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><MessageSquare className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.phrases")}</span></TabsTrigger>
+            <TabsTrigger value="dialogues" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><Mic className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.dialogues")}</span></TabsTrigger>
+            <TabsTrigger value="test" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><PenTool className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.exercises")}</span></TabsTrigger>
           </TabsList>
 
           <div className="mt-3 space-y-2 md:hidden">
@@ -824,12 +824,12 @@ export default function UnitView() {
                         tabIndex={0}
                         onClick={() => openBuddyModal(t("buddy.prefill.explainGrammar", { unit: unitNumber }), unitNumber)}
                         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(t("buddy.prefill.explainGrammar", { unit: unitNumber }), unitNumber)}
-                        className="mt-6 flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4 cursor-pointer hover:bg-primary/10 transition-colors"
+                        className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4 transition-colors hover:bg-[color:var(--blue-soft)]"
                       >
                         <BrainMark className="h-8 w-9 shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium">{tUnit("unit.askBuddy.grammar.title", "Need more help?")}</p>
-                          <p className="text-xs text-muted-foreground">{tUnit("unit.askBuddy.grammar.desc", "Ask Learn Buddy to explain this grammar topic in detail.")}</p>
+                          <p className="text-sm text-muted-foreground">{tUnit("unit.askBuddy.grammar.desc", "Ask Learn Buddy to explain this grammar topic in detail.")}</p>
                         </div>
                         <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                       </div>
@@ -862,12 +862,12 @@ export default function UnitView() {
                         tabIndex={0}
                         onClick={() => openBuddyModal(t("buddy.prefill.practicePhrases", { unit: unitNumber }), unitNumber)}
                         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(t("buddy.prefill.practicePhrases", { unit: unitNumber }), unitNumber)}
-                        className="mt-6 flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4 cursor-pointer hover:bg-primary/10 transition-colors"
+                        className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4 transition-colors hover:bg-[color:var(--blue-soft)]"
                       >
                         <BrainMark className="h-8 w-9 shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium">{tUnit("unit.askBuddy.phrases.title", "Want to practice?")}</p>
-                          <p className="text-xs text-muted-foreground">{tUnit("unit.askBuddy.phrases.desc", "Practice these phrases with Learn Buddy in a conversation.")}</p>
+                          <p className="text-sm text-muted-foreground">{tUnit("unit.askBuddy.phrases.desc", "Practice these phrases with Learn Buddy in a conversation.")}</p>
                         </div>
                         <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                       </div>
@@ -900,12 +900,12 @@ export default function UnitView() {
                         tabIndex={0}
                         onClick={() => openBuddyModal(t("buddy.prefill.practiceDialogues", { unit: unitNumber }), unitNumber)}
                         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(t("buddy.prefill.practiceDialogues", { unit: unitNumber }), unitNumber)}
-                        className="mt-6 flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4 cursor-pointer hover:bg-primary/10 transition-colors"
+                        className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4 transition-colors hover:bg-[color:var(--blue-soft)]"
                       >
                         <BrainMark className="h-8 w-9 shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium">{tUnit("unit.askBuddy.dialogues.title", "Want to practice?")}</p>
-                          <p className="text-xs text-muted-foreground">{tUnit("unit.askBuddy.dialogues.desc", "Practice these dialogues with Learn Buddy in a role-play conversation.")}</p>
+                          <p className="text-sm text-muted-foreground">{tUnit("unit.askBuddy.dialogues.desc", "Practice these dialogues with Learn Buddy in a role-play conversation.")}</p>
                         </div>
                         <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                       </div>

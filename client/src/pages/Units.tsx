@@ -250,8 +250,8 @@ export default function Units() {
                 id={`module-card-${module.id}`}
                 className={
                   isModuleLocked
-                    ? "opacity-60 border-dashed shadow-sm"
-                    : "shadow-sm hover:shadow-md transition-shadow"
+                    ? "border-dashed opacity-60"
+                    : ""
                 }
               >
                 <CardHeader>
@@ -264,11 +264,11 @@ export default function Units() {
                     </div>
 
                     <div className="flex flex-col items-end gap-2 shrink-0">
-                      <Badge variant="outline" className="text-xs px-2 py-1 bg-muted/30">
+                      <Badge variant="outline" className="bg-muted/30 px-2 py-1 text-sm">
                         {t("units.module", { number: module.number })}
                       </Badge>
                       {isModuleLocked && (
-                        <Badge variant="outline" className="gap-1 text-gray-600 text-xs px-2 py-1 bg-muted/20">
+                        <Badge variant="outline" className="gap-1 bg-muted/20 px-2 py-1 text-sm text-[color:var(--ink-soft)]">
                           <Lock className="h-3 w-3" />
                           {t("units.locked")}
                         </Badge>
@@ -312,7 +312,7 @@ export default function Units() {
                     }}
                   >
                     <AccordionItem value={`module-${module.id}`} className="border-none">
-                      <AccordionTrigger className="hover:no-underline px-4 py-3 rounded-lg border bg-muted/10 hover:bg-muted/20 transition-colors">
+                      <AccordionTrigger className="min-h-11 rounded-[10px] border border-[color:var(--line-soft)] bg-muted/10 px-4 py-3 transition-colors hover:bg-muted/20 hover:no-underline">
                         <div className="flex items-center gap-3">
                           <span className="text-sm font-semibold text-foreground">
                             {t("units.label")}
@@ -349,7 +349,9 @@ export default function Units() {
                                   className={`h-full transition-all ${
                                     locked
                                       ? "opacity-60 cursor-not-allowed border-dashed"
-                                      : "hover:shadow-md hover:border-primary/30 cursor-pointer"
+                                      : isCurrent
+                                        ? "cursor-pointer bg-[color:var(--gold-soft)] hover:border-[color:var(--blue)]"
+                                        : "cursor-pointer hover:border-[color:var(--blue)]"
                                   }`}
                                 >
                                   <CardHeader className="space-y-1">
@@ -358,13 +360,13 @@ export default function Units() {
                                         {t("units.lesson", { number: unit.number })}
                                       </Badge>
                                       {isCompleted && !locked && (
-                                        <Badge className="bg-[color:var(--brand-blue)] text-[color:var(--brand-blue-foreground)] border-[color:var(--brand-blue)] shadow-sm">
+                                        <Badge className="border-[color:var(--blue)] bg-[color:var(--blue)] text-primary-foreground">
                                           {t("dashboard.completedBadge")}
                                         </Badge>
                                       )}
                                       {isMastered && !locked && (
-                                        <Badge className="bg-amber-500 text-white border-amber-500 hover:bg-amber-500/90 shadow-sm">
-                                          <Star className="mr-1 h-3 w-3 text-white" fill="currentColor" strokeWidth={0} />
+                                        <Badge className="border-[color:var(--gold)] bg-[color:var(--gold)] text-[color:var(--on-gold)] hover:bg-[color:var(--gold)]">
+                                          <Star className="mr-1 h-3 w-3 text-[color:var(--on-gold)]" fill="currentColor" strokeWidth={0} />
                                           {t("common.mastered")}
                                         </Badge>
                                       )}
@@ -372,7 +374,7 @@ export default function Units() {
                                         <Badge variant="default">{t("dashboard.currentLessonBadge")}</Badge>
                                       )}
                                       {locked && (
-                                        <Badge variant="outline" className="gap-1 text-gray-600">
+                                        <Badge variant="outline" className="gap-1 text-[color:var(--ink-soft)]">
                                           <Lock className="h-3 w-3" />
                                           {t("units.locked")}
                                         </Badge>
@@ -393,8 +395,8 @@ export default function Units() {
                                       ))}
                                     </ul>
                                     {locked && (
-                                      <div className="flex items-center gap-2 text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded p-2">
-                                        <BookOpen className="h-4 w-4 text-gray-500" />
+                                      <div className="flex items-center gap-2 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--bg)] p-2 text-sm text-[color:var(--ink-soft)]">
+                                        <BookOpen className="h-4 w-4 text-[color:var(--ink-soft)]" />
                                         <span>{t("units.unlockBeta")}</span>
                                       </div>
                                     )}
