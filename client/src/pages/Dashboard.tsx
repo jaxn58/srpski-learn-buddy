@@ -452,16 +452,16 @@ export default function Dashboard() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="flex-shrink-0"
+                      className="size-11 flex-shrink-0"
                       onClick={handleDismissAnnouncementBanner}
                       aria-label={t("dashboard.betaBanner.dismissAria")}
                     >
                       <X className="h-4 w-4" />
                     </Button>
                   </div>
-                  <p className="text-xs md:text-sm text-foreground/80 mb-1 md:mb-2">{activeAnnouncement.intro}</p>
+                  <p className="text-sm text-foreground/80 mb-1 md:mb-2">{activeAnnouncement.intro}</p>
                   <div className="rounded-[10px] bg-[color:var(--paper)] p-2">
-                    <p className="text-xs md:text-sm text-muted-foreground whitespace-pre-wrap">
+                    <p className="text-sm text-muted-foreground whitespace-pre-wrap">
                       {activeAnnouncement.body}
                     </p>
                   </div>
@@ -475,14 +475,14 @@ export default function Dashboard() {
         <AnimatedItem className="mb-8">
           <div className="lw-hero px-6 py-6">
             <HeroShapes className="lw-hero-shapes" />
-            <div className="relative z-10 flex flex-col gap-4 pr-24 md:pr-64">
+            <div className="relative z-10 flex flex-col gap-4 md:pr-64">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <h1 className="font-heading text-[44px] font-bold leading-tight tracking-tight text-[color:var(--ink)]">
                   {t("dashboard.welcome", { name: user.name?.split(" ")[0] || t("dashboard.welcomeFallbackName") })}
                 </h1>
                 <Link
                   href="/progress"
-                  className="inline-flex items-center gap-1 self-start text-[15px] font-semibold text-[color:var(--blue)] sm:self-auto"
+                  className="inline-flex min-h-11 items-center gap-1 self-start text-[15px] font-semibold text-[color:var(--blue)] sm:self-auto"
                 >
                   {t("dashboard.openProgress")}
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -491,7 +491,7 @@ export default function Dashboard() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3">
                 <div className="py-1 sm:pr-5">
-                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <span className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
                       {t("dashboard.header.weeklyGoal")}
                     </span>
@@ -518,7 +518,7 @@ export default function Dashboard() {
                 </div>
 
                 <div className="border-[#E6D7C3] py-1 sm:border-l sm:pl-5 dark:border-[color:var(--line-soft)]">
-                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <span className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
                       {t("dashboard.header.courseMastery")}
                     </span>
@@ -543,10 +543,10 @@ export default function Dashboard() {
               <CoffeeScene className="pointer-events-none absolute right-4 top-4 hidden sm:block" />
               <CardHeader className="relative z-10 gap-2 pb-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">
+                  <span className="text-sm font-semibold text-[color:var(--ink-soft)]">
                     {t("dashboard.hero.currentUnitEyebrow")}
                   </span>
-                  <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">
+                  <span className="text-sm font-semibold text-[color:var(--ink-soft)]">
                     {t("dashboard.unit", { number: safeCurrentUnit })}
                   </span>
                 </div>
@@ -664,12 +664,12 @@ export default function Dashboard() {
                   </CardTitle>
                   <div className="flex shrink-0 gap-1.5">
                     <Link href={`/vocabulary?mode=learn&unit=${safeCurrentUnit}`}>
-                      <Button size="sm" variant="ghost" className="gap-1 text-[color:var(--blue)]">
+                      <Button size="sm" variant="ghost" className="min-h-11 gap-1 text-[color:var(--blue)]">
                         {t("dashboard.tools.vocabulary.learnCta")}
                       </Button>
                     </Link>
                     <Link href={`/vocabulary?mode=quiz&unit=${safeCurrentUnit}`}>
-                      <Button size="sm" variant="ghost" className="gap-1 text-[color:var(--blue)]">
+                      <Button size="sm" variant="ghost" className="min-h-11 gap-1 text-[color:var(--blue)]">
                         {t("dashboard.tools.vocabulary.quizCta")}
                       </Button>
                     </Link>
@@ -684,7 +684,7 @@ export default function Dashboard() {
                     ))}
                   </div>
                 ) : previewWords.length === 0 ? (
-                  <p className="text-xs text-muted-foreground py-3 text-center">
+                  <p className="text-sm text-muted-foreground py-3 text-center">
                     {t("dashboard.practicePreview.empty")}
                   </p>
                 ) : (
@@ -715,7 +715,7 @@ export default function Dashboard() {
                             <span className="min-w-0 flex-1">
                               <span className="block truncate text-[15px] font-semibold">{w.serbian}</span>
                               {w.translation && (
-                                <span className="block truncate text-xs text-[color:var(--ink-soft)]">
+                                <span className="block truncate text-sm text-[color:var(--ink-soft)]">
                                   {w.translation}
                                 </span>
                               )}
@@ -729,7 +729,7 @@ export default function Dashboard() {
                             </span>
                           </div>
                           {isPlaying && (
-                            <span className="mt-0.5 block text-[10px] font-bold text-[color:var(--red-deep)]">
+                            <span className="mt-0.5 block text-sm font-bold text-[color:var(--red-deep)]">
                               {t("common.playing")}
                             </span>
                           )}
@@ -753,7 +753,7 @@ export default function Dashboard() {
                       <ChevronRight className="h-5 w-5 text-[color:var(--ink-soft)]" />
                     </div>
                     {libraryHubStats && (
-                      <CardDescription className="text-xs mt-1">
+                      <CardDescription className="text-sm mt-1">
                         {t("dashboard.libraryPreview.stats", {
                           chats: libraryHubStats.chatSessionCount,
                           docs: libraryHubStats.documentCount,
@@ -776,7 +776,7 @@ export default function Dashboard() {
                           </div>
                         ))
                       ) : (
-                        <div className="flex flex-col items-center justify-center py-4 text-center text-xs text-muted-foreground">
+                        <div className="flex flex-col items-center justify-center py-4 text-center text-sm text-muted-foreground">
                           <p>{t("dashboard.libraryPreview.emptyFolders")}</p>
                         </div>
                       )}
@@ -800,11 +800,11 @@ export default function Dashboard() {
                       <HardDrive className="h-5 w-5 text-[color:var(--ink-soft)]" />
                       {t("dashboard.tools.library.title")}
                     </CardTitle>
-                    <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                    <Badge variant="outline" className="text-sm px-1.5 py-0">
                       {t("dashboard.tools.library.comingSoon")}
                     </Badge>
                   </div>
-                  <CardDescription className="text-xs mt-1">
+                  <CardDescription className="text-sm mt-1">
                     {t("dashboard.tools.library.benefit")}
                   </CardDescription>
                 </CardHeader>
@@ -878,15 +878,15 @@ export default function Dashboard() {
                         <AnimatedItem key={unitNum}>
                           <div className="h-full rounded-[10px] bg-[color:var(--bg)] p-4 opacity-80">
                             <div className="mb-2 flex flex-wrap items-center gap-2">
-                              <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">{unitMetaLabel}</span>
+                              <span className="text-sm font-semibold text-[color:var(--ink-soft)]">{unitMetaLabel}</span>
                               <Lock className="h-[22px] w-[22px] text-[color:var(--ink)]" strokeWidth={1.75} />
-                              <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">
+                              <span className="text-sm font-semibold text-[color:var(--ink-soft)]">
                                 {t("dashboard.locked")}
                               </span>
                             </div>
                             <p className="font-medium text-muted-foreground leading-snug">{unit?.title}</p>
                             {unit?.description && (
-                              <p className="text-xs text-muted-foreground/80 mt-1 line-clamp-2">
+                              <p className="text-sm text-muted-foreground/80 mt-1 line-clamp-2">
                                 {unit.description}
                               </p>
                             )}
@@ -906,27 +906,27 @@ export default function Dashboard() {
                             }`}
                           >
                             <div className="mb-2 flex flex-wrap items-center gap-2">
-                              <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">{unitMetaLabel}</span>
+                              <span className="text-sm font-semibold text-[color:var(--ink-soft)]">{unitMetaLabel}</span>
                               {isMastered && (
-                                <span className="text-[13px] font-semibold text-[color:var(--ink)]">{t("common.mastered")}</span>
+                                <span className="text-sm font-semibold text-[color:var(--ink)]">{t("common.mastered")}</span>
                               )}
                               {isCompleted && !isMastered && (
-                                <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">{t("dashboard.completedBadge")}</span>
+                                <span className="text-sm font-semibold text-[color:var(--ink-soft)]">{t("dashboard.completedBadge")}</span>
                               )}
                               {isCurrent && !isCompleted && (
-                                <span className="text-[13px] font-semibold text-[color:var(--ink)]">
+                                <span className="text-sm font-semibold text-[color:var(--ink)]">
                                   {t("dashboard.currentLessonBadge")}
                                 </span>
                               )}
                               {notStarted && (
-                                <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">
+                                <span className="text-sm font-semibold text-[color:var(--ink-soft)]">
                                   {t("dashboard.unitStatus.notStarted")}
                                 </span>
                               )}
                             </div>
                             <p className="font-semibold leading-snug mb-1">{unit?.title}</p>
                             {unit?.description && (
-                              <p className="text-xs text-muted-foreground line-clamp-2 flex-1">
+                              <p className="text-sm text-muted-foreground line-clamp-2 flex-1">
                                 {unit.description}
                               </p>
                             )}
@@ -934,7 +934,7 @@ export default function Dashboard() {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                className="pointer-events-none w-full"
+                                className="pointer-events-none min-h-11 w-full"
                               >
                                 {isCompleted
                                   ? t("dashboard.review")
@@ -974,7 +974,7 @@ export default function Dashboard() {
                     <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
                       {t("dashboard.community.leaderboard.title")}
                     </CardTitle>
-                    <Badge variant="outline" className="text-[10px] font-normal">
+                    <Badge variant="outline" className="text-sm font-normal">
                       {t("dashboard.community.leaderboard.periodChip")}
                     </Badge>
                   </div>
@@ -991,10 +991,10 @@ export default function Dashboard() {
                       <p className="text-sm font-medium">
                         {t("dashboard.community.leaderboard.emptyTitle")}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-1">
+                      <p className="text-sm text-muted-foreground mt-1">
                         {t("dashboard.community.leaderboard.emptyDesc")}
                       </p>
-                      <div className="mt-3 flex w-full items-center gap-2 text-[11px] text-muted-foreground">
+                      <div className="mt-3 flex w-full items-center gap-2 text-sm text-muted-foreground">
                         <span className="h-px flex-1 bg-border" />
                         <span>{t("dashboard.community.leaderboard.goalLine", { xp: WEEKLY_XP_TARGET })}</span>
                         <span className="h-px flex-1 bg-border" />
@@ -1026,10 +1026,10 @@ export default function Dashboard() {
                             ) : (
                               <div className="h-6 w-6 rounded-full bg-muted shrink-0" />
                             )}
-                            <span className="truncate font-medium text-xs flex-1">
+                            <span className="truncate font-medium text-sm flex-1">
                               {entry.nickname}
                             </span>
-                            <span className="text-xs tabular-nums text-muted-foreground shrink-0">
+                            <span className="text-sm tabular-nums text-muted-foreground shrink-0">
                               {entry.xp.toLocaleString()} XP
                             </span>
                           </li>
@@ -1037,7 +1037,7 @@ export default function Dashboard() {
                           const goalLine = (
                             <li
                               key="weekly-goal"
-                              className="flex items-center gap-2 py-1 text-[11px] text-muted-foreground"
+                              className="flex items-center gap-2 py-1 text-sm text-muted-foreground"
                             >
                               <span className="h-px flex-1 bg-border" />
                               <span>{t("dashboard.community.leaderboard.goalLine", { xp: WEEKLY_XP_TARGET })}</span>
@@ -1051,7 +1051,7 @@ export default function Dashboard() {
                       </ul>
                       {leaderboardTop5.self && !leaderboardTop5.self.isInTopTen && (
                         <div className="mt-2 pt-2 border-t border-dashed border-border">
-                          <div className="flex h-10 items-center gap-2 rounded-[10px] bg-[color:var(--gold-soft)] px-2 text-xs">
+                          <div className="flex h-10 items-center gap-2 rounded-[10px] bg-[color:var(--gold-soft)] px-2 text-sm">
                             <RankPill rank={leaderboardTop5.self.rank} />
                             <span className="truncate flex-1 font-medium">
                               {t("dashboard.community.leaderboard.yourRank", {
@@ -1065,7 +1065,7 @@ export default function Dashboard() {
                     </>
                   )}
                   <Link href="/leaderboards" className="block mt-3">
-                    <Button variant="link" size="sm" className="h-auto p-0 text-primary">
+                    <Button variant="link" size="sm" className="min-h-11 h-auto p-0 text-primary">
                       {t("dashboard.community.leaderboard.viewAll")}
                       <ChevronRight className="h-3.5 w-3.5" />
                     </Button>
@@ -1082,7 +1082,7 @@ export default function Dashboard() {
                     <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
                       {t("dashboard.community.wishlist.title")}
                     </CardTitle>
-                    <Badge variant="outline" className="text-[10px] font-normal">
+                    <Badge variant="outline" className="text-sm font-normal">
                       {t("dashboard.community.wishlist.chip")}
                     </Badge>
                   </div>
@@ -1099,7 +1099,7 @@ export default function Dashboard() {
                       <p className="text-sm font-medium">
                         {t("dashboard.community.wishlist.emptyTitle")}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-1">
+                      <p className="text-sm text-muted-foreground mt-1">
                         {t("dashboard.community.wishlist.emptyDesc")}
                       </p>
                     </div>
@@ -1110,18 +1110,18 @@ export default function Dashboard() {
                         return (
                           <li key={item._id}>
                             <Link href={`/wishlist/${item._id}`}>
-                              <div className="flex items-start gap-2 rounded-[10px] bg-[color:var(--bg)] px-2 py-1.5">
+                              <div className="flex min-h-11 items-start gap-2 rounded-[10px] bg-[color:var(--bg)] px-2 py-1.5">
                                 <div className="flex min-w-[2.25rem] shrink-0 flex-col items-center gap-0.5 rounded-[10px] bg-[color:var(--paper)] px-1.5 py-1">
                                   <ChevronUp className="h-3 w-3 text-[color:var(--red)]" />
-                                  <span className="text-[11px] font-semibold tabular-nums leading-none">
+                                  <span className="text-sm font-semibold tabular-nums leading-none">
                                     {item.upvoteCount ?? 0}
                                   </span>
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-xs font-medium truncate leading-tight">
+                                  <p className="text-sm font-medium truncate leading-tight">
                                     {item.title}
                                   </p>
-                                  <span className="mt-1 inline-block text-[13px] font-semibold text-[color:var(--ink-soft)]">
+                                  <span className="mt-1 inline-block text-sm font-semibold text-[color:var(--ink-soft)]">
                                     {t(status.key)}
                                   </span>
                                 </div>
@@ -1134,12 +1134,12 @@ export default function Dashboard() {
                   )}
                   <div className="mt-3 flex items-center gap-2">
                     <Link href="/wishlist/new" className="flex-1">
-                      <Button size="sm" variant="outline" className="w-full h-8 text-xs">
+                      <Button size="sm" variant="outline" className="min-h-11 w-full text-sm">
                         {t("dashboard.community.wishlist.submitCta")}
                       </Button>
                     </Link>
                     <Link href="/wishlist">
-                      <Button variant="link" size="sm" className="h-auto p-0 text-primary text-xs">
+                      <Button variant="link" size="sm" className="min-h-11 h-auto p-0 text-primary text-sm">
                         {t("dashboard.community.wishlist.viewAll")}
                       </Button>
                     </Link>
@@ -1159,22 +1159,22 @@ export default function Dashboard() {
                   </div>
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col">
-                  <p className="text-xs text-muted-foreground leading-relaxed flex-1">
+                  <p className="text-sm text-muted-foreground leading-relaxed flex-1">
                     {t("dashboard.community.feedback.desc")}
                   </p>
                   <div className="flex flex-wrap gap-1.5 mt-3 mb-3">
-                    <Badge variant="secondary" className="text-[10px] font-normal">
+                    <Badge variant="secondary" className="text-sm font-normal">
                       {t("dashboard.community.feedback.chip.bug")}
                     </Badge>
-                    <Badge variant="secondary" className="text-[10px] font-normal">
+                    <Badge variant="secondary" className="text-sm font-normal">
                       {t("dashboard.community.feedback.chip.idea")}
                     </Badge>
-                    <Badge variant="secondary" className="text-[10px] font-normal">
+                    <Badge variant="secondary" className="text-sm font-normal">
                       {t("dashboard.community.feedback.chip.question")}
                     </Badge>
                   </div>
                   <Link href="/feedback">
-                    <Button variant="outline" className="h-8 w-full gap-1.5 text-xs">
+                    <Button variant="outline" className="min-h-11 w-full gap-1.5 text-sm">
                       {t("dashboard.community.feedback.cta")}
                       <ChevronRight className="h-3.5 w-3.5" />
                     </Button>
@@ -1191,7 +1191,7 @@ export default function Dashboard() {
 
 function RankPill({ rank }: { rank: number }) {
   const base =
-    "flex h-6 w-6 shrink-0 items-center justify-center text-[13px] font-bold tabular-nums text-[color:var(--ink)]";
+    "flex h-6 w-6 shrink-0 items-center justify-center text-sm font-bold tabular-nums text-[color:var(--ink)]";
   if (rank === 1) {
     return (
       <div className={`${base} rounded-[10px] bg-[color:var(--gold)] text-[color:var(--on-gold)]`} aria-label={`Rank ${rank}`}>

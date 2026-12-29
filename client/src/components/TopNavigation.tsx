@@ -117,7 +117,7 @@ function MobileAdminGroup({ group, location, activeClass, idleClass, closeMobile
     <div className="space-y-1">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest hover:text-foreground transition-colors"
+        className="flex min-h-11 w-full items-center justify-between px-3 py-2 text-sm font-bold text-muted-foreground/60 uppercase tracking-widest hover:text-foreground transition-colors"
       >
         <span>{group.title}</span>
         <ChevronRight className={cn("h-3 w-3 transition-transform", isOpen && "rotate-90")} />
@@ -131,7 +131,7 @@ function MobileAdminGroup({ group, location, activeClass, idleClass, closeMobile
             <Button
               variant="ghost"
               className={cn(
-                "w-full justify-start gap-2 pl-6",
+                "min-h-11 w-full justify-start gap-2 pl-6",
                 active ? activeClass : idleClass
               )}
             >
@@ -448,7 +448,7 @@ export function TopNavigation() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden"
+                className="size-11 md:hidden"
                 aria-label={t("topNav.openMenu")}
               >
                 <Menu className="h-5 w-5" />
@@ -470,7 +470,7 @@ export function TopNavigation() {
                       <Button
                         variant="ghost"
                         className={cn(
-                          "w-full justify-start gap-2",
+                          "min-h-11 w-full justify-start gap-2",
                           active ? activeClass : idleClass
                         )}
                       >
@@ -481,7 +481,7 @@ export function TopNavigation() {
                   );
                 })}
 
-                <div className="px-2 pt-4 pb-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                <div className="px-2 pt-4 pb-1 text-sm font-semibold text-muted-foreground uppercase tracking-wider">
                   {t("sidebar.more")}
                 </div>
                 {visibleMoreItems.map((item) => {
@@ -491,7 +491,7 @@ export function TopNavigation() {
                       <Button
                         variant="ghost"
                         className={cn(
-                          "w-full justify-start gap-2",
+                          "min-h-11 w-full justify-start gap-2",
                           active ? activeClass : idleClass
                         )}
                       >
@@ -504,7 +504,7 @@ export function TopNavigation() {
 
                 {isAdmin && (
                   <>
-                    <div className="px-2 pt-4 pb-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                    <div className="px-2 pt-4 pb-1 text-sm font-semibold text-muted-foreground uppercase tracking-wider">
                       {t("sidebar.adminPanel")}
                     </div>
                     {adminGroups.map((group) => (
@@ -715,7 +715,7 @@ export function TopNavigation() {
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              className="h-9 w-9"
+              className="size-11 md:h-9 md:w-9"
               aria-label={theme === "dark" ? t("topNav.theme.switchToLight") : t("topNav.theme.switchToDark")}
             >
               {theme === "dark" ? (

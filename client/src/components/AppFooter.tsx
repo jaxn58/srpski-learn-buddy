@@ -21,19 +21,19 @@ export function AppFooter({ className, lng }: { className?: string; lng?: "en" |
             aria-label="Legal links"
           >
             <a
-              className="underline underline-offset-4 hover:text-foreground"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground"
               href="/terms#terms"
             >
               {t("footer.terms", options)}
             </a>
             <a
-              className="underline underline-offset-4 hover:text-foreground"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground"
               href="/terms#privacy"
             >
               {t("footer.privacy", options)}
             </a>
             <a
-              className="underline underline-offset-4 hover:text-foreground"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground"
               href="/terms#refunds"
             >
               {t("footer.refunds", options)}

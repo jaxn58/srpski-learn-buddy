@@ -44,7 +44,7 @@ export function LibraryTreeRow({
       {...(role !== undefined ? { role } : {})}
       {...(ariaExpanded !== undefined ? { "aria-expanded": ariaExpanded } : {})}
       className={cn(
-        "group flex h-10 w-full min-w-0 items-center gap-0.5 rounded-[10px] pr-1 text-[13px] transition-colors duration-200 ease-out cursor-default select-none",
+        "group flex h-11 w-full min-w-0 items-center gap-0.5 rounded-[10px] pr-1 text-sm transition-colors duration-200 ease-out cursor-default select-none md:h-10 md:text-[13px]",
         rowClassName,
         className
       )}
@@ -56,7 +56,8 @@ export function LibraryTreeRow({
     >
       <span
         className={cn(
-          "shrink-0 flex h-5 w-5 items-center justify-center",
+          "flex shrink-0 items-center justify-center",
+          chevronHidden ? "h-11 w-5 md:h-5 md:w-5" : "h-11 w-11 md:h-5 md:w-5",
           chevronHidden && "invisible"
         )}
       >
@@ -68,7 +69,7 @@ export function LibraryTreeRow({
       <div className="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-left">{label}</div>
 
       {count !== undefined && count !== null && (
-        <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground pr-0.5">
+        <span className="shrink-0 pr-0.5 text-sm tabular-nums text-muted-foreground md:text-[11px]">
           {count}
         </span>
       )}
@@ -86,7 +87,7 @@ type LibraryTreeSectionLabelProps = {
 export function LibraryTreeSectionLabel({ children, className }: LibraryTreeSectionLabelProps) {
   return (
     <div className={cn("px-2 pt-2 pb-1", className)}>
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+      <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground md:text-[11px]">
         {children}
       </p>
     </div>

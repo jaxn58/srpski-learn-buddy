@@ -72,7 +72,7 @@ export function StoragePieIndicator({
       <TooltipTrigger asChild>
         <span
           className={cn(
-            "inline-flex items-center gap-1.5 text-[11px] tabular-nums text-muted-foreground",
+            "inline-flex items-center gap-1.5 text-sm tabular-nums text-muted-foreground md:text-[11px]",
             className
           )}
         >

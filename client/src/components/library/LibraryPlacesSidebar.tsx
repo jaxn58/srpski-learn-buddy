@@ -64,14 +64,14 @@ function DriveSection({
     >
       <div
         className={cn(
-          "flex h-10 min-w-0 items-center gap-0.5 pr-1 text-[13px] transition-colors duration-200 select-none",
+          "flex h-11 min-w-0 items-center gap-0.5 pr-1 text-sm transition-colors duration-200 select-none md:h-10 md:text-[13px]",
           isActive ? "library-accent-bg" : "hover:bg-muted/40"
         )}
         style={{ paddingLeft: `${treeRowPaddingLeft(0)}px` }}
       >
         <button
           type="button"
-          className="shrink-0 flex h-5 w-5 items-center justify-center rounded-sm hover:bg-muted/80"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm hover:bg-muted/80 md:h-5 md:w-5"
           onClick={(e) => {
             e.stopPropagation();
             if (expanded) {
@@ -92,7 +92,7 @@ function DriveSection({
 
         <button
           type="button"
-          className="flex min-w-0 flex-1 items-center gap-2 py-0.5 pl-0.5 text-left"
+          className="flex min-h-11 min-w-0 flex-1 items-center gap-2 py-0.5 pl-0.5 text-left md:min-h-10"
           onClick={onActivate}
         >
           <span
@@ -132,7 +132,7 @@ function DriveSection({
                 size="icon"
                 className={cn(
                   "shrink-0 h-7 w-7 text-muted-foreground hover:text-foreground",
-                  isMobile && "h-8 w-8"
+                  isMobile && "h-11 w-11"
                 )}
                 onClick={(e) => e.stopPropagation()}
                 aria-label={t("chatLibrary.folder.new")}
@@ -156,7 +156,7 @@ function DriveSection({
 
         <span
           className={cn(
-            "shrink-0 text-[11px] tabular-nums pr-2",
+            "shrink-0 pr-2 text-sm tabular-nums md:text-[11px]",
             isActive ? "text-foreground/70" : "text-muted-foreground"
           )}
         >
@@ -318,7 +318,7 @@ export function LibraryPlacesSidebar({
   return (
     <div className="flex flex-col min-h-0 h-full">
       <div className="px-2 pt-3 pb-2 shrink-0">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground md:text-[11px]">
           {t("chatLibrary.tree.locations")}
         </p>
       </div>

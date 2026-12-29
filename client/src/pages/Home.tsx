@@ -540,7 +540,7 @@ export default function Home() {
                       value={displayLanguage}
                       onValueChange={(v) => setDisplayLanguage(v as "en" | "de")}
                     >
-                      <SelectTrigger className="w-[100px] sm:w-[140px]" aria-label={t("settings.language")}>
+                      <SelectTrigger className="h-11 w-[100px] data-[size=default]:h-11 sm:w-[140px]" aria-label={t("settings.language")}>
                         <SelectValue placeholder={t("settings.language")} />
                       </SelectTrigger>
                       <SelectContent>
@@ -557,20 +557,21 @@ export default function Home() {
 
               {isAuthenticated ? (
                 <Link href="/dashboard">
-                  <Button>{t('home.header.dashboard')}</Button>
+                  <Button className="h-11">{t('home.header.dashboard')}</Button>
                 </Link>
               ) : (
                 <>
                   {showWaitlist && (
                     <Button 
                       variant="outline"
+                      className="h-11"
                       onClick={() => setIsWaitlistModalOpen(true)}
                     >
                       {t("waitlist.title")}
                     </Button>
                   )}
                   <Link href="/sign-in">
-                    <Button>
+                    <Button className="h-11">
                       {t('home.header.login')}
                     </Button>
                   </Link>
@@ -587,7 +588,7 @@ export default function Home() {
         <HomeHeroShapes />
         <div className="container relative z-10 py-12 sm:py-16 md:py-20">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <a href="#beta-registration" className="mb-4 inline-flex cursor-pointer items-center text-[13px] font-semibold text-[color:var(--ink-soft)] transition-opacity hover:opacity-80">
+          <a href="#beta-registration" className="mb-4 inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-[color:var(--ink-soft)] transition-opacity hover:opacity-80">
             {t('home.hero.badge')}
           </a>
           <h2 className="font-heading text-[44px] font-bold tracking-tight">
@@ -694,7 +695,7 @@ export default function Home() {
             <Card className="bg-[#D9E4F0] dark:bg-[color:var(--blue-soft)]">
               <CardHeader>
                 <BrainMark className="mb-2 h-[75px] w-[92px]" />
-                <div className="mb-1 inline-flex w-fit items-center gap-1 text-[13px] font-semibold text-[color:var(--ink-soft)]">
+                <div className="mb-1 inline-flex w-fit items-center gap-1 text-sm font-semibold text-[color:var(--ink-soft)]">
                   <Sparkles className="h-3 w-3" /> {t("home.features.aiBuddyContext.badge")}
                 </div>
                 <CardTitle>{t("home.features.aiBuddyContext.title")}</CardTitle>
@@ -706,7 +707,7 @@ export default function Home() {
             <Card className="relative overflow-hidden">
               <CardHeader>
                 {HOME_BETA_SCOPE.betaPhaseActive && (
-                  <div className="mb-1 inline-flex w-fit items-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)]">
+                  <div className="mb-1 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[color:var(--ink-soft)]">
                     <Sparkles className="h-3 w-3 shrink-0" />
                     <Construction className="h-3 w-3 shrink-0" />
                     {t("home.features.knowledgeRack.devBadge")}
@@ -715,7 +716,7 @@ export default function Home() {
                 <CardTitle>{t("home.features.knowledgeRack.title")}</CardTitle>
                 <CardDescription>{t("home.features.knowledgeRack.desc")}</CardDescription>
                 {HOME_BETA_SCOPE.betaPhaseActive && (
-                  <p className="text-xs text-muted-foreground pt-1">
+                  <p className="pt-1 text-sm text-muted-foreground">
                     {t("home.features.knowledgeRack.betaHint")}
                   </p>
                 )}
@@ -833,7 +834,7 @@ export default function Home() {
                   </div>
                 </RadioGroup>
 
-                <div id="learning-language-note" className="text-xs text-muted-foreground text-center max-w-2xl">
+                <div id="learning-language-note" className="text-sm text-muted-foreground text-center max-w-2xl">
                   {t("home.learningLanguage.note")}
                 </div>
               </CardContent>
@@ -846,7 +847,7 @@ export default function Home() {
               purchase buttons = the compare-section's bottom rows. */}
           {/* Waitlist/launch hint (kept as global notice above the compare table) */}
           {isPricingLockedForBeta && (
-            <p className="text-xs text-muted-foreground text-center -mb-4">
+            <p className="text-sm text-muted-foreground text-center -mb-4">
               {t("home.pricing.availableAfterLaunch")}
             </p>
           )}
@@ -870,7 +871,7 @@ export default function Home() {
                 are rendered (prepaid total vs. per-month installments). Applies to
                 both desktop and mobile views below. */}
             <div className="flex flex-col items-center gap-1.5 mb-6">
-              <span className="text-xs uppercase tracking-wide font-semibold text-muted-foreground">
+              <span className="text-sm uppercase tracking-wide font-semibold text-muted-foreground">
                 {t("home.pricing.paymentToggle.label")}
               </span>
               <ToggleGroup
@@ -883,15 +884,15 @@ export default function Home() {
                 size="sm"
                 className={cn("bg-muted p-1 rounded-lg", isPricingLockedForBeta && "opacity-60 pointer-events-none")}
               >
-                <ToggleGroupItem value="prepaid" className="px-3">
+                <ToggleGroupItem value="prepaid" className="min-h-11 px-3">
                   {t("home.pricing.paymentToggle.payOnce")}
                 </ToggleGroupItem>
-                <ToggleGroupItem value="installments" disabled={!installmentsSelectable} className="px-3">
+                <ToggleGroupItem value="installments" disabled={!installmentsSelectable} className="min-h-11 px-3">
                   {t("home.pricing.paymentToggle.payMonthly")}
                 </ToggleGroupItem>
               </ToggleGroup>
               {paymentToggleHint ? (
-                <div className="text-xs text-muted-foreground text-center">{paymentToggleHint}</div>
+                <div className="text-sm text-muted-foreground text-center">{paymentToggleHint}</div>
               ) : null}
             </div>
 
@@ -918,7 +919,7 @@ export default function Home() {
                             {t(`home.pricing.matrix.${tier}.title`)}
                           </div>
                           {meta.highlight && (
-                            <span className="text-[10px] uppercase tracking-wide font-bold text-primary">
+                            <span className="text-sm uppercase tracking-wide font-bold text-primary">
                               {t("home.pricing.matrix.mostPopular")}
                             </span>
                           )}
@@ -938,7 +939,7 @@ export default function Home() {
                       <div className="text-sm font-semibold text-foreground">
                         {t(`home.pricing.compare.feature.${feat}.title`)}
                       </div>
-                      <div className="text-xs text-muted-foreground mt-0.5">
+                      <div className="text-sm text-muted-foreground mt-0.5">
                         {t(`home.pricing.compare.feature.${feat}.desc`)}
                       </div>
                     </div>
@@ -961,7 +962,7 @@ export default function Home() {
                           {cell === "teaser" && (
                             <div className="flex flex-col items-center gap-0.5">
                               <Check className="h-5 w-5 text-[color:var(--gold-deep)]" strokeWidth={3} />
-                              <span className="text-[10px] text-[color:var(--gold-deep)] font-medium leading-tight">
+                              <span className="text-sm text-[color:var(--gold-deep)] font-medium leading-tight">
                                 1–2 / 24h
                               </span>
                             </div>
@@ -980,7 +981,7 @@ export default function Home() {
                       <Zap className="h-4 w-4 text-[color:var(--gold-deep)]" />
                       {t("home.pricing.compare.energy.title")}
                     </div>
-                    <div className="text-xs text-muted-foreground mt-0.5">
+                    <div className="text-sm text-muted-foreground mt-0.5">
                       {t("home.pricing.compare.energy.desc")}
                     </div>
                   </div>
@@ -997,10 +998,10 @@ export default function Home() {
                       >
                         {tier === "course" ? (
                           <>
-                            <span className="text-[11px] font-medium text-[color:var(--gold-deep)]">
+                            <span className="text-sm font-medium text-[color:var(--gold-deep)]">
                               {t("home.pricing.compare.energy.teaserOnly")}
                             </span>
-                            <span className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+                            <span className="text-sm text-muted-foreground leading-tight mt-0.5">
                               1–2 / 24h
                             </span>
                           </>
@@ -1009,11 +1010,11 @@ export default function Home() {
                             <span className="text-base font-bold text-foreground">
                               {quota.toLocaleString()}
                             </span>
-                            <span className="text-[10px] text-muted-foreground leading-tight">
+                            <span className="text-sm text-muted-foreground leading-tight">
                               {t("home.pricing.compare.energy.perMonth")}
                             </span>
                             {messageEstimate > 0 && (
-                              <span className="text-[10px] text-[color:var(--green)] font-medium mt-0.5 leading-tight">
+                              <span className="text-sm text-[color:var(--green)] font-medium mt-0.5 leading-tight">
                                 ≈ {messageEstimate} {t("home.pricing.compare.energy.chatsPerMonth")}
                               </span>
                             )}
@@ -1031,7 +1032,7 @@ export default function Home() {
                       <HardDrive className="h-4 w-4 text-[color:var(--blue)]" />
                       {t("home.pricing.compare.storage.title")}
                     </div>
-                    <div className="text-xs text-muted-foreground mt-0.5">
+                    <div className="text-sm text-muted-foreground mt-0.5">
                       {t("home.pricing.compare.storage.desc")}
                     </div>
                   </div>
@@ -1045,7 +1046,7 @@ export default function Home() {
                         className={`p-4 flex flex-col items-center justify-center text-center border-l border-[color:var(--line)] ${meta.highlight ? "bg-primary/5" : ""}`}
                       >
                         {quotaBytes <= 0 ? (
-                          <span className="text-[11px] font-medium text-muted-foreground">
+                          <span className="text-sm font-medium text-muted-foreground">
                             {t("home.pricing.compare.storage.notIncluded")}
                           </span>
                         ) : (
@@ -1054,7 +1055,7 @@ export default function Home() {
                               {formatLandingStorageBytes(quotaBytes)}
                             </span>
                             {scopeLabel && (
-                              <span className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+                              <span className="text-sm text-muted-foreground leading-tight mt-0.5">
                                 {scopeLabel}
                               </span>
                             )}
@@ -1075,7 +1076,7 @@ export default function Home() {
                     return (
                       <div
                         key={`compare-duration-head-${tier}`}
-                        className={`p-2 text-center border-l border-[color:var(--line)] text-[11px] font-medium text-muted-foreground ${meta.highlight ? "bg-primary/10" : ""}`}
+                        className={`p-2 text-center border-l border-[color:var(--line)] text-sm font-medium text-muted-foreground ${meta.highlight ? "bg-primary/10" : ""}`}
                       >
                         {paymentMode === "installments" && meta.allowsInstallments
                           ? t("home.pricing.compare.priceMonthlyLabel")
@@ -1096,7 +1097,7 @@ export default function Home() {
                           {t("home.pricing.matrix.durationLabel", { months })}
                         </div>
                         {months === 12 && (
-                          <div className="text-[11px] text-[color:var(--green)] font-semibold mt-0.5">
+                          <div className="text-sm text-[color:var(--green)] font-semibold mt-0.5">
                             {t("home.pricing.compare.bestValueHint")}
                           </div>
                         )}
@@ -1132,7 +1133,7 @@ export default function Home() {
                                 <div className={`text-xl font-bold ${meta.highlight ? "text-primary" : "text-foreground"}`}>
                                   €{(priceForDisplayCents / 100).toFixed(2)}
                                 </div>
-                                <div className="text-[10px] text-muted-foreground leading-tight">
+                                <div className="text-sm text-muted-foreground leading-tight">
                                   {showInstallments
                                     ? t("home.pricing.matrix.perMonthHint")
                                     : t("home.pricing.matrix.totalHint", { months })}
@@ -1142,7 +1143,7 @@ export default function Home() {
                           </div>
                           {isCurrent && (
                             <div className="text-center">
-                              <span className="inline-block bg-[color:var(--green)] text-[color:var(--paper)] px-2 py-0.5 rounded-full text-[9px] font-semibold whitespace-nowrap">
+                              <span className="inline-block bg-[color:var(--green)] text-[color:var(--paper)] px-2 py-0.5 rounded-full text-sm font-semibold whitespace-nowrap">
                                 {t("home.pricing.currentPlanBadge")}
                               </span>
                             </div>
@@ -1152,7 +1153,7 @@ export default function Home() {
                               <span className="block">
                                 <Button
                                   size="sm"
-                                  className="w-full text-xs"
+                                  className="w-full text-sm"
                                   disabled={
                                     (!user?.clerkId && !learningLanguage) ||
                                     isPricingLockedForBeta ||
@@ -1188,7 +1189,7 @@ export default function Home() {
 
               {/* Footnote below desktop table */}
               <p
-                className="text-xs text-muted-foreground text-center mt-4"
+                className="text-sm text-muted-foreground text-center mt-4"
                 dangerouslySetInnerHTML={{ __html: t("home.pricing.compare.footnote") }}
               />
             </div>
@@ -1220,7 +1221,7 @@ export default function Home() {
                             {t(`home.pricing.matrix.${tier}.title`)}
                           </div>
                           {meta.highlight && (
-                            <span className="text-[10px] uppercase tracking-wide font-bold text-primary">
+                            <span className="text-sm uppercase tracking-wide font-bold text-primary">
                               {t("home.pricing.matrix.mostPopular")}
                             </span>
                           )}
@@ -1243,15 +1244,15 @@ export default function Home() {
                             <div className="mt-3 mb-1 p-3 rounded-lg bg-[color:var(--gold-soft)] border border-[color:var(--gold)] flex items-center gap-2.5">
                               <Zap className="h-5 w-5 text-[color:var(--gold-deep)] shrink-0" />
                               <div className="flex-1">
-                                <div className="text-xs font-semibold text-foreground">
+                                <div className="text-sm font-semibold text-foreground">
                                   {t("home.pricing.compare.energy.title")}
                                 </div>
                                 {tier === "course" ? (
-                                  <div className="text-xs text-[color:var(--gold-deep)] font-medium">
+                                  <div className="text-sm text-[color:var(--gold-deep)] font-medium">
                                     {t("home.pricing.compare.energy.teaserOnly")} · 1–2 / 24h
                                   </div>
                                 ) : (
-                                  <div className="text-xs text-foreground">
+                                  <div className="text-sm text-foreground">
                                     <span className="font-bold">{quota.toLocaleString()}</span>{" "}
                                     {t("home.pricing.compare.energy.perMonth")}
                                     {messageEstimate > 0 && (
@@ -1274,15 +1275,15 @@ export default function Home() {
                             <div className="mt-2 mb-1 p-3 rounded-lg bg-[color:var(--blue-soft)] border border-[color:var(--blue)] flex items-center gap-2.5">
                               <HardDrive className="h-5 w-5 text-[color:var(--blue)] shrink-0" />
                               <div className="flex-1">
-                                <div className="text-xs font-semibold text-foreground">
+                                <div className="text-sm font-semibold text-foreground">
                                   {t("home.pricing.compare.storage.title")}
                                 </div>
                                 {quotaBytes <= 0 ? (
-                                  <div className="text-xs text-muted-foreground font-medium">
+                                  <div className="text-sm text-muted-foreground font-medium">
                                     {t("home.pricing.compare.storage.notIncluded")}
                                   </div>
                                 ) : (
-                                  <div className="text-xs text-foreground">
+                                  <div className="text-sm text-foreground">
                                     <span className="font-bold">{formatLandingStorageBytes(quotaBytes)}</span>
                                     {scopeLabel && (
                                       <span className="text-muted-foreground ml-1">· {scopeLabel}</span>
@@ -1294,7 +1295,7 @@ export default function Home() {
                           );
                         })()}
 
-                        <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--green)] mt-3 mb-2">
+                        <div className="text-sm font-semibold uppercase tracking-wide text-[color:var(--green)] mt-3 mb-2">
                           {t("home.pricing.compare.mobile.included")}
                         </div>
                         <ul className="space-y-2">
@@ -1312,11 +1313,11 @@ export default function Home() {
                                     {t(`home.pricing.compare.feature.${feat}.title`)}
                                   </span>
                                   {cell === "teaser" && (
-                                    <span className="ml-1.5 text-[11px] text-[color:var(--gold-deep)] font-medium whitespace-nowrap">
+                                    <span className="ml-1.5 text-sm text-[color:var(--gold-deep)] font-medium whitespace-nowrap">
                                       (1–2 / 24h)
                                     </span>
                                   )}
-                                  <div className="text-xs text-muted-foreground">
+                                  <div className="text-sm text-muted-foreground">
                                     {t(`home.pricing.compare.feature.${feat}.desc`)}
                                   </div>
                                 </div>
@@ -1327,7 +1328,7 @@ export default function Home() {
 
                         {excluded.length > 0 && (
                           <>
-                            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mt-4 mb-2">
+                            <div className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mt-4 mb-2">
                               {t("home.pricing.compare.mobile.notIncluded")}
                             </div>
                             <ul className="space-y-1.5">
@@ -1345,7 +1346,7 @@ export default function Home() {
 
                         {/* Mobile: 3 duration tiles per tier (price + CTA) */}
                         <div className="mt-5 pt-4 border-t border-[color:var(--line)]">
-                          <div className="text-xs font-semibold uppercase tracking-wide text-primary mb-3">
+                          <div className="text-sm font-semibold uppercase tracking-wide text-primary mb-3">
                             {t("home.pricing.compare.chooseDuration")}
                           </div>
                           <div className="grid grid-cols-3 gap-2">
@@ -1370,7 +1371,7 @@ export default function Home() {
                                   }`}
                                 >
                                   <div className="text-center">
-                                    <div className="text-[10px] text-muted-foreground font-medium">
+                                    <div className="text-sm text-muted-foreground font-medium">
                                       {t("home.pricing.matrix.durationLabel", { months })}
                                     </div>
                                     {plansLoading ? (
@@ -1386,7 +1387,7 @@ export default function Home() {
                                         <div className={`text-base font-bold ${meta.highlight ? "text-primary" : "text-foreground"}`}>
                                           €{(priceForDisplayCents / 100).toFixed(2)}
                                         </div>
-                                        <div className="text-[9px] text-muted-foreground leading-tight">
+                                        <div className="text-sm text-muted-foreground leading-tight">
                                           {showInstallments
                                             ? t("home.pricing.matrix.perMonthHint")
                                             : t("home.pricing.matrix.totalHint", { months })}
@@ -1426,7 +1427,7 @@ export default function Home() {
               })}
 
               <p
-                className="text-xs text-muted-foreground text-center mt-4 px-2"
+                className="text-sm text-muted-foreground text-center mt-4 px-2"
                 dangerouslySetInnerHTML={{ __html: t("home.pricing.compare.footnote") }}
               />
             </div>
@@ -1452,7 +1453,7 @@ export default function Home() {
                 </p>
                 <div className="grid sm:grid-cols-2 gap-3 sm:gap-4 mt-3">
                   <div className="bg-[color:var(--paper)] p-4 rounded-lg border border-[color:var(--line)]">
-                    <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--green)] mb-2">
+                    <div className="text-sm font-semibold uppercase tracking-wide text-[color:var(--green)] mb-2">
                       {t("home.pricing.storageExamples.counts.title")}
                     </div>
                     <ul className="space-y-2 text-sm text-foreground">
@@ -1467,7 +1468,7 @@ export default function Home() {
                     </ul>
                   </div>
                   <div className="bg-[color:var(--paper)] p-4 rounded-lg border border-[color:var(--line)]">
-                    <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+                    <div className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">
                       {t("home.pricing.storageExamples.notCounts.title")}
                     </div>
                     <ul className="space-y-2 text-sm text-foreground">
@@ -1486,7 +1487,7 @@ export default function Home() {
                     </ul>
                   </div>
                 </div>
-                <p className="text-xs text-muted-foreground mt-2">
+                <p className="text-sm text-muted-foreground mt-2">
                   {t("home.pricing.storageExamples.footnote")}
                 </p>
               </div>
@@ -1513,40 +1514,40 @@ export default function Home() {
                 </p>
                 <div className="grid sm:grid-cols-3 gap-2 sm:gap-3 mt-3">
                   <div className="bg-[color:var(--paper)] p-3 rounded-lg border border-[color:var(--gold)]">
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-sm text-muted-foreground">
                       {t("home.pricing.energyExamples.typicalChat.label")}
                     </div>
                     <div className="text-base font-bold text-foreground">
                       {energyInfo?.costs.typicalChat ?? 1} {t("home.pricing.energyExamples.energyUnit")}
                     </div>
-                    <div className="text-[11px] text-muted-foreground mt-0.5">
+                    <div className="text-sm text-muted-foreground mt-0.5">
                       {t("home.pricing.energyExamples.typicalChat.desc")}
                     </div>
                   </div>
                   <div className="bg-[color:var(--paper)] p-3 rounded-lg border border-[color:var(--gold)]">
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-sm text-muted-foreground">
                       {t("home.pricing.energyExamples.detailed.label")}
                     </div>
                     <div className="text-base font-bold text-foreground">
                       {energyInfo?.costs.detailedAnswer ?? 3} {t("home.pricing.energyExamples.energyUnit")}
                     </div>
-                    <div className="text-[11px] text-muted-foreground mt-0.5">
+                    <div className="text-sm text-muted-foreground mt-0.5">
                       {t("home.pricing.energyExamples.detailed.desc")}
                     </div>
                   </div>
                   <div className="bg-[color:var(--paper)] p-3 rounded-lg border border-[color:var(--gold)]">
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-sm text-muted-foreground">
                       {t("home.pricing.energyExamples.chatAttachment.label")}
                     </div>
                     <div className="text-base font-bold text-foreground">
                       {energyInfo?.costs.photoScan ?? 5} {t("home.pricing.energyExamples.energyUnit")}
                     </div>
-                    <div className="text-[11px] text-muted-foreground mt-0.5">
+                    <div className="text-sm text-muted-foreground mt-0.5">
                       {t("home.pricing.energyExamples.chatAttachment.desc")}
                     </div>
                   </div>
                 </div>
-                <p className="text-xs text-muted-foreground mt-2">
+                <p className="text-sm text-muted-foreground mt-2">
                   {t("home.pricing.energyExamples.footnote")}
                 </p>
               </div>
@@ -1579,7 +1580,7 @@ export default function Home() {
                         {t(`home.pricing.topups.${pack.id}.name`, { defaultValue: pack.name })}
                       </div>
                       {isPlus && (
-                        <div className="text-[10px] uppercase tracking-wide font-bold text-primary mb-2">
+                        <div className="text-sm uppercase tracking-wide font-bold text-primary mb-2">
                           {t("home.pricing.topups.popular")}
                         </div>
                       )}
@@ -1600,7 +1601,7 @@ export default function Home() {
                         {pack.totalEnergy.toLocaleString()} {t("home.pricing.topups.energyUnit")}
                       </div>
                       {pack.bonusAmount > 0 && (
-                        <div className="text-[11px] text-[color:var(--green)] font-medium mt-0.5">
+                        <div className="text-sm text-[color:var(--green)] font-medium mt-0.5">
                           {t("home.pricing.topups.bonusHint", {
                             base: pack.energyAmount.toLocaleString(),
                             bonus: pack.bonusAmount.toLocaleString(),
@@ -1612,7 +1613,7 @@ export default function Home() {
                 );
               })}
             </div>
-            <p className="text-xs text-muted-foreground text-center mt-4 px-2">
+            <p className="text-sm text-muted-foreground text-center mt-4 px-2">
               {t("home.pricing.topups.footnote")}
             </p>
           </div>
@@ -1635,7 +1636,7 @@ export default function Home() {
                     className="bg-[color:var(--paper)] p-5 rounded-xl shadow-md flex flex-col gap-3"
                   >
                     {/* Scenario label */}
-                    <div className="text-[10px] uppercase tracking-wide font-bold text-primary">
+                    <div className="text-sm uppercase tracking-wide font-bold text-primary">
                       {t(`home.pricing.upgrade.example.${ex.key}.label`)}
                     </div>
 
@@ -1657,7 +1658,7 @@ export default function Home() {
                     </div>
 
                     {/* Scenario description */}
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {t(`home.pricing.upgrade.example.${ex.key}.desc`)}
                     </p>
 
@@ -1665,7 +1666,7 @@ export default function Home() {
                     <div className="mt-auto inline-flex items-center gap-2 bg-[color:var(--green-soft)] border border-[color:var(--green)] rounded-lg px-3 py-2 w-fit">
                       <Check className="h-4 w-4 text-[color:var(--green)] shrink-0" />
                       <div>
-                        <div className="text-[10px] text-muted-foreground uppercase tracking-wide font-semibold">
+                        <div className="text-sm text-muted-foreground uppercase tracking-wide font-semibold">
                           {t("home.pricing.upgrade.youPay")}
                         </div>
                         <div className="text-lg font-bold text-[color:var(--green)] leading-tight">
@@ -1687,7 +1688,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <p className="text-xs sm:text-sm text-foreground max-w-2xl mx-auto mt-2">
+              <p className="text-sm sm:text-sm text-foreground max-w-2xl mx-auto mt-2">
                 {t("home.pricing.upgrade.footnote")}
               </p>
             </div>
@@ -2024,7 +2025,7 @@ export default function Home() {
                       </Button>
                     </a>
                   </div>
-                  <p className="text-xs text-muted-foreground">{t('home.beta.banner.note')}</p>
+                  <p className="text-sm text-muted-foreground">{t('home.beta.banner.note')}</p>
                 </div>
               </CardContent>
             </Card>
@@ -2120,7 +2121,7 @@ export default function Home() {
         <section id="beta-registration" className="container py-12 sm:py-16 md:py-20">
           <Card className="mx-auto max-w-2xl bg-[linear-gradient(180deg,var(--red-soft),var(--paper)_55%)]">
             <CardHeader className="text-center">
-              <div className="mb-4 inline-block text-[13px] font-semibold text-[color:var(--ink-soft)]">
+              <div className="mb-4 inline-block text-sm font-semibold text-[color:var(--ink-soft)]">
                 {t('home.beta.discount', HOME_BETA_SCOPE)}
               </div>
               <CardTitle className="text-2xl sm:text-3xl">
@@ -2136,7 +2137,7 @@ export default function Home() {
                   {/* Program selector directly in registration card */}
                   <div className="w-full space-y-3">
                     <p className="text-sm font-semibold text-center">{t("home.learningLanguage.title")}</p>
-                    <p className="text-xs text-muted-foreground text-center">{t("home.learningLanguage.hint")}</p>
+                    <p className="text-sm text-muted-foreground text-center">{t("home.learningLanguage.hint")}</p>
                     <RadioGroup
                       value={learningLanguage ?? ""}
                       onValueChange={(value) => {
@@ -2165,7 +2166,7 @@ export default function Home() {
                         </Label>
                       </div>
                     </RadioGroup>
-                    <div id="beta-learning-language-note" className="text-xs text-muted-foreground text-center max-w-2xl">
+                    <div id="beta-learning-language-note" className="text-sm text-muted-foreground text-center max-w-2xl">
                       {t("home.learningLanguage.note")}
                     </div>
                   </div>
@@ -2192,7 +2193,7 @@ export default function Home() {
                     {t('home.beta.authenticatedDesc', HOME_BETA_SCOPE)}
                   </p>
                   <Link href="/dashboard">
-                    <Button className="bg-primary hover:bg-primary/90 text-lg">
+                    <Button className="h-11 bg-primary hover:bg-primary/90 text-lg">
                       {t('home.beta.dashboard')}
                     </Button>
                   </Link>

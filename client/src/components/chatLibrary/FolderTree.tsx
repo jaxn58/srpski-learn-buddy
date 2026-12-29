@@ -161,7 +161,7 @@ function FolderRow({
         chevron={
           <button
             type="button"
-            className="flex h-5 w-5 items-center justify-center rounded-sm hover:bg-muted/80"
+            className="flex h-11 w-11 items-center justify-center rounded-sm hover:bg-muted/80 md:h-5 md:w-5"
             onClick={(e) => {
               e.stopPropagation();
               setExpanded((v) => !v);
@@ -188,7 +188,7 @@ function FolderRow({
         label={
           <button
             type="button"
-            className="flex min-w-0 flex-1 items-center text-left"
+            className="flex min-h-11 min-w-0 flex-1 items-center text-left md:min-h-0"
             onClick={() => {
               if (!isRenaming) onSelectFolder(node._id);
             }}
@@ -203,7 +203,7 @@ function FolderRow({
                   if (e.key === "Escape") onSetRenamingFolderId(null);
                 }}
                 onBlur={() => void saveRename()}
-                className="h-7 text-xs flex-1"
+                className="h-11 flex-1 text-sm md:h-7 md:text-xs"
                 onClick={(e) => e.stopPropagation()}
               />
             ) : (
@@ -221,7 +221,7 @@ function FolderRow({
                   size="icon"
                   className={cn(
                     "shrink-0 focus-visible:opacity-100",
-                    isMobile ? "h-8 w-8 opacity-60" : "h-6 w-6 opacity-0 group-hover:opacity-100"
+                    isMobile ? "h-11 w-11 opacity-60" : "h-6 w-6 opacity-0 group-hover:opacity-100"
                   )}
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -389,7 +389,7 @@ export function FolderTree({
     <div className={cn("flex flex-col min-h-0", compact ? "h-full" : "")}>
       {!embedded && (
         <div className="px-3 pt-3 pb-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground md:text-[11px]">
             {t("chatLibrary.tree.locations")}
           </p>
         </div>
@@ -401,8 +401,8 @@ export function FolderTree({
             variant="ghost"
             size="sm"
             className={cn(
-              "w-full justify-start gap-2 text-xs text-muted-foreground hover:text-foreground",
-              isMobile ? "h-10" : "h-8"
+              "w-full justify-start gap-2 text-sm text-muted-foreground hover:text-foreground md:text-xs",
+              isMobile ? "h-11" : "h-8"
             )}
             onClick={() => void handleInstantCreate(undefined)}
           >
@@ -444,7 +444,7 @@ export function FolderTree({
                       size="icon"
                       className={cn(
                         "shrink-0 focus-visible:opacity-100",
-                        isMobile ? "h-8 w-8 opacity-60" : "h-6 w-6 opacity-0 group-hover:opacity-100"
+                        isMobile ? "h-11 w-11 opacity-60" : "h-6 w-6 opacity-0 group-hover:opacity-100"
                       )}
                       onClick={(e) => e.stopPropagation()}
                     >

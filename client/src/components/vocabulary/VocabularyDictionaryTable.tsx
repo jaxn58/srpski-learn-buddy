@@ -54,7 +54,7 @@ export function VocabularyDictionaryTable({
   return (
     <div className="overflow-hidden rounded-[16px] border border-[color:var(--line-soft)] bg-card">
       {/* Column header */}
-      <div className="grid grid-cols-[40px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-center gap-3 bg-muted/25 px-4 py-2 text-[13px] font-semibold text-[color:var(--ink-soft)]">
+      <div className="grid grid-cols-[44px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-center gap-3 bg-muted/25 px-4 py-2 text-sm font-semibold text-[color:var(--ink-soft)]">
         <div className="flex items-center justify-center" title="Audio">
           <SpeakerMark className="h-4 w-4" />
         </div>
@@ -78,12 +78,12 @@ export function VocabularyDictionaryTable({
         return (
           <div
             key={row.id}
-            className="grid grid-cols-[40px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-start gap-3 px-4 py-3 transition-colors hover:bg-accent/3"
+            className="grid grid-cols-[44px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-start gap-3 px-4 py-3 transition-colors hover:bg-accent/3"
           >
             <Button
               variant="ghost"
               size="icon-sm"
-              className="mt-0.5 max-md:size-11"
+              className="mt-0.5 size-11 sm:size-8"
               onClick={() =>
                 onPlayAudio({
                   vocabularyId: row.id,
@@ -111,7 +111,7 @@ export function VocabularyDictionaryTable({
                 <span>{row.translation}</span>
               </div>
               {row.note && row.note.trim() && (
-                <div className="mt-1 text-xs text-muted-foreground italic">{row.note}</div>
+                <div className="mt-1 text-sm text-muted-foreground italic">{row.note}</div>
               )}
               {/* Compact mastery/mistakes only visible on mobile */}
               <div className="mt-1 flex items-center gap-3 sm:hidden">

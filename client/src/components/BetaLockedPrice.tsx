@@ -25,7 +25,7 @@ export function BetaLockedPrice({ label, className, size = "md" }: BetaLockedPri
       >
         €00.00
       </div>
-      <span className="text-[10px] text-muted-foreground leading-tight block mt-0.5">{label}</span>
+      <span className="mt-0.5 block text-sm leading-tight text-muted-foreground">{label}</span>
     </div>
   );
 }
