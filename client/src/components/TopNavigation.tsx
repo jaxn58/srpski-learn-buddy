@@ -36,6 +36,7 @@ import { useFeatureAccess, canUseLearning, canUseBuddy, canUseKnowledgeRack, can
 import { APP_TITLE } from "@/const";
 import { FlagMark } from "@/components/illustrations/FlagMark";
 import { BrainMark } from "@/components/illustrations/BrainMark";
+import { FloatingChatButton } from "@/components/FloatingChatButton";
 import { cn } from "@/lib/utils";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
@@ -709,6 +710,7 @@ export function TopNavigation() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <FloatingChatButton placement="header" />
           {/* Dark Mode Toggle - Visible */}
           {switchable && toggleTheme && (
             <Button
