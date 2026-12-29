@@ -41,7 +41,11 @@ export default function ChatDocumentUpload() {
 
     setIsUploading(true);
     try {
-      const uploadUrl = await generateUploadUrl();
+      const uploadUrl = await generateUploadUrl({
+        fileBytes: file.size,
+        fileType: file.type || "application/octet-stream",
+        uploadSource: "knowledge_rack",
+      });
 
       const uploadResponse = await fetch(uploadUrl, {
         method: "POST",
@@ -57,6 +61,7 @@ export default function ChatDocumentUpload() {
         storageId,
         fileName: file.name,
         fileType: file.type || "application/octet-stream",
+        fileSizeBytes: file.size,
       });
 
       toast.success("Document uploaded — processing started");
@@ -68,9 +73,9 @@ export default function ChatDocumentUpload() {
     }
   };
 
-  const handleDelete = async (docId: (typeof documents extends Array<infer T> ? T : never)["_id"]) => {
+  const handleDelete = async (docId: string) => {
     try {
-      await deleteDocument({ documentId: docId as any });
+      await deleteDocument({ documentId: docId as never });
       toast.success("Document deleted");
     } catch {
       toast.error("Failed to delete document");
