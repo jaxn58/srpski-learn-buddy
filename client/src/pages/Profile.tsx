@@ -380,7 +380,7 @@ export default function Profile() {
             />
             <div className="flex-1 min-w-[220px] space-y-1">
               <div className="text-sm font-medium">{nickname || t("profile.nickname.fallback")}</div>
-              <div className="text-xs text-muted-foreground">
+              <div className="text-sm text-muted-foreground">
                 {t("profile.avatar.hintClick")}
                 {showLearning ? (
                   <>
@@ -389,7 +389,7 @@ export default function Profile() {
                   </>
                 ) : null}
               </div>
-              <div className="text-xs text-muted-foreground">
+              <div className="text-sm text-muted-foreground">
                 {t("profile.avatar.requirements")}
               </div>
             </div>
@@ -406,7 +406,7 @@ export default function Profile() {
                 maxLength={32}
                 disabled={saving}
               />
-              <p className="text-xs text-muted-foreground">{nickname.length}/32</p>
+              <p className="text-sm text-muted-foreground">{nickname.length}/32</p>
             </div>
 
             {user?.role === "superadmin" ? (
@@ -425,7 +425,7 @@ export default function Profile() {
                     <SelectItem value="de">Deutsch</SelectItem>
                   </SelectContent>
                 </Select>
-                <p className="text-xs text-muted-foreground">{t("profile.language.hint")}</p>
+                <p className="text-sm text-muted-foreground">{t("profile.language.hint")}</p>
               </div>
             ) : null}
 
@@ -446,7 +446,7 @@ export default function Profile() {
                     disabled={saving || (!publicEnabled && !canEnablePublic)}
                   />
                 </div>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t("profile.public.hint")}
                 </p>
               </div>
@@ -467,7 +467,7 @@ export default function Profile() {
                   disabled={saving}
                 />
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t("profile.onboarding.hint")}
               </p>
             </div>
@@ -503,7 +503,7 @@ export default function Profile() {
                   </Label>
                 </div>
               </RadioGroup>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t("session.preference.hint")}
               </p>
             </div>
@@ -535,7 +535,7 @@ export default function Profile() {
                   disabled={saving || communityStatus === undefined}
                 />
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t("profile.emails.hint")}
               </p>
             </div>
@@ -553,7 +553,7 @@ export default function Profile() {
                       placeholder="https://..."
                       disabled={saving}
                     />
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {t("profile.advanced.avatarUrl.hint")}
                     </p>
                   </div>
