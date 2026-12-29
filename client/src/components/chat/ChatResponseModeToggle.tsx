@@ -92,10 +92,10 @@ export function ChatResponseModeToggle({
                 disabled={disabled}
                 onClick={() => onChange(mode)}
                 className={cn(
-                  "flex h-8 w-8 sm:h-7 sm:w-7 items-center justify-center rounded-full transition-all",
+                  "flex size-11 items-center justify-center rounded-full transition-all sm:size-9",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                   active
-                    ? "bg-background text-primary shadow-sm"
+                    ? "bg-background text-primary shadow-none"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -103,7 +103,7 @@ export function ChatResponseModeToggle({
               </button>
             </TooltipTrigger>
             <TooltipContent side="top" collisionPadding={12} className="px-2.5 py-1.5">
-              <div className="text-[11px] leading-snug space-y-px">
+              <div className="space-y-px text-sm leading-snug">
                 <div className="font-semibold">{label}</div>
                 {costLabel && (
                   <div className="flex items-center gap-1 pt-0.5 tabular-nums">

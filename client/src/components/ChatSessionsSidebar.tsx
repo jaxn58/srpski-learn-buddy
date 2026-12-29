@@ -252,7 +252,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
       <div className="bg-card border rounded-xl shadow-sm p-4 space-y-2 shrink-0">
         <Button 
           onClick={onNewChat} 
-          className="w-full bg-primary hover:bg-primary/90 text-white text-xs"
+          className="min-h-11 w-full bg-primary text-sm text-primary-foreground hover:bg-primary/90"
           size="sm"
         >
           <MessageSquarePlus className="h-4 w-4 mr-2" />
@@ -260,7 +260,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
         </Button>
 
         {canUseLibrary && (
-          <Button variant="outline" className="w-full text-xs" size="sm" asChild>
+          <Button variant="outline" className="min-h-11 w-full text-sm" size="sm" asChild>
             <Link href="/library">
               <Library className="h-4 w-4 mr-2" />
               {t("sidebar.myLibrary")}
@@ -270,7 +270,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
 
         {canUseLibrary && folders && folders.length > 0 && (
           <Select value={folderFilter} onValueChange={setFolderFilter}>
-            <SelectTrigger className="h-9 text-xs">
+            <SelectTrigger className="h-11 text-sm">
               <Folder className="h-3.5 w-3.5 mr-2 shrink-0" />
               <SelectValue placeholder={t("chatLibrary.sidebar.filterFolders")} />
             </SelectTrigger>
@@ -292,7 +292,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
             setSelectedIds(new Set());
           }}
           variant="secondary"
-          className="w-full text-xs"
+          className="min-h-11 w-full text-sm"
           size="sm"
         >
           <Archive className="h-3 w-3 mr-2" />
@@ -424,7 +424,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
           {showArchived && (
             <div className="mt-4 border-t border-border/60 pt-3 space-y-2">
               <div className="flex items-center justify-between px-2">
-                <div className="text-xs font-semibold text-muted-foreground">
+                <div className="text-sm font-semibold text-muted-foreground">
                   {t("chatSessions.section.archived")}
                 </div>
                 {archivedSessions && archivedSessions.length > 0 && (
@@ -448,7 +448,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
                 <Button
                   variant="destructive"
                   size="sm"
-                  className="w-full text-xs h-7"
+                  className="h-11 w-full text-sm"
                   onClick={handleBatchDelete}
                   disabled={isBatchDeleting}
                 >

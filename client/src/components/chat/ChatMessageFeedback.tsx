@@ -44,8 +44,8 @@ export function ChatMessageFeedback({
 
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 px-2">
-      <span className="text-xs text-muted-foreground">{formattedTime}</span>
-      <span className="text-xs text-muted-foreground">{prompt}</span>
+      <span className="text-sm text-muted-foreground">{formattedTime}</span>
+      <span className="text-sm text-muted-foreground">{prompt}</span>
       <div className="flex items-center gap-0.5">
         <button
           type="button"
@@ -53,8 +53,8 @@ export function ChatMessageFeedback({
           className={cn(
             "p-2.5 rounded-md transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center",
             rating === "up"
-              ? "text-green-600 bg-green-100"
-              : "text-muted-foreground/40 hover:text-green-600 hover:bg-green-50"
+              ? "bg-[color:var(--green-soft)] text-[color:var(--green)]"
+              : "text-muted-foreground/40 hover:bg-[color:var(--green-soft)] hover:text-[color:var(--green)]"
           )}
           aria-label={t("chat.feedback.helpful")}
         >
@@ -66,8 +66,8 @@ export function ChatMessageFeedback({
           className={cn(
             "p-2.5 rounded-md transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center",
             rating === "down"
-              ? "text-red-500 bg-red-100"
-              : "text-muted-foreground/40 hover:text-red-500 hover:bg-red-50"
+              ? "bg-[color:var(--red-soft)] text-[color:var(--red-deep)]"
+              : "text-muted-foreground/40 hover:bg-[color:var(--red-soft)] hover:text-[color:var(--red-deep)]"
           )}
           aria-label={t("chat.feedback.notHelpful")}
         >

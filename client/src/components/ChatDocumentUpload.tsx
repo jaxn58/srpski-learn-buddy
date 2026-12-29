@@ -80,9 +80,9 @@ export default function ChatDocumentUpload() {
   const statusIcon = (status: string) => {
     switch (status) {
       case "processing":
-        return <Loader2 className="h-3 w-3 animate-spin text-amber-500" />;
+        return <Loader2 className="h-3 w-3 animate-spin text-[color:var(--gold-deep)]" />;
       case "ready":
-        return <CheckCircle2 className="h-3 w-3 text-green-500" />;
+        return <CheckCircle2 className="h-3 w-3 text-[color:var(--green)]" />;
       case "error":
         return <AlertCircle className="h-3 w-3 text-destructive" />;
       default:
@@ -98,7 +98,7 @@ export default function ChatDocumentUpload() {
         <Button
           variant="ghost"
           size="icon"
-          className="relative"
+          className="relative size-11"
           disabled={isUploading}
           title="Upload documents for the AI Buddy"
         >
@@ -108,7 +108,7 @@ export default function ChatDocumentUpload() {
             <Paperclip className="h-4 w-4" />
           )}
           {docCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground rounded-full text-[10px] h-4 w-4 flex items-center justify-center">
+            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-sm text-primary-foreground">
               {docCount}
             </span>
           )}
@@ -118,7 +118,7 @@ export default function ChatDocumentUpload() {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h4 className="font-semibold text-sm">Your Documents</h4>
-            <Badge variant="outline" className="text-xs">{docCount}/5</Badge>
+            <Badge variant="outline" className="text-sm">{docCount}/5</Badge>
           </div>
 
           {documents && documents.length > 0 ? (
@@ -139,7 +139,7 @@ export default function ChatDocumentUpload() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-6 w-6 shrink-0"
+                    className="size-11 shrink-0"
                     onClick={() => handleDelete(doc._id)}
                   >
                     <Trash2 className="h-3 w-3 text-destructive" />
@@ -148,7 +148,7 @@ export default function ChatDocumentUpload() {
               ))}
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground text-center py-2">
+            <p className="py-2 text-center text-sm text-muted-foreground">
               Upload documents or photos so the AI Buddy can reference them
             </p>
           )}
@@ -163,14 +163,14 @@ export default function ChatDocumentUpload() {
           <Button
             variant="outline"
             size="sm"
-            className="w-full gap-2"
+            className="min-h-11 w-full gap-2"
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading || docCount >= 5}
           >
             <Paperclip className="h-3 w-3" />
             {docCount >= 5 ? "Document limit reached" : "Upload Document"}
           </Button>
-          <p className="text-[10px] text-muted-foreground text-center leading-tight">
+          <p className="text-center text-sm leading-tight text-muted-foreground">
             PDF, TXT, Markdown, JPEG, PNG, WebP — max 10 MB
           </p>
         </div>

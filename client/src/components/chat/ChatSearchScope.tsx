@@ -53,13 +53,13 @@ export function ChatSearchScopeButton({
           </PopoverTrigger>
         </TooltipTrigger>
         <TooltipContent side="top" collisionPadding={12} className="px-2.5 py-1.5">
-          <span className="text-[11px] leading-snug">
+          <span className="text-sm leading-snug">
             {t("chat.searchScope.tooltip", { scope: scopeLabel })}
           </span>
         </TooltipContent>
       </Tooltip>
       <PopoverContent side="top" align="end" collisionPadding={12} className="w-72 p-3">
-        <p className="text-xs font-semibold mb-2">{t("chat.searchScope.label")}</p>
+        <p className="mb-2 text-sm font-semibold">{t("chat.searchScope.label")}</p>
         <RadioGroup
           value={value}
           onValueChange={(next) => onChange(next as ChatSearchScope)}
@@ -71,7 +71,7 @@ export function ChatSearchScopeButton({
             return (
             <label
               key={scope}
-              className="flex items-start gap-2 rounded-md px-2 py-1.5 cursor-pointer hover:bg-muted"
+              className="flex min-h-11 cursor-pointer items-start gap-2 rounded-[10px] px-2 py-1.5 hover:bg-muted"
             >
               <RadioGroupItem value={scope} className="mt-0.5" />
               <OptionIcon className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
@@ -79,7 +79,7 @@ export function ChatSearchScopeButton({
                 <span className="block text-sm font-medium leading-tight">
                   {t(`chat.searchScope.${scope}`)}
                 </span>
-                <span className="block text-[11px] text-muted-foreground leading-snug">
+                <span className="block text-sm leading-snug text-muted-foreground">
                   {t(`chat.searchScope.${scope}Hint`)}
                 </span>
               </span>
@@ -87,7 +87,7 @@ export function ChatSearchScopeButton({
             );
           })}
         </RadioGroup>
-        <p className="text-[11px] text-muted-foreground mt-2 leading-snug">
+        <p className="mt-2 text-sm leading-snug text-muted-foreground">
           {t("chat.searchScope.attachmentNote")}
         </p>
       </PopoverContent>
@@ -110,14 +110,14 @@ export function ChatSearchScopeChip({
   if (value === "both") return null;
 
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-[11px] text-muted-foreground">
+    <span className="inline-flex min-h-11 items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-sm text-muted-foreground">
       {t("chat.searchScope.chip", { scope: t(`chat.searchScope.${value}`) })}
       <button
         type="button"
         onClick={onReset}
         disabled={disabled}
         aria-label={t("chat.searchScope.reset")}
-        className="rounded-full p-0.5 hover:text-foreground disabled:opacity-50"
+        className="flex size-11 items-center justify-center rounded-full hover:text-foreground disabled:opacity-50"
       >
         <X className="h-3 w-3" />
       </button>
@@ -134,7 +134,7 @@ export function ChatSearchScopeCaption({
   if (scope !== "documents" && scope !== "knowledge") return null;
 
   return (
-    <p className="text-[11px] text-muted-foreground mt-1 px-2">
+    <p className="mt-1 px-2 text-sm text-muted-foreground">
       {scope === "documents"
         ? t("chat.searchScope.fromDocuments")
         : t("chat.searchScope.fromKnowledge")}

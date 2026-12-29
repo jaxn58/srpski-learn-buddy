@@ -61,8 +61,8 @@ export function ChatAttachmentPreview({
     return (
       <p
         className={cn(
-          "text-[11px] italic",
-          onUserBubble ? "text-white/80" : "text-muted-foreground",
+          "text-sm italic",
+          onUserBubble ? "text-primary-foreground/80" : "text-muted-foreground",
           className
         )}
       >
@@ -80,7 +80,7 @@ export function ChatAttachmentPreview({
           aria-label={t("chat.attachment.viewImage", { name: displayName })}
           className={cn(
             "block min-h-[44px] min-w-[44px] overflow-hidden rounded-lg border transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            onUserBubble ? "border-white/25" : "border-border",
+            onUserBubble ? "border-primary-foreground/25" : "border-border",
             className
           )}
         >
@@ -92,7 +92,7 @@ export function ChatAttachmentPreview({
           />
         </button>
         <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-          <DialogContent className="max-w-[min(calc(100vw-2rem),960px)] border-none bg-black/95 p-2 sm:p-4 shadow-2xl">
+          <DialogContent className="max-w-[min(calc(100vw-2rem),960px)] border-none bg-[color:var(--ink)] p-2 shadow-none sm:p-4">
             <DialogTitle className="sr-only">{displayName}</DialogTitle>
             <img
               src={attachment.url}
@@ -112,9 +112,9 @@ export function ChatAttachmentPreview({
       rel="noopener noreferrer"
       download={displayName}
       className={cn(
-        "inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] transition-colors",
+        "inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-[10px] border px-2.5 py-1.5 text-sm transition-colors",
         onUserBubble
-          ? "border-white/25 text-white/95 hover:bg-white/10"
+          ? "border-primary-foreground/25 text-primary-foreground hover:bg-primary-foreground/10"
           : "border-border bg-muted/40 text-foreground hover:bg-muted/70",
         className
       )}
@@ -155,7 +155,7 @@ export function ChatPendingAttachment({
           type="button"
           onClick={onRemove}
           aria-label={t("chat.attachment.remove")}
-          className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full border bg-background text-muted-foreground shadow-sm hover:text-destructive"
+          className="absolute -right-1 -top-1 flex size-11 items-center justify-center rounded-full border bg-background text-muted-foreground shadow-none hover:text-destructive"
         >
           ×
         </button>
@@ -166,7 +166,7 @@ export function ChatPendingAttachment({
   return (
     <div
       className={cn(
-        "flex items-center gap-1.5 rounded-full px-3 py-1 text-xs",
+        "flex items-center gap-1.5 rounded-full px-3 py-1 text-sm",
         tone === "composer"
           ? "bg-primary/10 text-primary"
           : "bg-muted text-foreground"
@@ -206,7 +206,7 @@ export function ChatUploadChip({
   const percent = Math.max(0, Math.min(100, Math.round(progress)));
 
   return (
-    <div className="flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">
+    <div className="flex items-center gap-1.5 rounded-full bg-[color:var(--blue-soft)] px-3 py-1 text-sm text-[color:var(--ink)]">
       <FileText className="h-3 w-3 shrink-0" />
       {failed ? (
         <button

@@ -44,7 +44,7 @@ export function EnergyPill({ className }: EnergyPillProps) {
           <TooltipTrigger asChild>
             <span
               className={cn(
-                "shrink-0 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold select-none cursor-default transition-colors",
+                "inline-flex shrink-0 cursor-default select-none items-center gap-1 rounded-full px-2 py-0.5 text-sm font-semibold transition-colors",
                 classes.pill,
               )}
               aria-label={`AI Energy available: ${available}`}
@@ -54,7 +54,7 @@ export function EnergyPill({ className }: EnergyPillProps) {
             </span>
           </TooltipTrigger>
           <TooltipContent side="bottom" collisionPadding={12} className="max-w-[220px] px-2.5 py-1.5">
-            <div className="text-[11px] leading-snug space-y-px">
+            <div className="space-y-px text-sm leading-snug">
               <div className="font-semibold">{t("energy.title")}</div>
               <div className="flex items-center gap-1 pt-0.5 tabular-nums">
                 <Zap className="h-3 w-3 shrink-0" />
@@ -79,7 +79,7 @@ export function EnergyPill({ className }: EnergyPillProps) {
           <Button
             variant="ghost"
             size="sm"
-            className="h-8 px-2 text-[11px] font-semibold rounded-full sm:h-5 sm:px-1.5 sm:text-[10px]"
+            className="min-h-11 rounded-full px-2 text-sm font-semibold sm:h-9"
           >
             {t("energy.topUpChatCta")}
           </Button>

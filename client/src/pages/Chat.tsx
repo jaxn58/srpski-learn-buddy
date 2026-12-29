@@ -775,7 +775,7 @@ export default function Chat() {
         />
         <div className="flex-1 min-w-0 flex flex-col min-h-0">
           <main className="w-full flex-1 flex flex-col min-h-0">
-        <div className="flex flex-col bg-card border-0 sm:border rounded-none sm:rounded-xl shadow-none sm:shadow-sm flex-1 min-h-0">
+        <div className="flex min-h-0 flex-1 flex-col rounded-none border-0 bg-[color:var(--paper)] shadow-none sm:rounded-[16px] sm:border sm:border-[color:var(--line-soft)]">
           {/* Top tools row: nur auf Desktop sichtbar */}
           <div className="hidden sm:flex px-4 pt-4 items-center justify-end gap-2">
             {currentSessionId && currentSession && (
@@ -802,13 +802,13 @@ export default function Chat() {
           </div>
           {/* Beta Banner */}
           {betaBannerVisible && (
-            <div className="mx-3 mt-2 sm:mx-4 flex items-start gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-xs text-primary">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+            <div className="mx-3 mt-2 flex items-start gap-2 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] px-3 py-2 text-sm text-[color:var(--ink)] sm:mx-4">
+              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[color:var(--blue)]" />
               <span className="flex-1 leading-relaxed">{t('chat.beta.banner')}</span>
               <button
                 type="button"
                 onClick={dismissBetaBanner}
-                className="relative shrink-0 px-1 py-0.5 font-semibold underline underline-offset-2 hover:no-underline ml-1 text-xs before:absolute before:-inset-3"
+                className="relative ml-1 min-h-11 shrink-0 px-1 py-0.5 text-sm font-semibold underline underline-offset-2 hover:no-underline"
               >
                 {t('chat.beta.bannerDismiss')}
               </button>
@@ -832,9 +832,9 @@ export default function Chat() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-3xl w-full">
                     {[
-                      { key: "language", icon: <Languages className="h-4 w-4 text-blue-600 dark:text-blue-400" />, bg: "bg-blue-100 dark:bg-blue-900/30", text: t('chat.suggestion1') },
-                      { key: "culture", icon: <Globe className="h-4 w-4 text-amber-600 dark:text-amber-400" />, bg: "bg-amber-100 dark:bg-amber-900/30", text: t('chat.suggestion2') },
-                      { key: "sos", icon: <LifeBuoy className="h-4 w-4 text-red-600 dark:text-red-400" />, bg: "bg-red-100 dark:bg-red-900/30", text: t('chat.suggestion3') },
+                      { key: "language", icon: <Languages className="h-4 w-4 text-[color:var(--blue)]" />, bg: "bg-[color:var(--blue-soft)]", text: t('chat.suggestion1') },
+                      { key: "culture", icon: <Globe className="h-4 w-4 text-[color:var(--ink)]" />, bg: "bg-[color:var(--gold-soft)]", text: t('chat.suggestion2') },
+                      { key: "sos", icon: <LifeBuoy className="h-4 w-4 text-[color:var(--red-deep)]" />, bg: "bg-[color:var(--red-soft)]", text: t('chat.suggestion3') },
                     ].map((s) => (
                       <AnimatedItem key={s.key}>
                         <Card
@@ -846,7 +846,7 @@ export default function Chat() {
                               {s.icon}
                             </div>
                           </div>
-                          <p className="text-xs text-primary font-medium leading-relaxed group-hover:text-[color:var(--accent-foreground)]">
+                          <p className="text-sm font-medium leading-relaxed text-[color:var(--ink)]">
                             {s.text}
                           </p>
                         </Card>
@@ -873,10 +873,10 @@ export default function Chat() {
                   <div className={cn("flex flex-col max-w-[85%] sm:max-w-[75%]", isUser ? "items-end" : "items-start")}>
                     <div
                       className={cn(
-                        "relative rounded-2xl px-3 py-2 sm:px-4 sm:py-3 text-xs sm:text-sm leading-[1.35] sm:leading-[1.43]",
+                        "relative rounded-[16px] px-3 py-2 text-sm leading-[1.43] sm:px-4 sm:py-3",
                         isUser
-                          ? "bg-serbian-blue text-white rounded-tr-none"
-                          : "bg-muted text-foreground rounded-tl-none"
+                          ? "rounded-tr-none bg-primary text-primary-foreground"
+                          : "rounded-tl-none bg-muted text-foreground"
                       )}
                     >
                       <span
@@ -884,7 +884,7 @@ export default function Chat() {
                         className={cn(
                           "absolute top-0 h-3 w-3",
                           isUser
-                            ? "-right-1.5 bg-serbian-blue [clip-path:polygon(0_100%,0_0,100%_0)]"
+                            ? "-right-1.5 bg-primary [clip-path:polygon(0_100%,0_0,100%_0)]"
                             : "-left-1.5 bg-muted [clip-path:polygon(100%_100%,100%_0,0_0)]"
                         )}
                       />
@@ -914,7 +914,7 @@ export default function Chat() {
                             </div>
                           )}
                           {displayContent ? (
-                            <p className="whitespace-pre-wrap text-xs sm:text-sm leading-[1.35] sm:leading-[1.43]">{displayContent}</p>
+                            <p className="whitespace-pre-wrap text-sm leading-[1.43]">{displayContent}</p>
                           ) : null}
                         </>
                       )}
@@ -943,7 +943,7 @@ export default function Chat() {
                         }
                       />
                     ) : (
-                      <span className="text-xs text-muted-foreground mt-1 px-2">
+                      <span className="mt-1 px-2 text-sm text-muted-foreground">
                         {formatMessageTime(msg._creationTime || msg.createdAt || Date.now())}
                       </span>
                     )}
@@ -954,7 +954,7 @@ export default function Chat() {
           </div>
 
           {/* Input Area */}
-          <div className="p-3 sm:p-4 bg-muted/20 rounded-none sm:rounded-b-xl pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="rounded-none bg-muted/20 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:rounded-b-[16px] sm:p-4">
             {(attachedFile || uploadChip || searchScope !== "both") && (
               <div className="flex items-center gap-2 px-2 pb-2 flex-wrap">
                 {uploadChip && !attachedFile && (
@@ -977,7 +977,7 @@ export default function Chat() {
                 {(() => {
                   const analysisCost = formatEnergyRange(upcomingEnergyEstimate);
                   return analysisCost ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground tabular-nums">
+                    <span className="inline-flex items-center gap-1 text-sm tabular-nums text-muted-foreground">
                       <Zap className="h-3 w-3 shrink-0" />
                       {t('chat.attachHint.analysisCost', {
                         cost: analysisCost,
@@ -1038,7 +1038,7 @@ export default function Chat() {
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" align="end" collisionPadding={12} className="max-w-[240px] px-2.5 py-1.5">
-                    <div className="text-[11px] leading-snug space-y-px">
+                    <div className="space-y-px text-sm leading-snug">
                       <div className="font-semibold">{t('chat.attachHint.title', 'Supported files')}</div>
                       <div className="opacity-80">{t('chat.attachHint.images', 'JPG / PNG / WebP — max. 3 MB')}</div>
                       <div className="opacity-80">{t('chat.attachHint.pdf', 'PDF — max. 3 MB')}</div>
@@ -1135,7 +1135,7 @@ export default function Chat() {
               </div>
             )}
             {energyBlocksSend && (
-              <p className="text-[11px] text-destructive text-center mt-2 px-4">
+              <p className="mt-2 px-4 text-center text-sm text-destructive">
                 {(upcomingEnergyEstimate?.debtBalance ?? 0) > 0
                   ? t('chat.energy.debtBlocked', { amount: upcomingEnergyEstimate?.debtBalance ?? 0 })
                   : t('chat.energy.notEnough', {
@@ -1144,7 +1144,7 @@ export default function Chat() {
                     })}
               </p>
             )}
-            <p className="text-[10px] text-muted-foreground/50 text-center mt-2 px-4">
+            <p className="mt-2 px-4 text-center text-sm text-muted-foreground">
               {t('chat.aiDisclaimer', 'AI can make mistakes. Always verify important information.')}
             </p>
           </div>
@@ -1173,18 +1173,18 @@ export default function Chat() {
                 { num: 2, title: t('chat.usage.tip2.title'), desc: t('chat.usage.tip2.desc') },
                 { num: 3, title: t('chat.usage.tip3.title'), desc: t('chat.usage.tip3.desc') },
               ].map(({ num, title, desc }) => (
-                <div key={num} className="rounded-lg border bg-card p-4 flex flex-col gap-2">
+                <div key={num} className="flex flex-col gap-2 rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4">
                   <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary text-sm font-semibold shrink-0">
                     {num}
                   </div>
                   <p className="font-semibold text-sm">{title}</p>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{desc}</p>
                 </div>
               ))}
             </div>
 
             {/* Section 2: How Energy works */}
-            <div className="rounded-lg border bg-card p-4 space-y-2">
+            <div className="space-y-2 rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4">
               <h3 className="font-semibold text-sm flex items-center gap-2">
                 <Zap className="h-4 w-4 text-primary" />
                 {t('chat.usage.energy.title')}
@@ -1204,15 +1204,15 @@ export default function Chat() {
             </div>
 
             {/* Section 3: Spam protection */}
-            <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 space-y-2">
-              <h3 className="font-semibold text-sm flex items-center gap-2 text-primary">
+            <div className="space-y-2 rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4">
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-[color:var(--ink)]">
                 <Shield className="h-4 w-4" />
                 {t('chat.usage.spam.title')}
               </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 {t('chat.usage.spam.intro')}
               </p>
-              <ul className="space-y-1.5 text-xs text-muted-foreground mt-1">
+              <ul className="mt-1 space-y-1.5 text-sm text-muted-foreground">
                 {featureAccess?.isStaff ? (
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-0.5">•</span>

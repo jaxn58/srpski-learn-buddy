@@ -787,7 +787,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
               onClick={() => void handleNewChat()}
               disabled={headerActionsDisabled}
               aria-label={t('chat.modal.newChat')}
-              className="h-8 sm:h-7 px-2 sm:px-2.5 text-xs font-normal shrink-0"
+              className="h-11 shrink-0 px-2 text-sm font-normal sm:px-2.5"
             >
               <MessageSquarePlus className="h-4 w-4 sm:h-3 sm:w-3 sm:mr-1.5 shrink-0" />
               <span className="hidden sm:inline">{t('chat.modal.newChat')}</span>
@@ -855,9 +855,9 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                     onClick={() => void handleModeSelect("compact")}
                   >
                     <p className="text-sm font-semibold mb-1">{t("buddy.modeSelect.compact", "Compact")}</p>
-                    <p className="text-xs text-muted-foreground">{t("buddy.modeSelect.compactDesc", "3-4 sentences, essentials only")}</p>
+                    <p className="text-sm text-muted-foreground">{t("buddy.modeSelect.compactDesc", "3-4 sentences, essentials only")}</p>
                     {compactEstimate && !compactEstimate.unlimited && (
-                      <p className="flex items-center gap-1 mt-2 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium tabular-nums">
+                      <p className="mt-2 flex items-center gap-1 text-sm font-medium tabular-nums text-[color:var(--green)]">
                         <Zap className="h-3 w-3 shrink-0" />
                         ≈ {compactEstimate.costMin === compactEstimate.costMax
                           ? compactEstimate.costMin
@@ -870,11 +870,11 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                     onClick={() => void handleModeSelect("detailed")}
                   >
                     <p className="text-sm font-semibold mb-1">{t("buddy.modeSelect.detailed", "Detailed")}</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {t("buddy.modeSelect.detailedDesc", "Full explanation with examples")}
                     </p>
                     {detailedEstimate && !detailedEstimate.unlimited && (
-                      <p className="flex items-center gap-1 mt-2 text-[11px] text-amber-600 dark:text-amber-400 font-medium tabular-nums">
+                      <p className="mt-2 flex items-center gap-1 text-sm font-medium tabular-nums text-[color:var(--ink)]">
                         <Zap className="h-3 w-3 shrink-0" />
                         ≈ {detailedEstimate.costMin === detailedEstimate.costMax
                           ? detailedEstimate.costMin
@@ -939,7 +939,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                       className={cn(
                         "relative rounded-2xl px-3 py-2 sm:px-4 sm:py-3 text-sm leading-[1.4]",
                         isUser
-                          ? "bg-serbian-blue text-white rounded-tr-none"
+                          ? "rounded-tr-none bg-primary text-primary-foreground"
                           : "bg-muted text-foreground rounded-tl-none"
                       )}
                     >
@@ -948,7 +948,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                         className={cn(
                           "absolute top-0 h-3 w-3",
                           isUser
-                            ? "-right-1.5 bg-serbian-blue [clip-path:polygon(0_100%,0_0,100%_0)]"
+                            ? "-right-1.5 bg-primary [clip-path:polygon(0_100%,0_0,100%_0)]"
                             : "-left-1.5 bg-muted [clip-path:polygon(100%_100%,100%_0,0_0)]"
                         )}
                       />
@@ -1007,7 +1007,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                         }
                       />
                     ) : (
-                      <span className="text-xs text-muted-foreground mt-1 px-2">
+                      <span className="mt-1 px-2 text-sm text-muted-foreground">
                         {formatMessageTime(msg._creationTime || msg.createdAt || Date.now())}
                       </span>
                     )}
@@ -1058,7 +1058,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                       {(() => {
                         const analysisCost = formatEnergyRange(upcomingEnergyEstimate);
                         return analysisCost ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground tabular-nums">
+                          <span className="inline-flex items-center gap-1 text-sm tabular-nums text-muted-foreground">
                             <Zap className="h-3 w-3 shrink-0" />
                             {t('chat.attachHint.analysisCost', {
                               cost: analysisCost,
@@ -1124,7 +1124,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                       collisionPadding={12}
                       className="max-w-[240px] px-2.5 py-1.5"
                     >
-                      <div className="text-[11px] leading-snug space-y-px">
+                      <div className="space-y-px text-sm leading-snug">
                         <div className="font-semibold">{t('chat.attachHint.title', 'Supported files')}</div>
                         <div className="opacity-80">{t('chat.attachHint.images', 'JPG / PNG / WebP — max. 3 MB')}</div>
                         <div className="opacity-80">{t('chat.attachHint.pdf', 'PDF — max. 3 MB')}</div>
@@ -1215,7 +1215,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
               </div>
               </div>
               {energyBlocksSend && (
-                <p className="text-[11px] text-destructive text-center mt-2 px-4">
+                <p className="mt-2 px-4 text-center text-sm text-destructive">
                   {(upcomingEnergyEstimate?.debtBalance ?? 0) > 0
                     ? t('chat.energy.debtBlocked', { amount: upcomingEnergyEstimate?.debtBalance ?? 0 })
                     : t('chat.energy.notEnough', {
@@ -1231,10 +1231,10 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                   </Button>
                 </div>
               )}
-              <p className="text-[10px] text-muted-foreground/50 text-center mt-2 px-4">
+              <p className="mt-2 px-4 text-center text-sm text-muted-foreground">
                 {t('chat.aiDisclaimer')}
               </p>
-              <p className="text-[10px] text-muted-foreground/60 text-center mt-1 px-4">
+              <p className="mt-1 px-4 text-center text-sm text-muted-foreground">
                 {t("buddy.sessionHint")}
               </p>
             </div>
