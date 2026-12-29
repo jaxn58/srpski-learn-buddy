@@ -46,24 +46,24 @@ export default function WaitlistConfirm() {
   }, [confirmWaitlist]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-blue-50 flex flex-col">
+    <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--ink)] flex flex-col">
       <div className="flex-1 flex items-center justify-center p-4">
         <Card className="max-w-md w-full">
           <CardHeader className="text-center">
             <div className="flex justify-center mb-4">
               {status === "loading" && (
-                <div className="rounded-full bg-blue-100 p-3">
-                  <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+                <div className="rounded-full bg-[color:var(--blue-soft)] p-3">
+                  <Loader2 className="h-12 w-12 text-[color:var(--blue)] animate-spin" />
                 </div>
               )}
               {status === "success" && (
-                <div className="rounded-full bg-green-100 p-3">
-                  <Check className="h-12 w-12 text-green-600" />
+                <div className="rounded-full bg-[color:var(--green-soft)] p-3">
+                  <Check className="h-12 w-12 text-[color:var(--green)]" />
                 </div>
               )}
               {status === "error" && (
-                <div className="rounded-full bg-red-100 p-3">
-                  <XCircle className="h-12 w-12 text-red-600" />
+                <div className="rounded-full bg-[color:var(--red-soft)] p-3">
+                  <XCircle className="h-12 w-12 text-[color:var(--red-deep)]" />
                 </div>
               )}
             </div>
@@ -84,27 +84,27 @@ export default function WaitlistConfirm() {
           <CardContent className="space-y-4">
             {status === "success" && (
               <>
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4 space-y-2">
-                  <p className="text-sm text-green-800">
+                <div className="bg-[color:var(--green-soft)] border border-[color:var(--line-soft)] rounded-[16px] p-4 space-y-2">
+                  <p className="text-sm text-[color:var(--ink)]">
                     <strong>Email confirmed:</strong> {email}
                   </p>
-                  <p className="text-sm text-green-700">
+                  <p className="text-sm text-[color:var(--ink-soft)]">
                     We'll notify you as soon as the Serbian AI Tutor Beta launches!
                   </p>
                   {(createdAt || confirmedAt) && (
-                    <div className="pt-2 text-xs text-green-700 space-y-2">
+                    <div className="pt-2 text-sm text-[color:var(--ink-soft)] space-y-2">
                       {createdAt && (
                         <div>
                           <div>Created</div>
-                          <div className="text-sm text-green-800">{formatDateEU(createdAt)}</div>
-                          <div className="text-xs text-green-700/80">{formatTimeEU(createdAt)}</div>
+                          <div className="text-sm text-[color:var(--ink)]">{formatDateEU(createdAt)}</div>
+                          <div className="text-sm text-[color:var(--ink-soft)]">{formatTimeEU(createdAt)}</div>
                         </div>
                       )}
                       {confirmedAt && (
                         <div>
                           <div>Confirmed</div>
-                          <div className="text-sm text-green-800">{formatDateEU(confirmedAt)}</div>
-                          <div className="text-xs text-green-700/80">{formatTimeEU(confirmedAt)}</div>
+                          <div className="text-sm text-[color:var(--ink)]">{formatDateEU(confirmedAt)}</div>
+                          <div className="text-sm text-[color:var(--ink-soft)]">{formatTimeEU(confirmedAt)}</div>
                         </div>
                       )}
                     </div>
@@ -123,11 +123,11 @@ export default function WaitlistConfirm() {
             )}
 
             {status === "error" && (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                <p className="text-sm text-red-800">
+              <div className="bg-[color:var(--red-soft)] border border-[color:var(--line-soft)] rounded-[16px] p-4">
+                <p className="text-sm text-[color:var(--ink)]">
                   {errorMessage}
                 </p>
-                <p className="text-sm text-red-700 mt-2">
+                <p className="text-sm text-[color:var(--ink-soft)] mt-2">
                   Please try registering again or contact support if the problem persists.
                 </p>
               </div>

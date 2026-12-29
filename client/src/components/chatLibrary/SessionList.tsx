@@ -239,7 +239,7 @@ export function SessionList({
       <div className="flex flex-1 flex-col items-center justify-center gap-2 min-h-[240px] text-center px-6">
         <FileText className="h-10 w-10 text-muted-foreground/40" />
         <p className="text-sm font-medium text-foreground">{t("chatLibrary.sessions.emptyTitle")}</p>
-        <p className="text-xs text-muted-foreground max-w-sm">{t("chatLibrary.sessions.emptyHint")}</p>
+        <p className="text-sm text-muted-foreground max-w-sm">{t("chatLibrary.sessions.emptyHint")}</p>
       </div>
     );
   }
@@ -276,13 +276,13 @@ export function SessionList({
                   }
                 />
               </TableHead>
-              <TableHead className="w-[min(100%,420px)] text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <TableHead className="w-[min(100%,420px)] text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                 {t("chatLibrary.list.columnName")}
               </TableHead>
-              <TableHead className="hidden sm:table-cell w-[140px] text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <TableHead className="hidden sm:table-cell w-[140px] text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                 {t("chatLibrary.list.columnDate")}
               </TableHead>
-              <TableHead className="hidden md:table-cell w-[100px] text-right text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <TableHead className="hidden md:table-cell w-[100px] text-right text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                 {t("chatLibrary.list.columnMessages")}
               </TableHead>
               <TableHead className="w-[52px]" />
@@ -348,7 +348,7 @@ export function SessionList({
                           <span className="truncate text-sm font-medium">{session.title}</span>
                           {session.attachmentCount > 0 && (
                             <span
-                              className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+                              className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-muted px-1.5 py-0.5 text-sm font-medium text-muted-foreground"
                               title={t("chatLibrary.sessions.attachmentCount", {
                                 count: session.attachmentCount,
                               })}
@@ -360,7 +360,7 @@ export function SessionList({
                         </div>
                       )}
                     </div>
-                    <p className="sm:hidden text-[11px] text-muted-foreground mt-1 pl-6">
+                    <p className="sm:hidden text-sm text-muted-foreground mt-1 pl-6">
                       {formatDateEU(session._creationTime)} ·{" "}
                       {t("chatLibrary.sessions.messageCount", { count: session.messageCount })}
                     </p>
@@ -378,7 +378,7 @@ export function SessionList({
                           variant="ghost"
                           size="icon"
                           className={cn(
-                            "h-8 w-8 focus-visible:opacity-100 data-[state=open]:opacity-100",
+                            "h-11 w-11 focus-visible:opacity-100 data-[state=open]:opacity-100",
                             isMobile ? "opacity-60" : "opacity-0 group-hover:opacity-100"
                           )}
                           onClick={(e) => e.stopPropagation()}
@@ -467,7 +467,7 @@ export function SessionList({
 
       {status === "CanLoadMore" && (
         <div className="border-t border-border/60 p-2 shrink-0">
-          <Button variant="ghost" size="sm" className="w-full h-8 text-xs" onClick={() => loadMore(30)}>
+          <Button variant="ghost" size="sm" className="w-full h-11 text-sm" onClick={() => loadMore(30)}>
             {t("chatLibrary.sessions.loadMore")}
           </Button>
         </div>

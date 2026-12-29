@@ -36,10 +36,10 @@ type ChangelogGroup = {
 };
 
 const categoryColors: Record<CategoryType, string> = {
-  added: "bg-green-100 text-green-800 border-green-300",
-  changed: "bg-blue-100 text-blue-800 border-blue-300",
-  fixed: "bg-orange-100 text-orange-800 border-orange-300",
-  removed: "bg-red-100 text-red-800 border-red-300",
+  added: "bg-[color:var(--green-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]",
+  changed: "bg-[color:var(--blue-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]",
+  fixed: "bg-[color:var(--gold-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]",
+  removed: "bg-[color:var(--red-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]",
 };
 
 const categoryLabels: Record<CategoryType, string> = {
@@ -112,7 +112,7 @@ export default function Changelog() {
           </Card>
         ) : (
           (changelogHistory as ChangelogGroup[]).map(({ version, entries }: ChangelogGroup) => (
-            <Card key={version._id} className="hover:shadow-md transition-shadow">
+            <Card key={version._id} className="shadow-none">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div>
@@ -126,7 +126,7 @@ export default function Changelog() {
                     </CardDescription>
                   </div>
                   {version.isCurrent && (
-                    <Badge className="bg-green-100 text-green-800 border-green-300">
+                    <Badge className="bg-[color:var(--green-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]">
                       Current
                     </Badge>
                   )}

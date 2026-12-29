@@ -47,29 +47,29 @@ export default function NewsletterOptInConfirm() {
   const disableConfirm = status === "processing" || !token;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-blue-50 flex flex-col">
+    <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--ink)] flex flex-col">
       <div className="flex-1 flex items-center justify-center p-4">
         <Card className="max-w-md w-full">
           <CardHeader className="text-center">
             <div className="flex justify-center mb-4">
               {status === "processing" && (
-                <div className="rounded-full bg-blue-100 p-3">
-                  <Loader2 className="h-12 w-12 text-blue-600 animate-spin" />
+                <div className="rounded-full bg-[color:var(--blue-soft)] p-3">
+                  <Loader2 className="h-12 w-12 text-[color:var(--blue)] animate-spin" />
                 </div>
               )}
               {status === "success" && (
-                <div className="rounded-full bg-green-100 p-3">
-                  <Check className="h-12 w-12 text-green-600" />
+                <div className="rounded-full bg-[color:var(--green-soft)] p-3">
+                  <Check className="h-12 w-12 text-[color:var(--green)]" />
                 </div>
               )}
               {status === "confirm" && (
-                <div className="rounded-full bg-emerald-100 p-3">
-                  <MailCheck className="h-12 w-12 text-emerald-700" />
+                <div className="rounded-full bg-[color:var(--green-soft)] p-3">
+                  <MailCheck className="h-12 w-12 text-[color:var(--green)]" />
                 </div>
               )}
               {status === "error" && (
-                <div className="rounded-full bg-red-100 p-3">
-                  <XCircle className="h-12 w-12 text-red-600" />
+                <div className="rounded-full bg-[color:var(--red-soft)] p-3">
+                  <XCircle className="h-12 w-12 text-[color:var(--red-deep)]" />
                 </div>
               )}
             </div>
@@ -93,8 +93,8 @@ export default function NewsletterOptInConfirm() {
             {status === "confirm" && (
               <>
                 {!token && (
-                  <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                    <p className="text-sm text-red-800">No confirmation token found in URL.</p>
+                  <div className="bg-[color:var(--red-soft)] border border-[color:var(--line-soft)] rounded-[16px] p-4">
+                    <p className="text-sm text-[color:var(--ink)]">No confirmation token found in URL.</p>
                   </div>
                 )}
 
@@ -112,19 +112,19 @@ export default function NewsletterOptInConfirm() {
             )}
 
             {status === "success" && (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-4 space-y-2">
+              <div className="bg-[color:var(--green-soft)] border border-[color:var(--line-soft)] rounded-[16px] p-4 space-y-2">
                 {email ? (
-                  <p className="text-sm text-green-800">
+                  <p className="text-sm text-[color:var(--ink)]">
                     <strong>Confirmed email:</strong> {email}
                   </p>
                 ) : null}
-                <p className="text-sm text-green-700">Thanks! You'll start receiving updates.</p>
+                <p className="text-sm text-[color:var(--ink-soft)]">Thanks! You'll start receiving updates.</p>
               </div>
             )}
 
             {status === "error" && (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                <p className="text-sm text-red-800">{errorMessage}</p>
+              <div className="bg-[color:var(--red-soft)] border border-[color:var(--line-soft)] rounded-[16px] p-4">
+                <p className="text-sm text-[color:var(--ink)]">{errorMessage}</p>
               </div>
             )}
 

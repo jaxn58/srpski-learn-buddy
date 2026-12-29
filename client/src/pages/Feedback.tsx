@@ -138,12 +138,12 @@ export default function Feedback() {
   };
 
   const statusColors: Record<string, string> = {
-    new: 'bg-yellow-100 text-yellow-800',
-    reviewed: 'bg-blue-100 text-blue-800',
-    answered: 'bg-emerald-100 text-emerald-800',
-    in_progress: 'bg-purple-100 text-purple-800',
-    completed: 'bg-green-100 text-green-800',
-    rejected: 'bg-red-100 text-red-800'
+    new: 'bg-[color:var(--gold-soft)] text-[color:var(--ink)]',
+    reviewed: 'bg-[color:var(--blue-soft)] text-[color:var(--ink)]',
+    answered: 'bg-[color:var(--green-soft)] text-[color:var(--ink)]',
+    in_progress: 'bg-[color:var(--purple-soft)] text-[color:var(--ink)]',
+    completed: 'bg-[color:var(--green-soft)] text-[color:var(--ink)]',
+    rejected: 'bg-[color:var(--red-soft)] text-[color:var(--ink)]'
   };
 
   const statusLabels: Record<string, string> = {
@@ -370,7 +370,7 @@ export default function Feedback() {
                                                   className={`max-w-[92%] rounded-lg px-3 py-2 text-sm whitespace-pre-wrap ${
                                                     alignRight
                                                       ? "bg-muted text-foreground"
-                                                      : "bg-blue-50 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800 text-foreground"
+                                                      : "bg-[color:var(--blue-soft)] border border-[color:var(--line-soft)] text-[color:var(--ink)]"
                                                   }`}
                                                 >
                                                   <p className="text-[10px] font-semibold opacity-80 mb-1">

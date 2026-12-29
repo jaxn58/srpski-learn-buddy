@@ -14,9 +14,9 @@ export default function NotFound() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-background">
+    <div className="min-h-screen w-full flex flex-col bg-[color:var(--bg)] text-[color:var(--ink)]">
       <div className="flex-1 flex items-center justify-center">
-        <Card className="w-full max-w-lg mx-4 shadow-lg border bg-card/80 backdrop-blur-sm">
+        <Card className="w-full max-w-lg mx-4 shadow-none border border-[color:var(--line-soft)] bg-[color:var(--paper)]">
           <CardContent className="pt-8 pb-8 text-center">
             <div className="flex justify-center mb-6">
               <div className="relative">

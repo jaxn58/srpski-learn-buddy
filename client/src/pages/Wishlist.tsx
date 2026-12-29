@@ -27,21 +27,21 @@ function statusBadgeClass(status: string) {
   switch (status) {
     case "pending":
     case "submitted":
-      return "bg-blue-100 text-blue-800";
+      return "bg-[color:var(--blue-soft)] text-[color:var(--ink)]";
     case "in_review":
-      return "bg-yellow-100 text-yellow-800";
+      return "bg-[color:var(--gold-soft)] text-[color:var(--ink)]";
     case "on_todo_list":
-      return "bg-purple-100 text-purple-800";
+      return "bg-[color:var(--purple-soft)] text-[color:var(--ink)]";
     case "im_working_on_it":
-      return "bg-emerald-100 text-emerald-800";
+      return "bg-[color:var(--green-soft)] text-[color:var(--ink)]";
     case "shipped":
-      return "bg-green-100 text-green-800";
+      return "bg-[color:var(--green-soft)] text-[color:var(--ink)]";
     case "duplicate":
-      return "bg-gray-100 text-gray-800";
+      return "bg-[color:var(--bg)] text-[color:var(--ink)]";
     case "rejected":
-      return "bg-red-100 text-red-800";
+      return "bg-[color:var(--red-soft)] text-[color:var(--ink)]";
     default:
-      return "bg-gray-100 text-gray-800";
+      return "bg-[color:var(--bg)] text-[color:var(--ink)]";
   }
 }
 
@@ -184,7 +184,7 @@ export default function Wishlist() {
                             {preview(item.description)}
                           </div>
                           <div className="mt-2">
-                            <Badge variant="outline" className="text-xs">
+                            <Badge variant="outline" className="text-sm">
                               {statusLabel(item.status)}
                             </Badge>
                           </div>
@@ -192,14 +192,14 @@ export default function Wishlist() {
                         <TableCell className="hidden sm:table-cell">
                           {LIVE_STATUSES.has(String(item.status)) ? (
                             <span
-                              className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white shadow-[0_0_10px_rgba(16,185,129,0.6)]"
+                              className="inline-flex items-center rounded-full bg-[color:var(--green-soft)] px-3 py-1 text-sm font-semibold text-[color:var(--ink)] shadow-none"
                               aria-label={t("wishlist.liveAria")}
                             >
                               {t("wishlist.live")}
                             </span>
                           ) : (
                             <span
-                              className="inline-flex items-center rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white shadow-[0_0_10px_rgba(220,38,38,0.55)]"
+                              className="inline-flex items-center rounded-full bg-[color:var(--red-soft)] px-3 py-1 text-sm font-semibold text-[color:var(--ink)] shadow-none"
                               aria-label={t("wishlist.notLiveAria")}
                             >
                               {t("wishlist.notLive")}

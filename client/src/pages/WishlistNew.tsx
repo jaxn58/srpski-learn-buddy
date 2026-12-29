@@ -111,7 +111,7 @@ export default function WishlistNew() {
             </Link>
           </div>
 
-          <Card className="shadow-sm">
+          <Card className="shadow-none">
             <CardContent className="py-10">
               <div className="flex items-center justify-center">
                 <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary" />
@@ -144,7 +144,7 @@ export default function WishlistNew() {
             </Link>
           </div>
 
-          <Card className="shadow-sm border-l-4 border-l-primary">
+          <Card className="shadow-none border-l-4 border-l-primary">
             <CardHeader>
               <CardTitle>{t("wishlistNew.cooldown.cardTitle")}</CardTitle>
               <CardDescription>
@@ -270,7 +270,7 @@ export default function WishlistNew() {
           </Link>
         </div>
 
-        <Card className="shadow-sm">
+        <Card className="shadow-none">
           <CardHeader>
             <CardTitle>{t("wishlistNew.form.cardTitle")}</CardTitle>
             <CardDescription>

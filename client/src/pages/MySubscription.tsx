@@ -79,7 +79,7 @@ function EnergyCard() {
             className="h-2"
             indicatorClassName={energyStatusClasses.bg}
           />
-          <div className="text-xs text-muted-foreground mt-1">
+          <div className="text-sm text-muted-foreground mt-1">
             {t("energy.used")}: {usedThisPeriod}
             {periodResetAt && (
               <span className="ml-2">
@@ -92,20 +92,20 @@ function EnergyCard() {
         {/* Extra Energy + Total */}
         <div className="flex gap-4">
           <div className="flex-1 rounded-lg bg-muted p-3">
-            <div className="text-xs text-muted-foreground">{t("energy.topUpBalance")}</div>
+            <div className="text-sm text-muted-foreground">{t("energy.topUpBalance")}</div>
             <div className="text-lg font-bold tabular-nums">{topUpBalance}</div>
-            <div className="text-xs text-muted-foreground">{t("energy.topUpNeverExpires")}</div>
+            <div className="text-sm text-muted-foreground">{t("energy.topUpNeverExpires")}</div>
           </div>
           <div className="flex-1 rounded-lg bg-primary/5 border border-primary/20 p-3">
-            <div className="text-xs text-muted-foreground">{t("energy.totalAvailable")}</div>
+            <div className="text-sm text-muted-foreground">{t("energy.totalAvailable")}</div>
             <div className="text-lg font-bold tabular-nums text-primary">{available}</div>
           </div>
         </div>
 
-        <p className="text-xs text-muted-foreground">{t("energy.extraHint")}</p>
+        <p className="text-sm text-muted-foreground">{t("energy.extraHint")}</p>
 
         {showWelcomeNote && (
-          <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-100">
+          <div className="rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-3 text-sm text-[color:var(--ink)]">
             {t("energy.welcomeBonusOnce", { amount: welcomeEnergyAmount })}
           </div>
         )}
@@ -113,7 +113,7 @@ function EnergyCard() {
         {/* Buy extra Energy */}
         <div className="pt-2 border-t">
           <h4 className="text-sm font-semibold mb-1">{t("energy.topUp")}</h4>
-          <p className="text-xs text-muted-foreground mb-3">{t("energy.topUpDesc")}</p>
+          <p className="text-sm text-muted-foreground mb-3">{t("energy.topUpDesc")}</p>
           <TopupOptions />
         </div>
       </CardContent>
@@ -135,10 +135,10 @@ function BetaAccessCard({ maxUnits, energyQuota, discountPercent }: BetaAccessCa
   const { t } = useTranslation();
 
   return (
-    <Card className="border-2 border-yellow-500 bg-gradient-to-br from-yellow-50 to-amber-50">
+    <Card className="border border-[color:var(--line-soft)] bg-[color:var(--paper)] shadow-none">
       <CardHeader>
         <div className="flex items-center gap-3">
-          <Sparkles className="h-8 w-8 text-amber-500 shrink-0" />
+          <Sparkles className="h-8 w-8 text-[color:var(--gold-deep)] shrink-0" />
           <div>
             <CardTitle className="text-2xl">{t("subscription.betaAccess")}</CardTitle>
             <CardDescription className="text-base mt-1">
@@ -149,11 +149,11 @@ function BetaAccessCard({ maxUnits, energyQuota, discountPercent }: BetaAccessCa
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid md:grid-cols-2 gap-4">
-          <div className="bg-white rounded-lg p-4 border">
+          <div className="bg-[color:var(--paper)] rounded-[16px] p-4 border border-[color:var(--line-soft)]">
             <h3 className="font-semibold mb-2">{t("subscription.betaBenefits")}</h3>
             <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-2">
-                <Check className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                <Check className="h-4 w-4 text-[color:var(--green)] shrink-0 mt-0.5" />
                 <span>
                   {t("subscription.betaBenefits.access", { maxUnits })}{" "}
                   <Link href="/units" className={betaBenefitLinkClass}>
@@ -162,7 +162,7 @@ function BetaAccessCard({ maxUnits, energyQuota, discountPercent }: BetaAccessCa
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                <Check className="h-4 w-4 text-[color:var(--green)] shrink-0 mt-0.5" />
                 <span>
                   {t("subscription.betaBenefits.aiBuddy", { energyQuota })}{" "}
                   <Link href="/chat" className={betaBenefitLinkClass}>
@@ -171,15 +171,15 @@ function BetaAccessCard({ maxUnits, energyQuota, discountPercent }: BetaAccessCa
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                <Check className="h-4 w-4 text-[color:var(--green)] shrink-0 mt-0.5" />
                 <span>{t("subscription.betaBenefits.attachments")}</span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                <Check className="h-4 w-4 text-[color:var(--green)] shrink-0 mt-0.5" />
                 <span>{t("subscription.betaBenefits.discount", { percent: discountPercent })}</span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                <Check className="h-4 w-4 text-[color:var(--green)] shrink-0 mt-0.5" />
                 <span>
                   {t("subscription.betaBenefits.feedback")}{" "}
                   <Link href="/feedback" className={betaBenefitLinkClass}>
@@ -193,7 +193,7 @@ function BetaAccessCard({ maxUnits, energyQuota, discountPercent }: BetaAccessCa
               </li>
             </ul>
           </div>
-          <div className="bg-white rounded-lg p-4 border">
+          <div className="bg-[color:var(--paper)] rounded-[16px] p-4 border border-[color:var(--line-soft)]">
             <h3 className="font-semibold mb-2">{t("subscription.accessDetails")}</h3>
             <div className="space-y-2 text-sm">
               <p>
@@ -217,8 +217,8 @@ function BetaAccessCard({ maxUnits, energyQuota, discountPercent }: BetaAccessCa
             </div>
           </div>
         </div>
-        <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
-          <p className="text-sm text-blue-900">
+        <div className="bg-[color:var(--blue-soft)] rounded-[16px] p-4 border border-[color:var(--line-soft)]">
+          <p className="text-sm text-[color:var(--ink)]">
             <strong>{t("subscription.whatsNext")}</strong>{" "}
             {t("subscription.whatsNext.desc", { maxUnits })}
           </p>
@@ -480,7 +480,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
         <div className={containerClass}>
           <div className={innerClass}>
             {!embedded && <h1 className="text-3xl font-bold mb-6">{t("subscription.title")}</h1>}
-            <Card className="mb-6 border-2 border-yellow-500 bg-gradient-to-br from-yellow-50 to-amber-50">
+            <Card className="mb-6 border border-[color:var(--line-soft)] bg-[color:var(--paper)] shadow-none">
               <CardHeader>
                 <CardTitle className="text-2xl">{t("subscription.betaAccess")}</CardTitle>
                 <CardDescription>{t("subscription.betaAccess.desc")}</CardDescription>
@@ -698,7 +698,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
           <div className={innerClass}>
             {!embedded && <h1 className="text-3xl font-bold mb-6">{t("subscription.title")}</h1>}
 
-            <Card className="mb-6 border-2 border-yellow-500 bg-gradient-to-br from-yellow-50 to-amber-50">
+            <Card className="mb-6 border border-[color:var(--line-soft)] bg-[color:var(--paper)] shadow-none">
               <CardHeader>
                 <CardTitle className="text-2xl">{t("subscription.betaAccess")}</CardTitle>
                 <CardDescription>{t("subscription.betaAccess.desc")}</CardDescription>
@@ -871,7 +871,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
         {!embedded && <h1 className="text-3xl font-bold mb-6">{t('subscription.title')}</h1>}
 
         {/* Current Plan Card */}
-        <Card className={`mb-6 ${isVirtualOverride ? "border-2 border-blue-400" : ""}`}>
+        <Card className={`mb-6 ${isVirtualOverride ? "border border-[color:var(--blue)]" : ""}`}>
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
@@ -906,13 +906,13 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
           </CardHeader>
           <CardContent className="space-y-6">
             {isVirtualOverride ? (
-              <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
+              <div className="rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4 text-sm text-[color:var(--ink)]">
                 Feature tier override active. Change it in Admin &gt; your user profile.
               </div>
             ) : (
               <>
                 {subscription.status === "past_due" ? (
-                  <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+                  <div className="rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--red-soft)] p-4 text-sm text-[color:var(--ink)]">
                     <strong>{t("subscription.pastDueTitle")}</strong> {t("subscription.pastDueDesc")}
                   </div>
                 ) : null}
@@ -993,7 +993,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
                           ) : (
                             <>
                               <div className="text-3xl font-bold text-primary">{formatCurrency(upgradeCostCents)}</div>
-                              <div className="text-xs text-muted-foreground">
+                              <div className="text-sm text-muted-foreground">
                                 {t("subscription.upgradePayDifferenceNote", { total: formatCurrency(plan.price) })}
                               </div>
                             </>
@@ -1001,19 +1001,19 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
                         </div>
                         <ul className="space-y-2 text-sm">
                           <li className="flex items-center gap-2">
-                            <Check className="h-4 w-4 text-green-600" />
+                            <Check className="h-4 w-4 text-[color:var(--green)]" />
                             <span>{t('subscription.allUnits')}</span>
                           </li>
                           <li className="flex items-center gap-2">
-                            <Check className="h-4 w-4 text-green-600" />
+                            <Check className="h-4 w-4 text-[color:var(--green)]" />
                             <span>{t('subscription.aiAccess')}</span>
                           </li>
                           <li className="flex items-center gap-2">
-                            <Check className="h-4 w-4 text-green-600" />
+                            <Check className="h-4 w-4 text-[color:var(--green)]" />
                             <span>{t('subscription.vocabTrainer')}</span>
                           </li>
                           <li className="flex items-center gap-2">
-                            <Check className="h-4 w-4 text-green-600" />
+                            <Check className="h-4 w-4 text-[color:var(--green)]" />
                             <span>{t('subscription.progressTracking')}</span>
                           </li>
                         </ul>
