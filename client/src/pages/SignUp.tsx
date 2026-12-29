@@ -69,15 +69,15 @@ export default function SignUpPage() {
   }, [isLoaded, isSignedIn, redirectUrl, setLocation]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-blue-50 flex flex-col">
+    <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--ink)] flex flex-col">
       {/* Header */}
-      <header className="w-full border-b bg-gradient-to-r from-red-50/80 via-white/80 to-blue-50/80 backdrop-blur-sm">
+      <header className="w-full border-b border-[color:var(--line-soft)] bg-[color:var(--paper)]">
         <div className="container py-6">
           <div className="flex items-center justify-between">
             <Link href="/">
               <div className="flex items-center gap-2 cursor-pointer">
                 <BookOpen className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                <h1 className="font-heading text-2xl font-bold text-[color:var(--ink)]">
                   {t("app.title")}
                 </h1>
               </div>
@@ -90,7 +90,7 @@ export default function SignUpPage() {
       <div className="flex-1 flex items-center justify-center p-4">
         <div className="w-full max-w-md space-y-4">
           {!learningLanguage ? (
-            <Card className="border-2">
+            <Card className="border border-[color:var(--line-soft)] shadow-none">
               <CardHeader>
                 <CardTitle className="text-lg">{t("home.learningLanguage.title")}</CardTitle>
                 <CardDescription>{t("home.learningLanguage.hint")}</CardDescription>
@@ -109,7 +109,7 @@ export default function SignUpPage() {
                     <RadioGroupItem value="de" id="learning-language-de" className="peer sr-only" />
                     <Label
                       htmlFor="learning-language-de"
-                      className="flex items-center justify-center rounded-xl border-2 bg-white/70 px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-white peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                      className="flex min-h-11 items-center justify-center rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-none transition-colors hover:bg-[color:var(--bg)] peer-data-[state=checked]:border-[color:var(--blue)] peer-data-[state=checked]:bg-[color:var(--blue-soft)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[color:var(--blue)] cursor-pointer select-none"
                     >
                       {t("home.learningLanguage.option.de")}
                     </Label>
@@ -119,7 +119,7 @@ export default function SignUpPage() {
                     <RadioGroupItem value="en" id="learning-language-en" className="peer sr-only" />
                     <Label
                       htmlFor="learning-language-en"
-                      className="flex items-center justify-center rounded-xl border-2 bg-white/70 px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-white peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                      className="flex min-h-11 items-center justify-center rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-none transition-colors hover:bg-[color:var(--bg)] peer-data-[state=checked]:border-[color:var(--blue)] peer-data-[state=checked]:bg-[color:var(--blue-soft)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[color:var(--blue)] cursor-pointer select-none"
                     >
                       {t("home.learningLanguage.option.en")}
                     </Label>
@@ -142,7 +142,7 @@ export default function SignUpPage() {
                 appearance={{
                   elements: {
                     rootBox: "mx-auto",
-                    card: "shadow-xl border-2",
+                    card: "shadow-none border border-[color:var(--line-soft)]",
                     headerTitle: "text-2xl font-bold",
                     headerSubtitle: "text-muted-foreground",
                     formButtonPrimary: "bg-primary hover:bg-primary/90",
@@ -151,7 +151,7 @@ export default function SignUpPage() {
                 }}
               />
 
-              <div className="rounded-lg border bg-card p-4 shadow-sm space-y-3">
+              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4 shadow-none space-y-3">
                 <p className="text-sm font-medium leading-none">
                   {t("session.preference.label")}
                 </p>
@@ -179,7 +179,7 @@ export default function SignUpPage() {
                     </Label>
                   </div>
                 </RadioGroup>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t("session.preference.hint")}
                 </p>
               </div>

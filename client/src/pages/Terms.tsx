@@ -339,14 +339,14 @@ export default function Terms() {
   const c = legalCopy[lang];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-blue-50">
-      <header className="w-full border-b bg-gradient-to-r from-red-50/80 via-white/80 to-blue-50/80 backdrop-blur-sm sticky top-0 z-50">
+    <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--ink)]">
+      <header className="w-full border-b border-[color:var(--line-soft)] bg-[color:var(--paper)] sticky top-0 z-50">
         <div className="container py-6">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <BookOpen className="h-8 w-8 text-primary" />
               <div className="flex flex-col leading-tight">
-                <span className="text-xs text-muted-foreground">learn-with.me</span>
+                <span className="text-sm text-[color:var(--ink-soft)]">learn-with.me</span>
                 <span className="text-lg font-bold">{c.headerTitle}</span>
               </div>
             </div>
@@ -390,7 +390,7 @@ export default function Terms() {
             <P>{c.introNote}</P>
           </div>
 
-          <Card className="border-2">
+          <Card className="border border-[color:var(--line-soft)] shadow-none">
             <CardHeader>
               <CardTitle>{c.quickLinksTitle}</CardTitle>
             </CardHeader>
@@ -410,7 +410,7 @@ export default function Terms() {
             </CardContent>
           </Card>
 
-          <Card className="border-2">
+          <Card className="border border-[color:var(--line-soft)] shadow-none">
             <CardHeader>
               <CardTitle>
                 <span className="mr-2">📌</span>
@@ -426,7 +426,7 @@ export default function Terms() {
             </CardContent>
           </Card>
 
-          <Card className="border-2">
+          <Card className="border border-[color:var(--line-soft)] shadow-none">
             <CardHeader>
               <CardTitle>
                 <SectionTitle id="terms">{c.terms.title}</SectionTitle>
@@ -496,7 +496,7 @@ export default function Terms() {
             </CardContent>
           </Card>
 
-          <Card className="border-2">
+          <Card className="border border-[color:var(--line-soft)] shadow-none">
             <CardHeader>
               <CardTitle>
                 <SectionTitle id="privacy">{c.privacy.title}</SectionTitle>
@@ -549,7 +549,7 @@ export default function Terms() {
             </CardContent>
           </Card>
 
-          <Card className="border-2">
+          <Card className="border border-[color:var(--line-soft)] shadow-none">
             <CardHeader>
               <CardTitle>
                 <SectionTitle id="refunds">{c.refunds.title}</SectionTitle>
@@ -572,7 +572,7 @@ export default function Terms() {
             </CardContent>
           </Card>
 
-          <Card className="border-2">
+          <Card className="border border-[color:var(--line-soft)] shadow-none">
             <CardHeader>
               <CardTitle>
                 <SectionTitle id="imprint">{c.imprint.title}</SectionTitle>

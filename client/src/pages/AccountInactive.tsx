@@ -59,8 +59,8 @@ export default function AccountInactivePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-blue-50 dark:from-red-950/20 dark:via-background dark:to-blue-950/20 flex flex-col">
-      <header className="w-full border-b bg-gradient-to-r from-red-50/80 via-white/80 to-blue-50/80 dark:from-background dark:via-background dark:to-background backdrop-blur-sm">
+    <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--ink)] flex flex-col">
+      <header className="w-full border-b border-[color:var(--line-soft)] bg-[color:var(--paper)]">
         <div className="container py-6">
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer w-fit">
@@ -72,7 +72,7 @@ export default function AccountInactivePage() {
       </header>
 
       <main className="flex-1 flex items-center justify-center p-6">
-        <div className="max-w-md w-full rounded-lg border bg-card text-card-foreground shadow-sm p-8 space-y-4 text-center">
+        <div className="max-w-md w-full rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] text-[color:var(--ink)] shadow-none p-8 space-y-4 text-center">
           <h1 className="text-2xl font-semibold tracking-tight">{t("accountInactive.title")}</h1>
           <p className="text-muted-foreground text-sm leading-relaxed">
             {t("accountInactive.desc")}

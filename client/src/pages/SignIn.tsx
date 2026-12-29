@@ -47,14 +47,14 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-blue-50 dark:from-red-950/20 dark:via-background dark:to-blue-950/20 flex flex-col">
-      <header className="w-full border-b bg-gradient-to-r from-red-50/80 via-white/80 to-blue-50/80 dark:from-background dark:via-background dark:to-background backdrop-blur-sm">
+    <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--ink)] flex flex-col">
+      <header className="w-full border-b border-[color:var(--line-soft)] bg-[color:var(--paper)]">
         <div className="container py-6">
           <div className="flex items-center justify-between">
             <Link href="/">
               <div className="flex items-center gap-2 cursor-pointer">
                 <BookOpen className="h-8 w-8 text-primary" />
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                <h1 className="font-heading text-2xl font-bold text-[color:var(--ink)]">
                   {t("app.title")}
                 </h1>
               </div>
@@ -72,7 +72,7 @@ export default function SignInPage() {
             appearance={{
               elements: {
                 rootBox: "mx-auto",
-                card: "shadow-xl border-2",
+                card: "shadow-none border border-[color:var(--line-soft)]",
                 headerTitle: "text-2xl font-bold",
                 headerSubtitle: "text-muted-foreground",
                 formButtonPrimary: "bg-primary hover:bg-primary/90",
@@ -81,7 +81,7 @@ export default function SignInPage() {
             }}
           />
 
-          <div className="rounded-lg border bg-card p-4 shadow-sm space-y-3">
+          <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4 shadow-none space-y-3">
             <p className="text-sm font-medium leading-none">
               {t("session.preference.label")}
             </p>
@@ -109,7 +109,7 @@ export default function SignInPage() {
                 </Label>
               </div>
             </RadioGroup>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {t("session.preference.hint")}
             </p>
           </div>
