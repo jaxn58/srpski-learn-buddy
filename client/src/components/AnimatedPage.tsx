@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import { ReactNode } from "react";
 
@@ -32,10 +32,21 @@ const itemVariants: Variants = {
   },
 };
 
+const reducedContainerVariants: Variants = {
+  hidden: { opacity: 1 },
+  visible: { opacity: 1 },
+};
+
+const reducedItemVariants: Variants = {
+  hidden: { y: 0, opacity: 1 },
+  visible: { y: 0, opacity: 1 },
+};
+
 export function AnimatedPage({ children, className = "" }: AnimatedPageProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      variants={containerVariants}
+      variants={reduceMotion ? reducedContainerVariants : containerVariants}
       initial="hidden"
       animate="visible"
       className={className}
@@ -47,9 +58,10 @@ export function AnimatedPage({ children, className = "" }: AnimatedPageProps) {
 
 /** Nested stagger group – use inside AnimatedPage for grids/lists of AnimatedItem children. */
 export function AnimatedStagger({ children, className = "" }: AnimatedPageProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      variants={containerVariants}
+      variants={reduceMotion ? reducedContainerVariants : containerVariants}
       initial="hidden"
       animate="visible"
       className={className}
@@ -60,11 +72,14 @@ export function AnimatedStagger({ children, className = "" }: AnimatedPageProps)
 }
 
 export function AnimatedItem({ children, className = "", interactive = false }: AnimatedItemProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      variants={itemVariants}
+      variants={reduceMotion ? reducedItemVariants : itemVariants}
       className={className}
-      whileHover={interactive ? { y: -3, transition: { duration: 0.2, ease: "easeOut" } } : undefined}
+      whileHover={
+        interactive && !reduceMotion ? { y: -3, transition: { duration: 0.2, ease: "easeOut" } } : undefined
+      }
     >
       {children}
     </motion.div>

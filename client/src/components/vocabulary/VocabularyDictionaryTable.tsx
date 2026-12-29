@@ -1,5 +1,6 @@
 ﻿import { Button } from "@/components/ui/button";
-import { Loader2, Volume2, Brain } from "lucide-react";
+import { Loader2, Volume2 } from "lucide-react";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 import { useTranslation } from "react-i18next";
 import { useBuddyModal } from "@/contexts/BuddyModalContext";
 import { MasteryIndicator, MistakesIndicator } from "@/components/vocabulary/VocabularyDictionaryIndicators";
@@ -139,7 +140,7 @@ export function VocabularyDictionaryTable({
                 )
               }
             >
-              <Brain className="h-4 w-4 text-muted-foreground hover:text-primary" />
+              <BrainMark className="h-4 w-5" />
             </Button>
           </div>
         );

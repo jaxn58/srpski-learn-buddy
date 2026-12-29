@@ -285,7 +285,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
         ) : (
           <div
             className={cn(
-              "min-h-screen bg-muted/20",
+              "min-h-screen bg-background",
               isChatRoute && "h-[100dvh] flex flex-col overflow-hidden"
             )}
           >

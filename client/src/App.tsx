@@ -9,6 +9,7 @@ import { FeatureGate } from "./components/FeatureGate";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { IllustrationDefs } from "@/components/illustrations/IllustrationDefs";
 import { useLanguage } from "./contexts/LanguageContext";
 import { useAuth as useAppAuth } from "@/_core/hooks/useAuth";
 
@@ -612,6 +613,7 @@ function App() {
       <ThemeProvider defaultTheme="light" switchable={true}>
         <LanguageProvider defaultLanguage={defaultLanguage}>
           <TooltipProvider>
+            <IllustrationDefs />
             <Toaster />
             <LanguageSync />
             <Router />

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import {
-  Brain,
   BookOpen,
   ChevronDown,
   Database,
@@ -34,7 +33,9 @@ import {
 
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useFeatureAccess, canUseLearning, canUseBuddy, canUseKnowledgeRack, canUseChatLibrary } from "@/hooks/useFeatureAccess";
-import { APP_LOGO, APP_TITLE } from "@/const";
+import { APP_TITLE } from "@/const";
+import { FlagMark } from "@/components/illustrations/FlagMark";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 import { cn } from "@/lib/utils";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
@@ -163,7 +164,7 @@ export function TopNavigation() {
     featureAccess !== undefined &&
     !featureAccess.features.learning &&
     featureAccess.features.buddyChat;
-  const activeClass = "bg-accent text-accent-foreground hover:bg-accent/90 hover:text-accent-foreground";
+  const activeClass = "bg-[color:var(--gold)] text-[color:var(--ink)] border-[2px] border-[color:var(--ink)] shadow-[2px_2px_0_var(--ink)] hover:bg-[color:var(--gold)] hover:text-[color:var(--ink)]";
   const myAvatar = useQuery(api.users.getMyPublicAvatarUrl, user ? {} : "skip");
   const todayStart = useMemo(() => { const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); }, []);
   const stats = useQuery(api.progress.getDashboardStats, user ? { todayStart } : "skip");
@@ -215,7 +216,7 @@ export function TopNavigation() {
       {
         label: t("sidebar.aiLearnBuddy"),
         href: "/chat",
-        icon: <Brain className="h-4 w-4" />,
+        icon: <BrainMark className="h-4 w-5" />,
       },
       {
         label: t("sidebar.myLibrary"),
@@ -437,7 +438,7 @@ export function TopNavigation() {
   }, [visibleMoreItems, location]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-muted/30 backdrop-blur supports-[backdrop-filter]:backdrop-blur">
+    <header className="lw-nav sticky top-0 z-50 w-full">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 md:px-6 lg:px-8">
         <div className="flex items-center gap-2">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -454,11 +455,7 @@ export function TopNavigation() {
             <SheetContent side="left" className="p-0 flex flex-col">
               <SheetHeader className="px-4 py-4 pr-12 border-b shrink-0">
                 <SheetTitle className="flex items-center gap-2">
-                  <img
-                    src={APP_LOGO}
-                    className="h-7 w-7 rounded-md object-cover ring-1 ring-border"
-                    alt="Logo"
-                  />
+                  <FlagMark className="h-8 w-8" />
                   <span className="text-sm font-semibold">{APP_TITLE}</span>
                 </SheetTitle>
               </SheetHeader>
@@ -525,14 +522,10 @@ export function TopNavigation() {
 
           <div className="flex items-center gap-2">
             <Link href="/dashboard" className="flex items-center gap-2">
-              <img
-                src={APP_LOGO}
-                className="h-8 w-8 rounded-md object-cover ring-1 ring-border"
-                alt="Logo"
-              />
+              <FlagMark className="h-10 w-10" />
             </Link>
             <div className="hidden sm:flex flex-col leading-none items-end">
-              <Link href="/dashboard" className="font-semibold tracking-tight hover:opacity-80 transition-opacity">
+              <Link href="/dashboard" className="font-heading font-extrabold tracking-tight hover:opacity-80 transition-opacity">
                 {APP_TITLE}
               </Link>
               {currentVersion?.version && (

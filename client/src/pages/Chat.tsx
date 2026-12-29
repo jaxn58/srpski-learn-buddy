@@ -15,7 +15,8 @@ import {
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { Send, Brain, Sparkles, Info, ArrowLeft, Square, Languages, Globe, LifeBuoy, Paperclip, Loader2, FileDown, Zap, Shield, Library } from "lucide-react";
+import { Send, Sparkles, Info, ArrowLeft, Square, Languages, Globe, LifeBuoy, Paperclip, Loader2, FileDown, Zap, Shield, Library } from "lucide-react";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 import { useIsMobile } from "@/hooks/useMobile";
 import { useFeatureAccess, canUseChatAttachments, canUseChatLibrary } from "@/hooks/useFeatureAccess";
 import { ChatMobileSheet } from "@/components/ChatMobileSheet";
@@ -823,7 +824,7 @@ export default function Chat() {
               return (
                 <div className="flex flex-col items-center justify-center h-full text-center space-y-4 sm:space-y-6">
                   <div className="h-14 w-14 sm:h-20 sm:w-20 rounded-full bg-serbian-red flex items-center justify-center">
-                    <Brain className="h-8 w-8 sm:h-12 sm:w-12 text-white" />
+                    <BrainMark className="h-10 w-12 sm:h-12 sm:w-14" />
                   </div>
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold mb-1 sm:mb-2">{t('chat.welcome.title')}</h2>

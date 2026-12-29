@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Brain } from "lucide-react";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 import { useTranslation } from "react-i18next";
 import { ChatModal } from "./ChatModal";
 import { useFeatureAccess, canUseBuddy } from "@/hooks/useFeatureAccess";
@@ -24,9 +24,9 @@ export function FloatingChatButton() {
         <Button
           onClick={() => setIsOpen(true)}
           size="lg"
-          className="h-11 w-11 gap-3 rounded-full bg-serbian-red p-0 font-semibold text-white shadow-2xl transition-all hover:scale-105 hover:bg-serbian-red/90 sm:h-14 sm:w-auto sm:px-6"
+          className="h-11 w-11 gap-3 rounded-full border-[2.5px] border-[color:var(--ink)] bg-[color:var(--red)] p-0 font-heading font-extrabold text-[color:var(--primary-foreground)] shadow-[3px_3px_0_var(--ink)] transition-all hover:brightness-105 sm:h-14 sm:w-auto sm:px-6"
         >
-          <Brain className="text-white" style={{ width: '28px', height: '28px' }} />
+          <BrainMark className="h-7 w-8" />
           <span 
             className="hidden sm:inline-block min-w-[140px] text-center"
           >

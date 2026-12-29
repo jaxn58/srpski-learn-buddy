@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { BookOpen, CheckCircle2, Brain, Lightbulb, Star, MessageSquare, Mic, PenTool, ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 import { cn } from "@/lib/utils";
 import { Link, useLocation, useParams } from "wouter";
 import { MarkdownContent } from "@/components/MarkdownContent";
@@ -825,7 +826,7 @@ export default function UnitView() {
                         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(t("buddy.prefill.explainGrammar", { unit: unitNumber }), unitNumber)}
                         className="mt-6 flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4 cursor-pointer hover:bg-primary/10 transition-colors"
                       >
-                        <Brain className="h-5 w-5 text-primary shrink-0" />
+                        <BrainMark className="h-6 w-7 shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium">{tUnit("unit.askBuddy.grammar.title", "Need more help?")}</p>
                           <p className="text-xs text-muted-foreground">{tUnit("unit.askBuddy.grammar.desc", "Ask Learn Buddy to explain this grammar topic in detail.")}</p>
@@ -863,7 +864,7 @@ export default function UnitView() {
                         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(t("buddy.prefill.practicePhrases", { unit: unitNumber }), unitNumber)}
                         className="mt-6 flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4 cursor-pointer hover:bg-primary/10 transition-colors"
                       >
-                        <Brain className="h-5 w-5 text-primary shrink-0" />
+                        <BrainMark className="h-6 w-7 shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium">{tUnit("unit.askBuddy.phrases.title", "Want to practice?")}</p>
                           <p className="text-xs text-muted-foreground">{tUnit("unit.askBuddy.phrases.desc", "Practice these phrases with Learn Buddy in a conversation.")}</p>
@@ -901,7 +902,7 @@ export default function UnitView() {
                         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(t("buddy.prefill.practiceDialogues", { unit: unitNumber }), unitNumber)}
                         className="mt-6 flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4 cursor-pointer hover:bg-primary/10 transition-colors"
                       >
-                        <Brain className="h-5 w-5 text-primary shrink-0" />
+                        <BrainMark className="h-6 w-7 shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium">{tUnit("unit.askBuddy.dialogues.title", "Want to practice?")}</p>
                           <p className="text-xs text-muted-foreground">{tUnit("unit.askBuddy.dialogues.desc", "Practice these dialogues with Learn Buddy in a role-play conversation.")}</p>

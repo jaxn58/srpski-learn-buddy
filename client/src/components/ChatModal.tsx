@@ -13,7 +13,8 @@ import {
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { Send, Brain, MessageSquarePlus, Zap, Paperclip, Loader2, Square, FileDown } from "lucide-react";
+import { Send, MessageSquarePlus, Zap, Paperclip, Loader2, Square, FileDown } from "lucide-react";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 import { toast } from "sonner";
 import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -774,7 +775,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
         <DialogHeader className="px-4 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-6 pb-2.5 sm:pb-3 border-b pr-14">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-primary flex items-center justify-center shrink-0">
-              <Brain className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
+              <BrainMark className="h-6 w-7" />
             </div>
             <div className="flex-1 min-w-0">
               <DialogTitle className="text-base sm:text-lg">{t('chat.modal.title')}</DialogTitle>
@@ -842,7 +843,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
             {pendingPrefill && !activeStreamId && (
               <div className="flex flex-col items-center justify-center h-full text-center space-y-6 py-12">
                 <div className="h-16 w-16 rounded-full bg-primary flex items-center justify-center">
-                  <Brain className="h-9 w-9 text-white" />
+                  <BrainMark className="h-10 w-12" />
                 </div>
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold mb-2">{t("buddy.modeSelect.title", "How detailed should the answer be?")}</h2>
@@ -888,7 +889,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
             {messages.length === 0 && !activeStreamId && !pendingPrefill && (
               <div className="flex flex-col items-center justify-center h-full text-center space-y-6 py-12">
                 <div className="h-20 w-20 rounded-full bg-primary flex items-center justify-center">
-                  <Brain className="h-12 w-12 text-white" />
+                  <BrainMark className="h-12 w-14" />
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-bold mb-2">{t('chat.welcome.title')}</h2>

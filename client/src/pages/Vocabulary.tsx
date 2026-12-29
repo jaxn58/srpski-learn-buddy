@@ -7,7 +7,8 @@ import { Progress } from "@/components/ui/progress";
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { BookOpen, CheckCircle, XCircle, RotateCcw, ArrowRight, Info, ChevronDown, Star, Volume2, Loader2, Calendar, PenTool, MessageSquare, Target, Brain } from "lucide-react";
+import { BookOpen, CheckCircle, XCircle, RotateCcw, ArrowRight, Info, ChevronDown, Star, Volume2, Loader2, Calendar, PenTool, MessageSquare, Target } from "lucide-react";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 import { Input } from "@/components/ui/input";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Switch } from "@/components/ui/switch";
@@ -1317,7 +1318,7 @@ export default function Vocabulary() {
                           )
                         }
                       >
-                        <Brain className="h-3.5 w-3.5" />
+                        <BrainMark className="h-4 w-5" />
                         {t('vocabulary.askBuddy', 'Ask Learn Buddy')}
                       </Button>
                     </div>

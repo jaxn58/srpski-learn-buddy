@@ -18,8 +18,22 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BookOpen, Brain, Trophy, TrendingUp, Clock, Target, Sparkles, Check, HelpCircle, DollarSign, RefreshCw, Shield, Calendar, Zap, Loader2, Volume2, ListTodo, Minus, ChevronDown, Camera, Layers, GraduationCap, ArrowRight, HardDrive, Gift, Percent, Construction } from "lucide-react";
-import { APP_LOGO } from "@/const";
+import { BookOpen, TrendingUp, Clock, Target, Sparkles, Check, DollarSign, RefreshCw, Shield, Calendar, Zap, Loader2, ListTodo, Minus, ChevronDown, ArrowRight, HardDrive, Percent, Construction } from "lucide-react";
+import { FlagMark } from "@/components/illustrations/FlagMark";
+import { BrainMark } from "@/components/illustrations/BrainMark";
+import {
+  AudioMark,
+  BoltMark,
+  CameraMark,
+  CourseBookMark,
+  GiftMark,
+  GradCapMark,
+  HomeHeroShapes,
+  KnowledgeBoxMark,
+  LayersMark,
+  QuestionMarkArt,
+  TrophyMark,
+} from "@/components/illustrations/marks";
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
 import { useEffect, useMemo, useState, lazy, Suspense, Fragment } from "react";
@@ -518,14 +532,14 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-blue-50">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Hero Section */}
-      <header className="w-full border-b bg-gradient-to-r from-red-50/80 via-white/80 to-blue-50/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container py-3 sm:py-6">
+      <header className="lw-nav sticky top-0 z-50 w-full">
+        <div className="container py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <img src={APP_LOGO} className="h-9 w-9 rounded-md object-cover" alt="Serbian AI Tutor" />
-              <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <FlagMark className="h-10 w-10" title="Serbian AI Tutor" />
+              <h1 className="font-heading text-lg font-extrabold text-[color:var(--ink)] sm:text-2xl">
                 {t('home.header.title')}
               </h1>
             </div>
@@ -555,21 +569,20 @@ export default function Home() {
 
               {isAuthenticated ? (
                 <Link href="/dashboard">
-                  <Button className="bg-primary hover:bg-primary/90">{t('home.header.dashboard')}</Button>
+                  <Button>{t('home.header.dashboard')}</Button>
                 </Link>
               ) : (
                 <>
                   {showWaitlist && (
                     <Button 
                       variant="outline"
-                      className="border-primary text-primary hover:bg-primary/10"
                       onClick={() => setIsWaitlistModalOpen(true)}
                     >
                       {t("waitlist.title")}
                     </Button>
                   )}
                   <Link href="/sign-in">
-                    <Button className="bg-primary hover:bg-primary/90">
+                    <Button variant="red">
                       {t('home.header.login')}
                     </Button>
                   </Link>
@@ -582,19 +595,21 @@ export default function Home() {
 
       <main>
       {/* Hero Section */}
-      <section className="container py-12 sm:py-16 md:py-20">
+      <section className="relative overflow-hidden">
+        <HomeHeroShapes />
+        <div className="container relative z-10 py-12 sm:py-16 md:py-20">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <a href="#beta-registration" className="inline-block px-4 py-2 bg-accent/20 rounded-full text-primary font-semibold mb-4 border border-accent/40 cursor-pointer hover:opacity-80 transition-opacity">
+          <a href="#beta-registration" className="mb-4 inline-flex cursor-pointer items-center rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--gold-soft)] px-4 py-2 font-heading text-sm font-extrabold text-[color:var(--ink)] transition-opacity hover:opacity-80">
             {t('home.hero.badge')}
           </a>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          <h2 className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+            <span className="text-[color:var(--red-deep)]">
               {t('home.hero.title')}
             </span>
             <br />
             {t('home.hero.titleHighlight')}
           </h2>
-          <p className="text-lg sm:text-xl md:text-2xl font-semibold text-foreground/80 max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-lg font-semibold text-[color:var(--ink)] sm:text-xl md:text-2xl">
             {t('home.hero.subtitle')}
           </p>
           <p 
@@ -614,7 +629,8 @@ export default function Home() {
                 {showWaitlist && (
                   <Button 
                     size="lg" 
-                    className="bg-primary hover:bg-primary/90 text-base sm:text-lg px-6 sm:px-8"
+                    variant="red"
+                    className="text-base sm:text-lg px-6 sm:px-8"
                     onClick={() => setIsWaitlistModalOpen(true)}
                   >
                     {t("waitlist.title")}
@@ -623,7 +639,8 @@ export default function Home() {
                 {!showWaitlist && (
                   <Button
                     size="lg"
-                    className="bg-primary hover:bg-primary/90 text-base sm:text-lg px-6 sm:px-8"
+                    variant="red"
+                    className="text-base sm:text-lg px-6 sm:px-8"
                     asChild
                   >
                     <a href="#beta-registration">{t('home.hero.ctaPrimary')}</a>
@@ -633,7 +650,7 @@ export default function Home() {
                   <Button 
                     size="lg" 
                     variant="outline"
-                    className="text-base sm:text-lg px-6 sm:px-8 border-primary text-primary hover:bg-primary/10"
+                    className="text-base sm:text-lg px-6 sm:px-8"
                   >
                     {t('home.header.login')}
                   </Button>
@@ -643,7 +660,8 @@ export default function Home() {
               <Link href="/dashboard">
                 <Button 
                   size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-base sm:text-lg px-6 sm:px-8"
+                  variant="red"
+                  className="text-base sm:text-lg px-6 sm:px-8"
                 >
                   {t('home.header.dashboard')}
                 </Button>
@@ -654,13 +672,14 @@ export default function Home() {
             </Button>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Features Section: 9 cards — Row 1: architecture USPs, Row 2: learning & pricing */}
-      <section className="w-full bg-white/50">
+      <section className="w-full">
         <div className="container py-16">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
+            <h2 className="mb-3 font-heading text-2xl font-extrabold sm:text-3xl md:text-4xl">
               {t("home.features.sectionTitle")}
             </h2>
             <p className="text-base sm:text-lg text-muted-foreground">
@@ -672,9 +691,9 @@ export default function Home() {
             {/* === Row 1: USPs of the new architecture === */}
 
             {/* 1) Structured Course Plan */}
-            <Card className="border-2 hover:border-secondary hover:shadow-blue-200 transition-all hover:shadow-lg">
+            <Card>
               <CardHeader>
-                <BookOpen className="h-12 w-12 text-primary mb-2" />
+                <CourseBookMark className="mb-2" />
                 <CardTitle>{t("home.features.structuredPlan.title")}</CardTitle>
                 <CardDescription>
                   {showWaitlist
@@ -685,10 +704,10 @@ export default function Home() {
             </Card>
 
             {/* 2) AI Buddy – personal assistant across learning and daily life */}
-            <Card className="border-2 border-primary/30 bg-primary/5 hover:border-primary hover:shadow-lg transition-all">
+            <Card className="bg-[linear-gradient(180deg,var(--red-soft),var(--paper)_70%)]">
               <CardHeader>
-                <Brain className="h-12 w-12 text-primary mb-2" />
-                <div className="inline-flex w-fit items-center gap-1 bg-primary text-primary-foreground rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide mb-1">
+                <BrainMark className="mb-2 h-12 w-14" />
+                <div className="mb-1 inline-flex w-fit items-center gap-1 rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--red)] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[color:var(--primary-foreground)]">
                   <Sparkles className="h-3 w-3" /> {t("home.features.aiBuddyContext.badge")}
                 </div>
                 <CardTitle>{t("home.features.aiBuddyContext.title")}</CardTitle>
@@ -698,14 +717,14 @@ export default function Home() {
 
             {/* 3) Knowledge Base – persistent personal documents */}
             <Card
-              className={`relative overflow-hidden border-2 border-primary/30 bg-primary/5 hover:border-primary hover:shadow-lg transition-all ${
-                HOME_BETA_SCOPE.betaPhaseActive ? "ring-2 ring-amber-400/40 ring-offset-2" : ""
+              className={`relative overflow-hidden bg-[linear-gradient(180deg,var(--gold-soft),var(--paper)_72%)] ${
+                HOME_BETA_SCOPE.betaPhaseActive ? "ring-2 ring-[color:var(--gold)] ring-offset-2" : ""
               }`}
             >
               <CardHeader>
-                <HardDrive className="h-12 w-12 text-primary mb-2" />
+                <KnowledgeBoxMark className="mb-2" />
                 {HOME_BETA_SCOPE.betaPhaseActive && (
-                  <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-500 to-orange-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-md shadow-fuchsia-500/40 mb-1">
+                  <div className="mb-1 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--purple)] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[color:var(--paper)]">
                     <Sparkles className="h-3 w-3 shrink-0" />
                     <Construction className="h-3 w-3 shrink-0" />
                     {t("home.features.knowledgeRack.devBadge")}
@@ -722,9 +741,9 @@ export default function Home() {
             </Card>
 
             {/* 4) Chat attachments (Sprachkurs + AI and above) */}
-            <Card className="border-2 hover:border-secondary hover:shadow-blue-200 transition-all hover:shadow-lg">
+            <Card>
               <CardHeader>
-                <Camera className="h-12 w-12 text-primary mb-2" />
+                <CameraMark className="mb-2" />
                 <CardTitle>{t("home.features.chatAttachments.title")}</CardTitle>
                 <CardDescription>{t("home.features.chatAttachments.desc")}</CardDescription>
               </CardHeader>
@@ -733,27 +752,27 @@ export default function Home() {
             {/* === Row 2: Standard learning features === */}
 
             {/* 5) Flexible Plans: 4 tiers × 3 durations */}
-            <Card className="border-2 hover:border-secondary hover:shadow-blue-200 transition-all hover:shadow-lg">
+            <Card>
               <CardHeader>
-                <Layers className="h-12 w-12 text-primary mb-2" />
+                <LayersMark className="mb-2" />
                 <CardTitle>{t("home.features.flexiblePlans.title")}</CardTitle>
                 <CardDescription>{t("home.features.flexiblePlans.desc")}</CardDescription>
               </CardHeader>
             </Card>
 
             {/* 6) AI Energy: fair & flexible */}
-            <Card className="border-2 hover:border-secondary hover:shadow-blue-200 transition-all hover:shadow-lg">
+            <Card>
               <CardHeader>
-                <Zap className="h-12 w-12 text-amber-500 mb-2" />
+                <BoltMark className="mb-2" />
                 <CardTitle>{t("home.features.aiEnergy.title")}</CardTitle>
                 <CardDescription>{t("home.features.aiEnergy.desc")}</CardDescription>
               </CardHeader>
             </Card>
 
             {/* 7) Vocabulary Trainer */}
-            <Card className="border-2 hover:border-secondary hover:shadow-blue-200 transition-all hover:shadow-lg">
+            <Card>
               <CardHeader>
-                <GraduationCap className="h-12 w-12 text-primary mb-2" />
+                <GradCapMark className="mb-2" />
                 <CardTitle>{t("home.features.vocabulary.title")}</CardTitle>
                 <CardDescription>
                   {showWaitlist
@@ -764,18 +783,18 @@ export default function Home() {
             </Card>
 
             {/* 8) Audio Pronunciation */}
-            <Card className="border-2 hover:border-secondary hover:shadow-blue-200 transition-all hover:shadow-lg">
+            <Card>
               <CardHeader>
-                <Volume2 className="h-12 w-12 text-primary mb-2" />
+                <AudioMark className="mb-2" />
                 <CardTitle>{t("home.features.audio.title")}</CardTitle>
                 <CardDescription>{t("home.features.audio.desc")}</CardDescription>
               </CardHeader>
             </Card>
 
             {/* 9) Gamification & Progress (combined) */}
-            <Card className="border-2 hover:border-secondary hover:shadow-blue-200 transition-all hover:shadow-lg">
+            <Card>
               <CardHeader>
-                <Trophy className="h-12 w-12 text-primary mb-2" />
+                <TrophyMark className="mb-2 h-12 w-12" />
                 <CardTitle>{t("home.features.gamification.title")}</CardTitle>
                 <CardDescription>{t("home.features.gamification.desc")}</CardDescription>
               </CardHeader>
@@ -821,7 +840,7 @@ export default function Home() {
                     <RadioGroupItem value="de" id="learning-language-de" className="peer sr-only" />
                     <Label
                       htmlFor="learning-language-de"
-                      className="flex items-center justify-center rounded-xl border-2 bg-white/70 px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-white peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                      className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
                     >
                       {t("home.learningLanguage.option.de")}
                     </Label>
@@ -831,7 +850,7 @@ export default function Home() {
                     <RadioGroupItem value="en" id="learning-language-en" className="peer sr-only" />
                     <Label
                       htmlFor="learning-language-en"
-                      className="flex items-center justify-center rounded-xl border-2 bg-white/70 px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-white peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                      className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
                     >
                       {t("home.learningLanguage.option.en")}
                     </Label>
@@ -903,9 +922,9 @@ export default function Home() {
             {/* Desktop / Tablet: comparison grid (md and up) */}
             <div className="hidden md:block">
               <div className="overflow-x-auto lg:-mx-12 xl:-mx-20">
-              <div className="rounded-2xl border-2 border-border bg-card overflow-hidden shadow-sm min-w-[700px]">
+              <div className="overflow-hidden rounded-[24px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] shadow-[var(--shadow-ink)] min-w-[700px]">
                 {/* Header row: feature label column + 4 tier columns */}
-                <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] bg-gradient-to-br from-gray-50 to-white border-b-2 border-gray-200">
+                <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] bg-[color:var(--bg)] border-b-2 border-[color:var(--line)]">
                   <div className="p-4 text-sm font-semibold text-muted-foreground uppercase tracking-wide">
                     {t("home.pricing.compare.featureHeader")}
                   </div>
@@ -915,11 +934,11 @@ export default function Home() {
                     return (
                       <div
                         key={`compare-head-${tier}`}
-                        className={`p-4 text-center border-l border-gray-200 ${meta.highlight ? "bg-primary/5" : ""}`}
+                        className={`p-4 text-center border-l border-[color:var(--line)] ${meta.highlight ? "bg-primary/5" : ""}`}
                       >
                         <div className="flex flex-col items-center gap-1.5">
                           <Icon className={`h-5 w-5 ${meta.highlight ? "text-primary" : "text-muted-foreground"}`} />
-                          <div className={`text-sm font-bold leading-tight ${meta.highlight ? "text-primary" : "text-gray-900"}`}>
+                          <div className={`text-sm font-bold leading-tight ${meta.highlight ? "text-primary" : "text-foreground"}`}>
                             {t(`home.pricing.matrix.${tier}.title`)}
                           </div>
                           {meta.highlight && (
@@ -937,10 +956,10 @@ export default function Home() {
                 {FEATURE_KEYS.map((feat, rowIdx) => (
                   <div
                     key={`compare-row-${feat}`}
-                    className={`grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] ${rowIdx % 2 === 1 ? "bg-gray-50/60" : ""} border-b border-gray-100 last:border-b-0`}
+                    className={`grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] ${rowIdx % 2 === 1 ? "bg-[color:var(--bg)]" : ""} border-b border-[color:var(--line)] last:border-b-0`}
                   >
                     <div className="p-4">
-                      <div className="text-sm font-semibold text-gray-900">
+                      <div className="text-sm font-semibold text-foreground">
                         {t(`home.pricing.compare.feature.${feat}.title`)}
                       </div>
                       <div className="text-xs text-muted-foreground mt-0.5">
@@ -953,7 +972,7 @@ export default function Home() {
                       return (
                         <div
                           key={`compare-cell-${feat}-${tier}`}
-                          className={`p-4 flex items-center justify-center border-l border-gray-100 ${meta.highlight ? "bg-primary/5" : ""}`}
+                          className={`p-4 flex items-center justify-center border-l border-[color:var(--line)] ${meta.highlight ? "bg-primary/5" : ""}`}
                           aria-label={
                             cell === true
                               ? t("home.pricing.compare.legend.check")
@@ -962,16 +981,16 @@ export default function Home() {
                                 : t("home.pricing.compare.legend.cross")
                           }
                         >
-                          {cell === true && <Check className="h-5 w-5 text-green-600" strokeWidth={3} />}
+                          {cell === true && <Check className="h-5 w-5 text-[color:var(--green)]" strokeWidth={3} />}
                           {cell === "teaser" && (
                             <div className="flex flex-col items-center gap-0.5">
-                              <Check className="h-5 w-5 text-amber-500" strokeWidth={3} />
-                              <span className="text-[10px] text-amber-600 font-medium leading-tight">
+                              <Check className="h-5 w-5 text-[color:var(--gold-deep)]" strokeWidth={3} />
+                              <span className="text-[10px] text-[color:var(--gold-deep)] font-medium leading-tight">
                                 1–2 / 24h
                               </span>
                             </div>
                           )}
-                          {cell === false && <Minus className="h-5 w-5 text-gray-300" />}
+                          {cell === false && <Minus className="h-5 w-5 text-muted-foreground" />}
                         </div>
                       );
                     })}
@@ -979,10 +998,10 @@ export default function Home() {
                 ))}
 
                 {/* ===== Monthly AI Energy row (dynamic, from platformConfig/loadEnergyConfig) ===== */}
-                <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t-2 border-amber-200 bg-amber-50/40">
+                <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t-2 border-[color:var(--gold)] bg-[color:var(--gold-soft)]">
                   <div className="p-4">
-                    <div className="text-sm font-semibold text-gray-900 flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-amber-500" />
+                    <div className="text-sm font-semibold text-foreground flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-[color:var(--gold-deep)]" />
                       {t("home.pricing.compare.energy.title")}
                     </div>
                     <div className="text-xs text-muted-foreground mt-0.5">
@@ -998,11 +1017,11 @@ export default function Home() {
                     return (
                       <div
                         key={`compare-energy-${tier}`}
-                        className={`p-4 flex flex-col items-center justify-center text-center border-l border-gray-100 ${meta.highlight ? "bg-primary/5" : ""}`}
+                        className={`p-4 flex flex-col items-center justify-center text-center border-l border-[color:var(--line)] ${meta.highlight ? "bg-primary/5" : ""}`}
                       >
                         {tier === "course" ? (
                           <>
-                            <span className="text-[11px] font-medium text-amber-600">
+                            <span className="text-[11px] font-medium text-[color:var(--gold-deep)]">
                               {t("home.pricing.compare.energy.teaserOnly")}
                             </span>
                             <span className="text-[10px] text-muted-foreground leading-tight mt-0.5">
@@ -1011,14 +1030,14 @@ export default function Home() {
                           </>
                         ) : (
                           <>
-                            <span className="text-base font-bold text-gray-900">
+                            <span className="text-base font-bold text-foreground">
                               {quota.toLocaleString()}
                             </span>
                             <span className="text-[10px] text-muted-foreground leading-tight">
                               {t("home.pricing.compare.energy.perMonth")}
                             </span>
                             {messageEstimate > 0 && (
-                              <span className="text-[10px] text-green-700 font-medium mt-0.5 leading-tight">
+                              <span className="text-[10px] text-[color:var(--green)] font-medium mt-0.5 leading-tight">
                                 ≈ {messageEstimate} {t("home.pricing.compare.energy.chatsPerMonth")}
                               </span>
                             )}
@@ -1030,10 +1049,10 @@ export default function Home() {
                 </div>
 
                 {/* ===== File storage row (dynamic, from platformConfig/storageQuota) ===== */}
-                <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t-2 border-blue-200 bg-blue-50/40">
+                <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t-2 border-[color:var(--blue)] bg-[color:var(--blue-soft)]">
                   <div className="p-4">
-                    <div className="text-sm font-semibold text-gray-900 flex items-center gap-2">
-                      <HardDrive className="h-4 w-4 text-blue-600" />
+                    <div className="text-sm font-semibold text-foreground flex items-center gap-2">
+                      <HardDrive className="h-4 w-4 text-[color:var(--blue)]" />
                       {t("home.pricing.compare.storage.title")}
                     </div>
                     <div className="text-xs text-muted-foreground mt-0.5">
@@ -1047,15 +1066,15 @@ export default function Home() {
                     return (
                       <div
                         key={`compare-storage-${tier}`}
-                        className={`p-4 flex flex-col items-center justify-center text-center border-l border-gray-100 ${meta.highlight ? "bg-primary/5" : ""}`}
+                        className={`p-4 flex flex-col items-center justify-center text-center border-l border-[color:var(--line)] ${meta.highlight ? "bg-primary/5" : ""}`}
                       >
                         {quotaBytes <= 0 ? (
-                          <span className="text-[11px] font-medium text-gray-500">
+                          <span className="text-[11px] font-medium text-muted-foreground">
                             {t("home.pricing.compare.storage.notIncluded")}
                           </span>
                         ) : (
                           <>
-                            <span className="text-base font-bold text-gray-900">
+                            <span className="text-base font-bold text-foreground">
                               {formatLandingStorageBytes(quotaBytes)}
                             </span>
                             {scopeLabel && (
@@ -1071,8 +1090,8 @@ export default function Home() {
                 </div>
 
                 {/* ===== Duration / price / CTA rows: one row per duration, one cell per tier ===== */}
-                <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t-2 border-gray-200 bg-gradient-to-br from-primary/5 to-white">
-                  <div className="p-4 text-sm font-semibold text-gray-900 uppercase tracking-wide">
+                <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t-2 border-[color:var(--line)] bg-[color:var(--red-soft)]">
+                  <div className="p-4 text-sm font-semibold text-foreground uppercase tracking-wide">
                     {t("home.pricing.compare.chooseDuration")}
                   </div>
                   {TIER_IDS.map((tier) => {
@@ -1080,7 +1099,7 @@ export default function Home() {
                     return (
                       <div
                         key={`compare-duration-head-${tier}`}
-                        className={`p-2 text-center border-l border-gray-200 text-[11px] font-medium text-muted-foreground ${meta.highlight ? "bg-primary/10" : ""}`}
+                        className={`p-2 text-center border-l border-[color:var(--line)] text-[11px] font-medium text-muted-foreground ${meta.highlight ? "bg-primary/10" : ""}`}
                       >
                         {paymentMode === "installments" && meta.allowsInstallments
                           ? t("home.pricing.compare.priceMonthlyLabel")
@@ -1093,15 +1112,15 @@ export default function Home() {
                 {DURATIONS.map((months) => (
                   <div
                     key={`compare-price-row-${months}`}
-                    className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t border-gray-100"
+                    className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t border-[color:var(--line)]"
                   >
                     <div className="p-4 flex items-center">
                       <div>
-                        <div className="text-base font-bold text-gray-900">
+                        <div className="text-base font-bold text-foreground">
                           {t("home.pricing.matrix.durationLabel", { months })}
                         </div>
                         {months === 12 && (
-                          <div className="text-[11px] text-green-700 font-semibold mt-0.5">
+                          <div className="text-[11px] text-[color:var(--green)] font-semibold mt-0.5">
                             {t("home.pricing.compare.bestValueHint")}
                           </div>
                         )}
@@ -1121,7 +1140,7 @@ export default function Home() {
                       return (
                         <div
                           key={`compare-price-cell-${tier}-${months}`}
-                          className={`p-3 border-l border-gray-100 flex flex-col gap-2 justify-between ${meta.highlight ? "bg-primary/5" : ""}`}
+                          className={`p-3 border-l border-[color:var(--line)] flex flex-col gap-2 justify-between ${meta.highlight ? "bg-primary/5" : ""}`}
                         >
                           <div className="text-center">
                             {plansLoading ? (
@@ -1134,7 +1153,7 @@ export default function Home() {
                               />
                             ) : (
                               <>
-                                <div className={`text-xl font-bold ${meta.highlight ? "text-primary" : "text-gray-900"}`}>
+                                <div className={`text-xl font-bold ${meta.highlight ? "text-primary" : "text-foreground"}`}>
                                   €{(priceForDisplayCents / 100).toFixed(2)}
                                 </div>
                                 <div className="text-[10px] text-muted-foreground leading-tight">
@@ -1147,7 +1166,7 @@ export default function Home() {
                           </div>
                           {isCurrent && (
                             <div className="text-center">
-                              <span className="inline-block bg-green-600 text-white px-2 py-0.5 rounded-full text-[9px] font-semibold whitespace-nowrap">
+                              <span className="inline-block bg-[color:var(--green)] text-[color:var(--paper)] px-2 py-0.5 rounded-full text-[9px] font-semibold whitespace-nowrap">
                                 {t("home.pricing.currentPlanBadge")}
                               </span>
                             </div>
@@ -1210,7 +1229,7 @@ export default function Home() {
                 return (
                   <Card
                     key={`compare-mobile-${tier}`}
-                    className={`border-2 ${meta.highlight ? "border-primary" : "border-gray-200"}`}
+                    className={`border-2 ${meta.highlight ? "border-primary" : "border-[color:var(--line)]"}`}
                   >
                     <button
                       type="button"
@@ -1221,7 +1240,7 @@ export default function Home() {
                       <div className="flex items-center gap-3">
                         <Icon className={`h-5 w-5 ${meta.highlight ? "text-primary" : "text-muted-foreground"}`} />
                         <div>
-                          <div className={`text-base font-bold ${meta.highlight ? "text-primary" : "text-gray-900"}`}>
+                          <div className={`text-base font-bold ${meta.highlight ? "text-primary" : "text-foreground"}`}>
                             {t(`home.pricing.matrix.${tier}.title`)}
                           </div>
                           {meta.highlight && (
@@ -1237,7 +1256,7 @@ export default function Home() {
                     </button>
 
                     {isOpen && (
-                      <CardContent className="pt-0 pb-4 px-4 border-t border-gray-100">
+                      <CardContent className="pt-0 pb-4 px-4 border-t border-[color:var(--line)]">
                         {/* Monthly AI Energy banner (mobile) */}
                         {(() => {
                           const quota = energyInfo?.quotas[tier] ?? 0;
@@ -1245,22 +1264,22 @@ export default function Home() {
                           const messageEstimate =
                             quota > 0 && typicalCost > 0 ? Math.floor(quota / typicalCost) : 0;
                           return (
-                            <div className="mt-3 mb-1 p-3 rounded-lg bg-amber-50 border border-amber-200 flex items-center gap-2.5">
-                              <Zap className="h-5 w-5 text-amber-500 shrink-0" />
+                            <div className="mt-3 mb-1 p-3 rounded-lg bg-[color:var(--gold-soft)] border border-[color:var(--gold)] flex items-center gap-2.5">
+                              <Zap className="h-5 w-5 text-[color:var(--gold-deep)] shrink-0" />
                               <div className="flex-1">
-                                <div className="text-xs font-semibold text-gray-900">
+                                <div className="text-xs font-semibold text-foreground">
                                   {t("home.pricing.compare.energy.title")}
                                 </div>
                                 {tier === "course" ? (
-                                  <div className="text-xs text-amber-700 font-medium">
+                                  <div className="text-xs text-[color:var(--gold-deep)] font-medium">
                                     {t("home.pricing.compare.energy.teaserOnly")} · 1–2 / 24h
                                   </div>
                                 ) : (
-                                  <div className="text-xs text-gray-700">
+                                  <div className="text-xs text-foreground">
                                     <span className="font-bold">{quota.toLocaleString()}</span>{" "}
                                     {t("home.pricing.compare.energy.perMonth")}
                                     {messageEstimate > 0 && (
-                                      <span className="text-green-700 font-medium ml-1">
+                                      <span className="text-[color:var(--green)] font-medium ml-1">
                                         ≈ {messageEstimate} {t("home.pricing.compare.energy.chatsPerMonth")}
                                       </span>
                                     )}
@@ -1276,18 +1295,18 @@ export default function Home() {
                           const quotaBytes = storageInfo?.quotasBytes[tier] ?? 0;
                           const scopeLabel = renderStorageScopeLabel(tier);
                           return (
-                            <div className="mt-2 mb-1 p-3 rounded-lg bg-blue-50 border border-blue-200 flex items-center gap-2.5">
-                              <HardDrive className="h-5 w-5 text-blue-600 shrink-0" />
+                            <div className="mt-2 mb-1 p-3 rounded-lg bg-[color:var(--blue-soft)] border border-[color:var(--blue)] flex items-center gap-2.5">
+                              <HardDrive className="h-5 w-5 text-[color:var(--blue)] shrink-0" />
                               <div className="flex-1">
-                                <div className="text-xs font-semibold text-gray-900">
+                                <div className="text-xs font-semibold text-foreground">
                                   {t("home.pricing.compare.storage.title")}
                                 </div>
                                 {quotaBytes <= 0 ? (
-                                  <div className="text-xs text-gray-500 font-medium">
+                                  <div className="text-xs text-muted-foreground font-medium">
                                     {t("home.pricing.compare.storage.notIncluded")}
                                   </div>
                                 ) : (
-                                  <div className="text-xs text-gray-700">
+                                  <div className="text-xs text-foreground">
                                     <span className="font-bold">{formatLandingStorageBytes(quotaBytes)}</span>
                                     {scopeLabel && (
                                       <span className="text-muted-foreground ml-1">· {scopeLabel}</span>
@@ -1299,7 +1318,7 @@ export default function Home() {
                           );
                         })()}
 
-                        <div className="text-xs font-semibold uppercase tracking-wide text-green-700 mt-3 mb-2">
+                        <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--green)] mt-3 mb-2">
                           {t("home.pricing.compare.mobile.included")}
                         </div>
                         <ul className="space-y-2">
@@ -1308,16 +1327,16 @@ export default function Home() {
                             return (
                               <li key={`mob-inc-${tier}-${feat}`} className="flex gap-2 items-start">
                                 {cell === "teaser" ? (
-                                  <Check className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" strokeWidth={3} />
+                                  <Check className="h-4 w-4 text-[color:var(--gold-deep)] mt-0.5 shrink-0" strokeWidth={3} />
                                 ) : (
-                                  <Check className="h-4 w-4 text-green-600 mt-0.5 shrink-0" strokeWidth={3} />
+                                  <Check className="h-4 w-4 text-[color:var(--green)] mt-0.5 shrink-0" strokeWidth={3} />
                                 )}
                                 <div className="text-sm">
-                                  <span className="font-medium text-gray-900">
+                                  <span className="font-medium text-foreground">
                                     {t(`home.pricing.compare.feature.${feat}.title`)}
                                   </span>
                                   {cell === "teaser" && (
-                                    <span className="ml-1.5 text-[11px] text-amber-600 font-medium whitespace-nowrap">
+                                    <span className="ml-1.5 text-[11px] text-[color:var(--gold-deep)] font-medium whitespace-nowrap">
                                       (1–2 / 24h)
                                     </span>
                                   )}
@@ -1338,7 +1357,7 @@ export default function Home() {
                             <ul className="space-y-1.5">
                               {excluded.map((feat) => (
                                 <li key={`mob-exc-${tier}-${feat}`} className="flex gap-2 items-start">
-                                  <Minus className="h-4 w-4 text-gray-300 mt-0.5 shrink-0" />
+                                  <Minus className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                                   <span className="text-sm text-muted-foreground">
                                     {t(`home.pricing.compare.feature.${feat}.title`)}
                                   </span>
@@ -1349,7 +1368,7 @@ export default function Home() {
                         )}
 
                         {/* Mobile: 3 duration tiles per tier (price + CTA) */}
-                        <div className="mt-5 pt-4 border-t border-gray-100">
+                        <div className="mt-5 pt-4 border-t border-[color:var(--line)]">
                           <div className="text-xs font-semibold uppercase tracking-wide text-primary mb-3">
                             {t("home.pricing.compare.chooseDuration")}
                           </div>
@@ -1368,10 +1387,10 @@ export default function Home() {
                                   key={`compare-mob-cell-${tier}-${months}`}
                                   className={`p-2 rounded-lg border-2 flex flex-col gap-1.5 ${
                                     isCurrent
-                                      ? "border-green-500 bg-green-50/30"
+                                      ? "border-[color:var(--green)] bg-[color:var(--green-soft)]"
                                       : meta.highlight
-                                      ? "border-primary/40 bg-white"
-                                      : "border-gray-200 bg-white"
+                                      ? "border-primary/40 bg-[color:var(--paper)]"
+                                      : "border-[color:var(--line)] bg-[color:var(--paper)]"
                                   }`}
                                 >
                                   <div className="text-center">
@@ -1388,7 +1407,7 @@ export default function Home() {
                                       />
                                     ) : (
                                       <>
-                                        <div className={`text-base font-bold ${meta.highlight ? "text-primary" : "text-gray-900"}`}>
+                                        <div className={`text-base font-bold ${meta.highlight ? "text-primary" : "text-foreground"}`}>
                                           €{(priceForDisplayCents / 100).toFixed(2)}
                                         </div>
                                         <div className="text-[9px] text-muted-foreground leading-tight">
@@ -1438,54 +1457,54 @@ export default function Home() {
           </div>
 
           {/* ===== File storage: what counts toward your quota ===== */}
-          <div className="mt-10 sm:mt-12 p-5 sm:p-6 rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-white">
+          <div className="mt-10 sm:mt-12 p-5 sm:p-6 rounded-2xl border-2 border-[color:var(--blue)] bg-[color:var(--blue-soft)]">
             <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
               <div className="flex-shrink-0 flex items-center gap-2">
-                <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
-                  <HardDrive className="h-5 w-5 text-blue-600" />
+                <div className="h-10 w-10 rounded-full bg-[color:var(--blue-soft)] flex items-center justify-center">
+                  <HardDrive className="h-5 w-5 text-[color:var(--blue)]" />
                 </div>
-                <h4 className="sm:hidden text-lg font-bold text-gray-900">
+                <h4 className="sm:hidden text-lg font-bold text-foreground">
                   {t("home.pricing.storageExamples.title")}
                 </h4>
               </div>
               <div className="flex-1 space-y-3">
-                <h4 className="hidden sm:block text-lg sm:text-xl font-bold text-gray-900">
+                <h4 className="hidden sm:block text-lg sm:text-xl font-bold text-foreground">
                   {t("home.pricing.storageExamples.title")}
                 </h4>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-foreground">
                   {t("home.pricing.storageExamples.subtitle")}
                 </p>
                 <div className="grid sm:grid-cols-2 gap-3 sm:gap-4 mt-3">
-                  <div className="bg-white p-4 rounded-lg border border-blue-100">
-                    <div className="text-xs font-semibold uppercase tracking-wide text-green-700 mb-2">
+                  <div className="bg-[color:var(--paper)] p-4 rounded-lg border border-[color:var(--line)]">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--green)] mb-2">
                       {t("home.pricing.storageExamples.counts.title")}
                     </div>
-                    <ul className="space-y-2 text-sm text-gray-700">
+                    <ul className="space-y-2 text-sm text-foreground">
                       <li className="flex gap-2 items-start">
-                        <Check className="h-4 w-4 text-green-600 mt-0.5 shrink-0" strokeWidth={3} />
+                        <Check className="h-4 w-4 text-[color:var(--green)] mt-0.5 shrink-0" strokeWidth={3} />
                         <span>{t("home.pricing.storageExamples.counts.knowledgeBase")}</span>
                       </li>
                       <li className="flex gap-2 items-start">
-                        <Check className="h-4 w-4 text-green-600 mt-0.5 shrink-0" strokeWidth={3} />
+                        <Check className="h-4 w-4 text-[color:var(--green)] mt-0.5 shrink-0" strokeWidth={3} />
                         <span>{t("home.pricing.storageExamples.counts.chatAttachments")}</span>
                       </li>
                     </ul>
                   </div>
-                  <div className="bg-white p-4 rounded-lg border border-blue-100">
+                  <div className="bg-[color:var(--paper)] p-4 rounded-lg border border-[color:var(--line)]">
                     <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
                       {t("home.pricing.storageExamples.notCounts.title")}
                     </div>
-                    <ul className="space-y-2 text-sm text-gray-700">
+                    <ul className="space-y-2 text-sm text-foreground">
                       <li className="flex gap-2 items-start">
-                        <Minus className="h-4 w-4 text-gray-300 mt-0.5 shrink-0" />
+                        <Minus className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                         <span>{t("home.pricing.storageExamples.notCounts.courseContent")}</span>
                       </li>
                       <li className="flex gap-2 items-start">
-                        <Minus className="h-4 w-4 text-gray-300 mt-0.5 shrink-0" />
+                        <Minus className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                         <span>{t("home.pricing.storageExamples.notCounts.profilePhoto")}</span>
                       </li>
                       <li className="flex gap-2 items-start">
-                        <Minus className="h-4 w-4 text-gray-300 mt-0.5 shrink-0" />
+                        <Minus className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                         <span>{t("home.pricing.storageExamples.notCounts.exports")}</span>
                       </li>
                     </ul>
@@ -1499,51 +1518,51 @@ export default function Home() {
           </div>
 
           {/* ===== AI Energy: how it works + cost examples ===== */}
-          <div className="mt-10 sm:mt-12 p-5 sm:p-6 rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-white">
+          <div className="mt-10 sm:mt-12 p-5 sm:p-6 rounded-2xl border-2 border-[color:var(--gold)] bg-[color:var(--gold-soft)]">
             <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
               <div className="flex-shrink-0 flex items-center gap-2">
-                <div className="h-10 w-10 rounded-full bg-amber-100 flex items-center justify-center">
-                  <Zap className="h-5 w-5 text-amber-600" />
+                <div className="h-10 w-10 rounded-full bg-[color:var(--gold-soft)] flex items-center justify-center">
+                  <Zap className="h-5 w-5 text-[color:var(--gold-deep)]" />
                 </div>
-                <h4 className="sm:hidden text-lg font-bold text-gray-900">
+                <h4 className="sm:hidden text-lg font-bold text-foreground">
                   {t("home.pricing.energyExamples.title")}
                 </h4>
               </div>
               <div className="flex-1 space-y-3">
-                <h4 className="hidden sm:block text-lg sm:text-xl font-bold text-gray-900">
+                <h4 className="hidden sm:block text-lg sm:text-xl font-bold text-foreground">
                   {t("home.pricing.energyExamples.title")}
                 </h4>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-foreground">
                   {t("home.pricing.energyExamples.subtitle")}
                 </p>
                 <div className="grid sm:grid-cols-3 gap-2 sm:gap-3 mt-3">
-                  <div className="bg-white p-3 rounded-lg border border-amber-100">
+                  <div className="bg-[color:var(--paper)] p-3 rounded-lg border border-[color:var(--gold)]">
                     <div className="text-xs text-muted-foreground">
                       {t("home.pricing.energyExamples.typicalChat.label")}
                     </div>
-                    <div className="text-base font-bold text-gray-900">
+                    <div className="text-base font-bold text-foreground">
                       {energyInfo?.costs.typicalChat ?? 1} {t("home.pricing.energyExamples.energyUnit")}
                     </div>
                     <div className="text-[11px] text-muted-foreground mt-0.5">
                       {t("home.pricing.energyExamples.typicalChat.desc")}
                     </div>
                   </div>
-                  <div className="bg-white p-3 rounded-lg border border-amber-100">
+                  <div className="bg-[color:var(--paper)] p-3 rounded-lg border border-[color:var(--gold)]">
                     <div className="text-xs text-muted-foreground">
                       {t("home.pricing.energyExamples.detailed.label")}
                     </div>
-                    <div className="text-base font-bold text-gray-900">
+                    <div className="text-base font-bold text-foreground">
                       {energyInfo?.costs.detailedAnswer ?? 3} {t("home.pricing.energyExamples.energyUnit")}
                     </div>
                     <div className="text-[11px] text-muted-foreground mt-0.5">
                       {t("home.pricing.energyExamples.detailed.desc")}
                     </div>
                   </div>
-                  <div className="bg-white p-3 rounded-lg border border-amber-100">
+                  <div className="bg-[color:var(--paper)] p-3 rounded-lg border border-[color:var(--gold)]">
                     <div className="text-xs text-muted-foreground">
                       {t("home.pricing.energyExamples.chatAttachment.label")}
                     </div>
-                    <div className="text-base font-bold text-gray-900">
+                    <div className="text-base font-bold text-foreground">
                       {energyInfo?.costs.photoScan ?? 5} {t("home.pricing.energyExamples.energyUnit")}
                     </div>
                     <div className="text-[11px] text-muted-foreground mt-0.5">
@@ -1562,7 +1581,7 @@ export default function Home() {
           <div className="mt-10 sm:mt-12">
             <div className="text-center space-y-2 mb-6">
               <div className="inline-flex items-center gap-2 justify-center">
-                <Zap className="h-5 w-5 text-amber-500" />
+                <Zap className="h-5 w-5 text-[color:var(--gold-deep)]" />
                 <h4 className="text-lg sm:text-xl md:text-2xl font-bold">
                   {t("home.pricing.topups.title")}
                 </h4>
@@ -1577,10 +1596,10 @@ export default function Home() {
                 return (
                   <Card
                     key={`topup-${pack.id}`}
-                    className={`border-2 ${isPlus ? "border-primary/40 bg-gradient-to-br from-amber-50 to-white" : "border-gray-200 bg-white"}`}
+                    className={`border-2 ${isPlus ? "border-primary/40 bg-[color:var(--gold-soft)]" : "border-[color:var(--line)] bg-[color:var(--paper)]"}`}
                   >
                     <CardContent className="p-4 sm:p-5 text-center">
-                      <div className="text-sm font-bold text-gray-900 mb-1">
+                      <div className="text-sm font-bold text-foreground mb-1">
                         {t(`home.pricing.topups.${pack.id}.name`, { defaultValue: pack.name })}
                       </div>
                       {isPlus && (
@@ -1601,11 +1620,11 @@ export default function Home() {
                           </span>
                         )}
                       </div>
-                      <div className="text-sm font-semibold text-gray-900">
+                      <div className="text-sm font-semibold text-foreground">
                         {pack.totalEnergy.toLocaleString()} {t("home.pricing.topups.energyUnit")}
                       </div>
                       {pack.bonusAmount > 0 && (
-                        <div className="text-[11px] text-green-700 font-medium mt-0.5">
+                        <div className="text-[11px] text-[color:var(--green)] font-medium mt-0.5">
                           {t("home.pricing.topups.bonusHint", {
                             base: pack.energyAmount.toLocaleString(),
                             bonus: pack.bonusAmount.toLocaleString(),
@@ -1623,13 +1642,13 @@ export default function Home() {
           </div>
 
           {/* Upgrade Policy Section: 3 concrete examples with live price deltas */}
-          <div className="mt-12 p-4 sm:p-6 md:p-8 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border-2 border-blue-200">
+          <div className="mt-12 p-4 sm:p-6 md:p-8 bg-[color:var(--blue-soft)] rounded-2xl border-2 border-[color:var(--blue)]">
             <div className="text-center space-y-4">
               <div className="inline-block p-3 bg-primary/10 rounded-full">
                 <TrendingUp className="h-8 w-8 text-primary" />
               </div>
-              <h4 className="text-xl sm:text-2xl font-bold text-gray-900">{t('home.pricing.upgrade.title')}</h4>
-              <p className="text-base sm:text-lg text-gray-700 max-w-2xl mx-auto">
+              <h4 className="text-xl sm:text-2xl font-bold text-foreground">{t('home.pricing.upgrade.title')}</h4>
+              <p className="text-base sm:text-lg text-foreground max-w-2xl mx-auto">
                 {t('home.pricing.upgrade.subtitle')}
               </p>
 
@@ -1637,7 +1656,7 @@ export default function Home() {
                 {upgradeExamples.map((ex) => (
                   <div
                     key={`upgrade-example-${ex.key}`}
-                    className="bg-white p-5 rounded-xl shadow-md flex flex-col gap-3"
+                    className="bg-[color:var(--paper)] p-5 rounded-xl shadow-md flex flex-col gap-3"
                   >
                     {/* Scenario label */}
                     <div className="text-[10px] uppercase tracking-wide font-bold text-primary">
@@ -1646,14 +1665,14 @@ export default function Home() {
 
                     {/* From → To path */}
                     <div className="flex flex-wrap items-center gap-1.5 text-sm">
-                      <span className="font-semibold text-gray-900">
+                      <span className="font-semibold text-foreground">
                         {t(`home.pricing.matrix.${ex.fromTier}.title`)}
                       </span>
                       <span className="text-muted-foreground">
                         ({t("home.pricing.matrix.durationLabel", { months: ex.fromMonths })})
                       </span>
                       <ArrowRight className="h-3.5 w-3.5 text-primary shrink-0" />
-                      <span className="font-semibold text-gray-900">
+                      <span className="font-semibold text-foreground">
                         {t(`home.pricing.matrix.${ex.toTier}.title`)}
                       </span>
                       <span className="text-muted-foreground">
@@ -1662,25 +1681,25 @@ export default function Home() {
                     </div>
 
                     {/* Scenario description */}
-                    <p className="text-xs text-gray-600">
+                    <p className="text-xs text-muted-foreground">
                       {t(`home.pricing.upgrade.example.${ex.key}.desc`)}
                     </p>
 
                     {/* Delta price chip */}
-                    <div className="mt-auto inline-flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-3 py-2 w-fit">
-                      <Check className="h-4 w-4 text-green-600 shrink-0" />
+                    <div className="mt-auto inline-flex items-center gap-2 bg-[color:var(--green-soft)] border border-[color:var(--green)] rounded-lg px-3 py-2 w-fit">
+                      <Check className="h-4 w-4 text-[color:var(--green)] shrink-0" />
                       <div>
                         <div className="text-[10px] text-muted-foreground uppercase tracking-wide font-semibold">
                           {t("home.pricing.upgrade.youPay")}
                         </div>
-                        <div className="text-lg font-bold text-green-700 leading-tight">
+                        <div className="text-lg font-bold text-[color:var(--green)] leading-tight">
                           {plansLoading ? (
                             <span className="animate-pulse">€…</span>
                           ) : isPricingLockedForBeta ? (
                             <BetaLockedPrice
                               label={t("home.pricing.priceHiddenDuringBeta")}
                               size="sm"
-                              className="text-green-700"
+                              className="text-[color:var(--green)]"
                             />
                           ) : (
                             <>€{(ex.deltaCents / 100).toFixed(2)}</>
@@ -1692,7 +1711,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <p className="text-xs sm:text-sm text-gray-700 max-w-2xl mx-auto mt-2">
+              <p className="text-xs sm:text-sm text-foreground max-w-2xl mx-auto mt-2">
                 {t("home.pricing.upgrade.footnote")}
               </p>
             </div>
@@ -1701,28 +1720,26 @@ export default function Home() {
           {/* Pricing FAQ Section */}
           <div className="mt-16 max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <div className="inline-block p-3 bg-primary/10 rounded-full mb-4">
-                <HelpCircle className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">{t('home.faq.title')}</h3>
-              <p className="text-base sm:text-lg text-gray-600">{t('home.faq.subtitle')}</p>
+              <QuestionMarkArt className="mb-4" />
+              <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">{t('home.faq.title')}</h3>
+              <p className="text-base sm:text-lg text-muted-foreground">{t('home.faq.subtitle')}</p>
             </div>
 
             <Accordion type="single" collapsible className="space-y-4">
               {/* Q1: Can I upgrade? */}
-              <AccordionItem value="item-1" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-1" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <TrendingUp className="h-5 w-5 text-primary" />
                     {t('home.faq.q1.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700 space-y-3">
+                <AccordionContent className="text-foreground space-y-3">
                   <p>
                     {t('home.faq.q1.answer')}
                   </p>
-                  <div className="bg-blue-50 p-4 rounded-lg mt-3">
-                    <p className="font-semibold text-gray-900 mb-2">{t('home.faq.q1.keyPoints')}</p>
+                  <div className="bg-[color:var(--blue-soft)] p-4 rounded-lg mt-3">
+                    <p className="font-semibold text-foreground mb-2">{t('home.faq.q1.keyPoints')}</p>
                     <ul className="space-y-1 text-sm">
                       <li>{t('home.faq.q1.point1')}</li>
                       <li>{t('home.faq.q1.point2')}</li>
@@ -1734,19 +1751,19 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q2: Can I downgrade? */}
-              <AccordionItem value="item-2" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-2" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <RefreshCw className="h-5 w-5 text-primary" />
                     {t('home.faq.q2.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700">
+                <AccordionContent className="text-foreground">
                   <p>
                     {t('home.faq.q2.answer')}
                   </p>
-                  <div className="bg-gray-50 p-4 rounded-lg mt-3">
-                    <p className="font-semibold text-gray-900 mb-2">{t('home.faq.q2.why')}</p>
+                  <div className="bg-[color:var(--bg)] p-4 rounded-lg mt-3">
+                    <p className="font-semibold text-foreground mb-2">{t('home.faq.q2.why')}</p>
                     <ul className="space-y-1 text-sm">
                       <li>{t('home.faq.q2.reason1')}</li>
                       <li>{t('home.faq.q2.reason2')}</li>
@@ -1757,19 +1774,19 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q3: What if I don't finish in time? */}
-              <AccordionItem value="item-3" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-3" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Clock className="h-5 w-5 text-primary" />
                     {t('home.faq.q3.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700 space-y-3">
+                <AccordionContent className="text-foreground space-y-3">
                   <p>
                     {t('home.faq.q3.answer')}
                   </p>
-                  <div className="bg-green-50 p-4 rounded-lg mt-3">
-                    <p className="font-semibold text-gray-900 mb-2">{t('home.faq.q3.options')}</p>
+                  <div className="bg-[color:var(--green-soft)] p-4 rounded-lg mt-3">
+                    <p className="font-semibold text-foreground mb-2">{t('home.faq.q3.options')}</p>
                     <ul className="space-y-1 text-sm">
                       <li dangerouslySetInnerHTML={{ __html: t('home.faq.q3.option1') }} />
                       <li dangerouslySetInnerHTML={{ __html: t('home.faq.q3.option2') }} />
@@ -1780,14 +1797,14 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q4: Subscription or one-time? */}
-              <AccordionItem value="item-4" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-4" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <DollarSign className="h-5 w-5 text-primary" />
                     {t('home.faq.q4.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700">
+                <AccordionContent className="text-foreground">
                   <p
                     dangerouslySetInnerHTML={{
                       __html: showWaitlist
@@ -1796,13 +1813,13 @@ export default function Home() {
                     }}
                   />
                   <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-4 mt-4">
-                    <div className="flex items-center gap-2 text-sm text-green-700">
+                    <div className="flex items-center gap-2 text-sm text-[color:var(--green)]">
                       <Check className="h-4 w-4 shrink-0" /> {t('home.faq.q4.check1')}
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-green-700">
+                    <div className="flex items-center gap-2 text-sm text-[color:var(--green)]">
                       <Check className="h-4 w-4 shrink-0" /> {t('home.faq.q4.check2')}
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-green-700">
+                    <div className="flex items-center gap-2 text-sm text-[color:var(--green)]">
                       <Check className="h-4 w-4 shrink-0" /> {t('home.faq.q4.check3')}
                     </div>
                   </div>
@@ -1810,20 +1827,20 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q5: Same content? */}
-              <AccordionItem value="item-5" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-5" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <BookOpen className="h-5 w-5 text-primary" />
                     {t('home.faq.q5.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700">
+                <AccordionContent className="text-foreground">
                   <p className="mb-3">
                     {t('home.faq.q5.answer')}
                   </p>
                   <div className="grid md:grid-cols-2 gap-3">
                     <div className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-green-600 mt-0.5" />
+                      <Check className="h-5 w-5 text-[color:var(--green)] mt-0.5" />
                       <span>
                         {showWaitlist
                           ? t("home.faq.q5.item1Waitlist")
@@ -1831,7 +1848,7 @@ export default function Home() {
                       </span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-green-600 mt-0.5" />
+                      <Check className="h-5 w-5 text-[color:var(--green)] mt-0.5" />
                       <span>
                         {showWaitlist
                           ? t("home.faq.q5.item2Waitlist")
@@ -1839,40 +1856,40 @@ export default function Home() {
                       </span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-green-600 mt-0.5" />
+                      <Check className="h-5 w-5 text-[color:var(--green)] mt-0.5" />
                       <span>{t('home.faq.q5.item3')}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-green-600 mt-0.5" />
+                      <Check className="h-5 w-5 text-[color:var(--green)] mt-0.5" />
                       <span>{t('home.faq.q5.item4')}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-green-600 mt-0.5" />
+                      <Check className="h-5 w-5 text-[color:var(--green)] mt-0.5" />
                       <span>{t('home.faq.q5.item5')}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-green-600 mt-0.5" />
+                      <Check className="h-5 w-5 text-[color:var(--green)] mt-0.5" />
                       <span>{t('home.faq.q5.item6')}</span>
                     </div>
                   </div>
-                  <p className="mt-4 font-semibold text-gray-900">
+                  <p className="mt-4 font-semibold text-foreground">
                     {t('home.faq.q5.note')}
                   </p>
                 </AccordionContent>
               </AccordionItem>
 
               {/* Q6: Refund policy */}
-              <AccordionItem value="item-6" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-6" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Shield className="h-5 w-5 text-primary" />
                     {t('home.faq.q6.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700">
+                <AccordionContent className="text-foreground">
                   <p dangerouslySetInnerHTML={{ __html: t('home.faq.q6.answer') }} />
-                  <div className="bg-blue-50 p-4 rounded-lg mt-3">
-                    <p className="font-semibold text-gray-900 mb-2">{t('home.faq.q6.policy')}</p>
+                  <div className="bg-[color:var(--blue-soft)] p-4 rounded-lg mt-3">
+                    <p className="font-semibold text-foreground mb-2">{t('home.faq.q6.policy')}</p>
                     <ul className="space-y-1 text-sm">
                       <li>{t('home.faq.q6.rule1')}</li>
                       <li>{t('home.faq.q6.rule2')}</li>
@@ -1883,17 +1900,17 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q7: After expiration */}
-              <AccordionItem value="item-7" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-7" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Calendar className="h-5 w-5 text-primary" />
                     {t('home.faq.q7.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700">
+                <AccordionContent className="text-foreground">
                   <p dangerouslySetInnerHTML={{ __html: t('home.faq.q7.answer') }} />
-                  <div className="bg-gray-50 p-4 rounded-lg mt-3">
-                    <p className="font-semibold text-gray-900 mb-2">{t('home.faq.q7.after')}</p>
+                  <div className="bg-[color:var(--bg)] p-4 rounded-lg mt-3">
+                    <p className="font-semibold text-foreground mb-2">{t('home.faq.q7.after')}</p>
                     <ul className="space-y-1 text-sm">
                       <li>{t('home.faq.q7.point1')}</li>
                       <li>{t('home.faq.q7.point2')}</li>
@@ -1905,30 +1922,30 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q8: Which plan? */}
-              <AccordionItem value="item-8" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-8" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Target className="h-5 w-5 text-primary" />
                     {t('home.faq.q8.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700">
+                <AccordionContent className="text-foreground">
                   <p className="mb-4">{t('home.faq.q8.intro')}</p>
                   <div className="space-y-3">
-                    <div className="bg-blue-50 p-3 rounded-lg">
-                      <p className="font-semibold text-gray-900">{t('home.faq.q8.course.title')}</p>
+                    <div className="bg-[color:var(--blue-soft)] p-3 rounded-lg">
+                      <p className="font-semibold text-foreground">{t('home.faq.q8.course.title')}</p>
                       <p className="text-sm">{t('home.faq.q8.course.desc')}</p>
                     </div>
-                    <div className="bg-red-50 p-3 rounded-lg">
-                      <p className="font-semibold text-gray-900">{t('home.faq.q8.standalone.title')}</p>
+                    <div className="bg-[color:var(--red-soft)] p-3 rounded-lg">
+                      <p className="font-semibold text-foreground">{t('home.faq.q8.standalone.title')}</p>
                       <p className="text-sm">{t('home.faq.q8.standalone.desc')}</p>
                     </div>
-                    <div className="bg-purple-50 p-3 rounded-lg">
-                      <p className="font-semibold text-gray-900">{t('home.faq.q8.course_ai.title')}</p>
+                    <div className="bg-[color:var(--purple-soft)] p-3 rounded-lg">
+                      <p className="font-semibold text-foreground">{t('home.faq.q8.course_ai.title')}</p>
                       <p className="text-sm">{t('home.faq.q8.course_ai.desc')}</p>
                     </div>
-                    <div className="bg-green-50 p-3 rounded-lg border-2 border-primary">
-                      <p className="font-semibold text-gray-900">{t('home.faq.q8.course_ai_pro.title')}</p>
+                    <div className="bg-[color:var(--green-soft)] p-3 rounded-lg border-2 border-primary">
+                      <p className="font-semibold text-foreground">{t('home.faq.q8.course_ai_pro.title')}</p>
                       <p className="text-sm">{t('home.faq.q8.course_ai_pro.desc')}</p>
                     </div>
                   </div>
@@ -1937,17 +1954,17 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q9: Beta discount */}
-              <AccordionItem value="item-9" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-9" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Sparkles className="h-5 w-5 text-primary" />
                     {t('home.faq.q9.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700">
+                <AccordionContent className="text-foreground">
                   <p dangerouslySetInnerHTML={{ __html: t('home.faq.q9.answer', HOME_BETA_SCOPE) }} />
-                  <div className="bg-yellow-50 p-4 rounded-lg mt-3 border-2 border-yellow-200">
-                    <p className="font-semibold text-gray-900 mb-2">{t('home.faq.q9.benefits')}</p>
+                  <div className="bg-[color:var(--gold-soft)] p-4 rounded-lg mt-3 border-2 border-[color:var(--gold)]">
+                    <p className="font-semibold text-foreground mb-2">{t('home.faq.q9.benefits')}</p>
                     <ul className="space-y-1 text-sm">
                       <li>{t('home.faq.q9.benefit1', HOME_BETA_SCOPE)}</li>
                       <li>{t('home.faq.q9.benefit2', HOME_BETA_SCOPE)}</li>
@@ -1959,14 +1976,14 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q10: How to upgrade */}
-              <AccordionItem value="item-10" className="bg-white rounded-xl shadow-md border-2 border-gray-100 px-6">
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-primary">
+              <AccordionItem value="item-10" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Zap className="h-5 w-5 text-primary" />
                     {t('home.faq.q10.question')}
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-700">
+                <AccordionContent className="text-foreground">
                   <p className="mb-3">{t('home.faq.q10.intro')}</p>
                   <ol className="space-y-2 ml-4">
                     <li>{t('home.faq.q10.step1')}</li>
@@ -1986,12 +2003,10 @@ export default function Home() {
 
           {/* Beta Tester Banner */}
           {!showWaitlist && (
-            <Card className="mt-12 rounded-2xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 via-background to-secondary/5 shadow-lg">
+            <Card className="mt-12 rounded-2xl border-2 border-primary/20 bg-[linear-gradient(180deg,var(--red-soft),var(--paper)_55%)] shadow-lg">
               <CardContent className="py-8 px-4 sm:px-8">
                 <div className="text-center space-y-4">
-                  <div className="inline-flex items-center justify-center rounded-full bg-primary/10 p-3">
-                    <Gift className="h-8 w-8 text-primary" />
-                  </div>
+                  <GiftMark className="mx-auto" />
                   <h4 className="text-2xl sm:text-3xl font-bold text-foreground">
                     {t('home.beta.banner.title', HOME_BETA_SCOPE)}
                   </h4>
@@ -2000,7 +2015,7 @@ export default function Home() {
                     dangerouslySetInnerHTML={{ __html: t('home.beta.banner.subtitle', HOME_BETA_SCOPE) }}
                   />
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto mt-6 text-left">
-                    <div className="rounded-xl border-2 border-border bg-card/80 p-4 hover:border-primary/40 hover:shadow-md transition-all">
+                    <div className="rounded-[18px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] p-4">
                       <BookOpen className="h-7 w-7 text-primary mb-2" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature1.title', HOME_BETA_SCOPE)}
@@ -2009,7 +2024,7 @@ export default function Home() {
                         {t('home.beta.banner.feature1.desc', HOME_BETA_SCOPE)}
                       </p>
                     </div>
-                    <div className="rounded-xl border-2 border-border bg-card/80 p-4 hover:border-primary/40 hover:shadow-md transition-all">
+                    <div className="rounded-[18px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] p-4">
                       <Sparkles className="h-7 w-7 text-primary mb-2" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature2.title', HOME_BETA_SCOPE)}
@@ -2018,7 +2033,7 @@ export default function Home() {
                         {t('home.beta.banner.feature2.desc', HOME_BETA_SCOPE)}
                       </p>
                     </div>
-                    <div className="rounded-xl border-2 border-border bg-card/80 p-4 hover:border-primary/40 hover:shadow-md transition-all sm:col-span-2 lg:col-span-1">
+                    <div className="rounded-[18px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] p-4 sm:col-span-2 lg:col-span-1">
                       <Percent className="h-7 w-7 text-primary mb-2" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature3.title', HOME_BETA_SCOPE)}
@@ -2044,7 +2059,7 @@ export default function Home() {
       </section>
 
       {/* Modules Section */}
-      <section id="units" className="w-full bg-gradient-to-br from-red-50 via-blue-50/30 to-white">
+      <section id="units" className="w-full bg-background">
         <div className="container py-12 sm:py-16 md:py-20">
           <div className="max-w-7xl mx-auto">
           <div className="text-center space-y-4 mb-12">
@@ -2081,7 +2096,7 @@ export default function Home() {
               return (
               <Card 
                 key={module.id} 
-                className="border-2 hover:border-secondary hover:shadow-blue-200 transition-all hover:shadow-xl hover:scale-105 bg-white"
+                className="bg-[color:var(--paper)]"
               >
                 <CardHeader>
                   <div className="flex-1">
@@ -2129,9 +2144,9 @@ export default function Home() {
       {/* Beta Registration / Sign Up Section - Only show if not in waitlist mode OR user is privileged */}
       {showBetaRegistration && (
         <section id="beta-registration" className="container py-12 sm:py-16 md:py-20">
-          <Card className="max-w-2xl mx-auto border-2 border-secondary shadow-2xl shadow-blue-200">
-            <CardHeader className="text-center bg-gradient-to-r from-red-50 via-white to-blue-50">
-              <div className="inline-block px-4 py-2 bg-accent/30 rounded-full text-primary font-bold mb-4 border-2 border-accent">
+          <Card className="mx-auto max-w-2xl bg-[linear-gradient(180deg,var(--red-soft),var(--paper)_55%)]">
+            <CardHeader className="text-center">
+              <div className="mb-4 inline-block rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--gold)] px-4 py-2 font-heading font-extrabold text-[color:var(--ink)]">
                 {t('home.beta.discount', HOME_BETA_SCOPE)}
               </div>
               <CardTitle className="text-2xl sm:text-3xl">
@@ -2161,7 +2176,7 @@ export default function Home() {
                         <RadioGroupItem value="de" id="beta-learning-language-de" className="peer sr-only" />
                         <Label
                           htmlFor="beta-learning-language-de"
-                          className="flex items-center justify-center rounded-xl border-2 bg-white/70 px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-white peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                          className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
                         >
                           {t("home.learningLanguage.option.de")}
                         </Label>
@@ -2170,7 +2185,7 @@ export default function Home() {
                         <RadioGroupItem value="en" id="beta-learning-language-en" className="peer sr-only" />
                         <Label
                           htmlFor="beta-learning-language-en"
-                          className="flex items-center justify-center rounded-xl border-2 bg-white/70 px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-white peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                          className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
                         >
                           {t("home.learningLanguage.option.en")}
                         </Label>

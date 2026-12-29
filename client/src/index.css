@@ -1,9 +1,31 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Central font loading. Swap families here later without touching components.
+   Nunito + Nunito Sans, SIL Open Font License 1.1. Files include Latin Extended and Cyrillic. */
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-var.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("/fonts/NunitoSans-var.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Nunito", "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito", "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
   /* Spacing System - 4px Grid */
   --spacing-1: 4px;
   --spacing-2: 8px;
@@ -76,92 +98,155 @@
 }
 
 :root {
-  /* Serbian flag colors: Red, Blue, White, Gold */
-  /* Exact hex values from Serbian flag with gradient support */
-  --serbian-blue-from: #0C4076; /* Dark Serbian blue */
-  --serbian-blue-to: #1a5a9e; /* Light Serbian blue */
-  --serbian-red-from: #C6363C; /* Serbian red */
-  --serbian-red-to: #a82329; /* Dark Serbian red */
+  /* Approved mockup palette, 29.12.2026. Serbian flag colours, slightly toned down. */
+  --bg: #FBF4E8;
+  --paper: #FFFCF6;
+  --ink: #3B2A22;
+  --ink-soft: #6B564A;
+  --line: #E6D7C3;
+  --red: #C8453F;
+  --red-deep: #A8362F;
+  --red-soft: #F7D9D4;
+  --blue: #2F5D8C;
+  --blue-deep: #234A73;
+  --blue-soft: #D9E4F0;
+  --gold: #F3C64F;
+  --gold-deep: #8A6410;
+  --gold-soft: #FBEBC0;
+  --green: #2F7A4B;
+  --green-soft: #DDEEDD;
+  --purple: #6D4C9A;
+  --purple-soft: #E7DDF3;
+  --stroke: #3B2A22;
+  --brain: #F4C7C2;
+  --flag-red: #E8AAA3;
+  --flag-blue: #A6BDD8;
+  --flag-white: #FFF9EF;
+  --flag-gold: #F1D69B;
+  --nav: #FFFCF6;
+  --shadow-ink: 4px 4px 0 rgba(59, 42, 34, 0.10);
+  --shadow-btn: 3px 3px 0 var(--ink);
+  --outline-width: 2.5px;
+  --radius-card: 28px 24px 30px 22px;
+  --radius-btn: 16px 14px 18px 14px;
+  --radius-pill: 999px;
 
-  /* Form focus styling (system-wide): subtle Serbian red */
-  --form-focus-border: color-mix(in oklch, var(--serbian-red-from) 55%, var(--border));
-  --form-focus-ring: color-mix(in oklch, var(--serbian-red-from) 35%, transparent);
-  
-  --primary: oklch(0.50 0.24 15); /* Serbian red */
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.45 0.18 250); /* Royal blue from flag */
-  --secondary-foreground: oklch(0.985 0 0);
-  --brand-blue: var(--secondary);
-  --brand-blue-foreground: var(--secondary-foreground);
-  --brand-blue-soft: color-mix(in oklch, var(--brand-blue) 12%, white);
-  --brand-blue-soft-border: color-mix(in oklch, var(--brand-blue) 28%, white);
-  --brand-blue-strong-text: color-mix(in oklch, var(--brand-blue) 45%, black);
-  --accent: oklch(0.75 0.15 85); /* Gold from crown */
-  --accent-foreground: oklch(0.15 0 0);
-  --sidebar-primary: oklch(0.50 0.24 15);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --chart-1: oklch(0.50 0.24 15); /* Red */
-  --chart-2: oklch(0.45 0.18 250); /* Blue */
-  --chart-3: oklch(0.75 0.15 85); /* Gold */
-  --chart-4: oklch(0.95 0.01 0); /* White */
-  --chart-5: oklch(0.40 0.20 15); /* Dark red */
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  --serbian-blue-from: #2F5D8C;
+  --serbian-blue-to: #234A73;
+  --serbian-red-from: #C8453F;
+  --serbian-red-to: #A8362F;
+
+  --form-focus-border: color-mix(in oklch, var(--red) 55%, var(--border));
+  --form-focus-ring: color-mix(in oklch, var(--red) 35%, transparent);
+
+  --primary: #C8453F;
+  --primary-foreground: #FFFCF6;
+  --secondary: #2F5D8C;
+  --secondary-foreground: #FFFCF6;
+  --brand-blue: var(--blue);
+  --brand-blue-foreground: #FFFCF6;
+  --brand-blue-soft: var(--blue-soft);
+  --brand-blue-soft-border: color-mix(in srgb, var(--blue) 28%, var(--paper));
+  --brand-blue-strong-text: var(--blue-deep);
+  --accent: #F3C64F;
+  --accent-foreground: #3B2A22;
+  --sidebar-primary: #C8453F;
+  --sidebar-primary-foreground: #FFFCF6;
+  --chart-1: #C8453F;
+  --chart-2: #2F5D8C;
+  --chart-3: #F3C64F;
+  --chart-4: #FFFCF6;
+  --chart-5: #A8362F;
+  --radius: 1.15rem;
+  --background: #FBF4E8;
+  --foreground: #3B2A22;
+  --card: #FFFCF6;
+  --card-foreground: #3B2A22;
+  --popover: #FFFCF6;
+  --popover-foreground: #3B2A22;
+  --muted: #F3E8D6;
+  --muted-foreground: #6B564A;
+  --destructive: #A8362F;
+  --destructive-foreground: #FFFCF6;
+  --border: #3B2A22;
+  --input: #E6D7C3;
+  --ring: #2F5D8C;
+  --sidebar: #FFFCF6;
+  --sidebar-foreground: #3B2A22;
+  --sidebar-accent: #F3E8D6;
+  --sidebar-accent-foreground: #3B2A22;
+  --sidebar-border: #3B2A22;
+  --sidebar-ring: #2F5D8C;
 }
 
 .dark {
-  --primary: oklch(0.45 0.18 270);
-  --primary-foreground: oklch(0.985 0 0);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --form-focus-border: color-mix(in oklch, var(--serbian-red-from) 55%, var(--border));
-  --form-focus-ring: color-mix(in oklch, var(--serbian-red-from) 35%, transparent);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --bg: #221A16;
+  --paper: #2E241F;
+  --ink: #F8EFE3;
+  --ink-soft: #D3C2B2;
+  --line: #4A3A31;
+  --red: #E2706A;
+  --red-deep: #F08A84;
+  --red-soft: #4A2C29;
+  --blue: #8FB4DC;
+  --blue-deep: #A9C6E6;
+  --blue-soft: #2B3B4C;
+  --gold: #F3C64F;
+  --gold-deep: #F3C64F;
+  --gold-soft: #4A3D1E;
+  --green: #8FD0A3;
+  --green-soft: #2A4031;
+  --purple: #CDB6EA;
+  --purple-soft: #3A3148;
+  --stroke: #F1E3D2;
+  --brain: #E7B0AA;
+  --flag-red: #D99F98;
+  --flag-blue: #96AECB;
+  --flag-white: #EFE6D8;
+  --flag-gold: #E4C98F;
+  --nav: #2A211C;
+  --shadow-ink: 4px 4px 0 rgba(0, 0, 0, 0.28);
+  --shadow-btn: 3px 3px 0 var(--ink);
+
+  --primary: #E2706A;
+  --primary-foreground: #2A1412;
+  --sidebar-primary: #8FB4DC;
+  --sidebar-primary-foreground: #16202B;
+  --background: #221A16;
+  --foreground: #F8EFE3;
+  --card: #2E241F;
+  --card-foreground: #F8EFE3;
+  --popover: #2E241F;
+  --popover-foreground: #F8EFE3;
+  --secondary: #8FB4DC;
+  --secondary-foreground: #16202B;
+  --brand-blue: var(--blue);
+  --brand-blue-foreground: #16202B;
+  --brand-blue-soft: var(--blue-soft);
+  --brand-blue-soft-border: color-mix(in srgb, var(--blue) 40%, var(--paper));
+  --brand-blue-strong-text: var(--blue-deep);
+  --muted: #3A2E27;
+  --muted-foreground: #D3C2B2;
+  --accent: #F3C64F;
+  --accent-foreground: #3B2A22;
+  --destructive: #F08A84;
+  --destructive-foreground: #2A1412;
+  --border: #F1E3D2;
+  --input: #4A3A31;
+  --ring: #8FB4DC;
+  --form-focus-border: color-mix(in oklch, var(--red) 55%, var(--border));
+  --form-focus-ring: color-mix(in oklch, var(--red) 35%, transparent);
+  --chart-1: #E2706A;
+  --chart-2: #8FB4DC;
+  --chart-3: #F3C64F;
+  --chart-4: #D3C2B2;
+  --chart-5: #F08A84;
+  --sidebar: #2A211C;
+  --sidebar-foreground: #F8EFE3;
+  --sidebar-accent: #3A2E27;
+  --sidebar-accent-foreground: #F8EFE3;
+  --sidebar-border: #F1E3D2;
+  --sidebar-ring: #8FB4DC;
 }
 
 @layer base {
@@ -170,8 +255,13 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
     font-size: var(--font-size-base);
     line-height: var(--line-height-normal);
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
+    font-family: var(--font-heading);
   }
   
   /* Typography Hierarchy */
@@ -276,7 +366,7 @@
   button:not(:disabled):hover, 
   a:hover, 
   [role="button"]:not([aria-disabled="true"]):hover {
-    transform: translateY(-1px);
+    transform: none;
   }
   
   /* Active/Click feedback */
@@ -691,4 +781,55 @@
 .energy-status-pill-critical {
   background-color: color-mix(in oklch, var(--destructive) 12%, transparent);
   color: var(--destructive);
+}
+
+/* Playful visual foundation */
+.lw-card {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--outline-width) solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-ink);
+}
+.lw-btn {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  border: var(--outline-width) solid var(--ink);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-btn);
+}
+.lw-nav {
+  background: var(--nav);
+  border-bottom: var(--outline-width) solid var(--ink);
+}
+.lw-logo-mark {
+  filter: none;
+}
+.dark .lw-logo-mark {
+  filter: drop-shadow(0 0 1px #E9DCCB) drop-shadow(0 0 1.5px rgba(233, 220, 203, 0.55));
+}
+.lw-hero {
+  position: relative;
+  overflow: hidden;
+  border: var(--outline-width) solid var(--ink);
+  border-radius: 34px 28px 36px 26px;
+  background: var(--paper);
+  box-shadow: var(--shadow-ink);
+}
+.dark .lw-hero-shapes {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  button, a, [role="button"] {
+    transition: none !important;
+  }
 }

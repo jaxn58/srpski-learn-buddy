@@ -5,30 +5,31 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-heading text-sm font-extrabold transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   {
     variants: {
       variant: {
-        default: "bg-gradient-to-br from-[#0C4076] to-[#1a5a9e] text-white hover:opacity-90 shadow-md hover:shadow-lg",
+        default:
+          "border-[2.5px] border-[color:var(--ink)] bg-[color:var(--blue)] text-[color:var(--secondary-foreground)] shadow-[3px_3px_0_var(--ink)] hover:brightness-105",
         destructive:
-          "bg-gradient-to-br from-[#C6363C] to-[#a82329] text-white hover:opacity-90 shadow-md hover:shadow-lg focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+          "border-[2.5px] border-[color:var(--ink)] bg-[color:var(--red)] text-[color:var(--primary-foreground)] shadow-[3px_3px_0_var(--ink)] hover:brightness-105 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         outline:
-          "border bg-transparent shadow-xs hover:bg-accent dark:bg-transparent dark:border-input dark:hover:bg-input/50",
+          "border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] text-[color:var(--ink)] shadow-[3px_3px_0_var(--ink)] hover:bg-[color:var(--gold-soft)]",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "border-[2.5px] border-[color:var(--ink)] bg-[color:var(--gold)] text-[color:var(--accent-foreground)] shadow-[3px_3px_0_var(--ink)] hover:brightness-105",
         ghost:
-          "hover:bg-accent dark:hover:bg-accent/50",
-        link: "text-primary underline-offset-4 hover:underline",
-        blue: "bg-gradient-to-br from-[#0C4076] to-[#1a5a9e] text-white hover:opacity-90 shadow-md hover:shadow-lg",
-        red: "bg-gradient-to-br from-[#C6363C] to-[#a82329] text-white hover:opacity-90 shadow-md hover:shadow-lg",
+          "border-[2.5px] border-transparent bg-transparent text-[color:var(--ink)] shadow-none hover:bg-[color:var(--gold-soft)]",
+        link: "border-0 bg-transparent text-[color:var(--red-deep)] shadow-none underline-offset-4 hover:underline",
+        blue: "border-[2.5px] border-[color:var(--ink)] bg-[color:var(--blue)] text-[color:var(--secondary-foreground)] shadow-[3px_3px_0_var(--ink)] hover:brightness-105",
+        red: "border-[2.5px] border-[color:var(--ink)] bg-[color:var(--red)] text-[color:var(--primary-foreground)] shadow-[3px_3px_0_var(--ink)] hover:brightness-105",
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
-        lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
-        icon: "size-9",
-        "icon-sm": "size-8",
-        "icon-lg": "size-10",
+        default: "h-10 px-4 py-2 has-[>svg]:px-3 rounded-[16px_14px_18px_14px]",
+        sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5 rounded-[14px_12px_16px_12px] text-xs shadow-[2px_2px_0_var(--ink)]",
+        lg: "h-11 px-6 has-[>svg]:px-4 rounded-[16px_14px_18px_14px] text-base",
+        icon: "size-10 rounded-full",
+        "icon-sm": "size-8 rounded-full",
+        "icon-lg": "size-11 rounded-full",
       },
     },
     defaultVariants: {
