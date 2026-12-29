@@ -17,7 +17,7 @@ type Period = "all" | "30d" | "7d";
 
 function RankBadge({ rank }: { rank: number }) {
   const base =
-    "h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 border";
+    "flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border text-sm font-bold";
 
   if (rank === 1) {
     return (
@@ -36,7 +36,7 @@ function RankBadge({ rank }: { rank: number }) {
       <div
         className={cn(
           base,
-          "bg-slate-300 text-slate-900 border-slate-200 dark:bg-slate-500 dark:text-white dark:border-slate-400/40"
+          "border-[color:var(--line-soft)] bg-[color:var(--muted)] text-[color:var(--ink)]"
         )}
         aria-label={`Rank ${rank}`}
       >
@@ -51,7 +51,7 @@ function RankBadge({ rank }: { rank: number }) {
       <div
         className={cn(
           base,
-          "bg-amber-700 text-white border-amber-600/50 dark:bg-amber-600 dark:border-amber-500/40"
+          "border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] text-[color:var(--ink)]"
         )}
         aria-label={`Rank ${rank}`}
       >
@@ -62,7 +62,7 @@ function RankBadge({ rank }: { rank: number }) {
   }
 
   return (
-    <div className={cn(base, "bg-serbian-blue text-white border-white/55 dark:border-white/20")}>
+    <div className={cn(base, "border-[color:var(--line-soft)] bg-primary text-primary-foreground")}>
       {rank}
     </div>
   );
@@ -149,7 +149,7 @@ export default function Leaderboards() {
       <h1 className="sr-only">{t("sidebar.leaderboards")}</h1>
 
       {/* Top: Level progress + distribution (Scroll-inspired) */}
-      <Card className="shadow-sm">
+      <Card>
         <CardContent className="p-6 md:p-8">
           {isLoadingTop ? (
             <div className="h-28 rounded-xl bg-muted/30 animate-pulse" />
@@ -208,7 +208,7 @@ export default function Leaderboards() {
                   </Avatar>
                     </div>
                   </div>
-                  <div className="absolute -bottom-2 -right-2 h-10 w-10 rounded-full bg-[color:var(--brand-blue)] text-white flex items-center justify-center font-bold border-4 border-white">
+                  <div className="absolute -bottom-2 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-4 border-[color:var(--paper)] bg-primary font-bold text-primary-foreground">
                     {currentLevel}
                   </div>
                 </div>
@@ -222,7 +222,7 @@ export default function Leaderboards() {
                     <span className="mx-2 text-muted-foreground/60">·</span>
                     <span>{t("leaderboards.xpToNextLevel", { xp: xpToNextLevel, level: currentLevel + 1 })}</span>
                   </div>
-                  <div className="mt-2 text-xs text-muted-foreground">
+                  <div className="mt-2 text-sm text-muted-foreground">
                     {xpToLastLevel === 0 ? (
                       <span>{t("leaderboards.reachedLastLevel", { level: LAST_LEVEL })}</span>
                     ) : (
@@ -233,7 +233,7 @@ export default function Leaderboards() {
                   </div>
 
                   <div className="mt-3 w-full max-w-sm space-y-2">
-                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <div className="flex items-center justify-between text-sm text-muted-foreground">
                       <span>{t("leaderboards.progressToLevel", { level: LAST_LEVEL })}</span>
                       <span className="tabular-nums">{Math.round(progressToLastRatio * 100)}%</span>
                     </div>
@@ -252,7 +252,7 @@ export default function Leaderboards() {
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <div className="text-sm font-semibold">{t("leaderboards.roadmap.title")}</div>
                     <CollapsibleTrigger asChild>
-                      <Button variant="ghost" size="sm" className="h-8 px-2 text-xs">
+                      <Button variant="ghost" size="sm" className="min-h-11 px-2 text-sm">
                         {roadmapExpanded ? t("leaderboards.roadmap.showLess") : t("leaderboards.roadmap.showAllLevels")}
                         <ChevronDown
                           className={cn(
@@ -277,9 +277,9 @@ export default function Leaderboards() {
                             <div
                               key={level}
                               className={cn(
-                                "flex items-center gap-3 rounded-xl p-3 border",
-                                "bg-card",
-                                isCurrent && "border-[color:var(--accent)] shadow-sm"
+                                "flex items-center gap-3 rounded-[16px] border border-[color:var(--line-soft)] p-3",
+                                "bg-[color:var(--paper)]",
+                                isCurrent && "border-[color:var(--gold)] bg-[color:var(--gold-soft)]"
                               )}
                             >
                               <div
@@ -296,7 +296,7 @@ export default function Leaderboards() {
                               </div>
                               <div className="min-w-0">
                                 <div className="text-sm font-semibold">{t("progress.hero.levelBadge", { level })}</div>
-                                <div className="text-xs text-muted-foreground">
+                                <div className="text-sm text-muted-foreground">
                                   {t("leaderboards.roadmap.requiresXp", { xp: requiredXp })}
                                   {distRow ? (
                                     <span className="ml-2 text-muted-foreground/70">
@@ -322,9 +322,9 @@ export default function Leaderboards() {
                           <div
                             key={level}
                             className={cn(
-                              "flex items-center gap-3 rounded-xl p-3 border",
-                              "bg-card",
-                              isCurrent && "border-[color:var(--accent)] shadow-sm"
+                              "flex items-center gap-3 rounded-[16px] border border-[color:var(--line-soft)] p-3",
+                              "bg-[color:var(--paper)]",
+                              isCurrent && "border-[color:var(--gold)] bg-[color:var(--gold-soft)]"
                             )}
                           >
                             <div
@@ -337,7 +337,7 @@ export default function Leaderboards() {
                             </div>
                             <div className="min-w-0">
                               <div className="text-sm font-semibold">{t("progress.hero.levelBadge", { level })}</div>
-                              <div className="text-xs text-muted-foreground">
+                              <div className="text-sm text-muted-foreground">
                                 {t("leaderboards.roadmap.requiresXp", { xp: requiredXp })}
                                 {distRow ? (
                                   <span className="ml-2 text-muted-foreground/70">
@@ -376,7 +376,7 @@ export default function Leaderboards() {
             b.period === "all" ? `${Math.floor(xp)}` : `+${Math.floor(xp)}`;
 
           return (
-            <Card key={b.period} className="shadow-sm">
+            <Card key={b.period}>
               <CardHeader>
                 <CardTitle className="text-base">{b.label}</CardTitle>
                 <CardDescription>
@@ -398,7 +398,7 @@ export default function Leaderboards() {
                   <div className="py-6 text-sm text-muted-foreground">
                     <div>{t("leaderboards.empty")}</div>
                     {b.period === "7d" ? (
-                      <div className="mt-4 flex items-center gap-2 text-[11px]">
+                      <div className="mt-4 flex items-center gap-2 text-sm">
                         <div className="h-px flex-1 bg-border" />
                         <span>{t("leaderboards.weeklyGoalLine", { xp: WEEKLY_XP_TARGET })}</span>
                         <div className="h-px flex-1 bg-border" />
@@ -434,7 +434,7 @@ export default function Leaderboards() {
                             <div className="flex items-center gap-2 min-w-0">
                               <span className="text-sm font-medium truncate">{e.nickname}</span>
                               {e.isYou ? (
-                                <Badge variant="secondary" className="h-5 px-2 text-[10px]">
+                                <Badge variant="secondary" className="h-6 px-2 text-sm">
                                   {t("leaderboards.you")}
                                 </Badge>
                               ) : null}
@@ -447,7 +447,7 @@ export default function Leaderboards() {
                                 return (
                                   <Badge
                                     variant="secondary"
-                                    className="h-5 px-2 text-[10px] border-[color:var(--brand-blue-soft-border)] bg-[color:var(--brand-blue-soft)] text-[color:var(--brand-blue-strong-text)]"
+                                    className="h-6 border-[color:var(--brand-blue-soft-border)] bg-[color:var(--brand-blue-soft)] px-2 text-sm text-[color:var(--brand-blue-strong-text)]"
                                   >
                                     {t("progress.hero.levelBadge", { level: entryLevel })}
                                   </Badge>
@@ -464,7 +464,7 @@ export default function Leaderboards() {
                       const goalLine = (
                         <div
                           key={`${b.period}-weekly-goal`}
-                          className="flex items-center gap-2 py-1 text-[11px] text-muted-foreground"
+                          className="flex items-center gap-2 py-1 text-sm text-muted-foreground"
                         >
                           <div className="h-px flex-1 bg-border" />
                           <span>{t("leaderboards.weeklyGoalLine", { xp: WEEKLY_XP_TARGET })}</span>
@@ -500,19 +500,19 @@ export default function Leaderboards() {
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 min-w-0">
                               <span className="text-sm font-medium truncate">{self.nickname}</span>
-                              <Badge variant="secondary" className="h-5 px-2 text-[10px]">
+                              <Badge variant="secondary" className="h-6 px-2 text-sm">
                                 {t("leaderboards.you")}
                               </Badge>
                               {typeof self.level === "number" && Number.isFinite(self.level) ? (
                                 <Badge
                                   variant="secondary"
-                                  className="h-5 px-2 text-[10px] border-[color:var(--brand-blue-soft-border)] bg-[color:var(--brand-blue-soft)] text-[color:var(--brand-blue-strong-text)]"
+                                  className="h-6 border-[color:var(--brand-blue-soft-border)] bg-[color:var(--brand-blue-soft)] px-2 text-sm text-[color:var(--brand-blue-strong-text)]"
                                 >
                                   {t("progress.hero.levelBadge", { level: self.level })}
                                 </Badge>
                               ) : null}
                             </div>
-                            <p className="text-xs text-muted-foreground mt-0.5">
+                            <p className="mt-0.5 text-sm text-muted-foreground">
                               {t("leaderboards.yourRankLabel")}
                             </p>
                           </div>
@@ -532,13 +532,13 @@ export default function Leaderboards() {
 
       {user && !loading && (
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="text-xs text-muted-foreground">
+          <div className="text-sm text-muted-foreground">
             {user.leaderboardPublicEnabled === true
               ? t("leaderboards.publicDisplay.enabled")
               : t("leaderboards.publicDisplay.disabled")}{" "}
           </div>
           <Link href="/profile">
-            <Button size="sm" variant="outline">
+            <Button size="sm" variant="outline" className="min-h-11">
               {t("leaderboards.goToProfile")}
             </Button>
           </Link>
