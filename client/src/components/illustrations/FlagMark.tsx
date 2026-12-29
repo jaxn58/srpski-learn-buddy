@@ -1,4 +1,3 @@
-import * as React from "react";
 import { useId } from "react";
 import { cn } from "../../lib/utils";
 
@@ -7,10 +6,12 @@ type FlagMarkProps = {
   title?: string;
 };
 
-/** Hand-drawn Serbian flag mark used in nav, mobile menu, and homepage header. */
+/** Hand-drawn Serbian flag mark used in nav, mobile menu, and homepage header.
+ *  Drawing matches client/src/components/illustrations/flag-mark.svg and /favicon.svg. */
 export function FlagMark({ className, title = "Flag of Serbia" }: FlagMarkProps) {
   const uid = useId().replace(/:/g, "");
   const clipId = `flag-clip-${uid}`;
+  const roughId = `flag-rough-${uid}`;
 
   return (
     <svg
@@ -23,18 +24,15 @@ export function FlagMark({ className, title = "Flag of Serbia" }: FlagMarkProps)
         <clipPath id={clipId}>
           <path d="M11 3.5C20 2.8 29 3.1 37.2 3.6c4.2.3 6.8 3 7.1 7.2.5 9.1.3 18.6-.1 26.7-.3 4.3-3 6.8-7.2 7.1-8.6.6-17.4.5-25.8-.1-4.3-.3-6.7-2.9-7-7.2-.6-8.5-.5-18.2 0-26.8.3-4.1 2.7-6.5 7-7z" />
         </clipPath>
+        <filter id={roughId} x="-8%" y="-8%" width="116%" height="116%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
       </defs>
-      <g clipPath={`url(#${clipId})`} filter="url(#lw-rough)">
-        <path d="M0 0H48V16.7C34 15.8 15 16.1 0 17z" fill="var(--flag-red)" />
-        <path d="M0 17C15 16.1 34 15.8 48 16.7V31.3C33 32 14 30.7 0 31.6z" fill="var(--flag-blue)" />
-        <path d="M0 31.6C14 30.7 33 32 48 31.3V48H0z" fill="var(--flag-white)" />
-        <path
-          d="M0 17C15 16.1 34 15.8 48 16.7M0 31.6C14 30.7 33 32 48 31.3"
-          fill="none"
-          stroke="var(--stroke)"
-          strokeWidth=".85"
-          opacity=".75"
-        />
+      <g clipPath={`url(#${clipId})`} filter={`url(#${roughId})`}>
+        <rect x="0" y="0" width="48" height="16" fill="var(--flag-red)" />
+        <rect x="0" y="16" width="48" height="16" fill="var(--flag-blue)" />
+        <rect x="0" y="32" width="48" height="16" fill="var(--flag-white)" />
         <g
           fill="var(--flag-gold)"
           stroke="var(--flag-white)"
