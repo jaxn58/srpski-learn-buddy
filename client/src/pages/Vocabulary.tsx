@@ -1056,7 +1056,7 @@ export default function Vocabulary() {
                     setMode('learn'); 
                     handleReset(); 
                   }}
-                  className="flex-1 gap-2"
+                  className="min-h-11 flex-1 gap-2"
                 >
                   <BookOpen className="h-4 w-4" />
                   {t('vocabulary.learnMode')}
@@ -1069,8 +1069,8 @@ export default function Vocabulary() {
                   }}
                   className={
                     mode === "quiz"
-                      ? "flex-1 gap-2"
-                      : "flex-1 gap-2 border-[color:var(--accent)] text-foreground hover:bg-[color:var(--accent)]/10 hover:border-[color:var(--accent)]"
+                      ? "min-h-11 flex-1 gap-2"
+                      : "min-h-11 flex-1 gap-2 border-[color:var(--accent)] text-foreground hover:bg-[color:var(--accent)]/10 hover:border-[color:var(--accent)]"
                   }
                 >
                   <Star className={mode === "quiz" ? "h-4 w-4" : "h-4 w-4 text-[color:var(--accent)]"} />
@@ -1101,10 +1101,10 @@ export default function Vocabulary() {
                 </div>
               )}
               {mode === 'quiz' && sessionXP > 0 && (
-                <div className="flex items-center justify-center gap-2 text-sm bg-yellow-50 p-2 rounded border border-yellow-200">
-                  <span className="font-semibold text-yellow-700">{t('vocabulary.sessionXp', { xp: sessionXP })}</span>
+                <div className="flex items-center justify-center gap-2 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-2 text-sm">
+                  <span className="font-semibold text-[color:var(--ink)]">{t('vocabulary.sessionXp', { xp: sessionXP })}</span>
                   <GamificationModal trigger={
-                    <button className="text-blue-600 hover:text-blue-700 underline text-xs">
+                    <button className="min-h-11 text-sm text-[color:var(--blue)] underline hover:opacity-80">
                       {t('vocabulary.xpHowItWorks')}
                     </button>
                   } />
@@ -1126,6 +1126,7 @@ export default function Vocabulary() {
                 <Button
                   variant={selectedUnit === 'all' ? 'default' : 'outline'}
                   size="sm"
+                  className="min-h-11"
                   onClick={() => { 
                     setIsManualSelection(true); // Mark as manual selection
                     setRecentQuizCompletion(false); // Reset quiz completion flag
@@ -1143,7 +1144,7 @@ export default function Vocabulary() {
                       key={unit}
                       variant={isSelected ? 'default' : 'outline'}
                       size="sm"
-                      className={mastered && !isSelected ? 'bg-yellow-500 hover:bg-yellow-600 text-white border-yellow-500' : ''}
+                      className={mastered && !isSelected ? 'min-h-11 border-[color:var(--gold)] bg-[color:var(--gold)] text-[color:var(--on-gold)] hover:bg-[color:var(--gold)]' : 'min-h-11'}
                       onClick={() => { 
                         setIsManualSelection(true); // Mark as manual selection
                         setRecentQuizCompletion(false); // Reset quiz completion flag
@@ -1152,7 +1153,7 @@ export default function Vocabulary() {
                       }}
                     >
                       {mastered && (
-                        <Star className="h-4 w-4 mr-1.5 text-white fill-white" />
+                        <Star className={`mr-1.5 h-4 w-4 ${isSelected ? "text-primary-foreground fill-primary-foreground" : "fill-current"}`} />
                       )}
                       {t('vocabulary.unit', { number: unit })}
                     </Button>
@@ -1161,7 +1162,7 @@ export default function Vocabulary() {
               </div>
               {mode === 'quiz' && (
                 <div className="flex items-center justify-between gap-2 pt-4 mt-4 border-t">
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {t('vocabulary.newWordsOnly.description')}
                   </p>
                   <Switch
@@ -1190,7 +1191,7 @@ export default function Vocabulary() {
                   )}
                 </div>
                 {mode === 'quiz' && lastQuizProgress && lastQuizProgress.lastScore > 0 && (
-                  <div className="text-xs text-muted-foreground bg-blue-50 px-3 py-1.5 rounded-full border border-blue-200">
+                  <div className="rounded-full border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] px-3 py-1.5 text-sm text-[color:var(--ink-soft)]">
                     {t('vocabulary.lastAttempt', { score: lastQuizProgress.lastScore, attempts: lastQuizProgress.totalAttempts })}
                   </div>
                 )}
@@ -1212,7 +1213,7 @@ export default function Vocabulary() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-10 w-10 p-0"
+                          className="size-11 p-0"
                           onClick={() => handlePlayAudio(displayWord._id!, displayWord.serbian)}
                           disabled={loadingAudioId === displayWord._id}
                           title={loadingAudioId === displayWord._id ? "Generating audio..." : "Play pronunciation"}
@@ -1242,7 +1243,7 @@ export default function Vocabulary() {
                         <>
                           <MasteryIndicator correctCount={correctCount} mastered={correctCount >= 3} />
                           {incorrectCount > 0 && (
-                            <Badge variant="outline" className="text-sm text-red-600 border-red-300 gap-1">
+                            <Badge variant="outline" className="gap-1 border-[color:var(--red-deep)] text-sm text-[color:var(--red-deep)]">
                               <XCircle className="h-3 w-3" />
                               {incorrectCount} {t("vocabulary.incorrect")}
                             </Badge>
@@ -1257,7 +1258,7 @@ export default function Vocabulary() {
                       const word = answeredWord || displayWord;
                       const note = noteForLanguage(word, userLanguage);
                       return note ? (
-                        <p className="text-muted-foreground mt-2 italic text-[0.85rem]">
+                        <p className="mt-2 text-sm italic text-muted-foreground">
                           {note}
                         </p>
                       ) : null;
@@ -1275,7 +1276,7 @@ export default function Vocabulary() {
                           const word = showAnswer && answeredWord ? answeredWord : displayWord;
                           const note = noteForLanguage(word, userLanguage);
                           return note ? (
-                            <p className="text-muted-foreground mt-2 italic text-[0.85rem]">
+                            <p className="mt-2 text-sm italic text-muted-foreground">
                               {note}
                             </p>
                           ) : null;
@@ -1310,7 +1311,7 @@ export default function Vocabulary() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="text-xs text-muted-foreground gap-1.5"
+                        className="gap-1.5 text-sm text-muted-foreground"
                         onClick={() =>
                           openBuddyModal(
                             t("buddy.prefill.explainWord", { word: currentWord.serbian }),
@@ -1352,7 +1353,7 @@ export default function Vocabulary() {
                       {/* Auto-advance setting for quiz mode */}
                       {mode === 'quiz' && (
                         <div className="flex items-center justify-between gap-2 pt-4 border-t">
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-sm text-muted-foreground">
                             {t('vocabulary.autoAdvance.description')}
                           </p>
                           <Switch
@@ -1396,8 +1397,8 @@ export default function Vocabulary() {
                           >
                             {isCorrect ? (
                               <>
-                                <CheckCircle className="h-7 w-7 text-green-600" />
-                                <span className="text-xl font-semibold text-green-700">{t('vocabulary.correct')}</span>
+                                <CheckCircle className="h-7 w-7 text-[color:var(--green)]" />
+                                <span className="text-xl font-semibold text-[color:var(--green)]">{t('vocabulary.correct')}</span>
                                 {/* Show XP earned for this answer */}
                                 {mode === 'quiz' && (() => {
                                   const currentProgress = currentWordProgress;
@@ -1414,7 +1415,7 @@ export default function Vocabulary() {
                                         animate={{ scale: 1, rotate: 0 }}
                                         transition={{ type: "spring", stiffness: 500, damping: 15, delay: 0.2 }}
                                       >
-                                        <Badge className="bg-yellow-500 text-white ml-2 text-sm px-3 py-1">
+                                        <Badge className="ml-2 bg-[color:var(--gold)] px-3 py-1 text-sm text-[color:var(--on-gold)]">
                                           +{xpForAnswer} XP
                                         </Badge>
                                       </motion.div>
@@ -1425,8 +1426,8 @@ export default function Vocabulary() {
                               </>
                             ) : (
                               <>
-                                <XCircle className="h-7 w-7 text-red-600" />
-                                <span className="text-xl font-semibold text-red-700">{t('vocabulary.incorrect')}</span>
+                                <XCircle className="h-7 w-7 text-[color:var(--red-deep)]" />
+                                <span className="text-xl font-semibold text-[color:var(--red-deep)]">{t('vocabulary.incorrect')}</span>
                               </>
                             )}
                           </motion.div>
@@ -1437,7 +1438,7 @@ export default function Vocabulary() {
                             className="text-center space-y-3"
                           >
                             <div>
-                              <div className="text-xs text-muted-foreground mb-1">{t('vocabulary.yourAnswer')}</div>
+                              <div className="mb-1 text-sm text-muted-foreground">{t('vocabulary.yourAnswer')}</div>
                               <div className="font-semibold text-lg">
                                 {userAnswer}
                                 {/* Note direkt hinter der Antwort bei korrekter Antwort */}
@@ -1457,9 +1458,9 @@ export default function Vocabulary() {
                                 initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="pt-3 border-t border-amber-200"
+                                className="border-t border-[color:var(--line-soft)] pt-3"
                               >
-                                <div className="flex items-center justify-center gap-2 text-sm text-amber-700">
+                                <div className="flex items-center justify-center gap-2 text-sm text-[color:var(--ink)]">
                                   <span className="font-medium">{t('vocabulary.caseHint')}</span>
                                   <span className="font-semibold">{currentCorrectTranslation}</span>
                                 </div>
@@ -1470,10 +1471,10 @@ export default function Vocabulary() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.35 }}
-                                className="pt-3 border-t border-red-200"
+                                className="border-t border-[color:var(--line-soft)] pt-3"
                               >
-                                <div className="text-xs text-muted-foreground mb-1">{t('vocabulary.correctAnswer')}</div>
-                                <div className="font-semibold text-lg text-green-700">
+                                <div className="mb-1 text-sm text-muted-foreground">{t('vocabulary.correctAnswer')}</div>
+                                <div className="text-lg font-semibold text-[color:var(--green)]">
                                   {currentCorrectTranslation ||
                                     resolveTranslationLabel(answeredWord || currentWord)}
                                 </div>
@@ -1511,7 +1512,7 @@ export default function Vocabulary() {
                             transition={{ delay: 0.4 }}
                             className="flex items-center justify-between gap-2 pt-4 border-t"
                           >
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-sm text-muted-foreground">
                               {t('vocabulary.autoAdvance.description')}
                             </p>
                             <Switch
@@ -1552,7 +1553,7 @@ export default function Vocabulary() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="text-xs text-muted-foreground hover:text-foreground h-auto py-2"
+                        className="h-auto min-h-11 py-2 text-sm text-muted-foreground hover:text-foreground"
                       >
                         <div className="flex items-center gap-1.5">
                           <Info className="h-3.5 w-3.5" />
@@ -1563,7 +1564,7 @@ export default function Vocabulary() {
                     </CollapsibleTrigger>
                   </div>
                   <CollapsibleContent>
-                    <div className="pt-2 pb-1 space-y-1.5 text-xs text-muted-foreground">
+                    <div className="space-y-1.5 pb-1 pt-2 text-sm text-muted-foreground">
                       <div className="flex items-start gap-1.5">
                         <span className="min-w-[1rem]">1.</span>
                         <span>{t('vocabulary.quizInstructions.step1')}</span>
@@ -1580,7 +1581,7 @@ export default function Vocabulary() {
                         <span className="min-w-[1rem]">4.</span>
                         <span>{t('vocabulary.quizInstructions.step4')}</span>
                       </div>
-                      <div className="pt-1.5 mt-1.5 border-t text-[0.7rem] italic">
+                      <div className="mt-1.5 border-t pt-1.5 text-sm italic">
                         {t('vocabulary.quizInstructions.tip')}
                       </div>
                     </div>
@@ -1598,7 +1599,7 @@ export default function Vocabulary() {
                   <>
                     <p className="text-muted-foreground">{t('vocabulary.newWordsOnly.empty')}</p>
                     <div className="flex items-center justify-center gap-2">
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-sm text-muted-foreground">
                         {t('vocabulary.newWordsOnly.description')}
                       </span>
                       <Switch
@@ -1620,21 +1621,21 @@ export default function Vocabulary() {
             Round end without pass shows a small continue CTA so the user is not stuck. */}
         {quizFinished && showAnswer && mode === 'quiz' && selectedUnitPassed && typeof selectedUnit === 'number' && (
           <AnimatedItem>
-            <Card className="bg-primary/5 border-primary/20">
+            <Card>
               <CardHeader>
                 <CardTitle className="text-center">
                   {t('vocabulary.unitQuizPassed', { unit: selectedUnit })}
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-center space-y-4">
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                  <p className="text-sm mb-2 text-yellow-800">
+                <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-4">
+                  <p className="mb-2 text-sm text-[color:var(--ink)]">
                     {t('vocabulary.unitXpTotal')}
                   </p>
-                  <p className="text-2xl sm:text-3xl font-bold text-yellow-600">
+                  <p className="text-2xl font-bold text-[color:var(--ink)] sm:text-3xl">
                     {selectedUnitXpTotal} XP
                   </p>
-                  <p className="text-xs text-muted-foreground mt-2">
+                  <p className="mt-2 text-sm text-muted-foreground">
                     {t('vocabulary.sessionXpHint')}
                   </p>
                 </div>
@@ -1648,7 +1649,7 @@ export default function Vocabulary() {
                   {availableUnits.length > 0 &&
                     selectedUnit < availableUnits[availableUnits.length - 1]! && (
                     <Link href={`/vocabulary?unit=${selectedUnit + 1}`}>
-                      <Button className="bg-green-600 hover:bg-green-700">
+                      <Button>
                         <ArrowRight className="mr-2 h-4 w-4" />
                         {t('vocabulary.continueToNextUnit', { next: selectedUnit + 1 })}
                       </Button>
@@ -1693,9 +1694,9 @@ export default function Vocabulary() {
 
         {/* Study Tips */}
         <AnimatedItem>
-          <Card className="bg-serbian-blue/10 border-serbian-blue/30">
+          <Card>
             <CardHeader>
-              <CardTitle className="text-serbian-blue flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2 text-[color:var(--ink)]">
                 <Target className="h-5 w-5" />
                 {t('vocabulary.tips')}
               </CardTitle>
@@ -1703,23 +1704,23 @@ export default function Vocabulary() {
             <CardContent>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
-                  <Calendar className="h-4 w-4 text-serbian-blue flex-shrink-0 mt-0.5" />
+                  <Calendar className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
                   <span>{t('vocabulary.tip1')}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Volume2 className="h-4 w-4 text-serbian-blue flex-shrink-0 mt-0.5" />
+                  <Volume2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
                   <span>{t('vocabulary.tip2')}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <PenTool className="h-4 w-4 text-serbian-blue flex-shrink-0 mt-0.5" />
+                  <PenTool className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
                   <span>{t('vocabulary.tip3')}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <RotateCcw className="h-4 w-4 text-serbian-blue flex-shrink-0 mt-0.5" />
+                  <RotateCcw className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
                   <span>{t('vocabulary.tip4')}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <MessageSquare className="h-4 w-4 text-serbian-blue flex-shrink-0 mt-0.5" />
+                  <MessageSquare className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
                   <span>{t('vocabulary.tip5')}</span>
                 </li>
               </ul>
