@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { replaceRetiredGeminiFlash } from "../../convex/ai/modelPricing";
 import {
   buildReasoningParams,
   effectiveMaxTokens,
@@ -32,6 +33,19 @@ const THINKING_MODELS = [
 ];
 
 const THINKING_OFF_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash-preview-09-2025"];
+
+describe("replaceRetiredGeminiFlash", () => {
+  it("rewrites the exact retired ids and leaves every other id unchanged", () => {
+    expect(replaceRetiredGeminiFlash("gemini-2.5-flash")).toBe("gemini-3.5-flash-lite");
+    expect(replaceRetiredGeminiFlash("  Gemini-2.5-Pro  ")).toBe("gemini-3.8-flash");
+    expect(replaceRetiredGeminiFlash("gemini-2.5-flash-lite")).toBe("gemini-2.5-flash-lite");
+    expect(replaceRetiredGeminiFlash("gemini-2.5-flash-preview-09-2025")).toBe(
+      "gemini-2.5-flash-preview-09-2025",
+    );
+    expect(replaceRetiredGeminiFlash("gemini-3.8-flash")).toBe("gemini-3.8-flash");
+    expect(replaceRetiredGeminiFlash("gpt-4o")).toBe("gpt-4o");
+  });
+});
 
 describe("isGeminiThinkingModel", () => {
   it.each(THINKING_MODELS)("treats %s as a thinking model", (model) => {
@@ -77,6 +91,7 @@ describe("buildReasoningParams", () => {
   it("sends none only where the model supports it", () => {
     expect(buildReasoningParams("gemini", "gemini-2.5-flash", "none")).toEqual({ reasoning_effort: "none" });
     expect(buildReasoningParams("gemini", "gemini-2.5-pro", "none")).toEqual({});
+    expect(buildReasoningParams("gemini", "gemini-3.5-flash-lite", "none")).toEqual({});
     expect(buildReasoningParams("gemini", "gemini-3.8-flash", "none")).toEqual({});
     expect(buildReasoningParams("gemini", "gemini-3.1-pro-preview", "none")).toEqual({});
   });
@@ -113,7 +128,7 @@ describe("effectiveMaxTokens", () => {
   });
 
   it("still inflates when none is requested but not supported (Pro, 3.x)", () => {
-    for (const model of ["gemini-2.5-pro", "gemini-3.8-flash", "gemini-3.1-pro-preview"]) {
+    for (const model of ["gemini-2.5-pro", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-pro-preview"]) {
       const result = effectiveMaxTokens({ ...base, provider: "gemini", model, reasoningEffort: "none" });
       expect(result).toBe(THINKING_MAX_TOKENS_FLOOR);
     }

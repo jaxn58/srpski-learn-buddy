@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { MODEL_PRICING, PRICING_SOURCE_URLS } from "../../../convex/ai/modelPricing";
+import { MODEL_PRICING, PRICING_SOURCE_URLS, replaceRetiredGeminiFlash } from "../../../convex/ai/modelPricing";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { cn } from "@/lib/utils";
@@ -44,6 +44,14 @@ const PROVIDER_OPTIONS = [
 ] as const;
 
 type ChatProvider = "google" | "openai";
+type ChatThinkingLevel = "minimal" | "low" | "medium" | "high";
+
+const THINKING_LEVELS: { value: ChatThinkingLevel; label: string }[] = [
+  { value: "minimal", label: "Minimal" },
+  { value: "low", label: "Low" },
+  { value: "medium", label: "Medium" },
+  { value: "high", label: "High" },
+];
 
 type ChatModelOption = {
   provider: ChatProvider;
@@ -93,11 +101,12 @@ export default function ChatAdmin() {
   const usageStats = useQuery(api.admin.getChatUsageStats, { nowMs: usageNowMs });
 
   const [primaryProvider, setPrimaryProvider] = useState("google");
-  const [primaryModel, setPrimaryModel] = useState("gemini-2.5-flash");
+  const [primaryModel, setPrimaryModel] = useState("gemini-3.5-flash-lite");
   const [fallbackProvider, setFallbackProvider] = useState("openai");
   const [fallbackModel, setFallbackModel] = useState("gpt-4o-mini");
   const [maxTokens, setMaxTokens] = useState(2048);
   const [temperature, setTemperature] = useState("");
+  const [thinkingLevel, setThinkingLevel] = useState<ChatThinkingLevel>("low");
   const [saving, setSaving] = useState(false);
   const [catalog, setCatalog] = useState<ChatModelOption[] | null>(null);
   const [catalogNote, setCatalogNote] = useState<string | null>(null);
@@ -106,11 +115,12 @@ export default function ChatAdmin() {
   useEffect(() => {
     if (aiConfig) {
       setPrimaryProvider(aiConfig.primaryProvider);
-      setPrimaryModel(aiConfig.primaryModel);
+      setPrimaryModel(replaceRetiredGeminiFlash(aiConfig.primaryModel));
       setFallbackProvider(aiConfig.fallbackProvider ?? "openai");
-      setFallbackModel(aiConfig.fallbackModel ?? "gpt-4o-mini");
+      setFallbackModel(replaceRetiredGeminiFlash(aiConfig.fallbackModel ?? "gpt-4o-mini"));
       setMaxTokens(aiConfig.maxTokens);
       setTemperature(aiConfig.temperature != null ? String(aiConfig.temperature) : "");
+      setThinkingLevel(aiConfig.thinkingLevel ?? "low");
     }
   }, [aiConfig]);
 
@@ -160,6 +170,7 @@ export default function ChatAdmin() {
         fallbackModel: fallbackModel || undefined,
         maxTokens,
         temperature: tempVal,
+        thinkingLevel,
       });
       toast.success("AI Model configuration saved.");
     } catch (error) {
@@ -407,7 +418,7 @@ export default function ChatAdmin() {
 
               {/* Advanced Settings */}
               <div className="border-t pt-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div className="space-y-2">
                     <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Max Tokens
@@ -440,7 +451,30 @@ export default function ChatAdmin() {
                       disabled={!isSuperadmin}
                     />
                     <p className="text-[10px] text-muted-foreground">
-                      0 = deterministic, 1 = creative. For a language tutor, 0.5–0.7 is recommended. Empty = model default.
+                      Used for the OpenAI fallback. Gemini 3 ignores temperature. Empty = model default.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                      Thinking level
+                    </Label>
+                    <Select
+                      value={thinkingLevel}
+                      onValueChange={(value) => setThinkingLevel(value as ChatThinkingLevel)}
+                      disabled={!isSuperadmin}
+                    >
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {THINKING_LEVELS.map((level) => (
+                          <SelectItem key={level.value} value={level.value}>
+                            {level.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-[10px] text-muted-foreground">
+                      Gemini thinking depth. Default is low. Tool calls use at least medium.
                     </p>
                   </div>
                 </div>

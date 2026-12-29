@@ -4,9 +4,14 @@ import { generateText, streamText, stepCountIs } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import type { Id } from "../_generated/dataModel";
-import type { TokenUsage } from "../energy";
+import { billableOutputTokens, type TokenUsage } from "../energy";
+import { replaceRetiredGeminiFlash } from "./modelPricing";
 import { buildChatTools } from "./chatTools";
 import type { ChatSearchScope } from "./embeddings";
+
+export type ChatThinkingLevel = "minimal" | "low" | "medium" | "high";
+
+const CHAT_THINKING_LEVELS: readonly ChatThinkingLevel[] = ["minimal", "low", "medium", "high"];
 
 export type ChatAiConfig = {
   primaryProvider: string;
@@ -15,17 +20,36 @@ export type ChatAiConfig = {
   fallbackModel?: string;
   maxTokens: number;
   temperature?: number;
+  thinkingLevel?: ChatThinkingLevel;
   useAgenticRag?: boolean;
   enableSemanticSearch?: boolean;
 };
 
 const DEFAULT_CONFIG: ChatAiConfig = {
   primaryProvider: "google",
-  primaryModel: "gemini-2.5-flash",
+  primaryModel: "gemini-3.5-flash-lite",
   fallbackProvider: "openai",
   fallbackModel: "gpt-4o-mini",
   maxTokens: 4096,
+  thinkingLevel: "low",
 };
+
+export function parseChatThinkingLevel(value: string | undefined | null): ChatThinkingLevel {
+  if (value && (CHAT_THINKING_LEVELS as readonly string[]).includes(value)) {
+    return value as ChatThinkingLevel;
+  }
+  return "low";
+}
+
+/** Agentic tool calls need at least medium. Anything lower is raised. */
+export function resolveChatThinkingLevel(
+  value: string | undefined | null,
+  agentic: boolean
+): ChatThinkingLevel {
+  const level = parseChatThinkingLevel(value);
+  if (agentic && (level === "minimal" || level === "low")) return "medium";
+  return level;
+}
 
 export async function resolveModelConfig(
   ctx: { runQuery: ActionCtx["runQuery"] }
@@ -38,6 +62,11 @@ export async function resolveModelConfig(
   }
 
   const config = { ...(dbConfig ?? DEFAULT_CONFIG) };
+  config.primaryModel = replaceRetiredGeminiFlash(config.primaryModel);
+  if (config.fallbackModel) {
+    config.fallbackModel = replaceRetiredGeminiFlash(config.fallbackModel);
+  }
+  config.thinkingLevel = parseChatThinkingLevel(config.thinkingLevel);
 
   const hasGoogle = !!process.env.GEMINI_API_KEY;
   const hasOpenAI = !!process.env.OPENAI_API_KEY;
@@ -53,7 +82,7 @@ export async function resolveModelConfig(
     config.primaryModel = config.fallbackModel ?? "gpt-4o-mini";
   } else if (config.primaryProvider === "openai" && !hasOpenAI) {
     config.primaryProvider = "google";
-    config.primaryModel = config.fallbackModel ?? "gemini-2.5-flash";
+    config.primaryModel = replaceRetiredGeminiFlash(config.fallbackModel ?? "gemini-3.5-flash-lite");
   }
 
   return config;
@@ -117,30 +146,48 @@ export type StreamChatResult = {
 
 const FALLBACK_RESPONSE = "I'm sorry, I couldn't generate a response.";
 
-/** Gemini 2.5 Flash uses dynamic thinking by default; thinking tokens count against maxOutputTokens. */
-function isGemini25Flash(model: string): boolean {
-  const m = model.toLowerCase();
-  return m.includes("2.5") && m.includes("flash") && !m.includes("pro");
+function isGeminiModel(model: string): boolean {
+  return model.trim().toLowerCase().startsWith("gemini-");
 }
 
-/** OpenAI-compat Gemini chat/completions: disable thinking for Flash (see contentStudio/_shared.ts). */
-function openAiCompatGeminiExtras(model: string): Record<string, unknown> {
-  if (isGemini25Flash(model)) {
-    return { reasoning_effort: "none" };
-  }
-  return {};
+function isGemini3(model: string): boolean {
+  return /^gemini-3(?:[.-]|$)/.test(model.trim().toLowerCase());
 }
 
-/** AI SDK Google provider: disable thinking budget for chat responses. */
-function aiSdkGoogleProviderOptions(model: string) {
-  if (!isGemini25Flash(model)) return undefined;
+/**
+ * Gemini 2.5 accepts low, medium, and high. minimal exists on Gemini 3 only,
+ * so a 2.5 request is raised to low. gemini-3.8-flash rejects minimal, so that
+ * level is raised to low as well. Other Gemini 3 models keep minimal.
+ */
+function geminiReasoningEffort(model: string, level: ChatThinkingLevel): ChatThinkingLevel {
+  const id = model.trim().toLowerCase();
+  if (id === "gemini-3.8-flash" && level === "minimal") return "low";
+  if (isGemini3(model) || level !== "minimal") return level;
+  return "low";
+}
+
+/** OpenAI-compat Gemini chat/completions. reasoning_effort maps to thinking_level on Gemini 3. */
+function openAiCompatGeminiExtras(model: string, level: ChatThinkingLevel): Record<string, unknown> {
+  if (!isGeminiModel(model)) return {};
+  return { reasoning_effort: geminiReasoningEffort(model, level) };
+}
+
+/** AI SDK Google provider. Gemini 3 takes thinkingLevel; 2.5 keeps its own default. */
+function aiSdkGoogleProviderOptions(model: string, level: ChatThinkingLevel) {
+  if (!isGemini3(model)) return undefined;
   return {
     google: {
       thinkingConfig: {
-        thinkingBudget: 0,
+        thinkingLevel: geminiReasoningEffort(model, level),
       },
     },
   };
+}
+
+/** Gemini 3 ignores temperature. OpenAI still uses it. */
+function samplingParams(provider: string, temperature: number | undefined): { temperature?: number } {
+  if (provider === "google" || temperature == null) return {};
+  return { temperature };
 }
 
 /**
@@ -214,6 +261,7 @@ async function doGenerate(
   messages: AiMessage[]
 ): Promise<string> {
   const params = buildFetchParams(provider, model);
+  const thinkingLevel = resolveChatThinkingLevel(config.thinkingLevel, false);
 
   const response = await fetch(params.url, {
     method: "POST",
@@ -222,8 +270,8 @@ async function doGenerate(
       model: params.model,
       messages: messages.map((m) => ({ role: m.role, content: toOpenAiContent(m.content) })),
       max_tokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      ...openAiCompatGeminiExtras(params.model),
+      ...samplingParams(provider, config.temperature),
+      ...openAiCompatGeminiExtras(params.model, thinkingLevel),
     }),
   });
 
@@ -276,6 +324,7 @@ async function doStream(
   onChunk: (delta: string) => Promise<void>
 ): Promise<StreamChatResult> {
   const params = buildFetchParams(provider, model);
+  const thinkingLevel = resolveChatThinkingLevel(config.thinkingLevel, false);
 
   const response = await fetch(params.url, {
     method: "POST",
@@ -286,8 +335,8 @@ async function doStream(
       max_tokens: config.maxTokens,
       stream: true,
       stream_options: { include_usage: true },
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      ...openAiCompatGeminiExtras(params.model),
+      ...samplingParams(provider, config.temperature),
+      ...openAiCompatGeminiExtras(params.model, thinkingLevel),
     }),
   });
 
@@ -322,7 +371,12 @@ async function doStream(
       try {
         const parsed = JSON.parse(data) as {
           choices?: Array<{ delta?: { content?: string }; finish_reason?: string | null }>;
-          usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number };
+          usage?: {
+            prompt_tokens?: number;
+            completion_tokens?: number;
+            total_tokens?: number;
+            completion_tokens_details?: { reasoning_tokens?: number };
+          };
         };
         const delta = parsed.choices?.[0]?.delta?.content;
         if (delta) {
@@ -332,9 +386,16 @@ async function doStream(
         const reason = parsed.choices?.[0]?.finish_reason;
         if (reason) finishReason = reason;
         if (parsed.usage) {
+          const inputTokens = parsed.usage.prompt_tokens ?? 0;
+          const reportedOutput = parsed.usage.completion_tokens ?? 0;
           usage = {
-            inputTokens: parsed.usage.prompt_tokens ?? 0,
-            outputTokens: parsed.usage.completion_tokens ?? 0,
+            inputTokens,
+            outputTokens: billableOutputTokens({
+              inputTokens,
+              outputTokens: reportedOutput,
+              reasoningTokens: parsed.usage.completion_tokens_details?.reasoning_tokens,
+              totalTokens: parsed.usage.total_tokens,
+            }),
           };
         }
       } catch {
@@ -363,8 +424,11 @@ type SdkTextStream = {
     | {
         inputTokens?: number;
         outputTokens?: number;
+        totalTokens?: number;
+        reasoningTokens?: number;
         promptTokens?: number;
         completionTokens?: number;
+        outputTokenDetails?: { reasoningTokens?: number };
       }
     | undefined
   >;
@@ -386,10 +450,19 @@ async function collectSdkTextStream(
   const finishReason = await result.finishReason;
   const rawUsage = await result.usage;
   const usage: TokenUsage | null = rawUsage
-    ? {
-        inputTokens: rawUsage.inputTokens ?? rawUsage.promptTokens ?? 0,
-        outputTokens: rawUsage.outputTokens ?? rawUsage.completionTokens ?? 0,
-      }
+    ? (() => {
+        const inputTokens = rawUsage.inputTokens ?? rawUsage.promptTokens ?? 0;
+        const reportedOutput = rawUsage.outputTokens ?? rawUsage.completionTokens ?? 0;
+        return {
+          inputTokens,
+          outputTokens: billableOutputTokens({
+            inputTokens,
+            outputTokens: reportedOutput,
+            reasoningTokens: rawUsage.outputTokenDetails?.reasoningTokens ?? rawUsage.reasoningTokens,
+            totalTokens: rawUsage.totalTokens,
+          }),
+        };
+      })()
     : null;
   return {
     text: fullText || FALLBACK_RESPONSE,
@@ -440,14 +513,15 @@ export async function streamMultimodalResponse(
     "lastContentType:", Array.isArray(lastSdkMsg?.content) ? `array(${lastSdkMsg.content.length})` : typeof lastSdkMsg?.content);
 
   const model = getAiSdkModel(config.primaryProvider, config.primaryModel);
+  const thinkingLevel = resolveChatThinkingLevel(config.thinkingLevel, false);
 
   try {
     const result = streamText({
       model,
       messages: sdkMessages,
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      providerOptions: aiSdkGoogleProviderOptions(config.primaryModel),
+      ...samplingParams(config.primaryProvider, config.temperature),
+      providerOptions: aiSdkGoogleProviderOptions(config.primaryModel, thinkingLevel),
     });
 
     return await collectSdkTextStream(result, config.primaryModel, config.maxTokens, onChunk);
@@ -461,8 +535,8 @@ export async function streamMultimodalResponse(
       model: fallbackModel,
       messages: toAiSdkMessages(messages),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel),
+      ...samplingParams(config.fallbackProvider ?? config.primaryProvider, config.temperature),
+      providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel, thinkingLevel),
     });
 
     return await collectSdkTextStream(
@@ -500,6 +574,7 @@ export async function generateAgenticResponse(
 ): Promise<string> {
   const model = getAiSdkModel(config.primaryProvider, config.primaryModel);
   const tools = buildChatTools(ctx, userId, learningLanguage, searchScope);
+  const thinkingLevel = resolveChatThinkingLevel(config.thinkingLevel, true);
 
   try {
     const result = await generateText({
@@ -508,8 +583,8 @@ export async function generateAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      providerOptions: aiSdkGoogleProviderOptions(config.primaryModel),
+      ...samplingParams(config.primaryProvider, config.temperature),
+      providerOptions: aiSdkGoogleProviderOptions(config.primaryModel, thinkingLevel),
     });
 
     return result.text || "I'm sorry, I couldn't generate a response.";
@@ -528,8 +603,8 @@ export async function generateAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel),
+      ...samplingParams(config.fallbackProvider ?? config.primaryProvider, config.temperature),
+      providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel, thinkingLevel),
     });
 
     return result.text || "I'm sorry, I couldn't generate a response.";
@@ -551,6 +626,7 @@ export async function streamAgenticResponse(
 ): Promise<StreamChatResult> {
   const model = getAiSdkModel(config.primaryProvider, config.primaryModel);
   const tools = buildChatTools(ctx, userId, learningLanguage, searchScope);
+  const thinkingLevel = resolveChatThinkingLevel(config.thinkingLevel, true);
 
   try {
     const result = streamText({
@@ -559,8 +635,8 @@ export async function streamAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      providerOptions: aiSdkGoogleProviderOptions(config.primaryModel),
+      ...samplingParams(config.primaryProvider, config.temperature),
+      providerOptions: aiSdkGoogleProviderOptions(config.primaryModel, thinkingLevel),
     });
 
     return await collectSdkTextStream(result, config.primaryModel, config.maxTokens, onChunk);
@@ -579,8 +655,8 @@ export async function streamAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel),
+      ...samplingParams(config.fallbackProvider ?? config.primaryProvider, config.temperature),
+      providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel, thinkingLevel),
     });
 
     return await collectSdkTextStream(

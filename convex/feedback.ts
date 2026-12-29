@@ -613,7 +613,7 @@ async function callAi(
     ? "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
     : "https://api.openai.com/v1/chat/completions";
 
-  const model = isGemini ? "gemini-2.5-flash" : "gpt-4o-mini";
+  const model = isGemini ? "gemini-3.5-flash-lite" : "gpt-4o-mini";
 
   const response = await fetch(apiUrl, {
     method: "POST",

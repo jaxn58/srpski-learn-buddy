@@ -7,7 +7,7 @@ import { UnitPackageSchema, type ValidationIssue } from "../../scripts/unitPacka
 import { autofixUnitPackage } from "../../scripts/unitPackage/autofix";
 import { validateMarkdownStructure } from "../../scripts/markdownParser/parser";
 import { buildReasoningParams, effectiveMaxTokens, type ReasoningEffort } from "./_modelCapabilities";
-import { MODEL_PRICING } from "../ai/modelPricing";
+import { MODEL_PRICING, replaceRetiredGeminiFlash } from "../ai/modelPricing";
 import { CS_PROMPT_KEYS } from "./prompts";
 import { parseBriefText } from "../../shared/contentStudio/briefTemplate";
 import { resolveVocabularyBudget } from "../../shared/contentStudio/vocabularyBudget";
@@ -223,13 +223,13 @@ export function resolveProviderAndModel(params: {
 
   const defaultByStage = (stage: Stage): { provider: Provider; model: string } => {
     if (stage === "specialist") {
-      return hasGemini ? { provider: "gemini", model: "gemini-2.5-pro" } : { provider: "openai", model: "gpt-4o" };
+      return hasGemini ? { provider: "gemini", model: "gemini-3.8-flash" } : { provider: "openai", model: "gpt-4o" };
     }
-    return hasGemini ? { provider: "gemini", model: "gemini-2.5-flash" } : { provider: "openai", model: "gpt-4o-mini" };
+    return hasGemini ? { provider: "gemini", model: "gemini-3.5-flash-lite" } : { provider: "openai", model: "gpt-4o-mini" };
   };
 
   const defaultModelFor = (provider: Provider, stage: Stage): string => {
-    if (provider === "gemini") return stage === "specialist" ? "gemini-2.5-pro" : "gemini-2.5-flash";
+    if (provider === "gemini") return stage === "specialist" ? "gemini-3.8-flash" : "gemini-3.5-flash-lite";
     return stage === "specialist" ? "gpt-4o" : "gpt-4o-mini";
   };
 
@@ -262,10 +262,11 @@ export function resolveProviderAndModel(params: {
 
   const base = pick(finalProvider);
   // If we switched provider, pick a sane default model for that provider unless cfg explicitly matches provider.
-  const model =
+  const resolved =
     finalProvider === chosen.provider
       ? chosen.model
       : defaultByStage(params.stage).model;
+  const model = finalProvider === "gemini" ? replaceRetiredGeminiFlash(resolved) : resolved;
 
   return { ...base, model };
 }
@@ -446,7 +447,7 @@ export function usageForRunLog(usage: AiUsage | null | undefined): {
 let cachedPricingTable: Record<string, { input: number; output: number }> | null | "invalid" = null;
 
 function resolvePricingRate(provider: string, model: string): { input: number; output: number } | null {
-  // 1) Optional runtime override via env (JSON: { "gemini:gemini-2.5-pro": { "input": 1.25, "output": 10 } }).
+  // 1) Optional runtime override via env (JSON: { "gemini:gemini-3.8-flash": { "input": 0.75, "output": 3.75 } }).
   if (cachedPricingTable === null) {
     const raw = String(process.env.AI_PRICING_USD_PER_1M_JSON || "").trim();
     if (!raw) {
@@ -550,7 +551,7 @@ export async function callAiJson(ctx: ActionCtx, params: {
         { role: "user", content: params.user },
       ],
       response_format: { type: "json_object" },
-      temperature: 0.2,
+      ...(provider === "openai" ? { temperature: 0.2 } : {}),
       max_tokens: maxTokens,
       ...buildReasoningParams(provider, model, params.reasoningEffort),
     }),
@@ -636,7 +637,7 @@ export async function callAiText(ctx: ActionCtx, params: {
         { role: "system", content: params.system },
         { role: "user", content: params.user },
       ],
-      temperature: 0.2,
+      ...(provider === "openai" ? { temperature: 0.2 } : {}),
       max_tokens: maxTokens,
       ...buildReasoningParams(provider, model, params.reasoningEffort),
     }),

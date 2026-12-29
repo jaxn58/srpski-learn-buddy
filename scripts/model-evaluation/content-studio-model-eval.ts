@@ -318,7 +318,6 @@ async function callGemini(params: {
           { role: "system", content: params.system },
           { role: "user", content: params.user },
         ],
-        temperature: 0.2,
         max_tokens: maxTokens,
         ...(params.json ? { response_format: { type: "json_object" } } : {}),
         ...buildReasoningParams("gemini", params.model, undefined),

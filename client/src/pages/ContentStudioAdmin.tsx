@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import { useAction, useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
+import { replaceRetiredGeminiFlash } from "../../../convex/ai/modelPricing";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -337,9 +338,9 @@ export default function ContentStudioAdmin() {
 
   // Model config local state (editable)
   const [cfgSpecialistProvider, setCfgSpecialistProvider] = useState<Provider>("gemini");
-  const [cfgSpecialistModel, setCfgSpecialistModel] = useState<string>("gemini-2.5-pro");
+  const [cfgSpecialistModel, setCfgSpecialistModel] = useState<string>("gemini-3.8-flash");
   const [cfgAuditorProvider, setCfgAuditorProvider] = useState<Provider>("gemini");
-  const [cfgAuditorModel, setCfgAuditorModel] = useState<string>("gemini-2.5-flash");
+  const [cfgAuditorModel, setCfgAuditorModel] = useState<string>("gemini-3.5-flash-lite");
   const [cfgSpecialistCustom, setCfgSpecialistCustom] = useState(false);
   const [cfgAuditorCustom, setCfgAuditorCustom] = useState(false);
   /** Vocabulary guideline per unit; text so the field can be emptied while typing. */
@@ -875,12 +876,14 @@ export default function ContentStudioAdmin() {
   // Hydrate model config
   useEffect(() => {
     if (!modelConfig) return;
+    const specialistModel = replaceRetiredGeminiFlash(modelConfig.specialist.model);
     setCfgSpecialistProvider(modelConfig.specialist.provider);
-    setCfgSpecialistModel(modelConfig.specialist.model);
+    setCfgSpecialistModel(specialistModel);
+    const auditorModel = replaceRetiredGeminiFlash(modelConfig.auditor.model);
     setCfgAuditorProvider(modelConfig.auditor.provider);
-    setCfgAuditorModel(modelConfig.auditor.model);
-    setCfgSpecialistCustom(!isKnownModel(modelConfig.specialist.provider, modelConfig.specialist.model));
-    setCfgAuditorCustom(!isKnownModel(modelConfig.auditor.provider, modelConfig.auditor.model));
+    setCfgAuditorModel(auditorModel);
+    setCfgSpecialistCustom(!isKnownModel(modelConfig.specialist.provider, specialistModel));
+    setCfgAuditorCustom(!isKnownModel(modelConfig.auditor.provider, auditorModel));
     setCfgVocabularyBudget(String(modelConfig.vocabularyBudget ?? DEFAULT_VOCABULARY_BUDGET));
   }, [modelConfig]);
 

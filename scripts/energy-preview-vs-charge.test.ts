@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  billableOutputTokens,
   DEFAULT_ENERGY_COSTS,
   DEFAULT_ENERGY_USD_PER_UNIT,
   DEFAULT_TIER_QUOTAS,
@@ -188,5 +189,36 @@ describe("energy preview vs charge", () => {
     expect(charge).toBe(flat.cost);
     expect(charge).toBe(31);
     expect(preview.costMid).toBe(20);
+  });
+});
+
+describe("billableOutputTokens", () => {
+  it("keeps output when the total shows reasoning is already included", () => {
+    expect(billableOutputTokens({
+      inputTokens: 100,
+      outputTokens: 70,
+      reasoningTokens: 20,
+      totalTokens: 170,
+    })).toBe(70);
+  });
+
+  it("adds reasoning when the total shows it is separate from output", () => {
+    expect(billableOutputTokens({
+      inputTokens: 100,
+      outputTokens: 50,
+      reasoningTokens: 20,
+      totalTokens: 170,
+    })).toBe(70);
+  });
+
+  it("adds reasoning without a total only when it cannot fit inside output", () => {
+    expect(billableOutputTokens({
+      outputTokens: 45,
+      reasoningTokens: 200,
+    })).toBe(245);
+    expect(billableOutputTokens({
+      outputTokens: 245,
+      reasoningTokens: 200,
+    })).toBe(245);
   });
 });

@@ -14,7 +14,7 @@ import { internal } from "./_generated/api";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { generateText } from "ai";
 
-const VISION_MODEL = "gemini-2.5-flash";
+const VISION_MODEL = "gemini-3.5-flash-lite";
 const MIN_TEXT_LENGTH_FOR_PDF = 50;
 
 const VISION_PROMPT =

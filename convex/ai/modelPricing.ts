@@ -53,6 +53,24 @@ export const PRICING_STALENESS_WARN_DAYS = 90;
 /** Days until the hint escalates to a red "please verify" reminder. */
 export const PRICING_STALENESS_ALERT_DAYS = 180;
 
+/** gemini-2.5-flash retires on 2026-12-01 and is called as this model. */
+export const GEMINI_35_FLASH_LITE = "gemini-3.5-flash-lite";
+
+/** gemini-2.5-pro retires on 2026-12-01 and is called as this model. */
+export const GEMINI_38_FLASH = "gemini-3.8-flash";
+
+/**
+ * Exact id only. gemini-2.5-flash-lite and preview ids stay unchanged.
+ * gemini-3.8-flash standard paid rates were re-checked on 2026-11-05
+ * (0.75 / 3.75 through 2026-12-31) and already match this table.
+ */
+export function replaceRetiredGeminiFlash(model: string): string {
+  const id = model.trim().toLowerCase();
+  if (id === "gemini-2.5-flash") return GEMINI_35_FLASH_LITE;
+  if (id === "gemini-2.5-pro") return GEMINI_38_FLASH;
+  return model;
+}
+
 /** Official pricing documentation URLs — surfaced in the admin UI so a
  *  superadmin can verify and (if needed) request an update PR. */
 export const PRICING_SOURCE_URLS = {
@@ -79,7 +97,7 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
     provider: "google",
   },
   "gemini-2.5-pro": {
-    displayName: "Gemini 2.5 Pro (\u2264200k ctx)",
+    displayName: "Gemini 2.5 Pro (retired 2026-12-01, \u2264200k ctx)",
     inputUsdPer1M: 1.25,
     outputUsdPer1M: 10.00,
     provider: "google",

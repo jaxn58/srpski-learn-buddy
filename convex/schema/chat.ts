@@ -99,6 +99,15 @@ export const chatTables = {
     fallbackModel: v.optional(v.string()),
     maxTokens: v.number(),
     temperature: v.optional(v.float64()),
+    /** Gemini 3 thinking level. Empty means low. */
+    thinkingLevel: v.optional(
+      v.union(
+        v.literal("minimal"),
+        v.literal("low"),
+        v.literal("medium"),
+        v.literal("high")
+      )
+    ),
     useAgenticRag: v.optional(v.boolean()),
     enableSemanticSearch: v.optional(v.boolean()),
     updatedBy: v.optional(v.id("users")),

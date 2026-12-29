@@ -1301,9 +1301,9 @@ export async function verifySerbianGermanAlignment(
           user,
           maxTokens: VERIFIER_MAX_TOKENS,
           timeoutMs: 90_000,
-          // Flash accepts thinking off. The token budget is then the JSON answer,
-          // not internal reasoning that cuts the object off mid-string.
-          reasoningEffort: "none",
+          // 3.5 Flash-Lite cannot disable thinking. low keeps a small reasoning
+          // pass, and effectiveMaxTokens inflates the completion budget around it.
+          reasoningEffort: "low",
         });
         provider = ai.provider;
         model = ai.model;

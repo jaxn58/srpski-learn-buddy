@@ -99,6 +99,37 @@ export type TokenUsage = {
   outputTokens: number;
 };
 
+/**
+ * Output tokens that should be billed.
+ *
+ * Reasoning is added only when it is not already inside the reported output
+ * count. A provider total close to input + output means the output already
+ * includes reasoning. Without a total, reasoning is added only when it cannot
+ * fit inside the output count.
+ */
+export function billableOutputTokens(usage: {
+  inputTokens?: number | null;
+  outputTokens: number;
+  reasoningTokens?: number | null;
+  totalTokens?: number | null;
+}): number {
+  const output = Math.max(0, usage.outputTokens);
+  const reasoning = Math.max(0, usage.reasoningTokens ?? 0);
+  if (reasoning === 0) return output;
+
+  const input = usage.inputTokens;
+  const total = usage.totalTokens;
+  if (typeof input === "number" && input >= 0 && typeof total === "number" && total >= 0) {
+    const included = input + output;
+    const separate = included + reasoning;
+    if (Math.abs(total - included) <= Math.abs(total - separate)) return output;
+    return output + reasoning;
+  }
+
+  if (reasoning > output) return output + reasoning;
+  return output;
+}
+
 /** Convert measured LLM tokens to Energy units (minimum 1). */
 export function measuredTokensToEnergy(
   usage: TokenUsage,

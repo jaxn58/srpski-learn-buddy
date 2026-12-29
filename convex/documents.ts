@@ -171,7 +171,7 @@ export const generateUploadUrl = mutation({
       const mime = args.fileType ?? "application/octet-stream";
       const isImage = mime.startsWith("image/");
       const aiConfig = await ctx.db.query("chatAiConfig").first();
-      const modelName = aiConfig?.primaryModel ?? "gemini-2.5-flash";
+      const modelName = aiConfig?.primaryModel ?? "gemini-3.5-flash-lite";
       const preview = previewEnergyBandForChat(cfg, {
         responseMode: "compact",
         ragUsed: true,

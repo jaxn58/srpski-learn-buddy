@@ -29,7 +29,7 @@ export const MODEL_META: Record<Provider, ModelEntry[]> = {
     {
       id: "gemini-2.5-pro",
       title: "gemini-2.5-pro",
-      blurb: "Proven Creator (stable) – reliable unit generation with strong Serbian grammar understanding. Current baseline; best choice if newer models are not yet evaluated. Thinking always on. GA",
+      blurb: "Retired 1 December 2026. Requests redirect to gemini-3.8-flash. Do not select this for new work. Thinking always on. GA until shutdown",
       tier: "premium",
       inputPricePer1M: 1.25,
       outputPricePer1M: 10.0,
@@ -37,7 +37,7 @@ export const MODEL_META: Record<Provider, ModelEntry[]> = {
     {
       id: "gemini-2.5-flash",
       title: "gemini-2.5-flash",
-      blurb: "Recommended Lector (stable) – fast and accurate at spotting linguistic inconsistencies, grammar errors, and structural issues in generated units. Thinking can be disabled. GA",
+      blurb: "Retired 1 December 2026. Requests redirect to gemini-3.5-flash-lite. Do not select this for new work. Thinking can be disabled on the old model only. GA until shutdown",
       tier: "balanced",
       inputPricePer1M: 0.30,
       outputPricePer1M: 2.50,

@@ -15,7 +15,9 @@
  *     the completion budget must be inflated or the answer is truncated with
  *     `finish_reason=length`.
  *   - `reasoning_effort: "none"` (thinking off) is ONLY accepted by Gemini 2.5
- *     Flash / Flash-Lite. Gemini 2.5 Pro and all Gemini 3.x models reject it.
+ *     Flash / Flash-Lite. Gemini 2.5 Pro and all Gemini 3.x models, including
+ *     gemini-3.5-flash-lite, reject it. Those models use thinking_level and
+ *     keep the inflated completion budget.
  *   - `reasoning_effort: low | medium | high` maps to `thinking_level`
  *     (Gemini 3.x) or `thinking_budget` (Gemini 2.5) and is accepted by all
  *     thinking models.
@@ -49,6 +51,7 @@ export function isGeminiThinkingModel(provider: string, model: string): boolean 
  * True only for models where thinking can be switched off via
  * `reasoning_effort: "none"` (Gemini 2.5 Flash and 2.5 Flash-Lite, including
  * dated preview variants such as `gemini-2.5-flash-preview-09-2025`).
+ * gemini-3.5-flash-lite is not in this set.
  */
 export function supportsThinkingOff(provider: string, model: string): boolean {
   if (provider !== "gemini") return false;

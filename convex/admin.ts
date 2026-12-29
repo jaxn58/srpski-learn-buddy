@@ -118,6 +118,7 @@ export const internalGetChatAiConfig = internalQuery({
       fallbackModel: c.fallbackModel,
       maxTokens: c.maxTokens,
       temperature: c.temperature,
+      thinkingLevel: c.thinkingLevel,
       useAgenticRag: c.useAgenticRag,
       enableSemanticSearch: c.enableSemanticSearch,
     };
@@ -153,6 +154,9 @@ export const updateChatAiConfig = mutation({
     fallbackModel: v.optional(v.string()),
     maxTokens: v.number(),
     temperature: v.optional(v.float64()),
+    thinkingLevel: v.optional(
+      v.union(v.literal("minimal"), v.literal("low"), v.literal("medium"), v.literal("high"))
+    ),
     useAgenticRag: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
@@ -181,6 +185,7 @@ export const updateChatAiConfig = mutation({
       fallbackModel,
       maxTokens: args.maxTokens,
       temperature: args.temperature,
+      thinkingLevel: args.thinkingLevel,
       useAgenticRag: args.useAgenticRag,
       updatedBy: admin._id as Id<"users">,
       updatedAt: Date.now(),
@@ -406,7 +411,7 @@ export const getChatUsageStats = query({
     if (!admin) throw new Error("Unauthorized");
 
     const aiConfig = await ctx.db.query("chatAiConfig").order("desc").first();
-    const estimateModelName = aiConfig?.primaryModel ?? "gemini-2.5-flash";
+    const estimateModelName = aiConfig?.primaryModel ?? "gemini-3.5-flash-lite";
     const estimatePricing = getModelPricing(estimateModelName);
     const estimatePricingVerified = Object.prototype.hasOwnProperty.call(
       MODEL_PRICING,

@@ -35,7 +35,8 @@ flowchart LR
   subgraph betaStack [Beta-Stack neu]
     domBeta["beta.learn-with.me"] --> vercelBeta["Vercel-Projekt srpski-tutor-beta"]
     vercelBeta --> convexBeta["Convex Beta-Deployment neu"]
-    vercelBeta --> clerkBeta["Clerk-Instanz clerk.beta.learn-with.me, Restricted"]
+    vercelBeta --> clerkBeta["Clerk-Instanz clerk.beta.learn-with.me, Sign-up offen"]
+    convexBeta --> allowBeta["Allowlist BETA_ALLOWLIST_ENFORCED"]
   end
   subgraph dev [Dev-Stack unveraendert]
     localhost --> convexDev["Convex reminiscent-panda-57"]
@@ -100,6 +101,7 @@ per `envSet`, nachdem du grünes Licht gegeben hast):
 | `BOT_AUTOMATION_KEY` | neuer, zufälliger String | nur falls Automations-Tests genutzt werden |
 | `ADMIN_SECRET` | neuer, zufälliger String | für Admin-API-Zugriff (`convex/authz.ts`) |
 | `DODO_PAYMENTS_ENVIRONMENT` | `test_mode` | **keine echten Zahlungen in der Beta** |
+| `BETA_ALLOWLIST_ENFORCED` | `on` | Beta-Zugang über die E-Mail-Allowlist in Convex. Nur auf diesem Beta-Deployment setzen. Clerks Restricted Sign-up wird nicht verwendet. |
 | `DODO_PAYMENTS_API_KEY` | Dodo **Test**-API-Key | siehe Dodo-Hinweis unten |
 | `DODO_PAYMENTS_WEBHOOK_SECRET` | Signing Secret des Dodo-Test-Webhooks | nur falls Billing-Flows in der Beta getestet werden sollen |
 
@@ -158,15 +160,16 @@ CONVEX_DEPLOY_KEY=<production-deploy-key-der-beta> npx convex deploy
 2. Kopiere die **Issuer**-URL → das ist der Wert für
    `CLERK_JWT_ISSUER_DOMAIN` aus Schritt 1.
 
-### Restricted Sign-up (geschlossene Beta)
+### Beta-Zugang (E-Mail-Allowlist in Convex)
 
-1. **User & Authentication → Restrictions**.
-2. Sign-up-Modus auf **Restricted** stellen: Nur Nutzer, die vorher
-   eingeladen wurden oder auf einer Allowlist stehen, können sich
-   registrieren.
-3. Tester einladen: **Users → Invite** (E-Mail-Adresse eingeben, Clerk
-   verschickt automatisch eine Einladung mit Registrierungslink). Das ist
-   der laufende Freigabe-Prozess - kein App-Code nötig.
+Clerk-Sign-up bleibt **Open**. Restricted Sign-up wird nicht verwendet.
+
+Der Zugang läuft über die E-Mail-Allowlist in Convex. Der Schalter
+`BETA_ALLOWLIST_ENFORCED=on` steht nur auf dem Beta-Deployment (Schritt 1).
+
+Die Allowlist ist der Spiegel der Produktions-Accounts: standardmäßig sind
+alle Produktionsnutzer drauf, inaktive Accounts können gestrichen werden,
+und du wählst manuell aus, wer freigeschaltet bleibt.
 
 ### Webhook für Convex einrichten
 
@@ -240,7 +243,10 @@ gelesen werden:
    ```bash
    npx convex import --table <tabellenname> beta-content-export.zip --url <beta-convex-url>
    ```
-3. **Audio-Dateien**: Liegen im Convex File Storage von Prod;
+3. **Energy**: Energy-Werte werden nicht aus Production übernommen. Die Beta
+   läuft mit einem eigenen, leeren Energy-Stand, unabhängig von der
+   Produktion.
+4. **Audio-Dateien**: Liegen im Convex File Storage von Prod;
    `storageId`-Referenzen sind nicht deployment-übergreifend gültig. Vor dem
    Import prüfen, welche der oben genannten Tabellen `storageId`-Felder für
    Audio enthalten, und entscheiden: Storage-Dateien separat
@@ -251,7 +257,8 @@ gelesen werden:
 
 ## Schritt 5: Smoke-Test
 
-- [ ] Einladung via Clerk erhalten und Registrierung abschließen
+- [ ] Freigeschalteter Produktions-Account meldet sich auf der Beta an und erhält Zugriff
+- [ ] Account, der von der Allowlist gestrichen wurde, bleibt gesperrt (`BETA_ALLOWLIST_ENFORCED`)
 - [ ] Login funktioniert, JWT wird von Convex akzeptiert (kein
       "Not authenticated"-Fehler)
 - [ ] Landing-Page zeigt `noindex`-Meta-Tag (Quelltext prüfen)
@@ -264,8 +271,11 @@ gelesen werden:
 
 ## Schritt 6: Laufender Betrieb
 
-- **Tester einladen**: Clerk-Dashboard → Users → Invite. Kein App-Code
-  nötig.
+- **Beta-Zugang**: E-Mail-Allowlist in Convex (`BETA_ALLOWLIST_ENFORCED`),
+  nicht Clerks Restricted Sign-up. Die Allowlist ist der Spiegel der
+  Produktions-Accounts: standardmäßig alle Produktionsnutzer, inaktive
+  Accounts können gestrichen werden, du wählst manuell, wer freigeschaltet
+  bleibt.
 - **Updates der Beta**: normaler Zweischritt-Deploy (`npx convex deploy`,
   dann `vercel --prod`) gezielt gegen die Beta-Ziele, jeweils nach
   expliziter Zustimmung. Die Live-Seite bleibt davon unberührt.
@@ -288,8 +298,9 @@ Shell-Variablen, die ich nicht persistiere.
 
 ## Kosten/Nebenwirkungen
 
-- Zweite Clerk-Production-Instanz: im Free-Tier bis 10.000 MAU kostenlos,
-  Restricted-Mode-Verfügbarkeit je Plan prüfen.
+- Zweite Clerk-Production-Instanz: im Free-Tier bis 10.000 MAU kostenlos.
+  Restricted Sign-up wird nicht verwendet; der Zugang läuft über die
+  Convex-Allowlist.
 - Drittes Convex-Projekt: eigenes Team-Projekt, zählt gegen
   Team-Limits/Usage.
 - Es werden zu keinem Zeitpunkt Daten von Dev nach Production übertragen;
