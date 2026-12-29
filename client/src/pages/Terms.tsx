@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { BookOpen, ArrowLeft, Shield, RefreshCw, FileText } from "lucide-react";
+import { ArrowLeft, Shield, RefreshCw, FileText } from "lucide-react";
+import { FlagMark } from "@/components/illustrations/FlagMark";
 import { AppFooter } from "@/components/AppFooter";
 import { useTranslation } from "react-i18next";
 
@@ -344,7 +345,7 @@ export default function Terms() {
         <div className="container py-6">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <BookOpen className="h-8 w-8 text-primary" />
+              <FlagMark className="h-10 w-10" title="Serbian AI Tutor" />
               <div className="flex flex-col leading-tight">
                 <span className="text-sm text-[color:var(--ink-soft)]">learn-with.me</span>
                 <span className="text-lg font-bold">{c.headerTitle}</span>

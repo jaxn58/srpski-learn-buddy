@@ -3,7 +3,8 @@ import { useAuth as useClerkAuth, useClerk } from "@clerk/clerk-react";
 import { useEffect } from "react";
 import { Link, Redirect } from "wouter";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { FlagMark } from "@/components/illustrations/FlagMark";
 import { useTranslation } from "react-i18next";
 
 function isStaffRole(role: string | undefined) {
@@ -64,7 +65,7 @@ export default function AccountInactivePage() {
         <div className="container py-6">
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer w-fit">
-              <BookOpen className="h-8 w-8 text-primary" />
+              <FlagMark className="h-10 w-10" title="Serbian AI Tutor" />
               <span className="text-xl font-semibold text-foreground">Serbian AI Tutor</span>
             </div>
           </Link>

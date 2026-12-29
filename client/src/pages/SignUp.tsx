@@ -1,5 +1,5 @@
 import { SignUp, useAuth as useClerkAuth } from "@clerk/clerk-react";
-import { BookOpen } from "lucide-react";
+import { FlagMark } from "@/components/illustrations/FlagMark";
 import { Link, useLocation } from "wouter";
 import { AppFooter } from "@/components/AppFooter";
 import { useTranslation } from "react-i18next";
@@ -76,7 +76,7 @@ export default function SignUpPage() {
           <div className="flex items-center justify-between">
             <Link href="/">
               <div className="flex items-center gap-2 cursor-pointer">
-                <BookOpen className="h-8 w-8 text-primary" />
+                <FlagMark className="h-10 w-10" title="Serbian AI Tutor" />
                 <h1 className="font-heading text-2xl font-bold text-[color:var(--ink)]">
                   {t("app.title")}
                 </h1>
@@ -142,10 +142,14 @@ export default function SignUpPage() {
                 appearance={{
                   elements: {
                     rootBox: "mx-auto",
-                    card: "shadow-none border border-[color:var(--line-soft)]",
+                    cardBox: "!shadow-none border border-[color:var(--line-soft)]",
+                    card: "!shadow-none",
                     headerTitle: "text-2xl font-bold",
                     headerSubtitle: "text-muted-foreground",
-                    formButtonPrimary: "bg-primary hover:bg-primary/90",
+                    formButtonPrimary: {
+                      backgroundColor: "var(--primary)",
+                      color: "#FFFFFF",
+                    },
                     footerActionLink: "text-primary hover:text-primary/90",
                   },
                 }}
