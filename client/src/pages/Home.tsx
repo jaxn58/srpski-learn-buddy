@@ -2025,7 +2025,7 @@ export default function Home() {
                       </p>
                     </div>
                     <div className="rounded-[18px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] p-4">
-                      <BrainMark className="mb-2 h-7 w-8" />
+                      <BrainMark className="mb-2 h-8 w-10" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature2.title', HOME_BETA_SCOPE)}
                       </h5>

@@ -53,7 +53,7 @@ export function VocabularyDictionaryTable({
   return (
     <div className="rounded-lg border bg-card overflow-hidden">
       {/* Column header */}
-      <div className="grid grid-cols-[40px_1fr_32px] sm:grid-cols-[40px_1fr_140px_120px_32px] items-center gap-3 border-b bg-muted/25 px-4 py-2 text-xs font-medium text-muted-foreground">
+      <div className="grid grid-cols-[40px_1fr_44px] sm:grid-cols-[40px_1fr_140px_120px_44px] items-center gap-3 border-b bg-muted/25 px-4 py-2 text-xs font-medium text-muted-foreground">
         <div className="flex items-center justify-center" title="Audio">
           <Volume2 className="h-4 w-4" aria-hidden="true" />
         </div>
@@ -77,7 +77,7 @@ export function VocabularyDictionaryTable({
         return (
           <div
             key={row.id}
-            className="grid grid-cols-[40px_1fr_32px] sm:grid-cols-[40px_1fr_140px_120px_32px] items-start gap-3 px-4 py-3 transition-colors hover:bg-accent/3 border-b last:border-b-0"
+            className="grid grid-cols-[40px_1fr_44px] sm:grid-cols-[40px_1fr_140px_120px_44px] items-start gap-3 px-4 py-3 transition-colors hover:bg-accent/3 border-b last:border-b-0"
           >
             <Button
               variant="ghost"
@@ -129,8 +129,8 @@ export function VocabularyDictionaryTable({
 
             <Button
               variant="ghost"
-              size="icon-sm"
-              className="mt-0.5 max-md:size-11"
+              size="icon"
+              className="mt-0.5 size-10 max-md:size-11"
               aria-label={t("unit.vocabTable.askBuddy", "Ask Learn Buddy")}
               title={t("unit.vocabTable.askBuddy", "Ask Learn Buddy")}
               onClick={() =>
@@ -140,7 +140,7 @@ export function VocabularyDictionaryTable({
                 )
               }
             >
-              <BrainMark className="h-4 w-5" />
+              <BrainMark className="h-7 w-8" />
             </Button>
           </div>
         );

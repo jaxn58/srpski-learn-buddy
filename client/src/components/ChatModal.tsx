@@ -774,8 +774,8 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
       >
         <DialogHeader className="px-4 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-6 pb-2.5 sm:pb-3 border-b pr-14">
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-primary flex items-center justify-center shrink-0">
-              <BrainMark className="h-6 w-7" />
+            <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-primary flex items-center justify-center shrink-0">
+              <BrainMark className="h-8 w-9" />
             </div>
             <div className="flex-1 min-w-0">
               <DialogTitle className="text-base sm:text-lg">{t('chat.modal.title')}</DialogTitle>

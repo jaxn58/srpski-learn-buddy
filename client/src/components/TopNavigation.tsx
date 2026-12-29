@@ -216,7 +216,7 @@ export function TopNavigation() {
       {
         label: t("sidebar.aiLearnBuddy"),
         href: "/chat",
-        icon: <BrainMark className="h-4 w-5" />,
+        icon: <BrainMark className="h-5 w-6" />,
       },
       {
         label: t("sidebar.myLibrary"),

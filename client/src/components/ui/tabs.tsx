@@ -53,7 +53,7 @@ function TabsTrigger({
           "data-[state=active]:bg-[color:var(--gold)] data-[state=active]:text-[color:var(--on-gold)] data-[state=active]:shadow-sm",
           "data-[state=active]:border-[color:var(--gold)]/60",
           // Icons follow text color automatically (currentColor)
-          "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-']):not([class*='h-'])]:size-4",
         ].join(" "),
         className
       )}

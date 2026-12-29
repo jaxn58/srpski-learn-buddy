@@ -33,11 +33,12 @@ describe("MasteryIndicator", () => {
   it.each([
     ["en", TOOLTIP_EN],
     ["de", TOOLTIP_DE],
-  ] as const)("shows 0/3 in grey without a mark (%s)", async (language, tooltip) => {
+  ] as const)("shows 0/3 in a neutral pill without a mark (%s)", async (language, tooltip) => {
     const { container } = renderIndicator(0, language);
 
     const badge = screen.getByText("0/3");
-    expect(badge.className).toContain("text-slate-500");
+    expect(badge.className).toContain("text-[color:var(--ink)]");
+    expect(badge.className).toContain("bg-[color:var(--muted)]");
     expect(container.querySelector("svg")).toBeNull();
 
     fireEvent.focus(badge);
@@ -51,8 +52,10 @@ describe("MasteryIndicator", () => {
     const { container } = renderIndicator(1, language);
 
     const badge = screen.getByText("1/3");
-    expect(badge.className).not.toContain("text-slate-500");
-    expect(badge.className).not.toContain("text-yellow-900");
+    expect(badge.className).toContain("bg-[color:var(--gold)]");
+    expect(badge.className).toContain("text-[color:var(--on-gold)]");
+    expect(badge.className).not.toContain("bg-[color:var(--muted)]");
+    expect(badge.className).not.toContain("bg-[color:var(--green)]");
     expect(container.querySelector("svg")).toBeNull();
 
     fireEvent.focus(badge);
@@ -66,7 +69,7 @@ describe("MasteryIndicator", () => {
     const { container } = renderIndicator(3, language);
 
     const badge = screen.getByText(label);
-    expect(badge.className).toContain("text-yellow-900");
+    expect(badge.className).toContain("bg-[color:var(--green)]");
     expect(container.querySelector("svg")).not.toBeNull();
 
     fireEvent.focus(badge);

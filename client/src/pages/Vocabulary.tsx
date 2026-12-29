@@ -1318,7 +1318,7 @@ export default function Vocabulary() {
                           )
                         }
                       >
-                        <BrainMark className="h-4 w-5" />
+                        <BrainMark className="h-7 w-8" />
                         {t('vocabulary.askBuddy', 'Ask Learn Buddy')}
                       </Button>
                     </div>

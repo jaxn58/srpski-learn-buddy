@@ -58,13 +58,13 @@ function DriveSection({
       aria-expanded={expanded}
       data-drive={driveId}
       className={cn(
-        "rounded-lg border border-border/60 bg-background transition-colors duration-200",
+        "w-full min-w-0 overflow-hidden rounded-lg border border-border/60 bg-background transition-colors duration-200",
         !isActive && "opacity-90"
       )}
     >
       <div
         className={cn(
-          "flex items-center gap-0.5 pr-1 text-[13px] transition-colors duration-200 select-none border-b border-border/40",
+          "flex min-w-0 items-center gap-0.5 pr-1 text-[13px] transition-colors duration-200 select-none border-b border-border/40",
           isMobile ? "py-1.5" : "py-1",
           isActive ? "library-accent-bg" : "hover:bg-muted/40"
         )}
@@ -111,16 +111,16 @@ function DriveSection({
           />
           <span
             className={cn(
-              "truncate min-w-0",
+              "shrink-0",
               isActive ? "font-semibold text-foreground" : "text-muted-foreground"
             )}
           >
             {label}
           </span>
           {storagePercent !== undefined && storageLabel && (
-            <span className="hidden lg:inline-flex items-center gap-1 shrink-0 text-[10px] text-muted-foreground tabular-nums">
+            <span className="hidden min-w-0 flex-1 lg:inline-flex items-center gap-1 text-[10px] text-muted-foreground tabular-nums">
               <StoragePieInline percentUsed={storagePercent ?? null} />
-              <span className="truncate max-w-[88px]">{storageLabel}</span>
+              <span className="min-w-0 truncate" title={storageLabel}>{storageLabel}</span>
             </span>
           )}
         </button>
@@ -324,8 +324,8 @@ export function LibraryPlacesSidebar({
         </p>
       </div>
 
-      <ScrollArea className="flex-1 min-h-0 [&_[data-slot=scroll-area-viewport]]:pr-2">
-        <div role="tree" aria-label={t("myLibrary.title")} className="space-y-2 px-2 pb-3 pt-0.5 min-w-0">
+      <ScrollArea className="flex-1 min-h-0 [&_[data-slot=scroll-area-viewport]]:pr-1.5 [&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full">
+        <div role="tree" aria-label={t("myLibrary.title")} className="box-border w-full min-w-0 max-w-full space-y-2 px-1.5 pb-3 pt-0.5">
           <DriveSection
             driveId="chats"
             label={t("myLibrary.chatArchive.title")}

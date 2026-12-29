@@ -96,7 +96,7 @@ export function BuddyHelpHint(props: BuddyHelpHintProps) {
         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(prefill, parsedUnit, questionId)}
         className="mt-3 inline-flex items-center gap-2.5 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2.5 cursor-pointer hover:bg-primary/10 transition-colors"
       >
-        <BrainMark className="h-5 w-6 shrink-0" />
+        <BrainMark className="h-7 w-8 shrink-0" />
         <div>
           <p className="text-sm font-medium leading-tight">
             {t("buddy.errorHelp.title", "Need help with this?")}

@@ -415,11 +415,12 @@ export function FolderTree({
       <ScrollArea
         className={cn(
           "flex-1",
+          "[&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full",
           embedded ? "px-0" : "px-2",
           compact && !embedded ? "max-h-none" : embedded ? "max-h-none" : "max-h-[420px]"
         )}
       >
-        <div role="tree" aria-label={t("chatLibrary.foldersHeading")} className="space-y-0.5 pb-2">
+        <div role="tree" aria-label={t("chatLibrary.foldersHeading")} className="w-full min-w-0 max-w-full space-y-0.5 pb-2">
           <LibraryTreeRow
             role="treeitem"
             depth={0}

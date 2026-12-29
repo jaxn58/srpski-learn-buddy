@@ -6,8 +6,8 @@ import { useTranslation } from "react-i18next";
 /**
  * Mastery counter shared by the Exercises section, the vocabulary trainer and
  * the dictionary tables.
- * 0 correct: neutral grey, no mark. 1-2: outline "x/3" (in progress).
- * 3 or more: yellow "Mastered" with a star.
+ * 0 correct: neutral, no mark. 1-2: gold "x/3" (in progress).
+ * 3 or more: green "Mastered" with a star.
  */
 export function MasteryIndicator({
   correctCount,
@@ -23,16 +23,16 @@ export function MasteryIndicator({
   const badge = mastered || correctCount >= 3 ? (
     <Badge
       variant="outline"
-      className="border-yellow-200 bg-yellow-50 text-yellow-900 gap-1"
+      className="border-[color:var(--ink)] bg-[color:var(--green)] text-[color:var(--paper)] gap-1 dark:text-[color:var(--bg)]"
       aria-label={t("common.mastery.aria", { filled: 3 })}
     >
-      <Star className="h-3 w-3 fill-yellow-500 text-yellow-500" />
+      <Star className="h-3 w-3 fill-current text-current" />
       {t("common.mastered")}
     </Badge>
   ) : filled === 0 ? (
     <Badge
       variant="outline"
-      className="border-slate-200 bg-slate-50 text-slate-500 tabular-nums"
+      className="border-[color:var(--ink)] bg-[color:var(--muted)] text-[color:var(--ink)] tabular-nums"
       aria-label={t("common.mastery.aria", { filled })}
     >
       0/3
@@ -40,7 +40,7 @@ export function MasteryIndicator({
   ) : (
     <Badge
       variant="outline"
-      className="tabular-nums"
+      className="border-[color:var(--ink)] bg-[color:var(--gold)] text-[color:var(--on-gold)] tabular-nums"
       aria-label={t("common.mastery.aria", { filled })}
     >
       {filled}/3
