@@ -131,13 +131,20 @@ export function ChatSearchScopeCaption({
   scope: ChatSearchScope | undefined;
 }) {
   const { t } = useTranslation();
-  if (scope !== "documents" && scope !== "knowledge") return null;
+  if (scope !== "both" && scope !== "documents" && scope !== "knowledge") {
+    return null;
+  }
+
+  const captionKey =
+    scope === "both"
+      ? "chat.searchScope.both"
+      : scope === "documents"
+        ? "chat.searchScope.fromDocuments"
+        : "chat.searchScope.fromKnowledge";
 
   return (
     <p className="mt-1 px-2 text-sm text-muted-foreground">
-      {scope === "documents"
-        ? t("chat.searchScope.fromDocuments")
-        : t("chat.searchScope.fromKnowledge")}
+      {t(captionKey)}
     </p>
   );
 }
