@@ -607,13 +607,13 @@ export function UnifiedLibraryExplorer({
 
         <div
           className={cn(
-            "flex flex-col rounded-xl border bg-card shadow-sm",
+            "flex flex-col rounded-[16px] border border-[color:var(--line-soft)] bg-card shadow-none",
             isMobile
               ? "min-h-[60vh] max-h-[calc(100vh-8rem)]"
               : "min-h-[min(70vh,720px)] max-h-[calc(100vh-10rem)]"
           )}
         >
-          <div className="flex flex-wrap items-center gap-2 border-b border-border/60 bg-muted/20 px-3 py-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 px-3 py-2 shrink-0">
             {isMobile && mobileShowContent && (
               <Button
                 variant="ghost"
@@ -728,7 +728,7 @@ export function UnifiedLibraryExplorer({
             {showSidebar && (
               <aside
                 className={cn(
-                  "relative z-[1] shrink-0 border-r border-border/60 bg-muted/15 flex flex-col min-h-0 min-w-0 overflow-hidden",
+                  "relative z-[1] shrink-0 bg-transparent flex flex-col min-h-0 min-w-0 overflow-hidden",
                   isMobile ? "w-full" : sidebarCollapsed ? "hidden" : "w-[280px] lg:w-[304px]"
                 )}
               >
@@ -768,7 +768,7 @@ export function UnifiedLibraryExplorer({
 
             {showContent && (
               <section className="flex flex-1 flex-col min-w-0 min-h-0">
-                <div className="flex items-center justify-between border-b border-border/40 px-4 py-2 shrink-0 bg-background/80">
+                <div className="flex items-center justify-between px-4 py-2 shrink-0">
                   <p className="text-xs text-muted-foreground">
                     {t("chatLibrary.list.itemCount", { count: itemCount })}
                   </p>
@@ -777,7 +777,7 @@ export function UnifiedLibraryExplorer({
                   </p>
                 </div>
                 {childFolders.length > 0 && (
-                  <div className="border-b border-border/40 bg-muted/10 px-4 py-2 shrink-0">
+                  <div className="px-4 py-2 shrink-0">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                       {t("chatLibrary.list.subfoldersHeading")}
                     </p>
@@ -788,7 +788,7 @@ export function UnifiedLibraryExplorer({
                           <li key={folder._id}>
                             <button
                               type="button"
-                              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted/60 transition-colors"
+                              className="flex h-10 w-full items-center gap-2 rounded-[10px] px-2 text-left text-sm hover:bg-muted/60 transition-colors"
                               onDoubleClick={() => handleSelectFolder(folder._id)}
                               onClick={() => handleSelectFolder(folder._id)}
                             >
@@ -834,7 +834,7 @@ export function UnifiedLibraryExplorer({
             )}
           </div>
 
-          <div className="flex items-center gap-2 border-t border-border/60 bg-muted/10 px-4 py-1.5 shrink-0">
+          <div className="flex items-center gap-2 px-4 py-1.5 shrink-0">
             <ChevronRight className="h-3 w-3 text-muted-foreground" />
             <span className="text-[11px] text-muted-foreground truncate">
               {activeSection === "chats"

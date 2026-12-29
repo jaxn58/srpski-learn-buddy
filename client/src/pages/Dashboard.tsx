@@ -20,7 +20,9 @@ import {
   BookOpen,
   ChevronRight,
   ChevronUp,
+  Flame,
   HardDrive,
+  Lock,
   Paperclip,
   Star,
   Loader2,
@@ -31,17 +33,9 @@ import {
 } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
 import {
-  BookMark,
-  BulbMark,
-  ChatBubbleMark,
   CoffeeScene,
-  FlameMark,
   HeroShapes,
-  LockMark,
   SpeakerMark,
-  Squiggle,
-  StarMark,
-  TrophyMark,
 } from "@/components/illustrations/marks";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
@@ -99,41 +93,18 @@ type WishlistStatus =
   | "duplicate"
   | "rejected";
 
-function wishlistStatusToken(status: WishlistStatus): {
-  key: string;
-  className: string;
-} {
+function wishlistStatusToken(status: WishlistStatus): { key: string } {
   switch (status) {
     case "on_todo_list":
-      return {
-        key: "dashboard.community.wishlist.status.on_todo_list",
-        className:
-          "bg-[color:var(--purple-soft)] text-[color:var(--ink)] border-[color:var(--ink)]",
-      };
+      return { key: "dashboard.community.wishlist.status.on_todo_list" };
     case "im_working_on_it":
-      return {
-        key: "dashboard.community.wishlist.status.im_working_on_it",
-        className:
-          "bg-[color:var(--green-soft)] text-[color:var(--ink)] border-[color:var(--ink)]",
-      };
+      return { key: "dashboard.community.wishlist.status.im_working_on_it" };
     case "shipped":
-      return {
-        key: "dashboard.community.wishlist.status.shipped",
-        className:
-          "bg-[color:var(--green-soft)] text-[color:var(--ink)] border-[color:var(--ink)]",
-      };
+      return { key: "dashboard.community.wishlist.status.shipped" };
     case "in_review":
-      return {
-        key: "dashboard.community.wishlist.status.in_review",
-        className:
-          "bg-[color:var(--gold-soft)] text-[color:var(--ink)] border-[color:var(--ink)]",
-      };
+      return { key: "dashboard.community.wishlist.status.in_review" };
     default:
-      return {
-        key: "dashboard.community.wishlist.status.pending",
-        className:
-          "bg-[color:var(--blue-soft)] text-[color:var(--ink)] border-[color:var(--ink)]",
-      };
+      return { key: "dashboard.community.wishlist.status.pending" };
   }
 }
 
@@ -397,10 +368,6 @@ export default function Dashboard() {
   const totalUnits = isBeta ? 1 : allUnitNumbers.length || 0;
   const sortedUnits = allUnitNumbers;
 
-  const completedBadgeClass =
-    "bg-[color:var(--blue)] text-[color:var(--secondary-foreground)] border-[color:var(--ink)]";
-  const masteredBadgeClass = "bg-[color:var(--gold)] text-[color:var(--on-gold)] border-[color:var(--ink)] hover:bg-[color:var(--gold)]";
-
   const weeklyXp = dashboardStats?.weeklyProgress?.xpSum ?? 0;
   const weeklyXpTarget = dashboardStats?.weeklyGoal?.xpTarget ?? WEEKLY_XP_TARGET;
   const weeklyXpPercent = weeklyXpTarget > 0 ? Math.min(100, Math.round((weeklyXp / weeklyXpTarget) * 100)) : 0;
@@ -476,11 +443,9 @@ export default function Dashboard() {
       <AnimatedPage className="pb-24">
         {showAnnouncementBanner && activeAnnouncement && (
           <AnimatedItem className="mb-4">
-            <div className="rounded-[22px_18px_24px_18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--gold-soft)] p-3 shadow-[var(--shadow-ink)] md:p-4">
+            <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-4">
               <div className="flex items-start gap-2 md:gap-3">
-                <div className="flex-shrink-0 rounded-[14px] border-2 border-[color:var(--ink)] bg-[color:var(--gold)] p-1.5 md:p-2">
-                  <Gift className="h-4 w-4 md:h-5 md:w-5 text-[color:var(--on-gold)]" />
-                </div>
+                <Gift className="mt-0.5 h-[22px] w-[22px] shrink-0 text-[color:var(--ink)]" strokeWidth={1.75} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2 mb-1 md:mb-2">
                     <h3 className="font-bold text-base md:text-lg text-foreground">{activeAnnouncement.title}</h3>
@@ -495,7 +460,7 @@ export default function Dashboard() {
                     </Button>
                   </div>
                   <p className="text-xs md:text-sm text-foreground/80 mb-1 md:mb-2">{activeAnnouncement.intro}</p>
-                  <div className="rounded-[14px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] p-1.5 md:p-2">
+                  <div className="rounded-[10px] bg-[color:var(--paper)] p-2">
                     <p className="text-xs md:text-sm text-muted-foreground whitespace-pre-wrap">
                       {activeAnnouncement.body}
                     </p>
@@ -507,67 +472,63 @@ export default function Dashboard() {
         )}
 
         {/* Welcome-Header mit Status-Chips + XP-Progress */}
-        <AnimatedItem className="mb-6 md:mb-8">
-          <div className="lw-hero px-5 py-7 md:px-10 md:py-9">
+        <AnimatedItem className="mb-8">
+          <div className="lw-hero px-6 py-6">
             <HeroShapes className="lw-hero-shapes" />
-            <div className="relative z-10 flex flex-col gap-6">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                <div className="relative inline-block max-w-full">
-                  <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-[color:var(--ink)] md:text-5xl">
-                    {t("dashboard.welcome", { name: user.name?.split(" ")[0] || t("dashboard.welcomeFallbackName") })}
-                  </h1>
-                  <Squiggle />
-                </div>
-                <Link href="/progress">
-                  <Button variant="outline" size="sm" className="self-start rounded-full sm:self-auto">
-                    {t("dashboard.openProgress")}
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </Button>
+            <div className="relative z-10 flex flex-col gap-4 pr-24 md:pr-64">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <h1 className="font-heading text-[44px] font-bold leading-tight tracking-tight text-[color:var(--ink)]">
+                  {t("dashboard.welcome", { name: user.name?.split(" ")[0] || t("dashboard.welcomeFallbackName") })}
+                </h1>
+                <Link
+                  href="/progress"
+                  className="inline-flex items-center gap-1 self-start text-[15px] font-semibold text-[color:var(--blue)] sm:self-auto"
+                >
+                  {t("dashboard.openProgress")}
+                  <ChevronRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-                <div className="rounded-[22px_18px_24px_18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-4 py-4 shadow-[var(--shadow-ink)]">
-                  <div className="mb-2.5 flex items-center justify-between gap-2">
-                    <span className="font-heading text-sm font-extrabold text-[color:var(--ink-soft)]">
+              <div className="grid grid-cols-1 sm:grid-cols-3">
+                <div className="py-1 sm:pr-5">
+                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                    <span className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
                       {t("dashboard.header.weeklyGoal")}
                     </span>
-                    <span className="font-heading text-lg font-black tabular-nums text-[color:var(--ink)]">
+                    <span className="text-[20px] font-bold tabular-nums text-[color:var(--ink)]">
                       {weeklyXp}/{weeklyXpTarget} XP
                     </span>
                   </div>
                   <Progress value={weeklyXpPercent} indicatorClassName="bg-[color:var(--gold)]" />
                 </div>
 
-                <div className="flex items-center gap-3 rounded-[22px_18px_24px_18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-4 py-4 shadow-[var(--shadow-ink)]">
-                  <div className="grid h-[54px] w-[54px] shrink-0 place-items-center rounded-[18px_14px_18px_16px] border-2 border-[color:var(--ink)] bg-[color:var(--red-soft)]">
-                    <FlameMark />
-                  </div>
+                <div className="flex items-center gap-3 border-[#E6D7C3] py-1 sm:border-l sm:px-5 dark:border-[color:var(--line-soft)]">
+                  <Flame className="h-[22px] w-[22px] shrink-0 text-[color:var(--ink)]" strokeWidth={1.75} />
                   <div className="min-w-0 flex-1">
-                    <div className="font-heading text-sm font-extrabold text-[color:var(--ink-soft)]">
+                    <div className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
                       {t("dashboard.header.streak")}
                     </div>
                     <div className="flex items-baseline gap-1 leading-tight">
-                      <span className="font-heading text-2xl font-black tabular-nums">{streakDays}</span>
-                      <span className="text-sm font-bold text-[color:var(--ink-soft)]">
+                      <span className="text-[20px] font-bold tabular-nums">{streakDays}</span>
+                      <span className="text-sm font-semibold text-[color:var(--ink-soft)]">
                         {t("dashboard.header.streakUnit")}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-[22px_18px_24px_18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-4 py-4 shadow-[var(--shadow-ink)]">
-                  <div className="mb-2.5 flex items-center justify-between gap-2">
-                    <span className="font-heading text-sm font-extrabold text-[color:var(--ink-soft)]">
+                <div className="border-[#E6D7C3] py-1 sm:border-l sm:pl-5 dark:border-[color:var(--line-soft)]">
+                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                    <span className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
                       {t("dashboard.header.courseMastery")}
                     </span>
-                    <span className="font-heading text-lg font-black tabular-nums text-[color:var(--ink)]">
+                    <span className="text-[20px] font-bold tabular-nums text-[color:var(--ink)]">
                       {courseMasteryPercent === null ? "—" : `${courseMasteryPercent}%`}
                     </span>
                   </div>
                   <Progress
                     value={courseMasteryPercent ?? 0}
-                    indicatorClassName="bg-[color:var(--blue)]"
+                    indicatorClassName="bg-[#2F5D8C]"
                   />
                 </div>
               </div>
@@ -576,20 +537,20 @@ export default function Dashboard() {
         </AnimatedItem>
 
         {/* Hero-Split: Weiterlernen · AI-Buddy */}
-        <AnimatedItem interactive className="mb-5">
+        <AnimatedItem interactive className="mb-8">
           <div className="grid gap-5 md:grid-cols-[1.55fr_1fr]">
             <Card className="relative overflow-hidden">
               <CoffeeScene className="pointer-events-none absolute right-4 top-4 hidden sm:block" />
               <CardHeader className="relative z-10 gap-2 pb-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-heading text-sm font-extrabold text-[color:var(--ink-soft)]">
+                  <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">
                     {t("dashboard.hero.currentUnitEyebrow")}
                   </span>
-                  <Badge>
+                  <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">
                     {t("dashboard.unit", { number: safeCurrentUnit })}
-                  </Badge>
+                  </span>
                 </div>
-                <CardTitle className="max-w-[18ch] font-heading text-2xl font-extrabold leading-snug md:text-3xl">
+                <CardTitle className="max-w-[18ch] font-heading text-[29px] font-bold leading-snug">
                   {currentUnitMeta?.title ?? t("dashboard.tools.continue.descFallback", { number: safeCurrentUnit })}
                 </CardTitle>
                 {currentUnitMeta?.description && (
@@ -600,27 +561,28 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent className="relative z-10 flex flex-wrap items-center gap-3 pt-2">
                 <Link href={`/unit/${safeCurrentUnit}`}>
-                  <Button size="lg" className="gap-2">
+                  <Button size="lg" className="lw-continue h-11 gap-2 bg-[#2F5D8C] text-white">
                     <BookOpen className="h-4 w-4" />
                     {t("dashboard.hero.continueCta")}
                   </Button>
                 </Link>
-                <Link href={`/unit/${safeCurrentUnit}`}>
-                  <Button size="lg" variant="outline" className="gap-2">
-                    {t("dashboard.hero.overviewCta")}
-                    <ChevronRight className="h-4 w-4" />
-                  </Button>
+                <Link
+                  href={`/unit/${safeCurrentUnit}`}
+                  className="inline-flex items-center gap-1 text-[15px] font-semibold text-[color:var(--blue)]"
+                >
+                  {t("dashboard.hero.overviewCta")}
+                  <ChevronRight className="h-4 w-4" />
                 </Link>
               </CardContent>
             </Card>
 
-            <Card className="relative overflow-hidden bg-[color:var(--blue-soft)]">
-              <BrainMark className="pointer-events-none absolute right-4 top-4 h-16 w-20" />
-              <CardHeader className="relative z-10 gap-1 pb-0 pr-24">
-                <div className="font-heading text-sm font-extrabold text-[color:var(--ink-soft)]">
+            <Card className="relative overflow-hidden bg-[#D9E4F0] dark:bg-[color:var(--blue-soft)]">
+              <BrainMark className="pointer-events-none absolute right-4 top-4 h-[75px] w-[92px]" />
+              <CardHeader className="relative z-10 gap-1 pb-0 pr-28">
+                <div className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
                   {t("dashboard.hero.buddyEyebrow")}
                 </div>
-                <CardTitle className="font-heading text-2xl font-extrabold leading-tight">
+                <CardTitle className="font-heading text-[22px] font-bold leading-tight">
                   {t("dashboard.tools.buddy.title")}
                 </CardTitle>
                 <CardDescription className="text-[color:var(--ink)]">
@@ -628,19 +590,20 @@ export default function Dashboard() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="relative z-10 mt-auto flex flex-col gap-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="secondary">
-                    {t("dashboard.tools.buddy.chip.explanations")}
-                  </Badge>
+                <div className="flex flex-wrap items-center gap-3 text-[14px] font-semibold text-[color:var(--blue)]">
+                  <span>{t("dashboard.tools.buddy.chip.explanations")}</span>
                   {hasChatAttachments && (
-                    <Badge variant="secondary" className="gap-1">
-                      <Paperclip className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1">
+                      <Paperclip className="h-3.5 w-3.5" />
                       {t("dashboard.tools.buddy.chip.upload")}
-                    </Badge>
+                    </span>
                   )}
                 </div>
                 <Link href="/chat">
-                  <Button variant="red" className="w-full gap-2">
+                  <Button
+                    variant="outline"
+                    className="w-full gap-2 border-[color:var(--blue)] bg-[color:var(--paper)] text-[color:var(--blue)] hover:bg-[color:var(--paper)]"
+                  >
                     {t("dashboard.hero.buddyCta")}
                     <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -651,17 +614,15 @@ export default function Dashboard() {
         </AnimatedItem>
 
         {/* Sekundäre Aktionen: Quiz + Übersicht */}
-        <AnimatedItem className="mb-6">
+        <AnimatedItem className="mb-8">
           <AnimatedStagger className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <AnimatedItem interactive>
               <Link href={`/vocabulary?mode=quiz&unit=${safeCurrentUnit}`}>
-                <Card className="h-full cursor-pointer py-4 transition-transform hover:-translate-y-0.5">
-                  <CardContent className="flex items-center gap-4 px-5">
-                    <div className="grid h-[54px] w-[54px] shrink-0 place-items-center rounded-[18px_14px_18px_16px] border-2 border-[color:var(--ink)] bg-[color:var(--gold-soft)]">
-                      <StarMark />
-                    </div>
+                <Card className="h-full cursor-pointer">
+                  <CardContent className="flex items-center gap-4">
+                    <Star className="h-[22px] w-[22px] shrink-0 text-[color:var(--ink)]" strokeWidth={1.75} />
                     <div className="min-w-0 flex-1">
-                      <p className="font-heading text-lg font-extrabold">{t("dashboard.tools.quiz.title")}</p>
+                      <p className="font-heading text-[22px] font-bold">{t("dashboard.tools.quiz.title")}</p>
                       <p className="text-sm text-[color:var(--ink-soft)]">
                         {t("dashboard.tools.quiz.desc", { number: safeCurrentUnit })}
                       </p>
@@ -674,13 +635,11 @@ export default function Dashboard() {
 
             <AnimatedItem interactive>
               <Link href={`/vocabulary?mode=learn&unit=${safeCurrentUnit}`}>
-                <Card className="h-full cursor-pointer py-4 transition-transform hover:-translate-y-0.5">
-                  <CardContent className="flex items-center gap-4 px-5">
-                    <div className="grid h-[54px] w-[54px] shrink-0 place-items-center rounded-[18px_14px_18px_16px] border-2 border-[color:var(--ink)] bg-[color:var(--red-soft)]">
-                      <BookMark />
-                    </div>
+                <Card className="h-full cursor-pointer">
+                  <CardContent className="flex items-center gap-4">
+                    <BookOpen className="h-[22px] w-[22px] shrink-0 text-[color:var(--ink)]" strokeWidth={1.75} />
                     <div className="min-w-0 flex-1">
-                      <p className="font-heading text-lg font-extrabold">{t("dashboard.tools.vocabulary.title")}</p>
+                      <p className="font-heading text-[22px] font-bold">{t("dashboard.tools.vocabulary.title")}</p>
                       <p className="line-clamp-2 text-sm text-[color:var(--ink-soft)]">
                         {t("dashboard.tools.vocabulary.benefit")}
                       </p>
@@ -694,32 +653,30 @@ export default function Dashboard() {
         </AnimatedItem>
 
         {/* Praxis: Vokabel-Preview + Bibliothek */}
-        <AnimatedItem className="mb-6">
-          <div className="grid gap-4 lg:grid-cols-2">
+        <AnimatedItem className="mb-8">
+          <div className="grid gap-5 lg:grid-cols-2">
             <Card>
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="flex items-center gap-2 font-heading text-xl font-extrabold">
+                  <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
                     <SpeakerMark />
                     {t("dashboard.practicePreview.audio.title")}
                   </CardTitle>
                   <div className="flex shrink-0 gap-1.5">
                     <Link href={`/vocabulary?mode=learn&unit=${safeCurrentUnit}`}>
-                      <Button size="sm" variant="outline" className="gap-1 rounded-full">
-                        <BookOpen className="h-3 w-3" />
+                      <Button size="sm" variant="ghost" className="gap-1 text-[color:var(--blue)]">
                         {t("dashboard.tools.vocabulary.learnCta")}
                       </Button>
                     </Link>
                     <Link href={`/vocabulary?mode=quiz&unit=${safeCurrentUnit}`}>
-                      <Button size="sm" variant="outline" className="gap-1 rounded-full">
-                        <Star className="h-3 w-3" />
+                      <Button size="sm" variant="ghost" className="gap-1 text-[color:var(--blue)]">
                         {t("dashboard.tools.vocabulary.quizCta")}
                       </Button>
                     </Link>
                   </div>
                 </div>
               </CardHeader>
-              <CardContent className="px-4 pb-4 pt-0">
+              <CardContent>
                 {practicePreview === undefined ? (
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {Array.from({ length: 6 }).map((_, i) => (
@@ -748,13 +705,15 @@ export default function Dashboard() {
                             })
                           }
                           disabled={Boolean(loadingAudioId) && loadingAudioId !== w.id}
-                          className={`min-w-0 rounded-[16px_14px_18px_14px] border-2 border-[color:var(--ink)] p-2.5 text-left transition-colors hover:bg-[color:var(--gold-soft)] ${
-                            w.featured ? "bg-[color:var(--red-soft)]" : "bg-[color:var(--bg)]"
+                          className={`min-w-0 rounded-[10px] border p-2.5 text-left transition-colors ${
+                            w.featured
+                              ? "border-[#2F5D8C] bg-[#D9E4F0] text-[#3B2A22] dark:border-[color:var(--blue)] dark:bg-[color:var(--blue-soft)] dark:text-[color:var(--ink)]"
+                              : "border-transparent bg-[#FBF4E8] dark:bg-[color:var(--bg)]"
                           }`}
                         >
                           <div className="flex items-start gap-1.5">
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate font-heading text-base font-extrabold">{w.serbian}</span>
+                              <span className="block truncate text-[15px] font-semibold">{w.serbian}</span>
                               {w.translation && (
                                 <span className="block truncate text-xs text-[color:var(--ink-soft)]">
                                   {w.translation}
@@ -784,10 +743,10 @@ export default function Dashboard() {
 
             {hasLibraryAccess ? (
               <Link href="/library">
-                <Card className="h-full cursor-pointer transition-transform hover:-translate-y-0.5">
+                <Card className="h-full cursor-pointer">
                   <CardHeader className="pb-2">
                     <div className="flex items-center justify-between gap-2">
-                      <CardTitle className="flex items-center gap-2 font-heading text-xl font-extrabold">
+                      <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
                         <HardDrive className="h-5 w-5 text-[color:var(--blue)]" />
                         {t("dashboard.tools.library.title")}
                       </CardTitle>
@@ -802,15 +761,15 @@ export default function Dashboard() {
                       </CardDescription>
                     )}
                   </CardHeader>
-                  <CardContent className="px-4 pb-4 pt-0">
-                    <div className="min-h-[7.5rem] space-y-1 rounded-[16px] border-2 border-[color:var(--ink)] bg-[color:var(--bg)] p-2">
+                  <CardContent>
+                    <div className="min-h-[7.5rem] space-y-0">
                       {libraryHubStats === undefined ? (
                         <Skeleton className="h-20 w-full" />
                       ) : topLevelLibraryFolders.length > 0 ? (
                         topLevelLibraryFolders.map((folder: DashboardLibraryFolder) => (
                           <div
                             key={folder._id}
-                            className="flex items-center gap-2 rounded-[12px] bg-[color:var(--paper)] px-2 py-1.5 text-xs"
+                            className="flex h-10 items-center gap-2 px-1 text-sm"
                           >
                             <Folder className="h-3.5 w-3.5 shrink-0 text-[color:var(--blue)]" />
                             <span className="truncate font-medium">{folder.name}</span>
@@ -818,12 +777,11 @@ export default function Dashboard() {
                         ))
                       ) : (
                         <div className="flex flex-col items-center justify-center py-4 text-center text-xs text-muted-foreground">
-                          <ChatBubbleMark className="mb-1.5 h-6 w-6 opacity-70" />
                           <p>{t("dashboard.libraryPreview.emptyFolders")}</p>
                         </div>
                       )}
                       {hasKnowledgeRack && libraryHubStats && libraryHubStats.documentCount > 0 && (
-                        <div className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs bg-background/80 border-t border-border/50 mt-1 pt-2">
+                        <div className="flex h-10 items-center gap-2 px-1 text-sm">
                           <FileText className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                           <span className="truncate">
                             {t("dashboard.libraryPreview.documents", { count: libraryHubStats.documentCount })}
@@ -838,7 +796,7 @@ export default function Dashboard() {
               <Card className="h-full border-dashed">
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-2">
-                    <CardTitle className="flex items-center gap-2 font-heading text-xl font-extrabold">
+                    <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
                       <HardDrive className="h-5 w-5 text-[color:var(--ink-soft)]" />
                       {t("dashboard.tools.library.title")}
                     </CardTitle>
@@ -850,10 +808,10 @@ export default function Dashboard() {
                     {t("dashboard.tools.library.benefit")}
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="px-4 pb-4 pt-0">
-                  <div className="space-y-1 rounded-[16px] border-2 border-dashed border-[color:var(--ink)] bg-[color:var(--bg)] p-2 opacity-80">
+                <CardContent>
+                  <div className="space-y-0 opacity-80">
                     {(["demo1", "demo2", "demo3"] as const).map((key) => (
-                      <div key={key} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs">
+                      <div key={key} className="flex h-10 items-center gap-2 px-1 text-sm">
                         <Folder className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                         <span className="truncate text-muted-foreground">
                           {t(`dashboard.libraryPreview.${key}`)}
@@ -868,7 +826,7 @@ export default function Dashboard() {
         </AnimatedItem>
 
         {/* Alle Einheiten - jetzt wirklich alle */}
-        <AnimatedItem className="mb-6">
+        <AnimatedItem className="mb-8">
           {sortedUnits.length === 0 ? (
             <EmptyState
               icon={BookOpen}
@@ -884,21 +842,21 @@ export default function Dashboard() {
               <CardHeader className="pb-4">
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                   <div>
-                    <CardTitle className="font-heading text-2xl font-extrabold md:text-3xl">
+                    <CardTitle className="font-heading text-[22px] font-bold">
                       {t("dashboard.allUnitsCount", { count: sortedUnits.length })}
                     </CardTitle>
                     <CardDescription className="text-sm">{t("dashboard.allUnitsDesc")}</CardDescription>
                   </div>
                   <Link href="/units">
-                    <Button variant="outline" size="sm" className="self-start rounded-full">
+                    <span className="inline-flex items-center gap-1 self-start text-[15px] font-semibold text-[color:var(--blue)]">
                       {t("dashboard.allUnitsOpenPage")}
                       <ChevronRight className="h-3.5 w-3.5" />
-                    </Button>
+                    </span>
                   </Link>
                 </div>
               </CardHeader>
               <CardContent>
-                <AnimatedStagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <AnimatedStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {sortedUnits.map((unitNum) => {
                     const unit = getUnitRow(unitNum);
                     const isCompleted = completedUnits.includes(unitNum);
@@ -910,22 +868,19 @@ export default function Dashboard() {
                       (isBeta && unitNum > (accessibleUnits?.maxUnits ?? 0));
                     const notStarted = !isCompleted && !isCurrent && !isLocked;
                     const moduleNumber = moduleNumberByUnit.get(unitNum);
-                    const moduleBadge =
-                      typeof moduleNumber === "number" ? (
-                        <Badge variant="outline" className="text-xs">
-                          {t("units.module", { number: moduleNumber })}
-                        </Badge>
-                      ) : null;
+                    const unitMetaLabel =
+                      typeof moduleNumber === "number"
+                        ? `${t("units.module", { number: moduleNumber })}, ${t("dashboard.unit", { number: unitNum })}`
+                        : t("dashboard.unit", { number: unitNum });
 
                     if (isLocked) {
                       return (
                         <AnimatedItem key={unitNum}>
-                          <div className="h-full rounded-[22px_18px_24px_18px] border-[2.5px] border-dashed border-[color:var(--ink)] bg-[color:var(--bg)] p-4 opacity-80">
+                          <div className="h-full rounded-[10px] bg-[color:var(--bg)] p-4 opacity-80">
                             <div className="mb-2 flex flex-wrap items-center gap-2">
-                              {moduleBadge}
-                              <Badge variant="outline">{t("dashboard.unit", { number: unitNum })}</Badge>
-                              <LockMark />
-                              <span className="text-xs text-muted-foreground font-medium">
+                              <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">{unitMetaLabel}</span>
+                              <Lock className="h-[22px] w-[22px] text-[color:var(--ink)]" strokeWidth={1.75} />
+                              <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">
                                 {t("dashboard.locked")}
                               </span>
                             </div>
@@ -944,39 +899,29 @@ export default function Dashboard() {
                       <AnimatedItem key={unitNum} interactive>
                         <Link href={`/unit/${unitNum}`}>
                           <div
-                            className={`flex h-full min-h-[210px] flex-col rounded-[22px_18px_24px_18px] border-[2.5px] border-[color:var(--ink)] p-4 transition-transform hover:-translate-y-0.5 ${
+                            className={`flex h-full min-h-[168px] flex-col rounded-[10px] p-4 ${
                               isCurrent
-                                ? "bg-[color:var(--gold-soft)] shadow-[3px_3px_0_var(--ink)]"
-                                : isMastered
-                                  ? "bg-[color:var(--gold-soft)]"
-                                  : isCompleted
-                                    ? "bg-[color:var(--blue-soft)]"
-                                    : "bg-[color:var(--paper)]"
+                                ? "bg-[color:var(--gold-soft)]"
+                                : "bg-[color:var(--bg)]"
                             }`}
                           >
-                            <div className="flex items-center gap-2 mb-2 flex-wrap">
-                              {moduleBadge}
-                              <Badge variant={isCurrent ? "default" : "outline"} className="text-xs">
-                                {t("dashboard.unit", { number: unitNum })}
-                              </Badge>
+                            <div className="mb-2 flex flex-wrap items-center gap-2">
+                              <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">{unitMetaLabel}</span>
                               {isMastered && (
-                                <Badge className={masteredBadgeClass}>
-                                  <StarMark className="mr-1 h-3 w-3" />
-                                  {t("common.mastered")}
-                                </Badge>
+                                <span className="text-[13px] font-semibold text-[color:var(--ink)]">{t("common.mastered")}</span>
                               )}
                               {isCompleted && !isMastered && (
-                                <Badge className={completedBadgeClass}>{t("dashboard.completedBadge")}</Badge>
+                                <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">{t("dashboard.completedBadge")}</span>
                               )}
                               {isCurrent && !isCompleted && (
-                                <span className="text-xs font-extrabold text-[color:var(--red-deep)]">
+                                <span className="text-[13px] font-semibold text-[color:var(--ink)]">
                                   {t("dashboard.currentLessonBadge")}
                                 </span>
                               )}
                               {notStarted && (
-                                <Badge variant="outline" className="text-xs text-muted-foreground">
+                                <span className="text-[13px] font-semibold text-[color:var(--ink-soft)]">
                                   {t("dashboard.unitStatus.notStarted")}
-                                </Badge>
+                                </span>
                               )}
                             </div>
                             <p className="font-semibold leading-snug mb-1">{unit?.title}</p>
@@ -987,7 +932,7 @@ export default function Dashboard() {
                             )}
                             <div className="mt-3">
                               <Button
-                                variant={isCurrent ? "default" : "outline"}
+                                variant="outline"
                                 size="sm"
                                 className="pointer-events-none w-full"
                               >
@@ -1012,7 +957,7 @@ export default function Dashboard() {
         {/* Community-Sektion: Leaderboard · Wunschliste · Feedback */}
         <AnimatedItem>
           <div className="mb-4 flex flex-wrap items-baseline gap-2">
-            <h2 className="font-heading text-2xl font-extrabold text-[color:var(--ink)]">
+            <h2 className="font-heading text-[22px] font-bold text-[color:var(--ink)]">
               {t("dashboard.community.title")}
             </h2>
             <span className="text-sm text-[color:var(--ink-soft)]">
@@ -1026,8 +971,7 @@ export default function Dashboard() {
               <Card className="flex h-full flex-col">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="flex items-center gap-2 font-heading text-lg font-extrabold">
-                      <TrophyMark className="h-6 w-6" />
+                    <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
                       {t("dashboard.community.leaderboard.title")}
                     </CardTitle>
                     <Badge variant="outline" className="text-[10px] font-normal">
@@ -1035,7 +979,7 @@ export default function Dashboard() {
                     </Badge>
                   </div>
                 </CardHeader>
-                <CardContent className="px-4 pb-4 pt-0 flex-1 flex flex-col">
+                <CardContent className="flex flex-1 flex-col">
                   {leaderboardTop5 === undefined ? (
                     <div className="space-y-1.5">
                       {Array.from({ length: 5 }).map((_, i) => (
@@ -1044,7 +988,6 @@ export default function Dashboard() {
                     </div>
                   ) : leaderboardTop5.entries.length === 0 ? (
                     <div className="flex-1 flex flex-col items-center justify-center py-4 text-center">
-                      <TrophyMark className="mb-2 h-8 w-8 opacity-70" />
                       <p className="text-sm font-medium">
                         {t("dashboard.community.leaderboard.emptyTitle")}
                       </p>
@@ -1067,9 +1010,9 @@ export default function Dashboard() {
                           const row = (
                           <li
                             key={`${entry.rank}-${entry.nickname}`}
-                            className={`flex items-center gap-2 rounded-[12px] px-2 py-1.5 text-sm ${
+                            className={`flex h-10 items-center gap-2 rounded-[10px] px-2 text-sm ${
                               entry.isYou
-                                ? "border-2 border-[color:var(--ink)] bg-[color:var(--red-soft)]"
+                                ? "bg-[color:var(--gold-soft)]"
                                 : "bg-[color:var(--bg)]"
                             }`}
                           >
@@ -1108,7 +1051,7 @@ export default function Dashboard() {
                       </ul>
                       {leaderboardTop5.self && !leaderboardTop5.self.isInTopTen && (
                         <div className="mt-2 pt-2 border-t border-dashed border-border">
-                          <div className="flex items-center gap-2 rounded-[12px] bg-[color:var(--red-soft)] px-2 py-1.5 text-xs">
+                          <div className="flex h-10 items-center gap-2 rounded-[10px] bg-[color:var(--gold-soft)] px-2 text-xs">
                             <RankPill rank={leaderboardTop5.self.rank} />
                             <span className="truncate flex-1 font-medium">
                               {t("dashboard.community.leaderboard.yourRank", {
@@ -1136,8 +1079,7 @@ export default function Dashboard() {
               <Card className="flex h-full flex-col">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="flex items-center gap-2 font-heading text-lg font-extrabold">
-                      <BulbMark className="h-6 w-6" />
+                    <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
                       {t("dashboard.community.wishlist.title")}
                     </CardTitle>
                     <Badge variant="outline" className="text-[10px] font-normal">
@@ -1145,7 +1087,7 @@ export default function Dashboard() {
                     </Badge>
                   </div>
                 </CardHeader>
-                <CardContent className="px-4 pb-4 pt-0 flex-1 flex flex-col">
+                <CardContent className="flex flex-1 flex-col">
                   {wishlistTop === undefined ? (
                     <div className="space-y-1.5 flex-1">
                       {Array.from({ length: 3 }).map((_, i) => (
@@ -1154,7 +1096,6 @@ export default function Dashboard() {
                     </div>
                   ) : topWishlist.length === 0 ? (
                     <div className="flex-1 flex flex-col items-center justify-center py-4 text-center">
-                      <BulbMark className="mb-2 h-8 w-8 opacity-70" />
                       <p className="text-sm font-medium">
                         {t("dashboard.community.wishlist.emptyTitle")}
                       </p>
@@ -1169,8 +1110,8 @@ export default function Dashboard() {
                         return (
                           <li key={item._id}>
                             <Link href={`/wishlist/${item._id}`}>
-                              <div className="flex items-start gap-2 rounded-[14px] border-2 border-transparent bg-[color:var(--bg)] px-2 py-1.5 transition-colors hover:border-[color:var(--ink)]">
-                                <div className="flex min-w-[2.25rem] shrink-0 flex-col items-center gap-0.5 rounded-[10px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] px-1.5 py-1">
+                              <div className="flex items-start gap-2 rounded-[10px] bg-[color:var(--bg)] px-2 py-1.5">
+                                <div className="flex min-w-[2.25rem] shrink-0 flex-col items-center gap-0.5 rounded-[10px] bg-[color:var(--paper)] px-1.5 py-1">
                                   <ChevronUp className="h-3 w-3 text-[color:var(--red)]" />
                                   <span className="text-[11px] font-semibold tabular-nums leading-none">
                                     {item.upvoteCount ?? 0}
@@ -1180,9 +1121,7 @@ export default function Dashboard() {
                                   <p className="text-xs font-medium truncate leading-tight">
                                     {item.title}
                                   </p>
-                                  <span
-                                    className={`inline-block mt-1 text-[10px] px-1.5 py-0.5 rounded border ${status.className}`}
-                                  >
+                                  <span className="mt-1 inline-block text-[13px] font-semibold text-[color:var(--ink-soft)]">
                                     {t(status.key)}
                                   </span>
                                 </div>
@@ -1211,16 +1150,15 @@ export default function Dashboard() {
 
             {/* Feedback-CTA */}
             <AnimatedItem>
-              <Card className="flex h-full flex-col bg-[color:var(--red-soft)]">
+              <Card className="flex h-full flex-col">
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-2">
-                    <ChatBubbleMark className="h-6 w-6" />
-                    <CardTitle className="font-heading text-lg font-extrabold">
+                    <CardTitle className="font-heading text-[22px] font-bold">
                       {t("dashboard.community.feedback.title")}
                     </CardTitle>
                   </div>
                 </CardHeader>
-                <CardContent className="px-4 pb-4 pt-0 flex-1 flex flex-col">
+                <CardContent className="flex flex-1 flex-col">
                   <p className="text-xs text-muted-foreground leading-relaxed flex-1">
                     {t("dashboard.community.feedback.desc")}
                   </p>
@@ -1236,7 +1174,7 @@ export default function Dashboard() {
                     </Badge>
                   </div>
                   <Link href="/feedback">
-                    <Button variant="red" className="h-8 w-full gap-1.5 text-xs">
+                    <Button variant="outline" className="h-8 w-full gap-1.5 text-xs">
                       {t("dashboard.community.feedback.cta")}
                       <ChevronRight className="h-3.5 w-3.5" />
                     </Button>
@@ -1253,36 +1191,16 @@ export default function Dashboard() {
 
 function RankPill({ rank }: { rank: number }) {
   const base =
-    "h-6 w-6 rounded-full flex items-center justify-center text-[11px] font-bold flex-shrink-0 border";
+    "flex h-6 w-6 shrink-0 items-center justify-center text-[13px] font-bold tabular-nums text-[color:var(--ink)]";
   if (rank === 1) {
     return (
-      <div className={`${base} border-[color:var(--ink)] bg-[color:var(--gold)] text-[color:var(--on-gold)]`} aria-label={`Rank ${rank}`}>
-        <TrophyMark className="h-3.5 w-3.5" />
-      </div>
-    );
-  }
-  if (rank === 2) {
-    return (
-      <div
-        className={`${base} border-[color:var(--ink)] bg-[color:var(--blue-soft)] text-[color:var(--ink)]`}
-        aria-label={`Rank ${rank}`}
-      >
-        <TrophyMark className="h-3.5 w-3.5" />
-      </div>
-    );
-  }
-  if (rank === 3) {
-    return (
-      <div
-        className={`${base} border-[color:var(--ink)] bg-[color:var(--red-soft)] text-[color:var(--ink)]`}
-        aria-label={`Rank ${rank}`}
-      >
-        <TrophyMark className="h-3.5 w-3.5" />
+      <div className={`${base} rounded-[10px] bg-[color:var(--gold)] text-[color:var(--on-gold)]`} aria-label={`Rank ${rank}`}>
+        {rank}
       </div>
     );
   }
   return (
-    <div className={`${base} border-[color:var(--ink)] bg-[color:var(--blue)] text-[color:var(--secondary-foreground)]`}>
+    <div className={base} aria-label={`Rank ${rank}`}>
       {rank}
     </div>
   );

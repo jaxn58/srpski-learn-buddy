@@ -271,7 +271,7 @@ export function DocumentList({
 
   return (
     <>
-      <div className="flex flex-col gap-2 border-b border-border/40 px-4 py-2 shrink-0 bg-background/80">
+      <div className="flex flex-col gap-2 px-4 py-2 shrink-0">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative flex-1 min-w-0">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
@@ -376,7 +376,7 @@ export function DocumentList({
           <ScrollArea className="flex-1 min-h-0">
             <Table>
               <TableHeader className="sticky top-0 z-10 bg-muted/30 backdrop-blur-sm">
-                <TableRow className="hover:bg-transparent border-b border-border/80">
+                <TableRow className="h-10 hover:bg-transparent border-0">
                   <TableHead className="w-8">
                     <Checkbox
                       checked={allSelected ? true : indeterminate ? "indeterminate" : false}
@@ -564,7 +564,7 @@ export function DocumentList({
           </ScrollArea>
 
           {status === "CanLoadMore" && (
-            <div className="border-t border-border/60 p-2 shrink-0">
+            <div className="p-2 shrink-0">
               <Button variant="ghost" size="sm" className="w-full h-8 text-xs" onClick={() => loadMore(30)}>
                 {t("knowledgeBase.loadMore")}
               </Button>

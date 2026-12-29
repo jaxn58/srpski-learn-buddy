@@ -100,10 +100,11 @@ type QuickSwitchModule = {
   _id: unknown;
 };
 
-function MobileAdminGroup({ group, location, activeClass, closeMobile }: { 
+function MobileAdminGroup({ group, location, activeClass, idleClass, closeMobile }: { 
   group: any, 
   location: string, 
   activeClass: string, 
+  idleClass: string,
   closeMobile: () => void 
 }) {
   const [isOpen, setIsOpen] = useState(
@@ -131,7 +132,7 @@ function MobileAdminGroup({ group, location, activeClass, closeMobile }: {
               variant="ghost"
               className={cn(
                 "w-full justify-start gap-2 pl-6",
-                active && activeClass
+                active ? activeClass : idleClass
               )}
             >
               {item.icon}
@@ -164,7 +165,8 @@ export function TopNavigation() {
     featureAccess !== undefined &&
     !featureAccess.features.learning &&
     featureAccess.features.buddyChat;
-  const activeClass = "bg-[color:var(--gold)] text-[color:var(--on-gold)] border-[2px] border-[color:var(--ink)] shadow-[2px_2px_0_var(--ink)] hover:bg-[color:var(--gold)] hover:text-[color:var(--on-gold)]";
+  const activeClass = "bg-[color:var(--gold)] text-[color:var(--on-gold)] font-bold shadow-none border-transparent hover:bg-[color:var(--gold)] hover:text-[color:var(--on-gold)]";
+  const idleClass = "border-transparent bg-transparent text-[15px] font-semibold text-[color:var(--ink-soft)] shadow-none hover:bg-transparent hover:text-[color:var(--ink)]";
   const myAvatar = useQuery(api.users.getMyPublicAvatarUrl, user ? {} : "skip");
   const todayStart = useMemo(() => { const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); }, []);
   const stats = useQuery(api.progress.getDashboardStats, user ? { todayStart } : "skip");
@@ -469,7 +471,7 @@ export function TopNavigation() {
                         variant="ghost"
                         className={cn(
                           "w-full justify-start gap-2",
-                          active && activeClass
+                          active ? activeClass : idleClass
                         )}
                       >
                         {item.icon}
@@ -490,7 +492,7 @@ export function TopNavigation() {
                         variant="ghost"
                         className={cn(
                           "w-full justify-start gap-2",
-                          active && activeClass
+                          active ? activeClass : idleClass
                         )}
                       >
                         {item.icon}
@@ -510,7 +512,8 @@ export function TopNavigation() {
                         key={group.title} 
                         group={group} 
                         location={location} 
-                        activeClass={activeClass} 
+                        activeClass={activeClass}
+                        idleClass={idleClass}
                         closeMobile={closeMobile} 
                       />
                     ))}
@@ -524,8 +527,8 @@ export function TopNavigation() {
             <Link href="/dashboard" className="flex items-center gap-2">
               <FlagMark className="h-10 w-10" />
             </Link>
-            <div className="hidden sm:flex flex-col leading-none items-end">
-              <Link href="/dashboard" className="font-heading font-extrabold tracking-tight hover:opacity-80 transition-opacity">
+            <div className="hidden sm:flex flex-col leading-none items-start">
+              <Link href="/dashboard" className="font-heading font-bold tracking-tight hover:opacity-80 transition-opacity">
                 {APP_TITLE}
               </Link>
               {currentVersion?.version && (
@@ -545,14 +548,21 @@ export function TopNavigation() {
             const active = isItemActive(item);
             const isUnitsItem = item.href === "/units";
             return (
-              <div key={item.href} className={cn("flex items-center", isUnitsItem && "gap-0")}>
+              <div
+                key={item.href}
+                className={cn(
+                  "flex items-center rounded-[10px]",
+                  isUnitsItem && "gap-0",
+                  active && activeClass
+                )}
+              >
                 <Link href={item.href}>
                   <Button
                     variant="ghost"
                     size="sm"
                     className={cn(
-                      "gap-2 px-3",
-                      active && activeClass
+                      "gap-2 px-3 text-[15px] font-semibold shadow-none",
+                      active ? "bg-transparent text-[color:var(--on-gold)] font-bold hover:bg-transparent" : idleClass
                     )}
                   >
                     {item.icon}
@@ -572,12 +582,12 @@ export function TopNavigation() {
                         variant="ghost"
                         size="sm"
                         className={cn(
-                          "px-2",
-                          unitsQuickSwitchOpen && "bg-accent text-accent-foreground"
+                          "px-2 shadow-none",
+                          active ? "bg-transparent text-[color:var(--on-gold)] hover:bg-transparent" : idleClass
                         )}
                         aria-label={t("topNav.jumpToUnit")}
                       >
-                        <ChevronDown className="h-4 w-4 opacity-70" />
+                        <ChevronDown className="h-4 w-4" />
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent align="start" className="w-80 p-3">
@@ -676,8 +686,8 @@ export function TopNavigation() {
                 variant="ghost"
                 size="sm"
                 className={cn(
-                  "gap-2 px-3",
-                  isMoreActive && activeClass
+                  "gap-2 px-3 text-[15px] font-semibold shadow-none",
+                  isMoreActive ? activeClass : idleClass
                 )}
                 aria-label={t("sidebar.more")}
               >

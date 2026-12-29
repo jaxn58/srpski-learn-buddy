@@ -42,14 +42,14 @@ export function LandingSsg(props: {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <FlagMark className="h-10 w-10" title="Serbian AI Tutor" />
-              <h1 className="hidden font-heading text-2xl font-extrabold text-[color:var(--ink)] sm:inline">
+              <h1 className="hidden font-heading text-2xl font-bold text-[color:var(--ink)] sm:inline">
                 {t("home.header.title")}
               </h1>
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
               <a href="/sign-in" className="inline-flex">
-                <span className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-[16px_14px_18px_14px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--red)] px-4 py-2 font-heading text-sm font-extrabold text-[color:var(--primary-foreground)] shadow-[3px_3px_0_var(--ink)]">
+                <span className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-[10px] border border-transparent bg-[#2F5D8C] px-4 py-2 font-sans text-[15px] font-semibold text-white shadow-none">
                   {t("home.header.login")}
                 </span>
               </a>
@@ -64,11 +64,11 @@ export function LandingSsg(props: {
           <HomeHeroShapes />
           <div className="container relative z-10 py-12 sm:py-16 md:py-20">
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <a href="#beta-registration" className="mb-4 inline-flex cursor-pointer items-center rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--gold-soft)] px-4 py-2 font-heading text-sm font-extrabold text-[color:var(--ink)]">
+            <a href="#beta-registration" className="mb-4 inline-flex cursor-pointer items-center text-[13px] font-semibold text-[color:var(--ink-soft)]">
               {t("home.hero.badge")}
             </a>
 
-            <h2 className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+            <h2 className="font-heading text-[44px] font-bold tracking-tight">
               <span className="text-[color:var(--red-deep)]">
                 {t("home.hero.title")}
               </span>
@@ -76,7 +76,7 @@ export function LandingSsg(props: {
               {t("home.hero.titleHighlight")}
             </h2>
 
-            <p className="text-lg sm:text-xl md:text-2xl font-semibold text-foreground/80 max-w-2xl mx-auto">
+            <p className="mx-auto max-w-2xl text-base font-normal leading-normal text-[color:var(--ink)]">
               {t("home.hero.subtitle")}
             </p>
 
@@ -92,13 +92,13 @@ export function LandingSsg(props: {
             <div className="flex flex-wrap gap-3 sm:gap-4 justify-center pt-4">
               <a
                 href="/sign-in"
-                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[16px_14px_18px_14px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--red)] px-6 font-heading text-base font-extrabold text-[color:var(--primary-foreground)] shadow-[3px_3px_0_var(--ink)] sm:px-8 sm:text-lg"
+                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[10px] border border-transparent bg-[#2F5D8C] px-6 font-sans text-[15px] font-semibold text-white shadow-none sm:px-8 sm:text-lg"
               >
                 {t("home.header.login")}
               </a>
               <a
                 href="#units"
-                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[16px_14px_18px_14px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 font-heading text-base font-extrabold text-[color:var(--ink)] shadow-[3px_3px_0_var(--ink)] sm:px-8 sm:text-lg"
+                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 font-sans text-[15px] font-semibold text-[color:var(--ink)] shadow-none sm:px-8 sm:text-lg"
               >
                 {t("home.hero.ctaSecondary")}
               </a>
@@ -111,7 +111,7 @@ export function LandingSsg(props: {
         <section className="w-full bg-background/50">
           <div className="container py-16">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
-              <div className="rounded-[26px_22px_28px_20px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] p-6 shadow-[var(--shadow-ink)]">
+              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
                 <h3 className="font-semibold">{t("home.features.structuredPlan.title")}</h3>
                 <p className="text-sm text-muted-foreground mt-2">
                   {showWaitlist
@@ -119,20 +119,20 @@ export function LandingSsg(props: {
                     : t("home.features.structuredPlan.desc", counts)}
                 </p>
               </div>
-              <div className="rounded-[26px_22px_28px_20px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] p-6 shadow-[var(--shadow-ink)]">
+              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
                 <BrainMark className="mb-2 h-12 w-14" />
                 <h3 className="font-semibold">{t("home.features.aiProfessor.title")}</h3>
                 <p className="text-sm text-muted-foreground mt-2">{t("home.features.aiProfessor.desc")}</p>
               </div>
-              <div className="rounded-[26px_22px_28px_20px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] p-6 shadow-[var(--shadow-ink)]">
+              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
                 <h3 className="font-semibold">{t("home.features.gamification.title")}</h3>
                 <p className="text-sm text-muted-foreground mt-2">{t("home.features.gamification.desc")}</p>
               </div>
-              <div className="rounded-[26px_22px_28px_20px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] p-6 shadow-[var(--shadow-ink)]">
+              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
                 <h3 className="font-semibold">{t("home.features.progress.title")}</h3>
                 <p className="text-sm text-muted-foreground mt-2">{t("home.features.progress.desc")}</p>
               </div>
-              <div className="rounded-[26px_22px_28px_20px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] p-6 shadow-[var(--shadow-ink)]">
+              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
                 <h3 className="font-semibold">{t("home.features.vocabulary.title")}</h3>
                 <p className="text-sm text-muted-foreground mt-2">
                   {showWaitlist ? t("home.features.vocabulary.descWaitlist") : t("home.features.vocabulary.desc", counts)}
@@ -147,7 +147,7 @@ export function LandingSsg(props: {
           <div className="container py-12 sm:py-16 md:py-20">
             <div className="max-w-7xl mx-auto">
               <div className="text-center space-y-4 mb-12">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold">{t("home.units.title")}</h3>
+                <h3 className="font-heading text-[22px] font-bold">{t("home.units.title")}</h3>
                 <p
                   className="text-base sm:text-lg md:text-xl text-muted-foreground"
                   dangerouslySetInnerHTML={{ __html: modulesSubtitleHtml }}
@@ -156,7 +156,7 @@ export function LandingSsg(props: {
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {modules.map((m) => (
-                  <div key={m.id} className="rounded-[26px_22px_28px_20px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] p-6 shadow-[var(--shadow-ink)]">
+                  <div key={m.id} className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
                     <div className="text-sm font-semibold text-primary mb-1">
                       {t("home.units.module", { number: m.number })}
                     </div>
@@ -182,7 +182,7 @@ export function LandingSsg(props: {
           </div>
         </section>
       </main>
-      <footer className="w-full border-t-[2.5px] border-[color:var(--ink)] bg-[color:var(--nav)]">
+      <footer className="w-full border-t border-[color:var(--line-soft)] bg-[color:var(--nav)]">
         <div className="container py-8 space-y-3">
           <p className="text-center text-sm text-muted-foreground max-w-2xl mx-auto">
             {t("home.guarantee.line")}

@@ -42,16 +42,12 @@ function TabsTrigger({
       className={cn(
         [
           // Base
-          "inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1",
-          "text-sm font-medium whitespace-nowrap transition-[color,box-shadow,background-color]",
+          "inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-[10px] border-0 px-2 py-1",
+          "text-[14px] font-semibold whitespace-nowrap transition-[color,background-color]",
           "disabled:pointer-events-none disabled:opacity-50",
-          // Default state
-          "text-foreground dark:text-muted-foreground",
-          // Focus (avoid default bluish ring; align with gold active language)
-          "focus-visible:outline-1 focus-visible:ring-[3px] focus-visible:ring-[color:var(--accent)]/25 focus-visible:border-[color:var(--accent)]/40",
-          // Active gold tab with dark text, including dark mode
-          "data-[state=active]:bg-[color:var(--gold)] data-[state=active]:text-[color:var(--on-gold)] data-[state=active]:shadow-sm",
-          "data-[state=active]:border-[color:var(--gold)]/60",
+          "text-[color:var(--ink-soft)]",
+          "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--blue)]",
+          "data-[state=active]:bg-[color:var(--gold)] data-[state=active]:text-[color:var(--on-gold)] data-[state=active]:shadow-none",
           // Icons follow text color automatically (currentColor)
           "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-']):not([class*='h-'])]:size-4",
         ].join(" "),

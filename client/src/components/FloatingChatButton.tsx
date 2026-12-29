@@ -24,9 +24,9 @@ export function FloatingChatButton() {
         <Button
           onClick={() => setIsOpen(true)}
           size="lg"
-          className="h-14 w-14 gap-3 rounded-full border-[2.5px] border-[color:var(--ink)] bg-[color:var(--red)] p-0 font-heading font-extrabold text-[color:var(--primary-foreground)] shadow-[3px_3px_0_var(--ink)] transition-all hover:brightness-105 sm:h-16 sm:w-auto sm:px-6"
+          className="h-12 gap-2 rounded-[10px] border border-[color:var(--line-soft)] bg-[#FFFCF6] px-3 font-sans text-[15px] font-semibold text-[#3B2A22] shadow-[var(--shadow-soft)] hover:bg-[#FFFCF6] sm:h-12 sm:px-4"
         >
-          <BrainMark className="h-9 w-11" />
+          <BrainMark className="h-[26px] w-[30px]" />
           <span 
             className="hidden sm:inline-block min-w-[140px] text-center"
           >

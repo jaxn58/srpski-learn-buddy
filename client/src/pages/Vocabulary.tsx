@@ -1382,10 +1382,10 @@ export default function Vocabulary() {
                           initial={{ opacity: 0, scale: 0.9 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: 0.1, type: "spring", stiffness: 300, damping: 20 }}
-                          className={`p-6 rounded-xl border-2 shadow-sm ${
+                          className={`rounded-[16px] border border-[color:var(--line-soft)] p-6 shadow-none ${
                             isCorrect 
-                              ? 'bg-gradient-to-br from-green-50 to-emerald-50 border-green-300' 
-                              : 'bg-gradient-to-br from-red-50 to-rose-50 border-red-300'
+                              ? 'bg-[color:var(--paper)]' 
+                              : 'bg-[color:var(--red-soft)]'
                           }`}
                         >
                           <motion.div

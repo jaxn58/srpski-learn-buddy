@@ -655,7 +655,7 @@ export default function UnitView() {
           <CardHeader>
             <div className="flex flex-col sm:flex-row justify-between items-start gap-2">
               <div>
-                <CardTitle className="text-2xl sm:text-3xl mb-2">{unitMetadata.title}</CardTitle>
+                <CardTitle className="mb-2 font-heading text-[29px] font-bold">{unitMetadata.title}</CardTitle>
                 {unitDescription && (
                   <CardDescription className="text-base">{unitDescription}</CardDescription>
                 )}
@@ -669,12 +669,12 @@ export default function UnitView() {
               </div>
               <div className="flex gap-2">
                 {isCompleted && (
-                  <Badge className="bg-green-600">
+                  <Badge>
                     <CheckCircle2 className="w-4 h-4 mr-1" /> {t("unit.completed")}
                   </Badge>
                 )}
                 {isMastered && (
-                  <Badge className="bg-amber-500">
+                  <Badge>
                     <Star className="w-4 h-4 mr-1" /> {t('unit.mastered')}
                   </Badge>
                 )}
@@ -712,12 +712,12 @@ export default function UnitView() {
             {(isCompleted || isMastered) && (
               <div className="flex flex-wrap gap-2">
                 {isCompleted && (
-                  <Badge className="bg-green-600">
+                  <Badge>
                     <CheckCircle2 className="w-4 h-4 mr-1" /> {t("unit.completed")}
                   </Badge>
                 )}
                 {isMastered && (
-                  <Badge className="bg-amber-500">
+                  <Badge>
                     <Star className="w-4 h-4 mr-1" /> {t("unit.mastered")}
                   </Badge>
                 )}

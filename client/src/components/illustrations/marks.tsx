@@ -61,9 +61,9 @@ export function BookMark({ className }: MarkProps) {
 
 export function SpeakerMark({ className }: MarkProps) {
   return (
-    <svg className={cn("h-5 w-5", className)} viewBox="0 0 28 28" aria-hidden="true">
-      <path d="M4 10h5l7-6v20l-7-6H4z" fill="var(--red)" stroke="var(--stroke)" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M20 9c2 3 2 7 0 10M23 6c3.5 4.5 3.5 11.5 0 16" fill="none" stroke="var(--stroke)" strokeWidth="1.8" strokeLinecap="round" />
+    <svg className={cn("h-5 w-5 text-[color:var(--ink-soft)]", className)} viewBox="0 0 28 28" aria-hidden="true">
+      <path d="M4 10h5l7-6v20l-7-6H4z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M20 9c2 3 2 7 0 10M23 6c3.5 4.5 3.5 11.5 0 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
     </svg>
   );
 }
@@ -145,11 +145,8 @@ export function Squiggle({ className }: MarkProps) {
 export function HeroShapes({ className }: MarkProps) {
   return (
     <svg className={cn("pointer-events-none absolute inset-0 h-full w-full", className)} viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path d="M-40 250C40 150 150 120 250 170s120 150 40 210-250 20-330-130z" fill="var(--gold)" opacity=".95" />
       <path d="M980 -60c90-20 220 10 260 80s-10 170-90 190-190-30-210-110 0-145 40-160z" fill="var(--blue)" />
-      <path d="M860 300c30-60 120-80 170-40s30 110-30 130-160-20-140-90z" fill="var(--red)" />
       <path d="M1010 40c40-10 70 20 60 55s-55 40-80 15 0-62 20-70z" fill="var(--gold)" />
-      <path d="M120 40c30-20 80-10 85 25s-40 50-70 35-40-45-15-60z" fill="var(--red)" opacity=".9" />
     </svg>
   );
 }
@@ -161,32 +158,17 @@ export function HomeHeroShapes() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden dark:opacity-70" aria-hidden="true">
       {/* Desktop offsets match the approved homepage mockup so shapes stay clear of the headline. */}
-      <svg className="absolute -top-6 right-[calc(50%+440px)] hidden h-[310px] w-[350px] md:block" viewBox="0 0 200 200">
-        <path d={heroBlob} fill="var(--gold)" />
-      </svg>
       <svg className="absolute -top-5 left-[calc(50%+440px)] hidden h-[330px] w-[350px] md:block" viewBox="0 0 200 200">
-        <path d={heroBlob} fill="var(--blue)" />
+        <path d={heroBlob} fill="#2F5D8C" />
       </svg>
       <svg className="absolute bottom-3 left-[calc(50%+450px)] hidden h-[210px] w-[250px] md:block" viewBox="0 0 200 200">
-        <path d={heroBlob} fill="var(--red)" />
-      </svg>
-      <svg className="absolute bottom-16 right-[calc(50%+490px)] hidden h-[112px] w-[112px] md:block" viewBox="0 0 112 112">
-        <circle cx="56" cy="56" r="52" fill="var(--red-soft)" stroke="var(--stroke)" strokeWidth="3" />
-      </svg>
-      <svg className="absolute bottom-[245px] left-[calc(50%+550px)] hidden h-[58px] w-[58px] md:block" viewBox="0 0 64 64">
-        <path d="M19 12C41 2 57 13 57 32 57 51 39 58 23 53 4 48 2 23 19 12z" fill="var(--gold-soft)" stroke="var(--stroke)" strokeWidth="3" strokeLinejoin="round" />
-      </svg>
-      <svg className="absolute -left-[22px] -top-[46px] h-[90px] w-[86px] md:hidden" viewBox="0 0 200 200">
-        <path d={heroBlob} fill="var(--gold)" />
+        <path d={heroBlob} fill="#F3C64F" />
       </svg>
       <svg className="absolute -right-6 -top-[52px] h-24 w-24 md:hidden" viewBox="0 0 200 200">
-        <path d={heroBlob} fill="var(--blue)" />
+        <path d={heroBlob} fill="#2F5D8C" />
       </svg>
       <svg className="absolute -bottom-[42px] -right-[18px] h-[82px] w-[100px] md:hidden" viewBox="0 0 200 200">
-        <path d={heroBlob} fill="var(--red)" />
-      </svg>
-      <svg className="absolute -bottom-[26px] -left-3 h-16 w-16 md:hidden" viewBox="0 0 112 112">
-        <circle cx="56" cy="56" r="52" fill="var(--red-soft)" stroke="var(--stroke)" strokeWidth="3" />
+        <path d={heroBlob} fill="#F3C64F" />
       </svg>
     </div>
   );

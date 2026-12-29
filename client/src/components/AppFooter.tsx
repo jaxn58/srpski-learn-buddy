@@ -9,7 +9,7 @@ export function AppFooter({ className, lng }: { className?: string; lng?: "en" |
   return (
     <footer
       className={cn(
-        "w-full border-t-[2.5px] border-[color:var(--ink)] bg-[color:var(--nav)]",
+        "w-full border-t border-[color:var(--line-soft)] bg-[color:var(--nav)]",
         className
       )}
     >

@@ -125,11 +125,16 @@
   --flag-white: #FFF9EF;
   --flag-gold: #F1D69B;
   --nav: #FFFCF6;
-  --shadow-ink: 4px 4px 0 rgba(59, 42, 34, 0.10);
-  --shadow-btn: 3px 3px 0 var(--ink);
-  --outline-width: 2.5px;
-  --radius-card: 28px 24px 30px 22px;
-  --radius-btn: 16px 14px 18px 14px;
+  --shadow-ink: none;
+  --shadow-btn: none;
+  --shadow-continue: 2px 2px 0 color-mix(in srgb, #3B2A22 80%, transparent);
+  --shadow-soft: 0 6px 18px rgba(59, 42, 34, 0.12);
+  --outline-width: 1px;
+  --outline-hero: 1.5px;
+  --line-soft: color-mix(in srgb, #3B2A22 18%, transparent);
+  --radius-hero: 20px;
+  --radius-card: 16px;
+  --radius-btn: 10px;
   --radius-pill: 999px;
 
   --serbian-blue-from: #2F5D8C;
@@ -140,8 +145,8 @@
   --form-focus-border: color-mix(in oklch, var(--red) 55%, var(--border));
   --form-focus-ring: color-mix(in oklch, var(--red) 35%, transparent);
 
-  --primary: #C8453F;
-  --primary-foreground: #FFFCF6;
+  --primary: #2F5D8C;
+  --primary-foreground: #FFFFFF;
   --secondary: #2F5D8C;
   --secondary-foreground: #FFFCF6;
   --brand-blue: var(--blue);
@@ -169,7 +174,7 @@
   --muted-foreground: #6B564A;
   --destructive: #A8362F;
   --destructive-foreground: #FFFCF6;
-  --border: #3B2A22;
+  --border: color-mix(in srgb, #3B2A22 18%, transparent);
   --input: #E6D7C3;
   --ring: #2F5D8C;
   --sidebar: #FFFCF6;
@@ -207,11 +212,14 @@
   --flag-white: #EFE6D8;
   --flag-gold: #E4C98F;
   --nav: #2A211C;
-  --shadow-ink: 4px 4px 0 rgba(0, 0, 0, 0.28);
-  --shadow-btn: 3px 3px 0 var(--ink);
+  --shadow-ink: none;
+  --shadow-btn: none;
+  --shadow-continue: 2px 2px 0 color-mix(in srgb, #F8EFE3 55%, transparent);
+  --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.28);
+  --line-soft: color-mix(in srgb, #F8EFE3 18%, transparent);
 
-  --primary: #E2706A;
-  --primary-foreground: #2A1412;
+  --primary: #2F5D8C;
+  --primary-foreground: #FFFFFF;
   --sidebar-primary: #8FB4DC;
   --sidebar-primary-foreground: #16202B;
   --background: #221A16;
@@ -233,7 +241,7 @@
   --accent-foreground: #F8EFE3;
   --destructive: #F08A84;
   --destructive-foreground: #2A1412;
-  --border: #F1E3D2;
+  --border: color-mix(in srgb, #F8EFE3 18%, transparent);
   --input: #4A3A31;
   --ring: #8FB4DC;
   --form-focus-border: color-mix(in oklch, var(--red) 55%, var(--border));
@@ -268,20 +276,20 @@
   
   /* Typography Hierarchy */
   h1 {
-    font-size: var(--font-size-4xl);
-    font-weight: var(--font-weight-bold);
+    font-size: 44px;
+    font-weight: 700;
     line-height: var(--line-height-tight);
   }
   
   h2 {
-    font-size: var(--font-size-3xl);
-    font-weight: var(--font-weight-bold);
+    font-size: 22px;
+    font-weight: 700;
     line-height: var(--line-height-tight);
   }
   
   h3 {
-    font-size: var(--font-size-2xl);
-    font-weight: var(--font-weight-semibold);
+    font-size: 22px;
+    font-weight: 700;
     line-height: var(--line-height-normal);
   }
   
@@ -305,7 +313,7 @@
   
   p {
     font-size: var(--font-size-base);
-    line-height: var(--line-height-relaxed);
+    line-height: var(--line-height-normal);
   }
   
   small, .text-sm {
@@ -789,20 +797,28 @@
 .lw-card {
   background: var(--paper);
   color: var(--ink);
-  border: var(--outline-width) solid var(--ink);
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-ink);
+  box-shadow: none;
 }
 .lw-btn {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  border: var(--outline-width) solid var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
   border-radius: var(--radius-btn);
-  box-shadow: var(--shadow-btn);
+  box-shadow: none;
 }
 .lw-nav {
   background: var(--nav);
-  border-bottom: var(--outline-width) solid var(--ink);
+  border-bottom: 1px solid var(--line-soft);
+}
+.lw-continue {
+  box-shadow: var(--shadow-continue);
+}
+.lw-focus:focus-visible,
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 .lw-logo-mark {
   filter: none;
@@ -813,10 +829,10 @@
 .lw-hero {
   position: relative;
   overflow: hidden;
-  border: var(--outline-width) solid var(--ink);
-  border-radius: 34px 28px 36px 26px;
+  border: var(--outline-hero) solid var(--ink);
+  border-radius: var(--radius-hero);
   background: var(--paper);
-  box-shadow: var(--shadow-ink);
+  box-shadow: none;
 }
 .dark .lw-hero-shapes {
   opacity: 0.55;

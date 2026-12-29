@@ -21,19 +21,7 @@ import {
 import { BookOpen, TrendingUp, Clock, Target, Sparkles, Check, DollarSign, RefreshCw, Shield, Calendar, Zap, Loader2, ListTodo, Minus, ChevronDown, ArrowRight, HardDrive, Percent, Construction } from "lucide-react";
 import { FlagMark } from "@/components/illustrations/FlagMark";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import {
-  AudioMark,
-  BoltMark,
-  CameraMark,
-  CourseBookMark,
-  GiftMark,
-  GradCapMark,
-  HomeHeroShapes,
-  KnowledgeBoxMark,
-  LayersMark,
-  QuestionMarkArt,
-  TrophyMark,
-} from "@/components/illustrations/marks";
+import { HomeHeroShapes } from "@/components/illustrations/marks";
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
 import { useEffect, useMemo, useState, lazy, Suspense, Fragment } from "react";
@@ -539,7 +527,7 @@ export default function Home() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <FlagMark className="h-10 w-10" title="Serbian AI Tutor" />
-              <h1 className="font-heading text-lg font-extrabold text-[color:var(--ink)] sm:text-2xl">
+              <h1 className="font-heading text-lg font-bold text-[color:var(--ink)] sm:text-2xl">
                 {t('home.header.title')}
               </h1>
             </div>
@@ -582,7 +570,7 @@ export default function Home() {
                     </Button>
                   )}
                   <Link href="/sign-in">
-                    <Button variant="red">
+                    <Button>
                       {t('home.header.login')}
                     </Button>
                   </Link>
@@ -599,17 +587,17 @@ export default function Home() {
         <HomeHeroShapes />
         <div className="container relative z-10 py-12 sm:py-16 md:py-20">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <a href="#beta-registration" className="mb-4 inline-flex cursor-pointer items-center rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--gold-soft)] px-4 py-2 font-heading text-sm font-extrabold text-[color:var(--ink)] transition-opacity hover:opacity-80">
+          <a href="#beta-registration" className="mb-4 inline-flex cursor-pointer items-center text-[13px] font-semibold text-[color:var(--ink-soft)] transition-opacity hover:opacity-80">
             {t('home.hero.badge')}
           </a>
-          <h2 className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+          <h2 className="font-heading text-[44px] font-bold tracking-tight">
             <span className="text-[color:var(--red-deep)]">
               {t('home.hero.title')}
             </span>
             <br />
             {t('home.hero.titleHighlight')}
           </h2>
-          <p className="mx-auto max-w-2xl text-lg font-semibold text-[color:var(--ink)] sm:text-xl md:text-2xl">
+          <p className="mx-auto max-w-2xl text-base font-normal leading-normal text-[color:var(--ink)]">
             {t('home.hero.subtitle')}
           </p>
           <p 
@@ -629,7 +617,7 @@ export default function Home() {
                 {showWaitlist && (
                   <Button 
                     size="lg" 
-                    variant="red"
+                    variant="default"
                     className="text-base sm:text-lg px-6 sm:px-8"
                     onClick={() => setIsWaitlistModalOpen(true)}
                   >
@@ -639,7 +627,7 @@ export default function Home() {
                 {!showWaitlist && (
                   <Button
                     size="lg"
-                    variant="red"
+                    variant="default"
                     className="text-base sm:text-lg px-6 sm:px-8"
                     asChild
                   >
@@ -660,7 +648,7 @@ export default function Home() {
               <Link href="/dashboard">
                 <Button 
                   size="lg" 
-                  variant="red"
+                  variant="default"
                   className="text-base sm:text-lg px-6 sm:px-8"
                 >
                   {t('home.header.dashboard')}
@@ -679,7 +667,7 @@ export default function Home() {
       <section className="w-full">
         <div className="container py-16">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="mb-3 font-heading text-2xl font-extrabold sm:text-3xl md:text-4xl">
+            <h2 className="mb-3 font-heading text-[22px] font-bold">
               {t("home.features.sectionTitle")}
             </h2>
             <p className="text-base sm:text-lg text-muted-foreground">
@@ -693,7 +681,6 @@ export default function Home() {
             {/* 1) Structured Course Plan */}
             <Card>
               <CardHeader>
-                <CourseBookMark className="mb-2" />
                 <CardTitle>{t("home.features.structuredPlan.title")}</CardTitle>
                 <CardDescription>
                   {showWaitlist
@@ -704,10 +691,10 @@ export default function Home() {
             </Card>
 
             {/* 2) AI Buddy – personal assistant across learning and daily life */}
-            <Card className="bg-[linear-gradient(180deg,var(--red-soft),var(--paper)_70%)]">
+            <Card className="bg-[#D9E4F0] dark:bg-[color:var(--blue-soft)]">
               <CardHeader>
-                <BrainMark className="mb-2 h-12 w-14" />
-                <div className="mb-1 inline-flex w-fit items-center gap-1 rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--red)] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[color:var(--primary-foreground)]">
+                <BrainMark className="mb-2 h-[75px] w-[92px]" />
+                <div className="mb-1 inline-flex w-fit items-center gap-1 text-[13px] font-semibold text-[color:var(--ink-soft)]">
                   <Sparkles className="h-3 w-3" /> {t("home.features.aiBuddyContext.badge")}
                 </div>
                 <CardTitle>{t("home.features.aiBuddyContext.title")}</CardTitle>
@@ -716,15 +703,10 @@ export default function Home() {
             </Card>
 
             {/* 3) Knowledge Base – persistent personal documents */}
-            <Card
-              className={`relative overflow-hidden bg-[linear-gradient(180deg,var(--gold-soft),var(--paper)_72%)] ${
-                HOME_BETA_SCOPE.betaPhaseActive ? "ring-2 ring-[color:var(--gold)] ring-offset-2" : ""
-              }`}
-            >
+            <Card className="relative overflow-hidden">
               <CardHeader>
-                <KnowledgeBoxMark className="mb-2" />
                 {HOME_BETA_SCOPE.betaPhaseActive && (
-                  <div className="mb-1 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--purple)] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[color:var(--paper)]">
+                  <div className="mb-1 inline-flex w-fit items-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)]">
                     <Sparkles className="h-3 w-3 shrink-0" />
                     <Construction className="h-3 w-3 shrink-0" />
                     {t("home.features.knowledgeRack.devBadge")}
@@ -743,7 +725,6 @@ export default function Home() {
             {/* 4) Chat attachments (Sprachkurs + AI and above) */}
             <Card>
               <CardHeader>
-                <CameraMark className="mb-2" />
                 <CardTitle>{t("home.features.chatAttachments.title")}</CardTitle>
                 <CardDescription>{t("home.features.chatAttachments.desc")}</CardDescription>
               </CardHeader>
@@ -754,7 +735,6 @@ export default function Home() {
             {/* 5) Flexible Plans: 4 tiers × 3 durations */}
             <Card>
               <CardHeader>
-                <LayersMark className="mb-2" />
                 <CardTitle>{t("home.features.flexiblePlans.title")}</CardTitle>
                 <CardDescription>{t("home.features.flexiblePlans.desc")}</CardDescription>
               </CardHeader>
@@ -763,7 +743,6 @@ export default function Home() {
             {/* 6) AI Energy: fair & flexible */}
             <Card>
               <CardHeader>
-                <BoltMark className="mb-2" />
                 <CardTitle>{t("home.features.aiEnergy.title")}</CardTitle>
                 <CardDescription>{t("home.features.aiEnergy.desc")}</CardDescription>
               </CardHeader>
@@ -772,7 +751,6 @@ export default function Home() {
             {/* 7) Vocabulary Trainer */}
             <Card>
               <CardHeader>
-                <GradCapMark className="mb-2" />
                 <CardTitle>{t("home.features.vocabulary.title")}</CardTitle>
                 <CardDescription>
                   {showWaitlist
@@ -785,7 +763,6 @@ export default function Home() {
             {/* 8) Audio Pronunciation */}
             <Card>
               <CardHeader>
-                <AudioMark className="mb-2" />
                 <CardTitle>{t("home.features.audio.title")}</CardTitle>
                 <CardDescription>{t("home.features.audio.desc")}</CardDescription>
               </CardHeader>
@@ -794,7 +771,6 @@ export default function Home() {
             {/* 9) Gamification & Progress (combined) */}
             <Card>
               <CardHeader>
-                <TrophyMark className="mb-2 h-12 w-12" />
                 <CardTitle>{t("home.features.gamification.title")}</CardTitle>
                 <CardDescription>{t("home.features.gamification.desc")}</CardDescription>
               </CardHeader>
@@ -809,7 +785,7 @@ export default function Home() {
       <section id="pricing" className="container py-12 sm:py-16 md:py-20">
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="text-center space-y-4">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold">{t('home.pricing.title')}</h3>
+            <h3 className="font-heading text-[22px] font-bold">{t('home.pricing.title')}</h3>
             <p 
               className="text-base sm:text-lg md:text-xl text-muted-foreground" 
               dangerouslySetInnerHTML={{ __html: t('home.pricing.subtitle') }}
@@ -922,7 +898,7 @@ export default function Home() {
             {/* Desktop / Tablet: comparison grid (md and up) */}
             <div className="hidden md:block">
               <div className="overflow-x-auto lg:-mx-12 xl:-mx-20">
-              <div className="overflow-hidden rounded-[24px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] shadow-[var(--shadow-ink)] min-w-[700px]">
+              <div className="overflow-hidden rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] shadow-none min-w-[700px]">
                 {/* Header row: feature label column + 4 tier columns */}
                 <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] bg-[color:var(--bg)] border-b-2 border-[color:var(--line)]">
                   <div className="p-4 text-sm font-semibold text-muted-foreground uppercase tracking-wide">
@@ -1720,14 +1696,13 @@ export default function Home() {
           {/* Pricing FAQ Section */}
           <div className="mt-16 max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <QuestionMarkArt className="mb-4" />
-              <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">{t('home.faq.title')}</h3>
+              <h3 className="mb-4 font-heading text-[22px] font-bold text-foreground">{t('home.faq.title')}</h3>
               <p className="text-base sm:text-lg text-muted-foreground">{t('home.faq.subtitle')}</p>
             </div>
 
             <Accordion type="single" collapsible className="space-y-4">
               {/* Q1: Can I upgrade? */}
-              <AccordionItem value="item-1" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-1" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <TrendingUp className="h-5 w-5 text-primary" />
@@ -1751,7 +1726,7 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q2: Can I downgrade? */}
-              <AccordionItem value="item-2" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-2" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <RefreshCw className="h-5 w-5 text-primary" />
@@ -1774,7 +1749,7 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q3: What if I don't finish in time? */}
-              <AccordionItem value="item-3" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-3" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Clock className="h-5 w-5 text-primary" />
@@ -1797,7 +1772,7 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q4: Subscription or one-time? */}
-              <AccordionItem value="item-4" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-4" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <DollarSign className="h-5 w-5 text-primary" />
@@ -1827,7 +1802,7 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q5: Same content? */}
-              <AccordionItem value="item-5" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-5" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <BookOpen className="h-5 w-5 text-primary" />
@@ -1879,7 +1854,7 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q6: Refund policy */}
-              <AccordionItem value="item-6" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-6" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Shield className="h-5 w-5 text-primary" />
@@ -1900,7 +1875,7 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q7: After expiration */}
-              <AccordionItem value="item-7" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-7" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Calendar className="h-5 w-5 text-primary" />
@@ -1922,7 +1897,7 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q8: Which plan? */}
-              <AccordionItem value="item-8" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-8" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Target className="h-5 w-5 text-primary" />
@@ -1954,7 +1929,7 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q9: Beta discount */}
-              <AccordionItem value="item-9" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-9" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Sparkles className="h-5 w-5 text-primary" />
@@ -1976,7 +1951,7 @@ export default function Home() {
               </AccordionItem>
 
               {/* Q10: How to upgrade */}
-              <AccordionItem value="item-10" className="rounded-[18px] border-[2.5px] border-[color:var(--ink)] bg-[color:var(--paper)] px-6 shadow-[var(--shadow-ink)]">
+              <AccordionItem value="item-10" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
                     <Zap className="h-5 w-5 text-primary" />
@@ -2003,11 +1978,10 @@ export default function Home() {
 
           {/* Beta Tester Banner */}
           {!showWaitlist && (
-            <Card className="mt-12 rounded-2xl border-2 border-primary/20 bg-[linear-gradient(180deg,var(--red-soft),var(--paper)_55%)] shadow-lg">
-              <CardContent className="py-8 px-4 sm:px-8">
+            <Card className="mt-12">
+              <CardContent className="px-6 py-2">
                 <div className="text-center space-y-4">
-                  <GiftMark className="mx-auto" />
-                  <h4 className="text-2xl sm:text-3xl font-bold text-foreground">
+                  <h4 className="font-heading text-[22px] font-bold text-foreground">
                     {t('home.beta.banner.title', HOME_BETA_SCOPE)}
                   </h4>
                   <p
@@ -2015,7 +1989,7 @@ export default function Home() {
                     dangerouslySetInnerHTML={{ __html: t('home.beta.banner.subtitle', HOME_BETA_SCOPE) }}
                   />
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto mt-6 text-left">
-                    <div className="rounded-[18px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] p-4">
+                    <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4">
                       <BookOpen className="h-7 w-7 text-primary mb-2" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature1.title', HOME_BETA_SCOPE)}
@@ -2024,7 +1998,7 @@ export default function Home() {
                         {t('home.beta.banner.feature1.desc', HOME_BETA_SCOPE)}
                       </p>
                     </div>
-                    <div className="rounded-[18px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] p-4">
+                    <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4">
                       <BrainMark className="mb-2 h-8 w-10" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature2.title', HOME_BETA_SCOPE)}
@@ -2033,7 +2007,7 @@ export default function Home() {
                         {t('home.beta.banner.feature2.desc', HOME_BETA_SCOPE)}
                       </p>
                     </div>
-                    <div className="rounded-[18px] border-2 border-[color:var(--ink)] bg-[color:var(--paper)] p-4 sm:col-span-2 lg:col-span-1">
+                    <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4 sm:col-span-2 lg:col-span-1">
                       <Percent className="h-7 w-7 text-primary mb-2" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature3.title', HOME_BETA_SCOPE)}
@@ -2063,7 +2037,7 @@ export default function Home() {
         <div className="container py-12 sm:py-16 md:py-20">
           <div className="max-w-7xl mx-auto">
           <div className="text-center space-y-4 mb-12">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold">{t('home.units.title')}</h3>
+            <h3 className="font-heading text-[22px] font-bold">{t('home.units.title')}</h3>
             <p 
               className="text-base sm:text-lg md:text-xl text-muted-foreground" 
               dangerouslySetInnerHTML={{
@@ -2146,7 +2120,7 @@ export default function Home() {
         <section id="beta-registration" className="container py-12 sm:py-16 md:py-20">
           <Card className="mx-auto max-w-2xl bg-[linear-gradient(180deg,var(--red-soft),var(--paper)_55%)]">
             <CardHeader className="text-center">
-              <div className="mb-4 inline-block rounded-full border-2 border-[color:var(--ink)] bg-[color:var(--gold)] px-4 py-2 font-heading font-extrabold text-[color:var(--on-gold)]">
+              <div className="mb-4 inline-block text-[13px] font-semibold text-[color:var(--ink-soft)]">
                 {t('home.beta.discount', HOME_BETA_SCOPE)}
               </div>
               <CardTitle className="text-2xl sm:text-3xl">

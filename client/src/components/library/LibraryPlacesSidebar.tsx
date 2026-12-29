@@ -58,14 +58,13 @@ function DriveSection({
       aria-expanded={expanded}
       data-drive={driveId}
       className={cn(
-        "w-full min-w-0 overflow-hidden rounded-lg border border-border/60 bg-background transition-colors duration-200",
+        "w-full min-w-0 overflow-hidden bg-transparent transition-colors duration-200",
         !isActive && "opacity-90"
       )}
     >
       <div
         className={cn(
-          "flex min-w-0 items-center gap-0.5 pr-1 text-[13px] transition-colors duration-200 select-none border-b border-border/40",
-          isMobile ? "py-1.5" : "py-1",
+          "flex h-10 min-w-0 items-center gap-0.5 pr-1 text-[13px] transition-colors duration-200 select-none",
           isActive ? "library-accent-bg" : "hover:bg-muted/40"
         )}
         style={{ paddingLeft: `${treeRowPaddingLeft(0)}px` }}

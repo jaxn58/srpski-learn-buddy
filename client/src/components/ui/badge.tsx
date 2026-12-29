@@ -5,18 +5,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center justify-center rounded-full border-[2px] border-[color:var(--ink)] px-2.5 py-0.5 text-xs font-heading font-extrabold w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden",
+  "inline-flex items-center justify-center rounded-[10px] border-0 bg-transparent px-0 py-0 text-[13px] font-sans font-semibold text-[color:var(--ink-soft)] w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--blue)] overflow-hidden",
   {
     variants: {
       variant: {
         default:
-          "bg-[color:var(--red-soft)] text-[color:var(--ink)] [a&]:hover:bg-[color:var(--red-soft)]",
+          "bg-transparent text-[color:var(--ink-soft)]",
         secondary:
-          "bg-[color:var(--paper)] text-[color:var(--ink)] [a&]:hover:bg-[color:var(--gold-soft)]",
+          "bg-transparent text-[color:var(--ink-soft)]",
         destructive:
-          "bg-[color:var(--red)] text-[color:var(--primary-foreground)] [a&]:hover:bg-[color:var(--red)] focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+          "bg-transparent text-[color:var(--red-deep)]",
         outline:
-          "bg-[color:var(--paper)] text-[color:var(--ink)] [a&]:hover:bg-[color:var(--gold-soft)] [a&]:hover:text-[color:var(--ink)]",
+          "bg-transparent text-[color:var(--ink-soft)]",
       },
     },
     defaultVariants: {

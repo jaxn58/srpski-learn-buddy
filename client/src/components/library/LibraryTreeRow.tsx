@@ -44,8 +44,7 @@ export function LibraryTreeRow({
       {...(role !== undefined ? { role } : {})}
       {...(ariaExpanded !== undefined ? { "aria-expanded": ariaExpanded } : {})}
       className={cn(
-        "group flex w-full min-w-0 items-center gap-0.5 rounded-md pr-1 text-[13px] transition-colors duration-200 ease-out cursor-default select-none",
-        isMobile ? "py-1.5" : "py-1",
+        "group flex h-10 w-full min-w-0 items-center gap-0.5 rounded-[10px] pr-1 text-[13px] transition-colors duration-200 ease-out cursor-default select-none",
         rowClassName,
         className
       )}

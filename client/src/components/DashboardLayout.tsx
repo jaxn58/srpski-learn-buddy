@@ -295,7 +295,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                 "w-full max-w-7xl mx-auto p-4 md:p-6 lg:p-8 pt-6",
                 isChatRoute && "flex-1 flex flex-col min-h-0 overflow-hidden pt-0",
                 isChatRoute && isMobile && "p-0",
-                !isChatRoute && "pb-28 md:pb-8 lg:pb-10"
+                !isChatRoute && "pb-[88px]"
               )}
             >
               {children}
