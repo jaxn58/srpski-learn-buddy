@@ -618,7 +618,7 @@ export function UnifiedLibraryExplorer({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-8 gap-1.5"
+                className="h-11 gap-1.5"
                 onClick={() => setMobileShowContent(false)}
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -629,7 +629,7 @@ export function UnifiedLibraryExplorer({
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 shrink-0"
+                className="h-11 w-11 shrink-0"
                 onClick={() => setSidebarCollapsed((v) => !v)}
                 aria-label={t("chatLibrary.tree.toggleSidebar")}
               >
@@ -638,7 +638,7 @@ export function UnifiedLibraryExplorer({
             )}
 
             <Breadcrumb className="min-w-0 flex-1">
-              <BreadcrumbList className="flex-nowrap overflow-hidden text-xs sm:text-sm">
+              <BreadcrumbList className="flex-nowrap overflow-hidden text-sm">
                 <BreadcrumbItem>
                   <BreadcrumbPage className="truncate font-medium">
                     {t("myLibrary.title")}
@@ -677,7 +677,7 @@ export function UnifiedLibraryExplorer({
 
             <div className="flex items-center gap-1.5 ml-auto shrink-0">
               {activeSection === "chats" && selectedSessionId && (
-                <Button variant="default" size="sm" className="h-8 text-xs" asChild>
+                <Button variant="default" size="sm" className="h-11 text-sm" asChild>
                   <Link href={`/chat?session=${selectedSessionId}`}>
                     <MessageSquare className="h-3.5 w-3.5 mr-1.5" />
                     {t("chatLibrary.sessions.open")}
@@ -689,7 +689,7 @@ export function UnifiedLibraryExplorer({
                   <Button
                     variant="default"
                     size="sm"
-                    className="h-8 text-xs bg-serbian-blue hover:opacity-90 text-white border-0"
+                    className="h-11 text-sm"
                     disabled={isUploading}
                     onClick={triggerUploadPicker}
                   >
@@ -704,7 +704,7 @@ export function UnifiedLibraryExplorer({
                   <Button
                     variant="default"
                     size="sm"
-                    className="h-8 text-xs bg-serbian-blue hover:opacity-90 text-white border-0"
+                    className="h-11 text-sm"
                     asChild
                   >
                     <label
@@ -769,16 +769,16 @@ export function UnifiedLibraryExplorer({
             {showContent && (
               <section className="flex flex-1 flex-col min-w-0 min-h-0">
                 <div className="flex items-center justify-between px-4 py-2 shrink-0">
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {t("chatLibrary.list.itemCount", { count: itemCount })}
                   </p>
-                  <p className="hidden sm:block text-[11px] text-muted-foreground">
+                  <p className="hidden sm:block text-sm text-muted-foreground">
                     {t("chatLibrary.list.doubleClickHint")}
                   </p>
                 </div>
                 {childFolders.length > 0 && (
                   <div className="px-4 py-2 shrink-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                    <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                       {t("chatLibrary.list.subfoldersHeading")}
                     </p>
                     <ul className="space-y-1">
@@ -788,13 +788,13 @@ export function UnifiedLibraryExplorer({
                           <li key={folder._id}>
                             <button
                               type="button"
-                              className="flex h-10 w-full items-center gap-2 rounded-[10px] px-2 text-left text-sm hover:bg-muted/60 transition-colors"
+                              className="flex h-11 w-full items-center gap-2 rounded-[10px] px-2 text-left text-sm hover:bg-muted/60 transition-colors"
                               onDoubleClick={() => handleSelectFolder(folder._id)}
                               onClick={() => handleSelectFolder(folder._id)}
                             >
                               <FolderSymlink className="h-4 w-4 shrink-0 text-muted-foreground" />
                               <span className="truncate flex-1 font-medium">{folder.name}</span>
-                              <span className="text-[11px] tabular-nums text-muted-foreground">
+                              <span className="text-sm tabular-nums text-muted-foreground">
                                 {t(subfolderCountKey, { count: subCount })}
                               </span>
                             </button>
@@ -836,7 +836,7 @@ export function UnifiedLibraryExplorer({
 
           <div className="flex items-center gap-2 px-4 py-1.5 shrink-0">
             <ChevronRight className="h-3 w-3 text-muted-foreground" />
-            <span className="text-[11px] text-muted-foreground truncate">
+            <span className="text-sm text-muted-foreground truncate">
               {activeSection === "chats"
                 ? t("chatLibrary.export.snapshotHint")
                 : t("knowledgeBase.statusBarHint")}

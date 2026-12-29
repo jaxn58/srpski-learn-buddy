@@ -117,7 +117,7 @@ function DriveSection({
             {label}
           </span>
           {storagePercent !== undefined && storageLabel && (
-            <span className="hidden min-w-0 flex-1 lg:inline-flex items-center gap-1 text-[10px] text-muted-foreground tabular-nums">
+            <span className="hidden min-w-0 flex-1 lg:inline-flex items-center gap-1 text-sm text-muted-foreground tabular-nums">
               <StoragePieInline percentUsed={storagePercent ?? null} />
               <span className="min-w-0 truncate" title={storageLabel}>{storageLabel}</span>
             </span>
@@ -156,7 +156,7 @@ function DriveSection({
 
         <span
           className={cn(
-            "shrink-0 pr-2 text-sm tabular-nums md:text-[11px]",
+            "shrink-0 pr-2 text-sm tabular-nums",
             isActive ? "text-foreground/70" : "text-muted-foreground"
           )}
         >
@@ -318,7 +318,7 @@ export function LibraryPlacesSidebar({
   return (
     <div className="flex flex-col min-h-0 h-full">
       <div className="px-2 pt-3 pb-2 shrink-0">
-        <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground md:text-[11px]">
+        <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
           {t("chatLibrary.tree.locations")}
         </p>
       </div>

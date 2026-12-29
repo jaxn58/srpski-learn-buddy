@@ -68,7 +68,7 @@ export function LibraryBulkBar({
           onCheckedChange={() => onToggleSelectAll()}
           aria-label={allSelected ? t("chatSessions.batch.deselectAll") : t("chatSessions.batch.selectAll")}
         />
-        <span className="text-xs font-medium text-serbian-blue tabular-nums">
+        <span className="text-sm font-medium text-serbian-blue tabular-nums">
           {t("myLibrary.bulk.selectedCount", { count: selectedCount })}
         </span>
       </div>
@@ -79,7 +79,7 @@ export function LibraryBulkBar({
             <Button
               variant="outline"
               size="sm"
-              className="h-8 text-xs bg-background"
+              className="h-11 text-sm bg-background"
               disabled={isProcessing}
             >
               {isProcessing ? (
@@ -113,7 +113,7 @@ export function LibraryBulkBar({
         <Button
           variant="destructive"
           size="sm"
-          className="h-8 text-xs"
+          className="h-11 text-sm"
           disabled={isProcessing}
           onClick={onDelete}
         >
@@ -124,7 +124,7 @@ export function LibraryBulkBar({
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 shrink-0 text-muted-foreground"
+          className="h-11 w-11 shrink-0 text-muted-foreground"
           onClick={onClearSelection}
           aria-label={t("myLibrary.bulk.clearSelection")}
         >

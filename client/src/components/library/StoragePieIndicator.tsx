@@ -14,9 +14,9 @@ type StoragePieIndicatorProps = {
 
 function pieColor(percent: number | null): string {
   if (percent === null) return "text-muted-foreground";
-  if (percent >= 80) return "text-destructive";
-  if (percent >= 60) return "text-amber-500";
-  return "text-emerald-600 dark:text-emerald-500";
+  if (percent >= 80) return "text-[color:var(--red-deep)]";
+  if (percent >= 60) return "text-[color:var(--gold-deep)]";
+  return "text-[color:var(--green)]";
 }
 
 function PieSvg({ percent, className }: { percent: number; className?: string }) {
@@ -38,7 +38,7 @@ function PieSvg({ percent, className }: { percent: number; className?: string })
         fill="none"
         stroke="currentColor"
         strokeWidth="3"
-        className="text-muted-foreground/25"
+        className="text-[color:var(--line)]"
       />
       <circle
         cx="9"
@@ -72,7 +72,7 @@ export function StoragePieIndicator({
       <TooltipTrigger asChild>
         <span
           className={cn(
-            "inline-flex items-center gap-1.5 text-sm tabular-nums text-muted-foreground md:text-[11px]",
+            "inline-flex items-center gap-1.5 text-sm tabular-nums text-[color:var(--ink-soft)]",
             className
           )}
         >
@@ -84,7 +84,7 @@ export function StoragePieIndicator({
           <span className="sm:hidden">{percentLabel}</span>
         </span>
       </TooltipTrigger>
-      <TooltipContent side="bottom" className="text-xs">
+      <TooltipContent side="bottom" className="text-sm">
         <p>
           {quotaLabel !== null
             ? `${usedLabel} of ${quotaLabel} used (${percentLabel})`

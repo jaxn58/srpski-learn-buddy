@@ -69,7 +69,7 @@ export function LibraryTreeRow({
       <div className="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-left">{label}</div>
 
       {count !== undefined && count !== null && (
-        <span className="shrink-0 pr-0.5 text-sm tabular-nums text-muted-foreground md:text-[11px]">
+        <span className="shrink-0 pr-0.5 text-sm tabular-nums text-muted-foreground">
           {count}
         </span>
       )}
@@ -87,7 +87,7 @@ type LibraryTreeSectionLabelProps = {
 export function LibraryTreeSectionLabel({ children, className }: LibraryTreeSectionLabelProps) {
   return (
     <div className={cn("px-2 pt-2 pb-1", className)}>
-      <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground md:text-[11px]">
+      <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
         {children}
       </p>
     </div>

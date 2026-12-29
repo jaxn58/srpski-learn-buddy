@@ -276,7 +276,7 @@ export function DocumentList({
           <div className="relative flex-1 min-w-0">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
             <Input
-              className="h-8 pl-8 text-xs"
+              className="h-11 pl-8 text-sm"
               placeholder={t("knowledgeBase.searchPlaceholder")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -284,7 +284,7 @@ export function DocumentList({
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <Select value={fileTypeFilter} onValueChange={setFileTypeFilter}>
-              <SelectTrigger className="h-8 w-[120px] text-xs">
+              <SelectTrigger className="h-11 w-[140px] text-sm">
                 <SelectValue placeholder={t("knowledgeBase.filter.type")} />
               </SelectTrigger>
               <SelectContent>
@@ -295,7 +295,7 @@ export function DocumentList({
               </SelectContent>
             </Select>
             <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
-              <SelectTrigger className="h-8 w-[100px] text-xs">
+              <SelectTrigger className="h-11 w-[120px] text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -305,7 +305,7 @@ export function DocumentList({
               </SelectContent>
             </Select>
             {uploadInputId && !uploadDisabled ? (
-              <Button variant="outline" size="sm" className="h-8 text-xs" asChild>
+              <Button variant="outline" size="sm" className="h-11 text-sm" asChild>
                 <label
                   htmlFor={uploadInputId}
                   className="inline-flex items-center cursor-pointer"
@@ -320,7 +320,7 @@ export function DocumentList({
               <Button
                 variant="outline"
                 size="sm"
-                className="h-8 text-xs"
+                className="h-11 text-sm"
                 disabled={uploadDisabled || isUploading}
                 onClick={onUploadClick}
               >
@@ -352,7 +352,7 @@ export function DocumentList({
         <div className="flex flex-1 flex-col items-center justify-center gap-2 min-h-[240px] text-center px-6">
           <FileText className="h-10 w-10 text-muted-foreground/40" />
           <p className="text-sm font-medium text-foreground">{t("knowledgeBase.empty.title")}</p>
-          <p className="text-xs text-muted-foreground max-w-sm">{t("knowledgeBase.empty.hint")}</p>
+          <p className="text-sm text-muted-foreground max-w-sm">{t("knowledgeBase.empty.hint")}</p>
           {uploadInputId && !uploadDisabled ? (
             <Button variant="outline" size="sm" className="mt-2" asChild>
               <label htmlFor={uploadInputId} className="inline-flex items-center cursor-pointer">
@@ -388,19 +388,19 @@ export function DocumentList({
                       }
                     />
                   </TableHead>
-                  <TableHead className="w-[min(100%,360px)] text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <TableHead className="w-[min(100%,360px)] text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                     {t("knowledgeBase.list.columnName")}
                   </TableHead>
-                  <TableHead className="hidden sm:table-cell w-[80px] text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <TableHead className="hidden sm:table-cell w-[80px] text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                     {t("knowledgeBase.list.columnType")}
                   </TableHead>
-                  <TableHead className="hidden md:table-cell w-[90px] text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <TableHead className="hidden md:table-cell w-[90px] text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                     {t("knowledgeBase.list.columnSize")}
                   </TableHead>
-                  <TableHead className="hidden sm:table-cell w-[120px] text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <TableHead className="hidden sm:table-cell w-[120px] text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                     {t("knowledgeBase.list.columnDate")}
                   </TableHead>
-                  <TableHead className="hidden lg:table-cell w-[90px] text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <TableHead className="hidden lg:table-cell w-[90px] text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                     {t("knowledgeBase.list.columnStatus")}
                   </TableHead>
                   <TableHead className="w-[52px]" />
@@ -457,18 +457,18 @@ export function DocumentList({
                               }}
                               onBlur={() => void saveRename(doc)}
                               onClick={(e) => e.stopPropagation()}
-                              className="h-8 text-sm flex-1"
+                              className="h-11 text-sm flex-1"
                               autoFocus
                             />
                           ) : (
                             <span className="truncate text-sm font-medium">{doc.fileName}</span>
                           )}
                         </div>
-                        <p className="sm:hidden text-[11px] text-muted-foreground mt-1 pl-6">
+                        <p className="sm:hidden text-sm text-muted-foreground mt-1 pl-6">
                           {formatSize(doc.fileSizeBytes)} · {formatDateEU(doc._creationTime)}
                         </p>
                       </TableCell>
-                      <TableCell className="hidden sm:table-cell text-xs text-muted-foreground">
+                      <TableCell className="hidden sm:table-cell text-sm text-muted-foreground">
                         {fileTypeLabel(doc.fileType)}
                       </TableCell>
                       <TableCell className="hidden md:table-cell text-sm text-muted-foreground tabular-nums">
@@ -478,7 +478,7 @@ export function DocumentList({
                         {formatDateEU(doc._creationTime)}
                       </TableCell>
                       <TableCell className="hidden lg:table-cell">
-                        <Badge variant="outline" className="capitalize text-[10px]">
+                        <Badge variant="outline" className="capitalize text-sm">
                           {doc.status}
                         </Badge>
                       </TableCell>
@@ -489,7 +489,7 @@ export function DocumentList({
                               variant="ghost"
                               size="icon"
                               className={cn(
-                                "h-8 w-8 focus-visible:opacity-100 data-[state=open]:opacity-100",
+                                "h-11 w-11 focus-visible:opacity-100 data-[state=open]:opacity-100",
                                 isMobile ? "opacity-60" : "opacity-0 group-hover:opacity-100"
                               )}
                               onClick={(e) => e.stopPropagation()}
@@ -565,7 +565,7 @@ export function DocumentList({
 
           {status === "CanLoadMore" && (
             <div className="p-2 shrink-0">
-              <Button variant="ghost" size="sm" className="w-full h-8 text-xs" onClick={() => loadMore(30)}>
+              <Button variant="ghost" size="sm" className="w-full h-11 text-sm" onClick={() => loadMore(30)}>
                 {t("knowledgeBase.loadMore")}
               </Button>
             </div>
