@@ -444,6 +444,10 @@
     color: var(--serbian-blue-from);
   }
 
+  .dark .text-serbian-blue {
+    color: var(--blue);
+  }
+
   .library-accent-bg {
     background: color-mix(in oklch, var(--serbian-blue-from) 12%, transparent);
   }
