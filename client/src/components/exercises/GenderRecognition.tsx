@@ -211,7 +211,7 @@ export function GenderRecognitionExercise({ title, instructions, questions, exer
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="ghost" size="sm" className="gap-2">
-                  <Badge className="bg-yellow-500 text-white">
+                  <Badge className="bg-[color:var(--gold)] text-[color:var(--on-gold)]">
                     Session: +{sessionXP} XP
                   </Badge>
                   <HelpCircle className="h-4 w-4 text-muted-foreground" />
@@ -288,7 +288,7 @@ export function GenderRecognitionExercise({ title, instructions, questions, exer
                           <label
                             key={gender}
                             className={cn(
-                              "flex items-center gap-2 cursor-pointer",
+                              "flex min-h-11 cursor-pointer items-center gap-2",
                               (hasChecked || showSolutions) && "cursor-not-allowed opacity-50"
                             )}
                           >
@@ -299,26 +299,26 @@ export function GenderRecognitionExercise({ title, instructions, questions, exer
                               checked={isSelected || (showSolutions && isCorrectAnswer)}
                               onChange={() => handleAnswerChange(question.id, gender)}
                               disabled={hasChecked || showSolutions}
-                              className="w-4 h-4"
+                              className="h-5 w-5"
                             />
                             <span className={cn(
                               "flex items-center gap-1",
-                              showFeedback && isCorrectAnswer && "text-green-600 font-medium",
-                              showFeedback && isSelected && !isCorrectAnswer && "text-red-600 font-medium",
-                              showSolutions && isCorrectAnswer && "text-green-600 font-medium"
+                              showFeedback && isCorrectAnswer && "font-medium text-[color:var(--green)]",
+                              showFeedback && isSelected && !isCorrectAnswer && "font-medium text-[color:var(--red-deep)]",
+                              showSolutions && isCorrectAnswer && "font-medium text-[color:var(--green)]"
                             )}>
                               {gender === 'masculine' && 'M'}
                               {gender === 'feminine' && 'F'}
                               {gender === 'neuter' && 'N'}
                             </span>
                             {showFeedback && isCorrectAnswer && (
-                              <Check className="h-4 w-4 text-green-600" />
+                              <Check className="h-4 w-4 text-[color:var(--green)]" />
                             )}
                             {showFeedback && isSelected && !isCorrectAnswer && (
-                              <X className="h-4 w-4 text-red-600" />
+                              <X className="h-4 w-4 text-[color:var(--red-deep)]" />
                             )}
                             {showSolutions && isCorrectAnswer && !showFeedback && (
-                              <Check className="h-4 w-4 text-green-600" />
+                              <Check className="h-4 w-4 text-[color:var(--green)]" />
                             )}
                           </label>
                         );
@@ -333,10 +333,10 @@ export function GenderRecognitionExercise({ title, instructions, questions, exer
                     )}
 
                     {isCorrect === true && (
-                      <p className="text-sm text-green-600 font-medium">✓ Correct!</p>
+                      <p className="text-sm font-medium text-[color:var(--green)]">✓ Correct!</p>
                     )}
                     {isCorrect === false && (
-                      <p className="text-sm text-red-600">
+                      <p className="text-sm text-[color:var(--red-deep)]">
                         ✗ Incorrect. The correct answer is <strong>{question.answer}</strong>.
                       </p>
                     )}
@@ -349,7 +349,7 @@ export function GenderRecognitionExercise({ title, instructions, questions, exer
 
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3 pt-4 border-t">
-          <Button onClick={checkAnswers} disabled={showSolutions || hasChecked || Object.keys(answers).length !== questions.length} className="gap-2">
+          <Button onClick={checkAnswers} disabled={showSolutions || hasChecked || Object.keys(answers).length !== questions.length} className="min-h-11 gap-2">
             <Check className="h-4 w-4" />
             Check Answers
           </Button>
@@ -358,7 +358,7 @@ export function GenderRecognitionExercise({ title, instructions, questions, exer
             onClick={() => setShowSolutions(true)} 
             variant="outline"
             disabled={showSolutions}
-            className="gap-2"
+            className="min-h-11 gap-2"
           >
             <Eye className="h-4 w-4" />
             Show Solutions
@@ -367,7 +367,7 @@ export function GenderRecognitionExercise({ title, instructions, questions, exer
           <Button 
             onClick={resetExercise} 
             variant="outline"
-            className="gap-2"
+            className="min-h-11 gap-2"
           >
             <RotateCcw className="h-4 w-4" />
             Reset
@@ -376,20 +376,20 @@ export function GenderRecognitionExercise({ title, instructions, questions, exer
 
         {/* Results Summary */}
         {hasChecked && (
-          <div className={`p-4 rounded-lg border-2 ${
+          <div className={`rounded-[16px] border p-4 ${
             allCorrect 
-              ? 'bg-green-50 border-green-200' 
-              : 'bg-blue-50 border-blue-200'
+              ? 'border-[color:var(--line-soft)] bg-[color:var(--green-soft)]' 
+              : 'border-[color:var(--line-soft)] bg-[color:var(--blue-soft)]'
           }`}>
             {allCorrect ? (
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-green-800">
-                  <Check className="h-5 w-5" />
+                <div className="flex items-center gap-2 text-[color:var(--ink)]">
+                  <Check className="h-5 w-5 text-[color:var(--green)]" />
                   <span className="font-semibold">Perfect! All answers are correct! 🎉</span>
                 </div>
               </div>
             ) : (
-              <div className="text-blue-800">
+              <div className="text-[color:var(--ink)]">
                 <p className="font-semibold">
                   Score: {correctCount} / {questions.length} correct
                 </p>

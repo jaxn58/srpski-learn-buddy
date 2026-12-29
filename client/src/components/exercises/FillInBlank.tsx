@@ -235,7 +235,7 @@ export function FillInBlankExercise({ title, instructions, questions, exerciseId
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="ghost" size="sm" className="gap-2">
-                  <Badge className="bg-yellow-500 text-white">
+                  <Badge className="bg-[color:var(--gold)] text-[color:var(--on-gold)]">
                     Session: +{sessionXP} XP
                   </Badge>
                   <HelpCircle className="h-4 w-4 text-muted-foreground" />
@@ -304,21 +304,21 @@ export function FillInBlankExercise({ title, instructions, questions, exerciseId
                               <Input
                                 value={userAnswer}
                                 onChange={(e) => handleAnswerChange(question.id, e.target.value)}
-                                className={`w-32 h-9 pr-10 ${
+                                className={`h-11 w-32 pr-10 ${
                                   isCorrect === true
-                                    ? 'border-green-500 bg-green-50'
+                                    ? 'border-[color:var(--green)] bg-[color:var(--green-soft)]'
                                     : isCorrect === false
-                                    ? 'border-red-500 bg-red-50'
+                                    ? 'border-[color:var(--red-deep)] bg-[color:var(--red-soft)]'
                                     : ''
                                 }`}
                                 disabled={showSolutions}
                                 placeholder="..."
                               />
                               {isCorrect === true && (
-                                <Check className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 text-green-600" />
+                                <Check className="absolute right-2 top-1/2 h-5 w-5 -translate-y-1/2 text-[color:var(--green)]" />
                               )}
                               {isCorrect === false && (
-                                <X className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 text-red-600" />
+                                <X className="absolute right-2 top-1/2 h-5 w-5 -translate-y-1/2 text-[color:var(--red-deep)]" />
                               )}
                             </div>
                           )}
@@ -343,7 +343,7 @@ export function FillInBlankExercise({ title, instructions, questions, exerciseId
                     {/* Show solution if requested or if wrong after checking */}
                     {(showSolutions || (hasChecked && isCorrect === false)) && (
                       <div className="pl-2 pt-1">
-                        <p className="text-sm font-medium text-green-700">
+                        <p className="text-sm font-medium text-[color:var(--green)]">
                           ✓ Correct answer: <span className="font-bold">{question.answer}</span>
                         </p>
                       </div>
@@ -368,8 +368,8 @@ export function FillInBlankExercise({ title, instructions, questions, exerciseId
                           
                           if (xpForQuestion > 0) {
                             return (
-                              <Badge className="bg-yellow-500 text-white gap-1 animate-bounce">
-                                <Star className="h-3 w-3 fill-white" />
+                              <Badge className="gap-1 bg-[color:var(--gold)] text-[color:var(--on-gold)] animate-bounce">
+                                <Star className="h-3 w-3 fill-current" />
                                 +{xpForQuestion} XP
                               </Badge>
                             );
@@ -387,7 +387,7 @@ export function FillInBlankExercise({ title, instructions, questions, exerciseId
 
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3 pt-4 border-t">
-          <Button onClick={checkAnswers} disabled={showSolutions || hasChecked} className="gap-2">
+          <Button onClick={checkAnswers} disabled={showSolutions || hasChecked} className="min-h-11 gap-2">
             <Check className="h-4 w-4" />
             Check Answers
           </Button>
@@ -396,7 +396,7 @@ export function FillInBlankExercise({ title, instructions, questions, exerciseId
             onClick={() => setShowSolutions(true)} 
             variant="outline"
             disabled={showSolutions}
-            className="gap-2"
+            className="min-h-11 gap-2"
           >
             <Eye className="h-4 w-4" />
             Show Solutions
@@ -405,7 +405,7 @@ export function FillInBlankExercise({ title, instructions, questions, exerciseId
           <Button 
             onClick={resetExercise} 
             variant="outline"
-            className="gap-2"
+            className="min-h-11 gap-2"
           >
             <RotateCcw className="h-4 w-4" />
             Reset
@@ -414,26 +414,26 @@ export function FillInBlankExercise({ title, instructions, questions, exerciseId
 
         {/* Results Summary */}
         {hasChecked && (
-          <div className={`p-4 rounded-lg border-2 ${
+          <div className={`rounded-[16px] border p-4 ${
             allCorrect 
-              ? 'bg-green-50 border-green-200' 
-              : 'bg-blue-50 border-blue-200'
+              ? 'border-[color:var(--line-soft)] bg-[color:var(--green-soft)]' 
+              : 'border-[color:var(--line-soft)] bg-[color:var(--blue-soft)]'
           }`}>
             {allCorrect ? (
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-green-800">
-                  <Check className="h-5 w-5" />
+                <div className="flex items-center gap-2 text-[color:var(--ink)]">
+                  <Check className="h-5 w-5 text-[color:var(--green)]" />
                   <span className="font-semibold">Perfect! All answers are correct! 🎉</span>
                 </div>
                 {sessionXP > 0 && (
-                  <div className="flex items-center gap-2 text-yellow-700 font-semibold">
-                    <Star className="h-5 w-5 fill-yellow-500" />
+                  <div className="flex items-center gap-2 font-semibold text-[color:var(--ink)]">
+                    <Star className="h-5 w-5 fill-[color:var(--gold)] text-[color:var(--gold)]" />
                     <span>Total session: +{sessionXP} XP</span>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="text-blue-800">
+              <div className="text-[color:var(--ink)]">
                 <p className="font-semibold">
                   Score: {correctCount} / {questions.length} correct
                 </p>

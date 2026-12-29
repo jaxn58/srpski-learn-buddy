@@ -337,7 +337,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
         <div className="mb-8">
           <MarkdownContent
             content={sanitizeTestIntroduction(testIntro.testIntroduction)}
-            className="text-gray-700"
+            className="text-[color:var(--ink-soft)]"
             compactOnMobile
           />
         </div>
@@ -357,15 +357,15 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                 {tUnit(`unit.exerciseCategory.${category}`, category.replace(/([A-Z])/g, " $1").trim())}
               </h2>
               {instructions && (
-                <p className="text-base font-semibold text-gray-900 mb-4">
+                <p className="mb-4 text-base font-semibold text-[color:var(--ink)]">
                   {instructions}
                 </p>
               )}
             </div>
             
             {/* Questions (Vocabulary-like table with Mastery/Mistakes columns) */}
-            <div className="rounded-lg border bg-card overflow-hidden">
-              <div className="grid grid-cols-[1fr] sm:grid-cols-[1fr_140px_120px] items-center gap-3 border-b bg-muted/25 px-4 py-2 text-xs font-medium text-muted-foreground">
+            <div className="overflow-hidden rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)]">
+              <div className="grid grid-cols-[1fr] items-center gap-3 border-b border-[color:var(--line-soft)] bg-[color:var(--bg)] px-4 py-2 text-sm font-medium text-muted-foreground sm:grid-cols-[1fr_140px_120px]">
                 <div title="Question & answer">{tUnit("unit.tab.exercises")}</div>
                 <div className="hidden sm:block text-center" title="Progress toward mastery (3 correct)">
                   {tUnit("unit.vocabTable.mastery")}
@@ -400,8 +400,8 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                               value={answers[q.questionId] || ""}
                               onChange={(e) => handleAnswerChange(q.questionId, category, e.target.value)}
                               disabled={isCategoryChecked}
-                              className={`mx-1.5 inline-block align-middle ${inputWidth} h-9 text-sm ${
-                                isCorrect ? "border-green-500" : isIncorrect ? "border-red-500" : ""
+                              className={`mx-1.5 inline-block h-11 align-middle ${inputWidth} text-sm ${
+                                isCorrect ? "border-[color:var(--green)]" : isIncorrect ? "border-[color:var(--red-deep)]" : ""
                               }`}
                             />
                           )}
@@ -432,9 +432,9 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                             key={optIdx}
                             className={`flex items-start gap-2 ${
                               isSubmitted && option === q.correctAnswer
-                                ? "text-green-600 font-medium"
+                                ? "font-medium text-[color:var(--green)]"
                                 : isSubmitted && answers[q.questionId] === option && option !== q.correctAnswer
-                                  ? "text-red-600"
+                                  ? "text-[color:var(--red-deep)]"
                                   : ""
                             }`}
                           >
@@ -457,7 +457,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                         value={answers[q.questionId] || ""}
                         onChange={(e) => handleAnswerChange(q.questionId, category, e.target.value)}
                         disabled={isCategoryChecked}
-                        className={`max-w-md ${isCorrect ? "border-green-500" : isIncorrect ? "border-red-500" : ""}`}
+                        className={`h-11 max-w-md ${isCorrect ? "border-[color:var(--green)]" : isIncorrect ? "border-[color:var(--red-deep)]" : ""}`}
                       />
                     );
                   }
@@ -475,7 +475,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                       <div className="flex items-start gap-2">
                         <div className="shrink-0 flex items-center gap-2 pt-0.5">
                           <span className="font-medium text-muted-foreground">{q.order}.</span>
-                          {isMastered && <Star className="w-4 h-4 fill-amber-500 text-amber-500" />}
+                          {isMastered && <Star className="h-4 w-4 fill-[color:var(--gold)] text-[color:var(--gold)]" />}
                         </div>
                         <div className="min-w-0 flex-1 space-y-2">
                           {/* Question text */}
@@ -493,13 +493,13 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
 
                           {/* Hint */}
                           {q.hint && !isSubmitted && (
-                            <p className="text-xs text-muted-foreground italic">Hint: {q.hint}</p>
+                            <p className="text-sm italic text-muted-foreground">Hint: {q.hint}</p>
                           )}
 
                           {/* Feedback */}
                           {isSubmitted && (
                             <div className="text-sm">
-                              <span className={`inline-flex items-center gap-1 font-medium ${isCorrect ? "text-green-600" : "text-red-600"}`}>
+                              <span className={`inline-flex items-center gap-1 font-medium ${isCorrect ? "text-[color:var(--green)]" : "text-[color:var(--red-deep)]"}`}>
                                 {isCorrect ? (
                                   <>
                                     <Check className="h-4 w-4" />
@@ -514,7 +514,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                               </span>
                               {isIncorrect && (
                                 <>
-                                  <p className="mt-1 text-sm text-red-600">
+                                  <p className="mt-1 text-sm text-[color:var(--red-deep)]">
                                     Correct answer: <strong>{q.correctAnswer}</strong>
                                   </p>
                                   <BuddyHelpHint
@@ -553,7 +553,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                   <Button 
                     onClick={() => checkCategoryAnswers(category)} 
                     disabled={!allAnswered}
-                    className="h-11 w-full bg-primary hover:bg-primary/90 sm:h-9 sm:w-auto"
+                    className="h-11 w-full bg-primary hover:bg-primary/90 sm:w-auto"
                   >
                     Check Answers
                   </Button>
@@ -566,13 +566,13 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
               ) : (
                 <>
                   {/* XP Display with Animation */}
-                  <div className="flex-1 min-w-0 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-lg px-4 sm:px-6 py-3 sm:py-4 animate-in fade-in slide-in-from-bottom-2">
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                      <div className="text-xl sm:text-2xl font-bold text-green-600 animate-in zoom-in delay-150">
+                  <div className="min-w-0 flex-1 rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--green-soft)] px-4 py-3 animate-in fade-in slide-in-from-bottom-2 sm:px-6 sm:py-4">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                      <div className="text-xl font-bold text-[color:var(--green)] animate-in zoom-in delay-150 sm:text-2xl">
                         +{categoryXP[category]} XP
                       </div>
                       {categoryResults[category] && (
-                        <div className="text-sm text-green-700">
+                        <div className="text-sm text-[color:var(--ink)]">
                           {getEncouragementMessage(categoryResults[category], categoryXP[category])}
                         </div>
                       )}
@@ -581,7 +581,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                   <Button 
                     onClick={() => resetCategory(category)} 
                     variant="outline"
-                    className="h-11 w-full sm:h-9 sm:w-auto"
+                    className="h-11 w-full sm:w-auto"
                   >
                     Reset
                   </Button>
