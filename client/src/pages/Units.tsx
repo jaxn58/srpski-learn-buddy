@@ -360,7 +360,7 @@ export default function Units() {
                                         {t("units.lesson", { number: unit.number })}
                                       </Badge>
                                       {isCompleted && !locked && (
-                                        <Badge className="border-[color:var(--blue)] bg-[color:var(--blue)] text-primary-foreground">
+                                        <Badge className="border-[color:var(--primary)] bg-[color:var(--primary)] text-primary-foreground">
                                           {t("dashboard.completedBadge")}
                                         </Badge>
                                       )}

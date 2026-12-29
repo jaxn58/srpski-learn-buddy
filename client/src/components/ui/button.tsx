@@ -10,9 +10,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border border-transparent bg-[#2F5D8C] text-white shadow-none hover:brightness-105",
+          "border border-transparent bg-[color:var(--primary)] text-white shadow-none hover:brightness-105",
         destructive:
-          "border border-transparent bg-[color:var(--red-deep)] text-white shadow-none hover:brightness-105",
+          "border border-transparent bg-[color:var(--red-deep)] text-white dark:text-[color:var(--bg)] shadow-none hover:brightness-105",
         outline:
           "border border-[color:var(--line-soft)] bg-[color:var(--paper)] text-[color:var(--ink)] shadow-none hover:bg-[color:var(--bg)]",
         secondary:
@@ -20,8 +20,8 @@ const buttonVariants = cva(
         ghost:
           "border border-transparent bg-transparent text-[color:var(--ink)] shadow-none hover:bg-[color:var(--bg)]",
         link: "border-0 bg-transparent text-[color:var(--blue)] shadow-none underline-offset-4 hover:underline",
-        blue: "border border-transparent bg-[#2F5D8C] text-white shadow-none hover:brightness-105",
-        red: "border border-transparent bg-[color:var(--red-deep)] text-white shadow-none hover:brightness-105",
+        blue: "border border-transparent bg-[color:var(--primary)] text-white shadow-none hover:brightness-105",
+        red: "border border-transparent bg-[color:var(--red-deep)] text-white dark:text-[color:var(--bg)] shadow-none hover:brightness-105",
       },
       size: {
         default: "h-10 px-4 py-2 has-[>svg]:px-3 rounded-[10px]",

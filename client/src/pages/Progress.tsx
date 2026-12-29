@@ -76,7 +76,7 @@ const getAchievementIcon = (badgeId: string): AchievementIconComponent => {
 };
 
 const achievementToneEmblemClass = (tone: AchievementTone) => {
-  if (tone === "units") return "bg-[color:var(--blue)] text-primary-foreground";
+  if (tone === "units") return "bg-[color:var(--primary)] text-primary-foreground";
   if (tone === "xp") return "bg-[color:var(--gold)] text-[color:var(--on-gold)]";
   return "bg-[color:var(--ink-soft)] text-[color:var(--paper)]";
 };

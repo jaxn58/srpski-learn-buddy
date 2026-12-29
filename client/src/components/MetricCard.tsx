@@ -29,10 +29,10 @@ export function MetricCard({
   className,
 }: MetricCardProps) {
   const TrendIcon = trend === 'up' ? TrendingUp : trend === 'down' ? TrendingDown : Minus;
-  const trendColor = trend === 'up' ? 'text-green-600' : trend === 'down' ? 'text-red-600' : 'text-muted-foreground';
+  const trendColor = trend === 'up' ? 'text-[color:var(--green)]' : trend === 'down' ? 'text-[color:var(--red-deep)]' : 'text-muted-foreground';
 
   return (
-    <Card className={cn("hover:shadow-md transition-shadow", className)}>
+    <Card className={cn("shadow-none", className)}>
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">

@@ -189,7 +189,7 @@ export default function Feedback() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-7">
-          <Card className="shadow-sm lg:col-span-5">
+          <Card className="shadow-none lg:col-span-5">
             <CardContent className="pt-6">
               <form onSubmit={handleSubmit} className="space-y-5">
                 <p className="text-xs text-muted-foreground">

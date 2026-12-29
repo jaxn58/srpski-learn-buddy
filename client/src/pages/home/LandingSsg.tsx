@@ -49,7 +49,7 @@ export function LandingSsg(props: {
 
             <div className="flex items-center gap-2 sm:gap-3">
               <a href="/sign-in" className="inline-flex">
-                <span className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-[10px] border border-transparent bg-[#2F5D8C] px-4 py-2 font-sans text-[15px] font-semibold text-white shadow-none">
+                <span className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-[10px] border border-transparent bg-[color:var(--primary)] px-4 py-2 font-sans text-[15px] font-semibold text-white shadow-none">
                   {t("home.header.login")}
                 </span>
               </a>
@@ -92,7 +92,7 @@ export function LandingSsg(props: {
             <div className="flex flex-wrap gap-3 sm:gap-4 justify-center pt-4">
               <a
                 href="/sign-in"
-                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[10px] border border-transparent bg-[#2F5D8C] px-6 font-sans text-[15px] font-semibold text-white shadow-none sm:px-8 sm:text-lg"
+                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[10px] border border-transparent bg-[color:var(--primary)] px-6 font-sans text-[15px] font-semibold text-white shadow-none sm:px-8 sm:text-lg"
               >
                 {t("home.header.login")}
               </a>

@@ -692,7 +692,7 @@ export default function Home() {
             </Card>
 
             {/* 2) AI Buddy – personal assistant across learning and daily life */}
-            <Card className="bg-[#D9E4F0] dark:bg-[color:var(--blue-soft)]">
+            <Card className="bg-[color:var(--blue-soft)]">
               <CardHeader>
                 <BrainMark className="mb-2 h-[75px] w-[92px]" />
                 <div className="mb-1 inline-flex w-fit items-center gap-1 text-sm font-semibold text-[color:var(--ink-soft)]">
@@ -817,7 +817,7 @@ export default function Home() {
                     <RadioGroupItem value="de" id="learning-language-de" className="peer sr-only" />
                     <Label
                       htmlFor="learning-language-de"
-                      className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                      className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-none transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-none peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
                     >
                       {t("home.learningLanguage.option.de")}
                     </Label>
@@ -827,7 +827,7 @@ export default function Home() {
                     <RadioGroupItem value="en" id="learning-language-en" className="peer sr-only" />
                     <Label
                       htmlFor="learning-language-en"
-                      className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                      className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-none transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-none peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
                     >
                       {t("home.learningLanguage.option.en")}
                     </Label>
@@ -1633,7 +1633,7 @@ export default function Home() {
                 {upgradeExamples.map((ex) => (
                   <div
                     key={`upgrade-example-${ex.key}`}
-                    className="bg-[color:var(--paper)] p-5 rounded-xl shadow-md flex flex-col gap-3"
+                    className="bg-[color:var(--paper)] p-5 rounded-xl shadow-none flex flex-col gap-3"
                   >
                     {/* Scenario label */}
                     <div className="text-sm uppercase tracking-wide font-bold text-primary">
@@ -2151,7 +2151,7 @@ export default function Home() {
                         <RadioGroupItem value="de" id="beta-learning-language-de" className="peer sr-only" />
                         <Label
                           htmlFor="beta-learning-language-de"
-                          className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                          className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-none transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-none peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
                         >
                           {t("home.learningLanguage.option.de")}
                         </Label>
@@ -2160,7 +2160,7 @@ export default function Home() {
                         <RadioGroupItem value="en" id="beta-learning-language-en" className="peer sr-only" />
                         <Label
                           htmlFor="beta-learning-language-en"
-                          className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-sm transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-md peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
+                          className="flex items-center justify-center rounded-xl border-2 bg-[color:var(--paper)] px-4 py-4 text-sm font-semibold shadow-none transition-all hover:border-primary/60 hover:bg-[color:var(--paper)] peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-accent/20 peer-data-[state=checked]:shadow-none peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background cursor-pointer select-none"
                         >
                           {t("home.learningLanguage.option.en")}
                         </Label>

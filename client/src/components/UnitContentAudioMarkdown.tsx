@@ -256,9 +256,9 @@ function AudioTable({
         );
       })}
     </div>
-    <div className="my-6 hidden overflow-x-auto rounded-lg border border-border shadow-sm md:block">
+    <div className="my-6 hidden overflow-x-auto rounded-lg border border-border shadow-none md:block">
       <table className="min-w-full divide-y divide-border">
-        <thead className="bg-gradient-to-r from-serbian-blue/10 to-serbian-blue/5">
+        <thead className="bg-[color:var(--blue-soft)]">
           <tr>
             {headers.map((h, idx) => (
               <th

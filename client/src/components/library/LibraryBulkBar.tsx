@@ -68,7 +68,7 @@ export function LibraryBulkBar({
           onCheckedChange={() => onToggleSelectAll()}
           aria-label={allSelected ? t("chatSessions.batch.deselectAll") : t("chatSessions.batch.selectAll")}
         />
-        <span className="text-sm font-medium text-serbian-blue tabular-nums">
+        <span className="text-sm font-medium text-[color:var(--blue)] tabular-nums">
           {t("myLibrary.bulk.selectedCount", { count: selectedCount })}
         </span>
       </div>

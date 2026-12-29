@@ -823,7 +823,7 @@ export default function Chat() {
             {messages.length === 0 && (() => {
               return (
                 <div className="flex flex-col items-center justify-center h-full text-center space-y-4 sm:space-y-6">
-                  <div className="h-14 w-14 sm:h-20 sm:w-20 rounded-full bg-serbian-red flex items-center justify-center">
+                  <div className="h-14 w-14 sm:h-20 sm:w-20 rounded-full bg-[color:var(--red-soft)] flex items-center justify-center">
                     <BrainMark className="h-10 w-12 sm:h-12 sm:w-14" />
                   </div>
                   <div>

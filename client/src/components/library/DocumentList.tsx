@@ -443,7 +443,7 @@ export function DocumentList({
                           <Icon
                             className={cn(
                               "h-4 w-4 shrink-0",
-                              isSelected ? "text-serbian-blue" : "text-muted-foreground"
+                              isSelected ? "text-[color:var(--blue)]" : "text-muted-foreground"
                             )}
                           />
                           {isRenaming ? (

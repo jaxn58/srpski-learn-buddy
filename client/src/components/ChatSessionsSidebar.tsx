@@ -249,7 +249,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
 
   return (
     <div className="hidden md:flex w-72 flex-col self-start h-[calc(100vh-6rem)]">
-      <div className="bg-card border rounded-xl shadow-sm p-4 space-y-2 shrink-0">
+      <div className="bg-card border rounded-xl shadow-none p-4 space-y-2 shrink-0">
         <Button 
           onClick={onNewChat} 
           className="min-h-11 w-full bg-primary text-sm text-primary-foreground hover:bg-primary/90"
@@ -300,7 +300,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
         </Button>
       </div>
 
-      <div className="flex-1 min-h-0 mt-4 overflow-y-auto rounded-xl border bg-card shadow-sm p-2">
+      <div className="flex-1 min-h-0 mt-4 overflow-y-auto rounded-xl border bg-card shadow-none p-2">
         <div className="space-y-1">
           {isLoading && (
             <div className="text-sm text-muted-foreground text-center py-4">

@@ -105,7 +105,7 @@ function DriveSection({
           <HardDrive
             className={cn(
               "h-4 w-4 shrink-0",
-              isActive ? "text-serbian-blue" : "text-muted-foreground"
+              isActive ? "text-[color:var(--blue)]" : "text-muted-foreground"
             )}
           />
           <span

@@ -152,7 +152,7 @@ function FolderRow({
         isMobile={isMobile}
         rowClassName={cn(
           isSelected
-            ? "library-accent-bg text-serbian-blue font-medium"
+            ? "library-accent-bg text-[color:var(--blue)] font-medium"
             : "text-foreground/90 hover:bg-muted/70",
           isDragOver &&
             "ring-2 library-accent-ring ring-inset bg-[color-mix(in_oklch,var(--serbian-blue-from)_5%,transparent)]"
@@ -178,7 +178,7 @@ function FolderRow({
         }
         icon={
           isSelected ? (
-            <FolderOpen className="h-4 w-4 shrink-0 text-serbian-blue" />
+            <FolderOpen className="h-4 w-4 shrink-0 text-[color:var(--blue)]" />
           ) : isMainFolder ? (
             <Folder className="h-4 w-4 shrink-0 text-muted-foreground" />
           ) : (
@@ -428,7 +428,7 @@ export function FolderTree({
             chevronHidden
             rowClassName={cn(
               isUncategorizedSelected
-                ? "library-accent-bg text-serbian-blue font-medium"
+                ? "library-accent-bg text-[color:var(--blue)] font-medium"
                 : "text-foreground/90 hover:bg-muted/70",
               isUncategorizedDragOver && "ring-2 library-accent-ring ring-inset"
             )}
@@ -532,7 +532,7 @@ export function FolderTree({
                 chevronHidden
                 rowClassName={cn(
                   sectionActive && selectedFolderId === archiveEntry.id
-                    ? "library-accent-bg text-serbian-blue font-medium"
+                    ? "library-accent-bg text-[color:var(--blue)] font-medium"
                     : "text-foreground/90 hover:bg-muted/70"
                 )}
                 icon={<Archive className="h-4 w-4 shrink-0 text-muted-foreground" />}

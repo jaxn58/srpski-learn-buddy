@@ -502,7 +502,7 @@ export default function Dashboard() {
                   <Progress value={weeklyXpPercent} indicatorClassName="bg-[color:var(--gold)]" />
                 </div>
 
-                <div className="flex items-center gap-3 border-[#E6D7C3] py-1 sm:border-l sm:px-5 dark:border-[color:var(--line-soft)]">
+                <div className="flex items-center gap-3 border-[color:var(--line)] py-1 sm:border-l sm:px-5 dark:border-[color:var(--line-soft)]">
                   <Flame className="h-[22px] w-[22px] shrink-0 text-[color:var(--ink)]" strokeWidth={1.75} />
                   <div className="min-w-0 flex-1">
                     <div className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
@@ -517,7 +517,7 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="border-[#E6D7C3] py-1 sm:border-l sm:pl-5 dark:border-[color:var(--line-soft)]">
+                <div className="border-[color:var(--line)] py-1 sm:border-l sm:pl-5 dark:border-[color:var(--line-soft)]">
                   <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                     <span className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
                       {t("dashboard.header.courseMastery")}
@@ -528,7 +528,7 @@ export default function Dashboard() {
                   </div>
                   <Progress
                     value={courseMasteryPercent ?? 0}
-                    indicatorClassName="bg-[#2F5D8C]"
+                    indicatorClassName="bg-[color:var(--primary)]"
                   />
                 </div>
               </div>
@@ -561,7 +561,7 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent className="relative z-10 flex flex-wrap items-center gap-3 pt-2">
                 <Link href={`/unit/${safeCurrentUnit}`}>
-                  <Button size="lg" className="lw-continue h-11 gap-2 bg-[#2F5D8C] text-white">
+                  <Button size="lg" className="lw-continue h-11 gap-2 bg-[color:var(--primary)] text-white">
                     <BookOpen className="h-4 w-4" />
                     {t("dashboard.hero.continueCta")}
                   </Button>
@@ -576,7 +576,7 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
-            <Card className="relative overflow-hidden bg-[#D9E4F0] dark:bg-[color:var(--blue-soft)]">
+            <Card className="relative overflow-hidden bg-[color:var(--blue-soft)]">
               <BrainMark className="pointer-events-none absolute right-4 top-4 h-[75px] w-[92px]" />
               <CardHeader className="relative z-10 gap-1 pb-0 pr-28">
                 <div className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
@@ -707,8 +707,8 @@ export default function Dashboard() {
                           disabled={Boolean(loadingAudioId) && loadingAudioId !== w.id}
                           className={`min-w-0 rounded-[10px] border p-2.5 text-left transition-colors ${
                             w.featured
-                              ? "border-[#2F5D8C] bg-[#D9E4F0] text-[#3B2A22] dark:border-[color:var(--blue)] dark:bg-[color:var(--blue-soft)] dark:text-[color:var(--ink)]"
-                              : "border-transparent bg-[#FBF4E8] dark:bg-[color:var(--bg)]"
+                              ? "border-[color:var(--primary)] bg-[color:var(--blue-soft)] text-[color:var(--ink)]"
+                              : "border-transparent bg-[color:var(--bg)]"
                           }`}
                         >
                           <div className="flex items-start gap-1.5">

@@ -104,7 +104,7 @@ export function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
 
               <div className="space-y-2">
                 <Label htmlFor="email">
-                  {t("waitlist.email.label")} <span className="text-red-500">*</span>
+                  {t("waitlist.email.label")} <span className="text-[color:var(--red-deep)]">*</span>
                 </Label>
                 <Input
                   id="email"
@@ -169,8 +169,8 @@ export function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
         ) : (
           <div className="py-8 text-center space-y-6">
             <div className="flex justify-center">
-              <div className="rounded-full bg-green-100 p-3">
-                <Check className="h-8 w-8 text-green-600" />
+              <div className="rounded-full bg-[color:var(--green-soft)] p-3">
+                <Check className="h-8 w-8 text-[color:var(--green)]" />
               </div>
             </div>
 

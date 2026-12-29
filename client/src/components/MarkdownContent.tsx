@@ -261,7 +261,7 @@ export function MarkdownContent({ content, className, compactOnMobile = false }:
           // Tables - Modern Design
           table: ({ node, children }: { node?: unknown; children?: ReactNode }) => (
             <>
-              <div className="my-6 hidden overflow-x-auto rounded-lg border border-border shadow-sm md:block">
+              <div className="my-6 hidden overflow-x-auto rounded-lg border border-border shadow-none md:block">
                 <table className="min-w-full divide-y divide-border">
                   {children}
                 </table>
@@ -270,7 +270,7 @@ export function MarkdownContent({ content, className, compactOnMobile = false }:
             </>
           ),
           thead: ({ children }) => (
-            <thead className="bg-gradient-to-r from-serbian-blue/10 to-serbian-blue/5">
+            <thead className="bg-[color:var(--blue-soft)]">
               {children}
             </thead>
           ),
