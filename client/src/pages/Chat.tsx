@@ -15,14 +15,14 @@ import {
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { Send, Sparkles, Info, ArrowLeft, Square, Languages, Globe, LifeBuoy, Paperclip, Loader2, FileDown, Zap, Shield, Library } from "lucide-react";
+import { Send, Sparkles, Info, ArrowLeft, Square, Languages, Globe, LifeBuoy, Paperclip, Loader2, FileDown, Zap, Shield } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
 import { useIsMobile } from "@/hooks/useMobile";
 import { useFeatureAccess, canUseChatAttachments, canUseChatLibrary } from "@/hooks/useFeatureAccess";
 import { ChatMobileSheet } from "@/components/ChatMobileSheet";
 import { toast } from "sonner";
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
-import { Link } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { AnimatedPage, AnimatedItem } from "@/components/AnimatedPage";
 import { ChatSessionsSidebar } from "@/components/ChatSessionsSidebar";
 import { useTranslation } from "react-i18next";
@@ -43,6 +43,8 @@ import {
 import { ChatMessageFeedback, getChatFeedbackPrompt } from "@/components/chat/ChatMessageFeedback";
 import { useChatPdfExport } from "@/hooks/useChatPdfExport";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { UnifiedLibraryExplorer } from "@/components/library/UnifiedLibraryExplorer";
 
 type ChatMessageDoc = Doc<"chatMessages">;
 type ChatMessageDisplay = ChatMessageDoc & { createdAt?: number };
@@ -54,6 +56,8 @@ export default function Chat() {
   const { user, loading: authLoading } = useAuth();
   const { getToken } = useClerkAuth();
   const { t, i18n } = useTranslation();
+  const searchString = useSearch();
+  const [, setLocation] = useLocation();
   const [message, setMessage] = useState("");
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const [isCreatingSession, setIsCreatingSession] = useState(false);
@@ -164,6 +168,10 @@ export default function Chat() {
   } as const;
   const canUploadDocuments = canUseChatAttachments(featureAccess);
   const canUseLibrary = canUseChatLibrary(featureAccess);
+  const buddyTab =
+    canUseLibrary && new URLSearchParams(searchString).get("tab") === "library"
+      ? "library"
+      : "chat";
   const attachQuota = useQuery(
     api.documents.getChatAttachmentQuota,
     canUploadDocuments && user ? { now: attachQuotaNow } : "skip"
@@ -743,18 +751,6 @@ export default function Chat() {
               isCreatingSession={isCreatingSession}
             />
           </div>
-          {canUseLibrary && (
-            <Link href="/library">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-9 w-9 shrink-0 min-h-[44px] min-w-[44px]"
-                aria-label={t("sidebar.myLibrary")}
-              >
-                <Library className="h-5 w-5" />
-              </Button>
-            </Link>
-          )}
           <Button
             variant="ghost"
             size="icon"
@@ -767,6 +763,27 @@ export default function Chat() {
         </div>
       )}
 
+      {canUseLibrary && (
+        <div className="px-3 pt-2 sm:px-0">
+          <Tabs
+            value={buddyTab}
+            onValueChange={(value) => {
+              setLocation(value === "library" ? "/chat?tab=library" : "/chat");
+            }}
+          >
+            <TabsList aria-label={t("sidebar.aiBuddy")}>
+              <TabsTrigger value="chat">{t("chat.tab.chat")}</TabsTrigger>
+              <TabsTrigger value="library">{t("chat.tab.library")}</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+      )}
+
+      {buddyTab === "library" ? (
+        <div className="flex-1 min-h-0 overflow-y-auto pt-3">
+          <UnifiedLibraryExplorer />
+        </div>
+      ) : (
       <div className="flex w-full gap-6 flex-1 min-h-0">
         <ChatSessionsSidebar 
           currentSessionId={currentSessionId}
@@ -1152,6 +1169,7 @@ export default function Chat() {
           </main>
         </div>
       </div>
+      )}
       {/* Chat Usage Guidelines Dialog — controlled, shared between Desktop and Mobile trigger */}
       <Dialog open={usageOpen} onOpenChange={setUsageOpen}>
         <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
