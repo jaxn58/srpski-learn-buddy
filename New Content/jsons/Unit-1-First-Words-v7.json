@@ -581,7 +581,7 @@
             "correctAnswer": "Molim.",
             "options": [
               "Molim.",
-              "Dovid̵enja.",
+              "Doviđenja.",
               "Zdravo."
             ]
           },
@@ -630,7 +630,7 @@
             "options": [
               "Molim.",
               "Da?",
-              "Dovid̵enja."
+              "Doviđenja."
             ]
           },
           {
@@ -640,7 +640,7 @@
             "question": "A: Laku noć! B: ___",
             "correctAnswer": "Laku noć!",
             "options": [
-              "Dobro jut ro.",
+              "Dobro jutro.",
               "Laku noć!",
               "Dobar dan."
             ]
@@ -673,11 +673,11 @@
             "questionId": "u1_dialogueCompletion_q50",
             "order": 50,
             "questionType": "multipleChoice",
-            "question": "A: Dovid̵enja! B: ___",
-            "correctAnswer": "Dovid̵enja!",
+            "question": "A: Doviđenja! B: ___",
+            "correctAnswer": "Doviđenja!",
             "options": [
               "Zdravo!",
-              "Dovid̵enja!",
+              "Doviđenja!",
               "Dobro veče."
             ]
           }
