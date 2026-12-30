@@ -62,7 +62,7 @@ function EnergyCard() {
     <Card className="mb-6">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <EnergyMark className="h-5 w-[1.54rem]" />
+          <EnergyMark className="h-5 w-5" />
           {t("energy.title")}
         </CardTitle>
       </CardHeader>
@@ -960,7 +960,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <PlansMark className="h-5 w-[1.54rem]" />
+                <PlansMark className="h-5 w-5" />
                 {t('subscription.upgradeTitle')}
               </CardTitle>
               <CardDescription>

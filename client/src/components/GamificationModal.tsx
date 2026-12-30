@@ -31,7 +31,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
           {/* Progressive XP System */}
           <div>
             <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-              <ProgressMark className="h-5 w-[1.54rem]" />
+              <ProgressMark className="h-5 w-5" />
               Progressive XP System
             </h3>
             <p className="text-sm text-muted-foreground mb-4">
