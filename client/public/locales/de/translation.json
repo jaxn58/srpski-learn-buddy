@@ -87,6 +87,10 @@
 
   "home.features.gamification.title": "Gamification & Fortschritt",
   "home.features.gamification.desc": "Verdiene XP, schalte Badges frei, halte Streaks aufrecht und sieh deine Meilensteine – gemacht damit du dranbleibst.",
+  "home.features.aiProfessor.title": "AI Buddy",
+  "home.features.aiProfessor.desc": "Hilfe in jeder Lebenslage. Ob Behördengang, Wohnungssuche, Smalltalk oder Grammatik aus deiner aktuellen Lektion. Der Buddy zieht den passenden Kontext, bevor er antwortet.",
+  "home.features.progress.title": "Lernfortschritt",
+  "home.features.progress.desc": "Sieh, welche Einheiten du abgeschlossen und welche Vokabeln du gelernt hast.",
   "home.pricing.title": "Lerne in deinem Tempo",
   "home.pricing.subtitle": "Wähle deine Lerngeschwindigkeit – von <strong>3 Monate intensiv</strong> bis <strong>12 Monate entspannt</strong>",
   "home.learningLanguage.title": "Wähle dein Programm",
