@@ -14,6 +14,8 @@
   "common.mastered": "Mastered",
   "common.mastery.tooltip": "Answer correctly 3 times to master this word/question",
   "common.mastery.aria": "Correct answers toward mastery: {{filled}} of 3",
+  "common.mastery.ofThree": "{{filled}} of 3",
+  "common.mastery.notStarted": "Not started",
   "common.playing": "Playing",
   "common.info": "Info",
   "common.unknown": "Unknown",

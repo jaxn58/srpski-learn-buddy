@@ -114,18 +114,30 @@ export function VocabularyDictionaryTable({
                 <div className="mt-1 text-sm text-muted-foreground italic">{row.note}</div>
               )}
               {/* Compact mastery/mistakes only visible on mobile */}
-              <div className="mt-1 flex items-center gap-3 sm:hidden">
-                <MasteryIndicator correctCount={correctCount} mastered={mastered} />
-                {incorrectCount > 0 && <MistakesIndicator count={incorrectCount} />}
+              <div className="mt-1 flex items-start gap-3 sm:hidden">
+                <MasteryIndicator
+                  correctCount={correctCount}
+                  mastered={mastered}
+                  variant="dictionary"
+                />
+                {incorrectCount > 0 && (
+                  <MistakesIndicator count={incorrectCount} variant="dictionary" />
+                )}
               </div>
             </div>
 
-            <div className="hidden sm:flex pt-0.5 justify-center">
-              <MasteryIndicator correctCount={correctCount} mastered={mastered} />
+            <div className="hidden sm:flex items-start justify-center">
+              <MasteryIndicator
+                correctCount={correctCount}
+                mastered={mastered}
+                variant="dictionary"
+              />
             </div>
 
-            <div className="hidden sm:flex pt-0.5 justify-center">
-              <MistakesIndicator count={incorrectCount} />
+            <div className="hidden sm:flex items-start justify-center">
+              {incorrectCount > 0 && (
+                <MistakesIndicator count={incorrectCount} variant="dictionary" />
+              )}
             </div>
 
             <Button
