@@ -24,14 +24,10 @@ import {
   PolarAngleAxis,
 } from "recharts";
 import {
-  TrendingUp,
   Calendar,
   Zap,
-  Target,
-  BookOpen,
   CheckCircle2,
   Trophy,
-  Flame,
   ArrowRight,
   Star,
   Award,
@@ -48,6 +44,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { formatDateEU, formatDateShortEU, formatMonthYearShortEU } from "@/lib/utils";
 import { GamificationModal } from "@/components/GamificationModal";
+import { CourseMark, ProgressMark } from "@/components/illustrations/featureMarks";
 
 type AchievementTone = "units" | "xp" | "misc";
 type AchievementIconComponent = React.ComponentType<{ className?: string }>;
@@ -515,7 +512,7 @@ export default function Progress() {
                   </div>
                 </div>
                 <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)]">
-                  <Zap className="h-10 w-10 text-[color:var(--gold-deep)]" />
+                  <ProgressMark className="h-10 w-[3.08rem]" />
                 </div>
               </CardContent>
             </Card>
@@ -539,7 +536,7 @@ export default function Progress() {
                   </div>
                 </div>
                 <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--red-soft)]">
-                  <Flame className="h-10 w-10 text-[color:var(--red-deep)]" />
+                  <ProgressMark className="h-10 w-[3.08rem]" />
                 </div>
               </CardContent>
             </Card>
@@ -549,7 +546,7 @@ export default function Progress() {
               <CardContent className="flex h-full flex-col justify-center p-6">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="rounded-[10px] bg-[color:var(--green-soft)] p-3 text-[color:var(--green)]">
-                    <Target className="h-6 w-6" />
+                    <ProgressMark className="h-6 w-[1.85rem]" />
                   </div>
                   <div>
                     <div className="text-sm text-muted-foreground">{t("progress.cards.weeklyGoal.title")}</div>
@@ -646,7 +643,7 @@ export default function Progress() {
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                     <div>
                       <CardTitle className="flex items-center gap-2">
-                        <TrendingUp className="h-5 w-5 text-primary" />
+                        <ProgressMark className="h-5 w-[1.54rem]" />
                         {t("progress.activity.title")}
                       </CardTitle>
                       <CardDescription>
@@ -836,7 +833,7 @@ export default function Progress() {
               <Card className="h-full">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Target className="h-5 w-5 text-primary" />
+                    <ProgressMark className="h-5 w-[1.54rem]" />
                     {t("progress.accuracy.title")}
                   </CardTitle>
                   <CardDescription>{t("progress.accuracy.subtitle")}</CardDescription>
@@ -903,7 +900,7 @@ export default function Progress() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <BookOpen className="h-5 w-5 text-primary" />
+                  <CourseMark className="h-5 w-[1.54rem]" />
                   {t("progress.unitsOverview")}
                 </CardTitle>
                 <CardDescription>{t("progress.unitsOverviewDesc")}</CardDescription>
@@ -961,7 +958,7 @@ export default function Progress() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-[color:var(--ink)]">
-                  <Award className="h-5 w-5 text-[color:var(--gold-deep)]" />
+                  <ProgressMark className="h-5 w-[1.54rem]" />
                   {t("progress.achievements")}
                 </CardTitle>
                 <CardDescription>{t("progress.achievements.desc")}</CardDescription>

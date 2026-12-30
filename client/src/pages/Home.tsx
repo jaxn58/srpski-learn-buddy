@@ -18,9 +18,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BookOpen, TrendingUp, Clock, Target, Sparkles, Check, DollarSign, RefreshCw, Shield, Calendar, Zap, Loader2, ListTodo, Minus, ChevronDown, ArrowRight, HardDrive, Percent } from "lucide-react";
+import { BookOpen, TrendingUp, Target, Sparkles, Check, Shield, Zap, Loader2, ListTodo, Minus, ChevronDown, ArrowRight, HardDrive, Percent } from "lucide-react";
 import { FlagMark } from "@/components/illustrations/FlagMark";
 import { BrainMark } from "@/components/illustrations/BrainMark";
+import { CourseMark, EnergyMark, PlansMark } from "@/components/illustrations/featureMarks";
 import { HomeHeroShapes } from "@/components/illustrations/marks";
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
@@ -1133,7 +1134,7 @@ export default function Home() {
                             quota > 0 && typicalCost > 0 ? Math.floor(quota / typicalCost) : 0;
                           return (
                             <div className="mt-3 mb-1 p-3 rounded-lg bg-[color:var(--gold-soft)] border border-[color:var(--gold)] flex items-center gap-2.5">
-                              <Zap className="h-5 w-5 text-[color:var(--gold-deep)] shrink-0" />
+                              <EnergyMark className="h-5 w-[1.54rem] shrink-0" />
                               <div className="flex-1">
                                 <div className="text-sm font-semibold text-foreground">
                                   {t("home.pricing.compare.energy.title")}
@@ -1390,7 +1391,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
               <div className="flex-shrink-0 flex items-center gap-2">
                 <div className="h-10 w-10 rounded-full bg-[color:var(--gold-soft)] flex items-center justify-center">
-                  <Zap className="h-5 w-5 text-[color:var(--gold-deep)]" />
+                  <EnergyMark className="h-6 w-[1.85rem]" />
                 </div>
                 <h4 className="sm:hidden text-lg font-bold text-foreground">
                   {t("home.pricing.energyExamples.title")}
@@ -1449,7 +1450,7 @@ export default function Home() {
           <div className="mt-10 sm:mt-12">
             <div className="text-center space-y-2 mb-6">
               <div className="inline-flex items-center gap-2 justify-center">
-                <Zap className="h-5 w-5 text-[color:var(--gold-deep)]" />
+                <EnergyMark className="h-6 w-[1.85rem]" />
                 <h4 className="text-lg sm:text-xl md:text-2xl font-bold">
                   {t("home.pricing.topups.title")}
                 </h4>
@@ -1513,7 +1514,7 @@ export default function Home() {
           <div className="mt-12 p-4 sm:p-6 md:p-8 bg-[color:var(--blue-soft)] rounded-2xl border-2 border-[color:var(--blue)]">
             <div className="text-center space-y-4">
               <div className="inline-block p-3 bg-primary/10 rounded-full">
-                <TrendingUp className="h-8 w-8 text-primary" />
+                <PlansMark className="h-8 w-[2.46rem]" />
               </div>
               <h4 className="text-xl sm:text-2xl font-bold text-foreground">{t('home.pricing.upgrade.title')}</h4>
               <p className="text-base sm:text-lg text-foreground max-w-2xl mx-auto">
@@ -1597,7 +1598,7 @@ export default function Home() {
               <AccordionItem value="item-1" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <TrendingUp className="h-5 w-5 text-primary" />
+                    <PlansMark className="h-5 w-[1.54rem]" />
                     {t('home.faq.q1.question')}
                   </div>
                 </AccordionTrigger>
@@ -1621,7 +1622,7 @@ export default function Home() {
               <AccordionItem value="item-2" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <RefreshCw className="h-5 w-5 text-primary" />
+                    <PlansMark className="h-5 w-[1.54rem]" />
                     {t('home.faq.q2.question')}
                   </div>
                 </AccordionTrigger>
@@ -1644,7 +1645,7 @@ export default function Home() {
               <AccordionItem value="item-3" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <Clock className="h-5 w-5 text-primary" />
+                    <PlansMark className="h-5 w-[1.54rem]" />
                     {t('home.faq.q3.question')}
                   </div>
                 </AccordionTrigger>
@@ -1667,7 +1668,7 @@ export default function Home() {
               <AccordionItem value="item-4" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <DollarSign className="h-5 w-5 text-primary" />
+                    <PlansMark className="h-5 w-[1.54rem]" />
                     {t('home.faq.q4.question')}
                   </div>
                 </AccordionTrigger>
@@ -1697,7 +1698,7 @@ export default function Home() {
               <AccordionItem value="item-5" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <BookOpen className="h-5 w-5 text-primary" />
+                    <PlansMark className="h-5 w-[1.54rem]" />
                     {t('home.faq.q5.question')}
                   </div>
                 </AccordionTrigger>
@@ -1770,7 +1771,7 @@ export default function Home() {
               <AccordionItem value="item-7" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <Calendar className="h-5 w-5 text-primary" />
+                    <PlansMark className="h-5 w-[1.54rem]" />
                     {t('home.faq.q7.question')}
                   </div>
                 </AccordionTrigger>
@@ -1792,7 +1793,7 @@ export default function Home() {
               <AccordionItem value="item-8" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <Target className="h-5 w-5 text-primary" />
+                    <PlansMark className="h-5 w-[1.54rem]" />
                     {t('home.faq.q8.question')}
                   </div>
                 </AccordionTrigger>
@@ -1846,7 +1847,7 @@ export default function Home() {
               <AccordionItem value="item-10" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <Zap className="h-5 w-5 text-primary" />
+                    <PlansMark className="h-5 w-[1.54rem]" />
                     {t('home.faq.q10.question')}
                   </div>
                 </AccordionTrigger>
@@ -1882,7 +1883,7 @@ export default function Home() {
                   />
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto mt-6 text-left">
                     <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4">
-                      <BookOpen className="h-7 w-7 text-primary mb-2" />
+                      <CourseMark className="mb-2 h-7 w-[2.15rem]" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature1.title', HOME_BETA_SCOPE)}
                       </h5>

@@ -3,6 +3,7 @@ import { api } from "../../../../convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Zap } from "lucide-react";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
@@ -99,7 +100,7 @@ export function TopupOptions({ compact = false }: TopupOptionsProps) {
               ) : (
                 <>
                   <div className="flex items-center gap-2">
-                    <Zap className="h-5 w-5 text-primary" />
+                    <EnergyMark className="h-5 w-[1.54rem]" />
                     <span className="font-semibold">{pack.name}</span>
                   </div>
                   <div className="text-2xl font-bold text-primary tabular-nums">

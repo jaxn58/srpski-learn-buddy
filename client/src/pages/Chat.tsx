@@ -17,6 +17,7 @@ import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
 import { Send, Sparkles, Info, ArrowLeft, Square, Languages, Globe, LifeBuoy, Paperclip, Loader2, FileDown, Zap, Shield, Library } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 import { useIsMobile } from "@/hooks/useMobile";
 import { useFeatureAccess, canUseChatAttachments, canUseChatLibrary } from "@/hooks/useFeatureAccess";
 import { ChatMobileSheet } from "@/components/ChatMobileSheet";
@@ -1186,7 +1187,7 @@ export default function Chat() {
             {/* Section 2: How Energy works */}
             <div className="space-y-2 rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4">
               <h3 className="font-semibold text-sm flex items-center gap-2">
-                <Zap className="h-4 w-4 text-primary" />
+                <EnergyMark className="h-5 w-[1.54rem]" />
                 {t('chat.usage.energy.title')}
               </h3>
               <ul className="space-y-1.5 text-sm text-muted-foreground">

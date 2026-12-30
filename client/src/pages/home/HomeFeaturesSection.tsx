@@ -2,7 +2,19 @@ import * as React from "react";
 import { Construction, Sparkles } from "lucide-react";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrainMark } from "@/components/illustrations/BrainMark";
+import {
+  AttachmentsMark,
+  AudioMark,
+  CourseMark,
+  EnergyMark,
+  KnowledgeBaseMark,
+  PlansMark,
+  ProgressMark,
+  VocabularyMark,
+} from "@/components/illustrations/featureMarks";
 import type { LandingCounts } from "./landingData";
+
+const FEATURE_ICON_CLASS = "inline-block shrink-0 mb-2 h-[75px] w-[92px]";
 
 export type HomeFeaturesTranslate = (
   key: string,
@@ -35,6 +47,7 @@ export function HomeFeaturesSection(props: {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <Card>
             <CardHeader>
+              <CourseMark className={FEATURE_ICON_CLASS} />
               <CardTitle>{t("home.features.structuredPlan.title")}</CardTitle>
               <CardDescription>
                 {showWaitlist
@@ -46,7 +59,7 @@ export function HomeFeaturesSection(props: {
 
           <Card className="bg-[color:var(--blue-soft)]">
             <CardHeader>
-              <BrainMark className="mb-2 h-[75px] w-[92px]" />
+              <BrainMark className={FEATURE_ICON_CLASS} />
               <div className="mb-1 inline-flex w-fit items-center gap-1 text-sm font-semibold text-[color:var(--ink-soft)]">
                 <Sparkles className="h-3 w-3" /> {t("home.features.aiBuddyContext.badge")}
               </div>
@@ -57,6 +70,7 @@ export function HomeFeaturesSection(props: {
 
           <Card className="relative overflow-hidden">
             <CardHeader>
+              <KnowledgeBaseMark className={FEATURE_ICON_CLASS} />
               {betaPhaseActive && (
                 <div className="mb-1 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[color:var(--ink-soft)]">
                   <Sparkles className="h-3 w-3 shrink-0" />
@@ -76,6 +90,7 @@ export function HomeFeaturesSection(props: {
 
           <Card>
             <CardHeader>
+              <AttachmentsMark className={FEATURE_ICON_CLASS} />
               <CardTitle>{t("home.features.chatAttachments.title")}</CardTitle>
               <CardDescription>{t("home.features.chatAttachments.desc")}</CardDescription>
             </CardHeader>
@@ -83,6 +98,7 @@ export function HomeFeaturesSection(props: {
 
           <Card>
             <CardHeader>
+              <PlansMark className={FEATURE_ICON_CLASS} />
               <CardTitle>{t("home.features.flexiblePlans.title")}</CardTitle>
               <CardDescription>{t("home.features.flexiblePlans.desc")}</CardDescription>
             </CardHeader>
@@ -90,6 +106,7 @@ export function HomeFeaturesSection(props: {
 
           <Card>
             <CardHeader>
+              <EnergyMark className={FEATURE_ICON_CLASS} />
               <CardTitle>{t("home.features.aiEnergy.title")}</CardTitle>
               <CardDescription>{t("home.features.aiEnergy.desc")}</CardDescription>
             </CardHeader>
@@ -97,6 +114,7 @@ export function HomeFeaturesSection(props: {
 
           <Card>
             <CardHeader>
+              <VocabularyMark className={FEATURE_ICON_CLASS} />
               <CardTitle>{t("home.features.vocabulary.title")}</CardTitle>
               <CardDescription>
                 {showWaitlist
@@ -108,6 +126,7 @@ export function HomeFeaturesSection(props: {
 
           <Card>
             <CardHeader>
+              <AudioMark className={FEATURE_ICON_CLASS} />
               <CardTitle>{t("home.features.audio.title")}</CardTitle>
               <CardDescription>{t("home.features.audio.desc")}</CardDescription>
             </CardHeader>
@@ -115,6 +134,7 @@ export function HomeFeaturesSection(props: {
 
           <Card>
             <CardHeader>
+              <ProgressMark className={FEATURE_ICON_CLASS} />
               <CardTitle>{t("home.features.gamification.title")}</CardTitle>
               <CardDescription>{t("home.features.gamification.desc")}</CardDescription>
             </CardHeader>
