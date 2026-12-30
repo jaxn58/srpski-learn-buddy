@@ -46,7 +46,7 @@ export function MasteryIndicator({
         </Badge>
       ) : (
         <span
-          className="inline-flex flex-col items-center gap-1"
+          className="inline-flex flex-col items-start gap-1 sm:items-center"
           aria-label={t("common.mastery.aria", { filled })}
         >
           <span className="flex items-center gap-1" aria-hidden="true">

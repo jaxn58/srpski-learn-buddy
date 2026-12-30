@@ -99,6 +99,9 @@ describe("MasteryIndicator dictionary", () => {
     const dots = container.querySelectorAll(".size-2.rounded-full");
     expect(dots).toHaveLength(3);
     expect([...dots].every((dot) => dot.className.includes("bg-[color:var(--line)]"))).toBe(true);
+    expect(status.parentElement?.className).toContain("items-start");
+    expect(status.parentElement?.className).toContain("gap-1");
+    expect(status.parentElement?.className).toContain("sm:items-center");
     expect(container.querySelector("svg")).toBeNull();
 
     fireEvent.focus(status);
