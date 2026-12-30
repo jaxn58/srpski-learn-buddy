@@ -1,9 +1,9 @@
 import * as React from "react";
 import type { LandingCounts, LandingModuleCard } from "./landingData";
 import { FlagMark } from "../../components/illustrations/FlagMark";
-import { BrainMark } from "../../components/illustrations/BrainMark";
 import { IllustrationDefs } from "../../components/illustrations/IllustrationDefs";
 import { HomeHeroShapes } from "../../components/illustrations/marks";
+import { HomeFeaturesSection } from "./HomeFeaturesSection";
 
 type TFunction = (key: string, options?: Record<string, any>) => string;
 
@@ -23,8 +23,9 @@ export function LandingSsg(props: {
   counts: LandingCounts;
   modules: LandingModuleCard[];
   showWaitlist: boolean;
+  betaPhaseActive: boolean;
 }) {
-  const { t, counts, modules, showWaitlist } = props;
+  const { t, counts, modules, showWaitlist, betaPhaseActive } = props;
 
   const heroDescriptionHtml = showWaitlist
     ? t("home.hero.descriptionWaitlist")
@@ -107,40 +108,12 @@ export function LandingSsg(props: {
           </div>
         </section>
 
-        {/* Features (copy-heavy, good for SEO) */}
-        <section className="w-full bg-background/50">
-          <div className="container py-16">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
-              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
-                <h3 className="font-semibold">{t("home.features.structuredPlan.title")}</h3>
-                <p className="text-sm text-muted-foreground mt-2">
-                  {showWaitlist
-                    ? t("home.features.structuredPlan.descWaitlist")
-                    : t("home.features.structuredPlan.desc", counts)}
-                </p>
-              </div>
-              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
-                <BrainMark className="mb-2 h-12 w-14" />
-                <h3 className="font-semibold">{t("home.features.aiProfessor.title")}</h3>
-                <p className="text-sm text-muted-foreground mt-2">{t("home.features.aiProfessor.desc")}</p>
-              </div>
-              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
-                <h3 className="font-semibold">{t("home.features.gamification.title")}</h3>
-                <p className="text-sm text-muted-foreground mt-2">{t("home.features.gamification.desc")}</p>
-              </div>
-              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
-                <h3 className="font-semibold">{t("home.features.progress.title")}</h3>
-                <p className="text-sm text-muted-foreground mt-2">{t("home.features.progress.desc")}</p>
-              </div>
-              <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-6 shadow-none">
-                <h3 className="font-semibold">{t("home.features.vocabulary.title")}</h3>
-                <p className="text-sm text-muted-foreground mt-2">
-                  {showWaitlist ? t("home.features.vocabulary.descWaitlist") : t("home.features.vocabulary.desc", counts)}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HomeFeaturesSection
+          t={t}
+          counts={counts}
+          showWaitlist={showWaitlist}
+          betaPhaseActive={betaPhaseActive}
+        />
 
         {/* Modules (DB-backed) */}
         <section id="units" className="w-full bg-background">
