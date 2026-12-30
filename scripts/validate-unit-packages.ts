@@ -55,7 +55,7 @@ function isJsonFile(p: string) {
   return p.toLowerCase().endsWith(".json");
 }
 
-const IGNORE_DIRS = new Set(["node_modules", "_reports", "_ai-prompts"]);
+const IGNORE_DIRS = new Set(["node_modules", "_reports", "_ai-prompts", "_test-output"]);
 
 function listJsonFilesRecursive(dir: string): string[] {
   const out: string[] = [];

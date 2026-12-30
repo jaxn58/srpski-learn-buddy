@@ -212,70 +212,70 @@
             "order": 1,
             "questionType": "translation",
             "question": "Hello (informal)",
-            "correctAnswer": ""
+            "correctAnswer": "Zdravo"
           },
           {
             "questionId": "u1_translation_q2",
             "order": 2,
             "questionType": "translation",
             "question": "Good day",
-            "correctAnswer": ""
+            "correctAnswer": "Dobar dan"
           },
           {
             "questionId": "u1_translation_q3",
             "order": 3,
             "questionType": "translation",
             "question": "Good morning",
-            "correctAnswer": ""
+            "correctAnswer": "Dobro jutro"
           },
           {
             "questionId": "u1_translation_q4",
             "order": 4,
             "questionType": "translation",
             "question": "Good evening",
-            "correctAnswer": ""
+            "correctAnswer": "Dobro veče"
           },
           {
             "questionId": "u1_translation_q5",
             "order": 5,
             "questionType": "translation",
             "question": "Good night",
-            "correctAnswer": ""
+            "correctAnswer": "Laku noć"
           },
           {
             "questionId": "u1_translation_q6",
             "order": 6,
             "questionType": "translation",
             "question": "Goodbye",
-            "correctAnswer": ""
+            "correctAnswer": "Doviđenja"
           },
           {
             "questionId": "u1_translation_q7",
             "order": 7,
             "questionType": "translation",
             "question": "Thank you",
-            "correctAnswer": ""
+            "correctAnswer": "Hvala"
           },
           {
             "questionId": "u1_translation_q8",
             "order": 8,
             "questionType": "translation",
             "question": "Please / You're welcome",
-            "correctAnswer": ""
+            "correctAnswer": "Molim"
           },
           {
             "questionId": "u1_translation_q9",
             "order": 9,
             "questionType": "translation",
             "question": "Excuse me",
-            "correctAnswer": ""
+            "correctAnswer": "Izvinite"
           },
           {
             "questionId": "u1_translation_q10",
             "order": 10,
             "questionType": "translation",
             "question": "Yes / No",
-            "correctAnswer": ""
+            "correctAnswer": "Da / Ne"
           }
         ]
       },
@@ -288,70 +288,70 @@
             "order": 11,
             "questionType": "fillInBlank",
             "question": "_____ dan. (Good day.)",
-            "correctAnswer": ""
+            "correctAnswer": "Dobar"
           },
           {
             "questionId": "u1_fillInBlank_q12",
             "order": 12,
             "questionType": "fillInBlank",
             "question": "_____ noć. (Good night.)",
-            "correctAnswer": ""
+            "correctAnswer": "Laku"
           },
           {
             "questionId": "u1_fillInBlank_q13",
             "order": 13,
             "questionType": "fillInBlank",
             "question": "_____ vam. (Thank you.)",
-            "correctAnswer": ""
+            "correctAnswer": "Hvala"
           },
           {
             "questionId": "u1_fillInBlank_q14",
             "order": 14,
             "questionType": "fillInBlank",
             "question": "_____, molim. (Excuse me, please.)",
-            "correctAnswer": ""
+            "correctAnswer": "Izvinite"
           },
           {
             "questionId": "u1_fillInBlank_q15",
             "order": 15,
             "questionType": "fillInBlank",
             "question": "Ja _____ Alex. (I am Alex.)",
-            "correctAnswer": ""
+            "correctAnswer": "sam"
           },
           {
             "questionId": "u1_fillInBlank_q16",
             "order": 16,
             "questionType": "fillInBlank",
             "question": "Ne _____ srpski. (I don't speak Serbian.)",
-            "correctAnswer": ""
+            "correctAnswer": "govorim"
           },
           {
             "questionId": "u1_fillInBlank_q17",
             "order": 17,
             "questionType": "fillInBlank",
             "question": "_____ engleski. (I speak English.)",
-            "correctAnswer": ""
+            "correctAnswer": "Govorim"
           },
           {
             "questionId": "u1_fillInBlank_q18",
             "order": 18,
             "questionType": "fillInBlank",
             "question": "_____ li engleski? (Do you speak English?)",
-            "correctAnswer": ""
+            "correctAnswer": "Govorite"
           },
           {
             "questionId": "u1_fillInBlank_q19",
             "order": 19,
             "questionType": "fillInBlank",
             "question": "_____, hvala. (Yes, thank you.)",
-            "correctAnswer": ""
+            "correctAnswer": "Da"
           },
           {
             "questionId": "u1_fillInBlank_q20",
             "order": 20,
             "questionType": "fillInBlank",
             "question": "_____, izvinite. (No, excuse me.)",
-            "correctAnswer": ""
+            "correctAnswer": "Ne"
           }
         ]
       },
@@ -364,7 +364,12 @@
             "order": 21,
             "questionType": "multipleChoice",
             "question": "You meet someone in the morning. What do you say?",
-            "options": []
+            "options": [
+              "Dobro veče",
+              "Dobro jutro",
+              "Laku noć"
+            ],
+            "correctAnswer": "Dobro jutro"
           },
           {
             "questionId": "u1_multipleChoice_q22",
@@ -373,7 +378,8 @@
             "question": "Someone says \"Hvala.\" What do you reply?",
             "options": [
               "Molim",
-              "Izvinite"
+              "Izvinite",
+              "Doviđenja"
             ],
             "correctAnswer": "Molim"
           },
@@ -384,7 +390,8 @@
             "question": "You don't speak Serbian. What do you say?",
             "options": [
               "Govorim srpski.",
-              "Ne govorim srpski."
+              "Ne govorim srpski.",
+              "Razumem."
             ],
             "correctAnswer": "Ne govorim srpski."
           },
@@ -395,7 +402,8 @@
             "question": "You want to ask if someone speaks English. What do you say?",
             "options": [
               "Govorite li engleski?",
-              "Govorim engleski."
+              "Govorim engleski.",
+              "Ne razumem."
             ],
             "correctAnswer": "Govorite li engleski?"
           },
@@ -406,15 +414,22 @@
             "question": "Someone asks \"Turista?\" and you are a tourist. What do you say?",
             "options": [
               "Ne",
-              "Izvinite"
-            ]
+              "Izvinite",
+              "Da"
+            ],
+            "correctAnswer": "Da"
           },
           {
             "questionId": "u1_multipleChoice_q26",
             "order": 26,
             "questionType": "multipleChoice",
             "question": "It's evening and you want to greet someone. What do you say?",
-            "options": []
+            "options": [
+              "Dobro jutro",
+              "Dobro veče",
+              "Laku noć"
+            ],
+            "correctAnswer": "Dobro veče"
           },
           {
             "questionId": "u1_multipleChoice_q27",
@@ -422,8 +437,11 @@
             "questionType": "multipleChoice",
             "question": "You're leaving. What do you say?",
             "options": [
+              "Zdravo",
+              "Doviđenja",
               "Molim"
-            ]
+            ],
+            "correctAnswer": "Doviđenja"
           },
           {
             "questionId": "u1_multipleChoice_q28",
@@ -431,6 +449,7 @@
             "questionType": "multipleChoice",
             "question": "You want to say \"Excuse me.\" What do you say?",
             "options": [
+              "Hvala",
               "Izvinite",
               "Molim"
             ],
@@ -442,9 +461,11 @@
             "questionType": "multipleChoice",
             "question": "You understand something. What do you say?",
             "options": [
+              "Razumem",
+              "Ne razumem",
               "Ne govorim"
             ],
-            "correctAnswer": "Ne govorim"
+            "correctAnswer": "Razumem"
           },
           {
             "questionId": "u1_multipleChoice_q30",
@@ -452,10 +473,11 @@
             "questionType": "multipleChoice",
             "question": "You want to introduce yourself. What do you say?",
             "options": [
+              "Ja sam...",
               "Govorim...",
               "Ime je..."
             ],
-            "correctAnswer": "Govorim..."
+            "correctAnswer": "Ja sam..."
           }
         ]
       },
@@ -468,70 +490,70 @@
             "order": 31,
             "questionType": "fillInBlank",
             "question": "Ja _____ Alex. (I am Alex.)",
-            "correctAnswer": ""
+            "correctAnswer": "sam"
           },
           {
             "questionId": "u1_fillInBlank_q32",
             "order": 32,
             "questionType": "fillInBlank",
             "question": "Ti _____ turista? (Are you a tourist?)",
-            "correctAnswer": ""
+            "correctAnswer": "si"
           },
           {
             "questionId": "u1_fillInBlank_q33",
             "order": 33,
             "questionType": "fillInBlank",
             "question": "On _____ konobar. (He is a waiter.)",
-            "correctAnswer": ""
+            "correctAnswer": "je"
           },
           {
             "questionId": "u1_fillInBlank_q34",
             "order": 34,
             "questionType": "fillInBlank",
             "question": "Ona _____ turistkinja. (She is a tourist.)",
-            "correctAnswer": ""
+            "correctAnswer": "je"
           },
           {
             "questionId": "u1_fillInBlank_q35",
             "order": 35,
             "questionType": "fillInBlank",
             "question": "Ja _____ iz Engleske. (I am from England.)",
-            "correctAnswer": ""
+            "correctAnswer": "sam"
           },
           {
             "questionId": "u1_fillInBlank_q36",
             "order": 36,
             "questionType": "fillInBlank",
             "question": "Ti _____ iz Srbije? (Are you from Serbia?)",
-            "correctAnswer": ""
+            "correctAnswer": "si"
           },
           {
             "questionId": "u1_fillInBlank_q37",
             "order": 37,
             "questionType": "fillInBlank",
             "question": "Marko _____ ovde*. (Marko is here.)",
-            "correctAnswer": ""
+            "correctAnswer": "je"
           },
           {
             "questionId": "u1_fillInBlank_q38",
             "order": 38,
             "questionType": "fillInBlank",
             "question": "Ana _____ tamo. (Ana is there.)",
-            "correctAnswer": ""
+            "correctAnswer": "je"
           },
           {
             "questionId": "u1_fillInBlank_q39",
             "order": 39,
             "questionType": "fillInBlank",
             "question": "Ja _____ student. (I am a student.)",
-            "correctAnswer": ""
+            "correctAnswer": "sam"
           },
           {
             "questionId": "u1_fillInBlank_q40",
             "order": 40,
             "questionType": "fillInBlank",
             "question": "Ti _____ penzioner? (Are you a retiree?)",
-            "correctAnswer": ""
+            "correctAnswer": "si"
           }
         ]
       },
@@ -544,70 +566,120 @@
             "order": 41,
             "questionType": "multipleChoice",
             "question": "A: Dobar dan! B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Dobar dan!",
+            "options": [
+              "Laku noć.",
+              "Dobar dan!",
+              "Hvala."
+            ]
           },
           {
             "questionId": "u1_dialogueCompletion_q42",
             "order": 42,
             "questionType": "multipleChoice",
             "question": "A: Hvala vam. B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Molim.",
+            "options": [
+              "Molim.",
+              "Dovid̵enja.",
+              "Zdravo."
+            ]
           },
           {
             "questionId": "u1_dialogueCompletion_q43",
             "order": 43,
             "questionType": "multipleChoice",
             "question": "A: Govorite li engleski? B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Da, govorim.",
+            "options": [
+              "Da, govorim.",
+              "Ne govorim srpski.",
+              "Ja sam Alex."
+            ]
           },
           {
             "questionId": "u1_dialogueCompletion_q44",
             "order": 44,
             "questionType": "multipleChoice",
             "question": "A: Ti si turista? B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Da, ja sam turista.",
+            "options": [
+              "Ne razumem.",
+              "Da, ja sam turista.",
+              "Hvala."
+            ]
           },
           {
             "questionId": "u1_dialogueCompletion_q45",
             "order": 45,
             "questionType": "multipleChoice",
             "question": "A: Kako se zoveš? B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Ja sam Alex.",
+            "options": [
+              "Ja sam Alex.",
+              "Ti si Marko.",
+              "On je konobar."
+            ]
           },
           {
             "questionId": "u1_dialogueCompletion_q46",
             "order": 46,
             "questionType": "multipleChoice",
             "question": "A: Izvinite! B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Da?",
+            "options": [
+              "Molim.",
+              "Da?",
+              "Dovid̵enja."
+            ]
           },
           {
             "questionId": "u1_dialogueCompletion_q47",
             "order": 47,
             "questionType": "multipleChoice",
             "question": "A: Laku noć! B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Laku noć!",
+            "options": [
+              "Dobro jut ro.",
+              "Laku noć!",
+              "Dobar dan."
+            ]
           },
           {
             "questionId": "u1_dialogueCompletion_q48",
             "order": 48,
             "questionType": "multipleChoice",
             "question": "A: Ona je turistkinja? B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Da, ona je turistkinja.",
+            "options": [
+              "Da, ona je turistkinja.",
+              "Ne, ja sam turista.",
+              "Ti si turista."
+            ]
           },
           {
             "questionId": "u1_dialogueCompletion_q49",
             "order": 49,
             "questionType": "multipleChoice",
             "question": "A: Ne razumem*. B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Govorite li engleski?",
+            "options": [
+              "Hvala.",
+              "Govorite li engleski?",
+              "Ja sam Alex."
+            ]
           },
           {
             "questionId": "u1_dialogueCompletion_q50",
             "order": 50,
             "questionType": "multipleChoice",
             "question": "A: Dovid̵enja! B: ___",
-            "correctAnswer": ""
+            "correctAnswer": "Dovid̵enja!",
+            "options": [
+              "Zdravo!",
+              "Dovid̵enja!",
+              "Dobro veče."
+            ]
           }
         ]
       }
