@@ -252,6 +252,9 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
   const isAdmin = user?.role === "admin" || user?.role === "superadmin";
   const isAdminRoute = location === "/admin" || location.startsWith("/admin/");
   const isChatRoute = location === "/chat" || location.startsWith("/chat/");
+  // The current app has no dedicated first-login route. Hide the Buddy button
+  // on the AI Buddy page; public first-visit screens never mount this layout.
+  const hideBuddyButton = isChatRoute;
 
   if (loading) {
     return <DashboardLayoutSkeleton />;
@@ -278,7 +281,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                 {children}
               </div>
             </SidebarInset>
-            {!isChatRoute && <FloatingChatButton />}
+            {!hideBuddyButton && <FloatingChatButton />}
           </SidebarProvider>
         ) : (
           <div
@@ -293,12 +296,12 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                 "w-full max-w-7xl mx-auto p-4 md:p-6 lg:p-8 pt-6",
                 isChatRoute && "flex-1 flex flex-col min-h-0 overflow-hidden pt-0",
                 isChatRoute && isMobile && "p-0",
-                !isChatRoute && "md:pb-[104px]"
+                !hideBuddyButton && "pb-24 md:pb-[104px]"
               )}
             >
               {children}
             </main>
-            {!isChatRoute && <FloatingChatButton />}
+            {!hideBuddyButton && <FloatingChatButton />}
           </div>
         )}
       </SignedIn>
