@@ -27,10 +27,10 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useAction, useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { useFeatureAccess, canUseLearning } from "@/hooks/useFeatureAccess";
+import { useFeatureAccess, canUseChatLibrary, canUseLearning } from "@/hooks/useFeatureAccess";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { AlertTriangle, UserCircle } from "lucide-react";
+import { AlertTriangle, Library, UserCircle } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { MySubscriptionContent } from "./MySubscription";
 import { GamificationModal } from "@/components/GamificationModal";
@@ -106,6 +106,7 @@ export default function Profile() {
   // Standalone Buddy users (no learning) should not see learning-only features
   // like XP/level (gamification) or the public leaderboard opt-in.
   const showLearning = canUseLearning(featureAccess);
+  const showChatLibrary = canUseChatLibrary(featureAccess);
 
   const subscribeCommunity = useMutation(api.newsletter.subscribeMyCommunityUpdates);
   const unsubscribeCommunity = useMutation(api.newsletter.unsubscribeMyCommunityUpdates);
@@ -556,6 +557,23 @@ export default function Profile() {
           </div>
         </CardContent>
       </Card>
+
+      {showChatLibrary && (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("profile.library.title")}</CardTitle>
+            <CardDescription>{t("profile.library.desc")}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/library">
+              <Button variant="outline" className="gap-2">
+                <Library className="h-4 w-4" />
+                {t("profile.library.open")}
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>

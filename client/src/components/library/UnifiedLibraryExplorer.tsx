@@ -66,8 +66,10 @@ export function UnifiedLibraryExplorer({
   const { t, i18n } = useTranslation();
   const convex = useConvex();
   const isMobile = useIsMobile();
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   const searchString = useSearch();
+  const libraryPath =
+    location === "/chat" || location.startsWith("/chat/") ? "/chat" : "/library";
   const featureAccess = useFeatureAccess();
   const showKnowledgeBase = canUseKnowledgeRack(featureAccess);
 
@@ -82,10 +84,11 @@ export function UnifiedLibraryExplorer({
       const params = new URLSearchParams(searchString);
       params.set("section", section);
       params.delete("upload");
-      setLocation(`/library?${params.toString()}`);
+      if (libraryPath === "/chat") params.set("tab", "library");
+      setLocation(`${libraryPath}?${params.toString()}`);
       setExpandedDrives((prev) => ({ ...prev, [section]: true }));
     },
-    [searchString, setLocation, showKnowledgeBase]
+    [libraryPath, searchString, setLocation, showKnowledgeBase]
   );
 
   const activateDrive = useCallback(
@@ -541,10 +544,17 @@ export function UnifiedLibraryExplorer({
     if (shouldUpload && showKnowledgeBase && activeSection === "documents" && !uploadDisabled) {
       document.getElementById(LIBRARY_UPLOAD_INPUT_ID)?.click();
       params.delete("upload");
+      if (libraryPath === "/chat") params.set("tab", "library");
       const next = params.toString();
-      setLocation(next ? `/library?${next}` : "/library?section=documents");
+      setLocation(
+        next
+          ? `${libraryPath}?${next}`
+          : libraryPath === "/chat"
+            ? "/chat?tab=library&section=documents"
+            : "/library?section=documents"
+      );
     }
-  }, [openUploadOnMount, searchString, showKnowledgeBase, activeSection, setLocation, uploadDisabled]);
+  }, [libraryPath, openUploadOnMount, searchString, showKnowledgeBase, activeSection, setLocation, uploadDisabled]);
 
   const triggerUploadPicker = useCallback(() => {
     if (uploadDisabled) {

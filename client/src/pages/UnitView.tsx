@@ -537,7 +537,7 @@ export default function UnitView() {
         <div className="hidden md:flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center text-sm text-muted-foreground">
             <Link href="/dashboard" className="hover:text-foreground transition-colors">
-              {t("sidebar.dashboard")}
+              {t("sidebar.home")}
             </Link>
             {moduleTitle && moduleSlug && (
               <>
@@ -570,10 +570,10 @@ export default function UnitView() {
           <Link
             href={moduleSlug ? `/units#module-${moduleSlug}` : "/dashboard"}
             className="flex min-h-11 shrink-0 items-center gap-0.5 text-sm text-muted-foreground hover:text-foreground"
-            aria-label={moduleTitle || t("sidebar.dashboard")}
+            aria-label={moduleTitle || t("sidebar.home")}
           >
             <ChevronLeft className="h-4 w-4 shrink-0" />
-            <span className="max-w-[6.5rem] truncate">{moduleTitle || t("sidebar.dashboard")}</span>
+            <span className="max-w-[6.5rem] truncate">{moduleTitle || t("sidebar.home")}</span>
           </Link>
           <p className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
             {unitMetadata.title}

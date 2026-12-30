@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Loader2 } from "lucide-react";
 import { MotionConfig } from "framer-motion";
 import { lazy, Suspense, useEffect } from "react";
-import { Route, Switch } from "wouter";
+import { Redirect, Route, Switch } from "wouter";
 import { DashboardLayoutSkeleton } from "./components/DashboardLayoutSkeleton";
 import { FeatureGate } from "./components/FeatureGate";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -130,7 +130,23 @@ function Router() {
             </ProtectedRoute>
           )}
         </Route>
+        <Route path="/modules">
+          {() => <Redirect to="/units" />}
+        </Route>
         <Route path="/units">
+          {() => (
+            <ProtectedRoute>
+              <Suspense fallback={<DashboardLayoutSkeleton />}>
+                <DashboardLayout>
+                  <FeatureGate allow={(a) => a.features.learning}>
+                    <Units />
+                  </FeatureGate>
+                </DashboardLayout>
+              </Suspense>
+            </ProtectedRoute>
+          )}
+        </Route>
+        <Route path="/learn">
           {() => (
             <ProtectedRoute>
               <Suspense fallback={<DashboardLayoutSkeleton />}>
