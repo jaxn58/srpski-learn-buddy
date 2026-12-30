@@ -248,70 +248,79 @@
             "order": 1,
             "questionType": "translation",
             "question": "Can you tonight?",
-            "correctAnswer": ""
+            "correctAnswer": "Možeš li večeras?"
           },
           {
             "questionId": "u7_translation_q2",
             "order": 2,
             "questionType": "translation",
             "question": "Let's meet at seven.",
-            "correctAnswer": ""
+            "correctAnswer": "Hajde da se nađemo u sedam.",
+            "acceptableAlternatives": [
+              "Hajde da se nađemo u sedam sati."
+            ]
           },
           {
             "questionId": "u7_translation_q3",
             "order": 3,
             "questionType": "translation",
             "question": "What are you doing on Friday?",
-            "correctAnswer": ""
+            "correctAnswer": "Šta radiš u petak?"
           },
           {
             "questionId": "u7_translation_q4",
             "order": 4,
             "questionType": "translation",
             "question": "I'm free tomorrow.",
-            "correctAnswer": ""
+            "correctAnswer": "Slobodan sam sutra.",
+            "acceptableAlternatives": [
+              "Slobodna sam sutra."
+            ]
           },
           {
             "questionId": "u7_translation_q5",
             "order": 5,
             "questionType": "translation",
             "question": "See you on Monday.",
-            "correctAnswer": ""
+            "correctAnswer": "Vidimo se u ponedeljak."
           },
           {
             "questionId": "u7_translation_q6",
             "order": 6,
             "questionType": "translation",
             "question": "At what time?",
-            "correctAnswer": ""
+            "correctAnswer": "U koliko sati?"
           },
           {
             "questionId": "u7_translation_q7",
             "order": 7,
             "questionType": "translation",
             "question": "I'm late.",
-            "correctAnswer": ""
+            "correctAnswer": "Kasnim."
           },
           {
             "questionId": "u7_translation_q8",
             "order": 8,
             "questionType": "translation",
             "question": "It's a deal.",
-            "correctAnswer": ""
+            "correctAnswer": "Dogovoreno."
           },
           {
             "questionId": "u7_translation_q9",
             "order": 9,
             "questionType": "translation",
             "question": "I'm hungry.",
-            "correctAnswer": ""
+            "correctAnswer": "Gladan sam.",
+            "acceptableAlternatives": [
+              "Gladna sam."
+            ]
           },
           {
             "questionId": "u7_translation_q10",
             "order": 10,
             "questionType": "translation",
             "question": "Cheers!",
-            "correctAnswer": ""
+            "correctAnswer": "Nazdravlje!"
           }
         ]
       },
@@ -324,70 +333,73 @@
             "order": 11,
             "questionType": "fillInBlank",
             "question": "Koliko je _____? (What time is it?)",
-            "correctAnswer": ""
+            "correctAnswer": "sati"
           },
           {
             "questionId": "u7_fillInBlank_q12",
             "order": 12,
             "questionType": "fillInBlank",
             "question": "Sada je _____ sati. (It is now seven o'clock.)",
-            "correctAnswer": ""
+            "correctAnswer": "sedam"
           },
           {
             "questionId": "u7_fillInBlank_q13",
             "order": 13,
             "questionType": "fillInBlank",
             "question": "Vidimo se u _____. (See you on Monday.)",
-            "correctAnswer": ""
+            "correctAnswer": "ponedeljak"
           },
           {
             "questionId": "u7_fillInBlank_q14",
             "order": 14,
             "questionType": "fillInBlank",
             "question": "Možeš li u _____? (Can you on Friday?)",
-            "correctAnswer": ""
+            "correctAnswer": "petak"
           },
           {
             "questionId": "u7_fillInBlank_q15",
             "order": 15,
             "questionType": "fillInBlank",
             "question": "Hajde da se nađemo _____. (Let's meet tonight.)",
-            "correctAnswer": ""
+            "correctAnswer": "večeras"
           },
           {
             "questionId": "u7_fillInBlank_q16",
             "order": 16,
             "questionType": "fillInBlank",
             "question": "_____ je subota. (Today is Saturday.)",
-            "correctAnswer": ""
+            "correctAnswer": "Danas"
           },
           {
             "questionId": "u7_fillInBlank_q17",
             "order": 17,
             "questionType": "fillInBlank",
             "question": "U _____ sati? (At what time?)",
-            "correctAnswer": ""
+            "correctAnswer": "koliko"
           },
           {
             "questionId": "u7_fillInBlank_q18",
             "order": 18,
             "questionType": "fillInBlank",
             "question": "_____ sam sutra. (I'm free tomorrow.)",
-            "correctAnswer": ""
+            "correctAnswer": "Slobodan",
+            "acceptableAlternatives": [
+              "Slobodna"
+            ]
           },
           {
             "questionId": "u7_fillInBlank_q19",
             "order": 19,
             "questionType": "fillInBlank",
             "question": "Pola _____ je 7:30. (Half eight is 7:30.)",
-            "correctAnswer": ""
+            "correctAnswer": "osam"
           },
           {
             "questionId": "u7_fillInBlank_q20",
             "order": 20,
             "questionType": "fillInBlank",
             "question": "Vidimo se _____. (See you later.)",
-            "correctAnswer": ""
+            "correctAnswer": "kasnije"
           }
         ]
       },
@@ -400,14 +412,24 @@
             "order": 21,
             "questionType": "multipleChoice",
             "question": "You want to suggest going to a café. What do you say?",
-            "options": []
+            "options": [
+              "Hajde da idemo u kafić.",
+              "Gde je kafić?",
+              "Ja sam u kafiću."
+            ],
+            "correctAnswer": "Hajde da idemo u kafić."
           },
           {
             "questionId": "u7_multipleChoice_q22",
             "order": 22,
             "questionType": "multipleChoice",
             "question": "Someone asks \"Možeš li večeras?\" What are they asking?",
-            "options": []
+            "options": [
+              "Where are you?",
+              "Can you tonight?",
+              "What time is it?"
+            ],
+            "correctAnswer": "Can you tonight?"
           },
           {
             "questionId": "u7_multipleChoice_q23",
@@ -415,44 +437,71 @@
             "questionType": "multipleChoice",
             "question": "You want to say \"I'm late.\" What do you say?",
             "options": [
+              "Kasnim.",
+              "Čekam.",
               "Idem."
             ],
-            "correctAnswer": "Idem."
+            "correctAnswer": "Kasnim."
           },
           {
             "questionId": "u7_multipleChoice_q24",
             "order": 24,
             "questionType": "multipleChoice",
             "question": "It's 5:30. How do you say this in Serbian?",
-            "options": []
+            "options": [
+              "Pet sati.",
+              "Pola šest.",
+              "Šest sati."
+            ],
+            "correctAnswer": "Pola šest."
           },
           {
             "questionId": "u7_multipleChoice_q25",
             "order": 25,
             "questionType": "multipleChoice",
             "question": "You want to ask \"At what time?\" What do you say?",
-            "options": []
+            "options": [
+              "Koliko je sati?",
+              "U koliko sati?",
+              "Sada je."
+            ],
+            "correctAnswer": "U koliko sati?"
           },
           {
             "questionId": "u7_multipleChoice_q26",
             "order": 26,
             "questionType": "multipleChoice",
             "question": "Someone says \"Nazdravlje!\" What do you reply?",
-            "options": []
+            "options": [
+              "Hvala.",
+              "Nazdravlje!",
+              "Doviđenja."
+            ],
+            "correctAnswer": "Nazdravlje!"
           },
           {
             "questionId": "u7_multipleChoice_q27",
             "order": 27,
             "questionType": "multipleChoice",
             "question": "You want to say \"See you on Friday.\" What do you say?",
-            "options": []
+            "options": [
+              "Vidimo se u petak.",
+              "Vidimo se petak.",
+              "Vidimo se sutra."
+            ],
+            "correctAnswer": "Vidimo se u petak."
           },
           {
             "questionId": "u7_multipleChoice_q28",
             "order": 28,
             "questionType": "multipleChoice",
             "question": "You're ordering coffee. What do you say?",
-            "options": []
+            "options": [
+              "Ja ću kafu.",
+              "Ja sam kafa.",
+              "Ja idem kafa."
+            ],
+            "correctAnswer": "Ja ću kafu."
           },
           {
             "questionId": "u7_multipleChoice_q29",
@@ -460,10 +509,11 @@
             "questionType": "multipleChoice",
             "question": "You want to say \"I'm hungry.\" What do you say?",
             "options": [
+              "Gladan sam. / Gladna sam.",
               "Pijem.",
               "Jedem."
             ],
-            "correctAnswer": "Pijem."
+            "correctAnswer": "Gladan sam. / Gladna sam."
           },
           {
             "questionId": "u7_multipleChoice_q30",
@@ -471,8 +521,11 @@
             "questionType": "multipleChoice",
             "question": "You want to ask for the bill. What do you say?",
             "options": [
-              "Meni, molim."
-            ]
+              "Meni, molim.",
+              "Račun, molim.",
+              "Hvala."
+            ],
+            "correctAnswer": "Račun, molim."
           }
         ]
       },
@@ -485,70 +538,70 @@
             "order": 31,
             "questionType": "fillInBlank",
             "question": "Ja _____ da dođem. (I can come.)",
-            "correctAnswer": ""
+            "correctAnswer": "mogu"
           },
           {
             "questionId": "u7_verbConjugation_q32",
             "order": 32,
             "questionType": "fillInBlank",
             "question": "Ti _____ večeras? (Can you tonight?)",
-            "correctAnswer": ""
+            "correctAnswer": "možeš"
           },
           {
             "questionId": "u7_verbConjugation_q33",
             "order": 33,
             "questionType": "fillInBlank",
             "question": "Ona _____ vino. (She drinks wine.)",
-            "correctAnswer": ""
+            "correctAnswer": "pije"
           },
           {
             "questionId": "u7_verbConjugation_q34",
             "order": 34,
             "questionType": "fillInBlank",
             "question": "Mi _____ da se nađemo. (We can meet.)",
-            "correctAnswer": ""
+            "correctAnswer": "možemo"
           },
           {
             "questionId": "u7_verbConjugation_q35",
             "order": 35,
             "questionType": "fillInBlank",
             "question": "Šta _____? (What are you drinking? - informal)",
-            "correctAnswer": ""
+            "correctAnswer": "piješ"
           },
           {
             "questionId": "u7_verbConjugation_q36",
             "order": 36,
             "questionType": "fillInBlank",
             "question": "Oni _____ u petak. (They can on Friday.)",
-            "correctAnswer": ""
+            "correctAnswer": "mogu"
           },
           {
             "questionId": "u7_verbConjugation_q37",
             "order": 37,
             "questionType": "fillInBlank",
             "question": "Ja _____ kafu. (I drink coffee.)",
-            "correctAnswer": ""
+            "correctAnswer": "pijem"
           },
           {
             "questionId": "u7_verbConjugation_q38",
             "order": 38,
             "questionType": "fillInBlank",
             "question": "Vi _____ sutra? (Can you tomorrow? - formal)",
-            "correctAnswer": ""
+            "correctAnswer": "možete"
           },
           {
             "questionId": "u7_verbConjugation_q39",
             "order": 39,
             "questionType": "fillInBlank",
             "question": "On _____ pivo. (He drinks beer.)",
-            "correctAnswer": ""
+            "correctAnswer": "pije"
           },
           {
             "questionId": "u7_verbConjugation_q40",
             "order": 40,
             "questionType": "fillInBlank",
             "question": "Mi _____ rakiju. (We drink rakija.)",
-            "correctAnswer": ""
+            "correctAnswer": "pijemo"
           }
         ]
       },
@@ -561,14 +614,24 @@
             "order": 41,
             "questionType": "multipleChoice",
             "question": "A: Šta radiš večeras?  B: ___",
-            "options": []
+            "options": [
+              "Slobodan sam.",
+              "Ja sam iz Srbije.",
+              "Hvala."
+            ],
+            "correctAnswer": "Slobodan sam."
           },
           {
             "questionId": "u7_dialogueCompletion_q42",
             "order": 42,
             "questionType": "multipleChoice",
             "question": "A: Hajde da se nađemo.  B: ___",
-            "options": []
+            "options": [
+              "U koliko sati?",
+              "Gde je pošta?",
+              "Ja sam turista."
+            ],
+            "correctAnswer": "U koliko sati?"
           },
           {
             "questionId": "u7_dialogueCompletion_q43",
@@ -576,7 +639,9 @@
             "questionType": "multipleChoice",
             "question": "A: U sedam sati?  B: ___",
             "options": [
-              "Dogovoreno."
+              "Dogovoreno.",
+              "Kako se zoveš?",
+              "Odakle si?"
             ],
             "correctAnswer": "Dogovoreno."
           },
@@ -585,7 +650,12 @@
             "order": 44,
             "questionType": "multipleChoice",
             "question": "A: Koliko je sati?  B: ___",
-            "options": []
+            "options": [
+              "Sedam sati.",
+              "U petak.",
+              "Večeras."
+            ],
+            "correctAnswer": "Sedam sati."
           },
           {
             "questionId": "u7_dialogueCompletion_q45",
@@ -593,23 +663,35 @@
             "questionType": "multipleChoice",
             "question": "A: Šta želite?  B: ___",
             "options": [
+              "Ja ću kafu.",
+              "Ja sam Alex.",
               "Vidimo se."
             ],
-            "correctAnswer": "Vidimo se."
+            "correctAnswer": "Ja ću kafu."
           },
           {
             "questionId": "u7_dialogueCompletion_q46",
             "order": 46,
             "questionType": "multipleChoice",
             "question": "A: Nazdravlje!  B: ___",
-            "options": []
+            "options": [
+              "Hvala.",
+              "Nazdravlje!",
+              "Doviđenja."
+            ],
+            "correctAnswer": "Nazdravlje!"
           },
           {
             "questionId": "u7_dialogueCompletion_q47",
             "order": 47,
             "questionType": "multipleChoice",
             "question": "A: Gladna sam.  B: ___",
-            "options": []
+            "options": [
+              "Hajde da idemo u restoran.",
+              "Ja sam iz Nemačke.",
+              "Koliko je sati?"
+            ],
+            "correctAnswer": "Hajde da idemo u restoran."
           },
           {
             "questionId": "u7_dialogueCompletion_q48",
@@ -617,7 +699,9 @@
             "questionType": "multipleChoice",
             "question": "A: Račun, molim.  B: ___",
             "options": [
-              "Izvolite."
+              "Izvolite.",
+              "Kako se zoveš?",
+              "Gde je banka?"
             ],
             "correctAnswer": "Izvolite."
           },
@@ -626,7 +710,12 @@
             "order": 49,
             "questionType": "multipleChoice",
             "question": "A: Možeš li u petak?  B: ___",
-            "options": []
+            "options": [
+              "Da, mogu.",
+              "Ja sam turista.",
+              "Hvala."
+            ],
+            "correctAnswer": "Da, mogu."
           },
           {
             "questionId": "u7_dialogueCompletion_q50",
@@ -634,7 +723,9 @@
             "questionType": "multipleChoice",
             "question": "A: Vidimo se!  B: ___",
             "options": [
-              "Vidimo se!"
+              "Vidimo se!",
+              "Kako si?",
+              "Šta radiš?"
             ],
             "correctAnswer": "Vidimo se!"
           }
@@ -648,50 +739,50 @@
             "questionId": "u7_vocabularyMatching_q51",
             "order": 51,
             "questionType": "matching",
-            "question": "Ponedeljak",
-            "correctAnswer": ""
+            "question": "_____ = Monday",
+            "correctAnswer": "Ponedeljak"
           },
           {
             "questionId": "u7_vocabularyMatching_q52",
             "order": 52,
             "questionType": "matching",
-            "question": "Utorak",
-            "correctAnswer": ""
+            "question": "_____ = Tuesday",
+            "correctAnswer": "Utorak"
           },
           {
             "questionId": "u7_vocabularyMatching_q53",
             "order": 53,
             "questionType": "matching",
-            "question": "Sreda",
-            "correctAnswer": ""
+            "question": "_____ = Wednesday",
+            "correctAnswer": "Sreda"
           },
           {
             "questionId": "u7_vocabularyMatching_q54",
             "order": 54,
             "questionType": "matching",
-            "question": "Četvrtak",
-            "correctAnswer": ""
+            "question": "_____ = Thursday",
+            "correctAnswer": "Četvrtak"
           },
           {
             "questionId": "u7_vocabularyMatching_q55",
             "order": 55,
             "questionType": "matching",
-            "question": "Petak",
-            "correctAnswer": ""
+            "question": "_____ = Friday",
+            "correctAnswer": "Petak"
           },
           {
             "questionId": "u7_vocabularyMatching_q56",
             "order": 56,
             "questionType": "matching",
-            "question": "Subota",
-            "correctAnswer": ""
+            "question": "_____ = Saturday",
+            "correctAnswer": "Subota"
           },
           {
             "questionId": "u7_vocabularyMatching_q57",
             "order": 57,
             "questionType": "matching",
-            "question": "Nedelja",
-            "correctAnswer": ""
+            "question": "_____ = Sunday",
+            "correctAnswer": "Nedelja"
           }
         ]
       },
@@ -704,42 +795,42 @@
             "order": 58,
             "questionType": "translation",
             "question": "Today",
-            "correctAnswer": ""
+            "correctAnswer": "Danas"
           },
           {
             "questionId": "u7_timeExpressions_q59",
             "order": 59,
             "questionType": "translation",
             "question": "Tomorrow",
-            "correctAnswer": ""
+            "correctAnswer": "Sutra"
           },
           {
             "questionId": "u7_timeExpressions_q60",
             "order": 60,
             "questionType": "translation",
             "question": "Tonight",
-            "correctAnswer": ""
+            "correctAnswer": "Večeras"
           },
           {
             "questionId": "u7_timeExpressions_q61",
             "order": 61,
             "questionType": "translation",
             "question": "Now",
-            "correctAnswer": ""
+            "correctAnswer": "Sada"
           },
           {
             "questionId": "u7_timeExpressions_q62",
             "order": 62,
             "questionType": "translation",
             "question": "Later",
-            "correctAnswer": ""
+            "correctAnswer": "Kasnije"
           },
           {
             "questionId": "u7_timeExpressions_q63",
             "order": 63,
             "questionType": "translation",
             "question": "Yesterday",
-            "correctAnswer": ""
+            "correctAnswer": "Juče"
           }
         ]
       },
@@ -751,50 +842,50 @@
             "questionId": "u7_fillInBlank_q64",
             "order": 64,
             "questionType": "fillInBlank",
-            "question": "Let's go to a café.",
-            "correctAnswer": ""
+            "question": "Hajde da _____ u kafić.",
+            "correctAnswer": "idemo"
           },
           {
             "questionId": "u7_fillInBlank_q65",
             "order": 65,
             "questionType": "fillInBlank",
-            "question": "Let's drink coffee.",
-            "correctAnswer": ""
+            "question": "Hajde da _____ kafu.",
+            "correctAnswer": "pijemo"
           },
           {
             "questionId": "u7_fillInBlank_q66",
             "order": 66,
             "questionType": "fillInBlank",
-            "question": "Let's meet.",
-            "correctAnswer": ""
+            "question": "Hajde da se _____.",
+            "correctAnswer": "nađemo"
           },
           {
             "questionId": "u7_fillInBlank_q67",
             "order": 67,
             "questionType": "fillInBlank",
-            "question": "Let's eat.",
-            "correctAnswer": ""
+            "question": "Hajde da _____.",
+            "correctAnswer": "jedemo"
           },
           {
             "questionId": "u7_fillInBlank_q68",
             "order": 68,
             "questionType": "fillInBlank",
-            "question": "Let's wait.",
-            "correctAnswer": ""
+            "question": "Hajde da _____.",
+            "correctAnswer": "čekamo"
           },
           {
             "questionId": "u7_fillInBlank_q69",
             "order": 69,
             "questionType": "fillInBlank",
-            "question": "Let's go to a restaurant.",
-            "correctAnswer": ""
+            "question": "Hajde da _____ u restoran.",
+            "correctAnswer": "idemo"
           },
           {
             "questionId": "u7_fillInBlank_q70",
             "order": 70,
             "questionType": "fillInBlank",
-            "question": "Let's sit.",
-            "correctAnswer": ""
+            "question": "Hajde da _____.",
+            "correctAnswer": "sedimo"
           }
         ]
       }

@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - beta
       - beta/production
 
 jobs:
@@ -30,4 +31,7 @@ jobs:
 
       - name: Typecheck (pnpm check)
         run: pnpm check
+
+      - name: Content and unit tests
+        run: pnpm test
 

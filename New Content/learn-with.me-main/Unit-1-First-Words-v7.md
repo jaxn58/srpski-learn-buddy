@@ -290,15 +290,15 @@ This section combines our new vocabulary into real-world phrases and short dialo
 | Dialogue Line | Options | Correct Answer (for database) |
 | :--- | :--- | :--- |
 | A: Dobar dan! B: ___ | A) Laku noć.  B) Dobar dan!  C) Hvala. | B) Dobar dan! |
-| A: Hvala vam. B: ___ | A) Molim.  B) Dovid̵enja.  C) Zdravo. | A) Molim. |
+| A: Hvala vam. B: ___ | A) Molim.  B) Doviđenja.  C) Zdravo. | A) Molim. |
 | A: Govorite li engleski? B: ___ | A) Da, govorim.  B) Ne govorim srpski.  C) Ja sam Alex. | A) Da, govorim. |
 | A: Ti si turista? B: ___ | A) Ne razumem.  B) Da, ja sam turista.  C) Hvala. | B) Da, ja sam turista. |
 | A: Kako se zoveš? B: ___ | A) Ja sam Alex.  B) Ti si Marko.  C) On je konobar. | A) Ja sam Alex. |
-| A: Izvinite! B: ___ | A) Molim.  B) Da?  C) Dovid̵enja. | B) Da? |
-| A: Laku noć! B: ___ | A) Dobro jut ro.  B) Laku noć!  C) Dobar dan. | B) Laku noć! |
+| A: Izvinite! B: ___ | A) Molim.  B) Da?  C) Doviđenja. | B) Da? |
+| A: Laku noć! B: ___ | A) Dobro jutro.  B) Laku noć!  C) Dobar dan. | B) Laku noć! |
 | A: Ona je turistkinja? B: ___ | A) Da, ona je turistkinja.  B) Ne, ja sam turista.  C) Ti si turista. | A) Da, ona je turistkinja. |
 | A: Ne razumem*. B: ___ | A) Hvala.  B) Govorite li engleski?  C) Ja sam Alex. | B) Govorite li engleski? |
-| A: Dovid̵enja! B: ___ | A) Zdravo!  B) Dovid̵enja!  C) Dobro veče. | B) Dovid̵enja! |
+| A: Doviđenja! B: ___ | A) Zdravo!  B) Doviđenja!  C) Dobro veče. | B) Doviđenja! |
 
 *Montenegro: Ne razumijem
 
