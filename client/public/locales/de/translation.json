@@ -1273,7 +1273,7 @@
   "chat.usage.spam.limitsPaid": "Dein Tarif-Limit: bis zu {{perMinute}} Nachrichten/Min., {{perHour}}/Stunde, max. {{maxLength}} Zeichen pro Nachricht.",
   "chat.usage.spam.duplicate": "Das Senden derselben Nachricht 3- oder mehrmals innerhalb von 5 Minuten wird blockiert.",
   "chat.usage.spam.staffNote": "Als Staff-Mitglied hast du unbegrenzten Zugang – keine Nachrichtenlimits.",
-  "chat.floatingButton.askAiBuddy": "Ask AI Buddy",
+  "chat.floatingButton.askAiBuddy": "Frag den AI Buddy",
   "chat.modal.title": "KI Lernbuddy",
   "chat.modal.subtitle": "Schnelle Hilfe gefällig?",
   "chat.modal.newChat": "Neuer Chat",
