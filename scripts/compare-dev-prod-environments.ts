@@ -260,26 +260,6 @@ async function compareEnvironments(): Promise<ComparisonResult> {
       console.log(`   ⚠️  Could not compare units: ${error.message}`);
     }
 
-    // Compare Onboarding Steps
-    try {
-      const devOnboarding = await devClient.query(api.onboarding.getAllOnboardingStepsV2).catch(() => []);
-      const prodOnboarding = await prodClient.query(api.onboarding.getAllOnboardingStepsV2).catch(() => []);
-      
-      console.log("   Onboarding Steps:");
-      console.log(`      Dev:  ${Array.isArray(devOnboarding) ? devOnboarding.length : 0} steps`);
-      console.log(`      Prod: ${Array.isArray(prodOnboarding) ? prodOnboarding.length : 0} steps`);
-      
-      if (Array.isArray(devOnboarding) && Array.isArray(prodOnboarding)) {
-        if (devOnboarding.length !== prodOnboarding.length) {
-          console.log(`      ⚠️  Count mismatch - Dev has ${devOnboarding.length - prodOnboarding.length} more steps`);
-        } else {
-          console.log("      ✅ Both have same onboarding steps");
-        }
-      }
-    } catch (error: any) {
-      console.log(`   ⚠️  Could not compare onboarding: ${error.message}`);
-    }
-
   } catch (error: any) {
     console.error(`❌ Error during comparison: ${error.message}`);
     throw error;

@@ -47,7 +47,6 @@ import {
   MessageCircle,
   PanelLeft,
   PanelRight,
-  Presentation,
   ScrollText,
   Send,
   Shield,
@@ -89,7 +88,6 @@ function AdminSidebar() {
         items: [
           { label: t("sidebar.userManagement"), path: "/admin", icon: <Users className="h-4 w-4" /> },
           { label: t("sidebar.waitlist"), path: "/admin/waitlist", icon: <Users className="h-4 w-4" /> },
-          { label: t("sidebar.onboarding"), path: "/admin/onboarding", icon: <Presentation className="h-4 w-4" /> },
           {
             label: t("sidebar.dashboardAnnouncements"),
             path: "/admin/dashboard-announcements",

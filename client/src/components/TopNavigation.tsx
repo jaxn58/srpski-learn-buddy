@@ -22,7 +22,6 @@ import {
   UserCircle,
   Users,
   Layers,
-  Presentation,
   Moon,
   Sun,
   Lock,
@@ -369,7 +368,6 @@ export function TopNavigation() {
         items: [
           { label: t("sidebar.userManagement"), href: "/admin", icon: <Users className="h-4 w-4" /> },
           { label: t("sidebar.waitlist"), href: "/admin/waitlist", icon: <Users className="h-4 w-4" /> },
-          { label: t("sidebar.onboarding"), href: "/admin/onboarding", icon: <Presentation className="h-4 w-4" /> },
           {
             label: t("sidebar.subscriptionAnalytics"),
             href: "/admin/subscription-analytics",

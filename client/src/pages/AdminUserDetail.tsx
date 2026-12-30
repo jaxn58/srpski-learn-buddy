@@ -397,7 +397,7 @@ export default function AdminUserDetail({ userId }: Props) {
             </div>
           </div>
           <p className="text-xs text-muted-foreground mt-4">
-            Onboarding and session preferences are stored locally on the user's device and cannot be viewed here.
+            Session preferences are stored locally on the user's device and cannot be viewed here.
           </p>
         </CardContent>
       </Card>

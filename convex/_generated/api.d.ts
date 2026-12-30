@@ -71,7 +71,6 @@ import type * as migrations_clearAutoAddedNoteMarker from "../migrations/clearAu
 import type * as migrations_deduplicateVocabulary from "../migrations/deduplicateVocabulary.js";
 import type * as modules from "../modules.js";
 import type * as newsletter from "../newsletter.js";
-import type * as onboarding from "../onboarding.js";
 import type * as platform from "../platform.js";
 import type * as progress from "../progress.js";
 import type * as schema_chat from "../schema/chat.js";
@@ -169,7 +168,6 @@ declare const fullApi: ApiFromModules<{
   "migrations/deduplicateVocabulary": typeof migrations_deduplicateVocabulary;
   modules: typeof modules;
   newsletter: typeof newsletter;
-  onboarding: typeof onboarding;
   platform: typeof platform;
   progress: typeof progress;
   "schema/chat": typeof schema_chat;

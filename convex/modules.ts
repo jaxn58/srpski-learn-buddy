@@ -433,8 +433,7 @@ export const getAllModulesAbsolute = query({
 // ============= TRANSLATION =============
 
 // Translate a module's EN title + description into German (superadmin-only).
-// Mirrors translateOnboardingEnToDe (convex/onboarding.ts): the caller (UI) fills
-// the DE fields for review — nothing is persisted here.
+// The caller (UI) fills the DE fields for review — nothing is persisted here.
 // @ts-ignore TS2589 TS2589 – Convex schema depth limit (50 tables)
 export const translateModuleEnToDe = action({
   args: {
