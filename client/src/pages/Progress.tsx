@@ -35,6 +35,9 @@ import {
   Footprints,
   Flag,
   Info,
+  Flame,
+  Target,
+  TrendingUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -512,7 +515,7 @@ export default function Progress() {
                   </div>
                 </div>
                 <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)]">
-                  <ProgressMark className="h-10 w-10" />
+                  <Zap className="h-10 w-10 text-[color:var(--gold-deep)]" />
                 </div>
               </CardContent>
             </Card>
@@ -536,7 +539,7 @@ export default function Progress() {
                   </div>
                 </div>
                 <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--red-soft)]">
-                  <ProgressMark className="h-10 w-10" />
+                  <Flame className="h-10 w-10 text-[color:var(--red-deep)]" />
                 </div>
               </CardContent>
             </Card>
@@ -546,7 +549,7 @@ export default function Progress() {
               <CardContent className="flex h-full flex-col justify-center p-6">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="rounded-[10px] bg-[color:var(--green-soft)] p-3 text-[color:var(--green)]">
-                    <ProgressMark className="h-6 w-6" />
+                    <Target className="h-6 w-6" />
                   </div>
                   <div>
                     <div className="text-sm text-muted-foreground">{t("progress.cards.weeklyGoal.title")}</div>
@@ -643,7 +646,7 @@ export default function Progress() {
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                     <div>
                       <CardTitle className="flex items-center gap-2">
-                        <ProgressMark className="h-5 w-5" />
+                        <TrendingUp className="h-5 w-5 text-primary" />
                         {t("progress.activity.title")}
                       </CardTitle>
                       <CardDescription>
@@ -833,7 +836,7 @@ export default function Progress() {
               <Card className="h-full">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <ProgressMark className="h-5 w-5" />
+                    <Target className="h-5 w-5 text-primary" />
                     {t("progress.accuracy.title")}
                   </CardTitle>
                   <CardDescription>{t("progress.accuracy.subtitle")}</CardDescription>

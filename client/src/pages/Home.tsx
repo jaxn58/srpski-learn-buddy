@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BookOpen, TrendingUp, Target, Sparkles, Check, Shield, Zap, Loader2, ListTodo, Minus, ChevronDown, ArrowRight, HardDrive, Percent } from "lucide-react";
+import { BookOpen, TrendingUp, Clock, Target, Sparkles, Check, DollarSign, Shield, Calendar, Zap, Loader2, ListTodo, Minus, ChevronDown, ArrowRight, HardDrive, Percent } from "lucide-react";
 import { FlagMark } from "@/components/illustrations/FlagMark";
 import { BrainMark } from "@/components/illustrations/BrainMark";
 import { CourseMark, EnergyMark, PlansMark } from "@/components/illustrations/featureMarks";
@@ -1645,7 +1645,7 @@ export default function Home() {
               <AccordionItem value="item-3" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <PlansMark className="h-5 w-5" />
+                    <Clock className="h-5 w-5 text-primary" />
                     {t('home.faq.q3.question')}
                   </div>
                 </AccordionTrigger>
@@ -1668,7 +1668,7 @@ export default function Home() {
               <AccordionItem value="item-4" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <PlansMark className="h-5 w-5" />
+                    <DollarSign className="h-5 w-5 text-primary" />
                     {t('home.faq.q4.question')}
                   </div>
                 </AccordionTrigger>
@@ -1771,7 +1771,7 @@ export default function Home() {
               <AccordionItem value="item-7" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <PlansMark className="h-5 w-5" />
+                    <Calendar className="h-5 w-5 text-primary" />
                     {t('home.faq.q7.question')}
                   </div>
                 </AccordionTrigger>
