@@ -14,6 +14,8 @@
   "common.mastered": "Gemeistert",
   "common.mastery.tooltip": "Beantworte 3 Mal richtig, um dieses Wort bzw. diese Frage zu meistern",
   "common.mastery.aria": "Richtige Antworten bis zur Meisterung: {{filled}} von 3",
+  "common.mastery.ofThree": "{{filled}} von 3",
+  "common.mastery.notStarted": "Nicht begonnen",
   "common.playing": "Spielt",
   "common.info": "Info",
   "common.unknown": "Unbekannt",

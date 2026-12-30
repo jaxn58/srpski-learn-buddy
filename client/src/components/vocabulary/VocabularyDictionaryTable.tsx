@@ -78,12 +78,12 @@ export function VocabularyDictionaryTable({
         return (
           <div
             key={row.id}
-            className="grid grid-cols-[44px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-start gap-3 px-4 py-3 transition-colors hover:bg-accent/3"
+            className="grid grid-cols-[44px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-center gap-3 px-4 py-3 transition-colors hover:bg-accent/3"
           >
             <Button
               variant="ghost"
               size="icon-sm"
-              className="mt-0.5 size-11 sm:size-8"
+              className="size-11 sm:size-8"
               onClick={() =>
                 onPlayAudio({
                   vocabularyId: row.id,
@@ -114,24 +114,36 @@ export function VocabularyDictionaryTable({
                 <div className="mt-1 text-sm text-muted-foreground italic">{row.note}</div>
               )}
               {/* Compact mastery/mistakes only visible on mobile */}
-              <div className="mt-1 flex items-center gap-3 sm:hidden">
-                <MasteryIndicator correctCount={correctCount} mastered={mastered} />
-                {incorrectCount > 0 && <MistakesIndicator count={incorrectCount} />}
+              <div className="mt-1 flex items-start gap-3 sm:hidden">
+                <MasteryIndicator
+                  correctCount={correctCount}
+                  mastered={mastered}
+                  variant="dictionary"
+                />
+                {incorrectCount > 0 && (
+                  <MistakesIndicator count={incorrectCount} variant="dictionary" />
+                )}
               </div>
             </div>
 
-            <div className="hidden sm:flex pt-0.5 justify-center">
-              <MasteryIndicator correctCount={correctCount} mastered={mastered} />
+            <div className="hidden sm:flex items-center justify-center">
+              <MasteryIndicator
+                correctCount={correctCount}
+                mastered={mastered}
+                variant="dictionary"
+              />
             </div>
 
-            <div className="hidden sm:flex pt-0.5 justify-center">
-              <MistakesIndicator count={incorrectCount} />
+            <div className="hidden sm:flex items-center justify-center">
+              {incorrectCount > 0 && (
+                <MistakesIndicator count={incorrectCount} variant="dictionary" />
+              )}
             </div>
 
             <Button
               variant="ghost"
               size="icon"
-              className="mt-0.5 size-[52px]"
+              className="size-[52px]"
               aria-label={t("unit.vocabTable.askBuddy", "Ask Learn Buddy")}
               title={t("unit.vocabTable.askBuddy", "Ask Learn Buddy")}
               onClick={() =>
@@ -141,7 +153,7 @@ export function VocabularyDictionaryTable({
                 )
               }
             >
-              <BrainMark className="h-[39px] w-[48px]" />
+              <BrainMark className="h-[27px] w-[34px] md:h-[39px] md:w-[48px]" />
             </Button>
           </div>
         );
