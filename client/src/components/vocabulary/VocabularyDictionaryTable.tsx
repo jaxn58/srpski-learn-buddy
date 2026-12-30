@@ -153,7 +153,7 @@ export function VocabularyDictionaryTable({
                 )
               }
             >
-              <BrainMark className="h-[39px] w-[48px]" />
+              <BrainMark className="h-[27px] w-[34px] md:h-[39px] md:w-[48px]" />
             </Button>
           </div>
         );
