@@ -52,7 +52,6 @@ const ChatAdmin = lazy(() => import("./pages/ChatAdmin"));
 const AdminEnergyConfig = lazy(() => import("./pages/AdminEnergyConfig"));
 const AdminStorageOverview = lazy(() => import("./pages/AdminStorageOverview"));
 const ChangelogAdmin = lazy(() => import("./pages/ChangelogAdmin"));
-const OnboardingAdmin = lazy(() => import("./pages/OnboardingAdmin"));
 const DashboardAnnouncementsAdmin = lazy(() => import("./pages/DashboardAnnouncementsAdmin"));
 const FeedbackManagement = lazy(() => import("./pages/FeedbackManagement"));
 const WishlistManagement = lazy(() => import("./pages/WishlistManagement"));
@@ -392,17 +391,6 @@ function Router() {
               <Suspense fallback={<DashboardLayoutSkeleton />}>
                 <DashboardLayout>
                   <ChangelogAdmin />
-                </DashboardLayout>
-              </Suspense>
-            </ProtectedRoute>
-          )}
-        </Route>
-        <Route path="/admin/onboarding">
-          {() => (
-            <ProtectedRoute>
-              <Suspense fallback={<DashboardLayoutSkeleton />}>
-                <DashboardLayout>
-                  <OnboardingAdmin />
                 </DashboardLayout>
               </Suspense>
             </ProtectedRoute>

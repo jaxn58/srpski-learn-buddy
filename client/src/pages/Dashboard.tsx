@@ -41,7 +41,6 @@ import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { WelcomeOnboarding } from "@/components/WelcomeOnboarding";
 import { AnimatedPage, AnimatedItem, AnimatedStagger } from "@/components/AnimatedPage";
 import {
   dashboardAnnouncementDismissKey,
@@ -234,7 +233,6 @@ export default function Dashboard() {
     user ? { sort: "top" } : "skip"
   );
 
-  const [showOnboarding, setShowOnboarding] = useState(false);
   const { play, playingAudioId, loadingAudioId } = useVocabularyAudioPlayback();
   const [showAnnouncementBanner, setShowAnnouncementBanner] = useState(true);
 
@@ -281,22 +279,6 @@ export default function Dashboard() {
     } catch {
       // ignore
     }
-  };
-
-  useEffect(() => {
-    if (user) {
-      const isDisabled = localStorage.getItem(`onboarding_disabled_${user._id}`);
-      if (!isDisabled) {
-        setShowOnboarding(true);
-      }
-    }
-  }, [user]);
-
-  const handleCloseOnboarding = (disableAutoShow: boolean = false) => {
-    if (user && disableAutoShow) {
-      localStorage.setItem(`onboarding_disabled_${user._id}`, "true");
-    }
-    setShowOnboarding(false);
   };
 
   const completedUnits = progress?.completedUnits || [];
@@ -431,16 +413,7 @@ export default function Dashboard() {
   }
 
   return (
-    <>
-      {showOnboarding && user && (
-        <WelcomeOnboarding
-          userName={user.name || user.email || t("common.there")}
-          onClose={handleCloseOnboarding}
-          language={displayLanguage}
-        />
-      )}
-
-      <AnimatedPage className="pb-24">
+    <AnimatedPage className="pb-24">
         {showAnnouncementBanner && activeAnnouncement && (
           <AnimatedItem className="mb-4">
             <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-4">
@@ -1184,8 +1157,7 @@ export default function Dashboard() {
             </AnimatedItem>
           </AnimatedStagger>
         </AnimatedItem>
-      </AnimatedPage>
-    </>
+    </AnimatedPage>
   );
 }
 

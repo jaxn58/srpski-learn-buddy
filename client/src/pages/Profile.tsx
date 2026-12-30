@@ -121,7 +121,6 @@ export default function Profile() {
   // `avatarUrlInput` is a manual override (Advanced) that can be persisted
   const [avatarUrlInput, setAvatarUrlInput] = useState("");
   const [publicEnabled, setPublicEnabled] = useState(true);
-  const [onboardingEnabled, setOnboardingEnabled] = useState(true);
   const [saving, setSaving] = useState(false);
   const [languageSaving, setLanguageSaving] = useState(false);
   const [uiLanguage, setUiLanguage] = useState<"en" | "de">("en");
@@ -134,11 +133,6 @@ export default function Profile() {
     setAvatarUrlInput(user.publicAvatarUrl ?? "");
     setPublicEnabled(user.leaderboardPublicEnabled ?? true);
     setUiLanguage(user.learningLanguage === "de" ? "de" : "en");
-
-    // Onboarding toggle is currently controlled via localStorage in Dashboard.tsx.
-    // If the key exists, onboarding is disabled.
-    const disabled = localStorage.getItem(`onboarding_disabled_${user._id}`) === "true";
-    setOnboardingEnabled(!disabled);
   }, [user]);
 
   useEffect(() => {
@@ -452,26 +446,6 @@ export default function Profile() {
               </div>
             )}
 
-            <div className="space-y-1">
-              <div className="flex items-center justify-between gap-3">
-                <Label className="text-sm font-medium">{t("profile.onboarding.label")}</Label>
-                <Switch
-                  checked={onboardingEnabled}
-                  onCheckedChange={(checked) => {
-                    setOnboardingEnabled(checked);
-                    if (!user) return;
-                    const key = `onboarding_disabled_${user._id}`;
-                    if (checked) localStorage.removeItem(key);
-                    else localStorage.setItem(key, "true");
-                  }}
-                  disabled={saving}
-                />
-              </div>
-              <p className="text-sm text-muted-foreground">
-                {t("profile.onboarding.hint")}
-              </p>
-            </div>
-
             <div className="space-y-2">
               <Label className="text-sm font-medium">{t("session.preference.label")}</Label>
               <RadioGroup
@@ -573,8 +547,6 @@ export default function Profile() {
                   setNickname(user.publicNickname ?? "");
                   setAvatarUrlInput(user.publicAvatarUrl ?? "");
                   setPublicEnabled(user.leaderboardPublicEnabled ?? true);
-                  const disabled = localStorage.getItem(`onboarding_disabled_${user._id}`) === "true";
-                  setOnboardingEnabled(!disabled);
                 }}
                 disabled={saving}
               >
