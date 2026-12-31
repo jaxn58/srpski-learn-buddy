@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Shield, RefreshCw, FileText } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { DictionaryMark, PinMark, RepeatMark, ShieldMark } from "@/components/illustrations/appMarks";
 import { FlagMark } from "@/components/illustrations/FlagMark";
 import { AppFooter } from "@/components/AppFooter";
 import { useTranslation } from "react-i18next";
@@ -369,15 +370,15 @@ export default function Terms() {
           <div className="space-y-3">
             <div className="flex items-center gap-2 flex-wrap">
               <Badge variant="secondary">
-                <FileText className="h-3.5 w-3.5 mr-2" />
+                <DictionaryMark className="h-3.5 w-3.5 mr-2" />
                 {c.badges.terms}
               </Badge>
               <Badge variant="outline">
-                <Shield className="h-3.5 w-3.5 mr-2" />
+                <ShieldMark className="h-3.5 w-3.5 mr-2" />
                 {c.badges.privacy}
               </Badge>
               <Badge variant="outline">
-                <RefreshCw className="h-3.5 w-3.5 mr-2" />
+                <RepeatMark className="h-3.5 w-3.5 mr-2" />
                 {c.badges.refunds}
               </Badge>
             </div>
@@ -414,7 +415,7 @@ export default function Terms() {
           <Card className="border border-[color:var(--line-soft)] shadow-none">
             <CardHeader>
               <CardTitle>
-                <span className="mr-2">📌</span>
+                <PinMark className="mr-2 inline-block h-5 w-5 align-text-bottom" />
                 {c.importantSummaryTitle}
               </CardTitle>
             </CardHeader>

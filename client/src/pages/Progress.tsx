@@ -23,22 +23,19 @@ import {
   RadialBar,
   PolarAngleAxis,
 } from "recharts";
+import { ArrowRight } from "lucide-react";
 import {
-  Calendar,
-  Zap,
-  CheckCircle2,
-  Trophy,
-  ArrowRight,
-  Star,
-  Award,
-  Lock,
-  Footprints,
-  Flag,
-  Info,
-  Flame,
-  Target,
-  TrendingUp,
-} from "lucide-react";
+  AchievementFlagMark,
+  AwardMark,
+  CalendarMark,
+  CheckCircleMark,
+  FootprintsMark,
+  InfoMark,
+  StreakMark,
+  TargetMark,
+  TrendUpMark,
+  UnitLockMark,
+} from "@/components/illustrations/appMarks";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Progress as ProgressBar } from "@/components/ui/progress";
@@ -47,7 +44,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { formatDateEU, formatDateShortEU, formatMonthYearShortEU } from "@/lib/utils";
 import { GamificationModal } from "@/components/GamificationModal";
-import { CourseMark } from "@/components/illustrations/featureMarks";
+import { CourseMark, EnergyMark, ProgressMark, VocabularyQuizMark } from "@/components/illustrations/featureMarks";
 
 type AchievementTone = "units" | "xp" | "misc";
 type AchievementIconComponent = React.ComponentType<{ className?: string }>;
@@ -66,13 +63,13 @@ const getAchievementTone = (badgeId: string): AchievementTone => {
 };
 
 const getAchievementIcon = (badgeId: string): AchievementIconComponent => {
-  if (badgeId === "first_steps") return Footprints;
-  if (badgeId === "unit_complete") return CheckCircle2;
-  if (badgeId === "five_units" || badgeId.startsWith("module_")) return Flag;
-  if (badgeId === "ten_units") return Trophy;
-  if (badgeId.startsWith("weeks_")) return Calendar;
-  if (badgeId.startsWith("xp_")) return Zap;
-  return Award;
+  if (badgeId === "first_steps") return FootprintsMark;
+  if (badgeId === "unit_complete") return CheckCircleMark;
+  if (badgeId === "five_units" || badgeId.startsWith("module_")) return AchievementFlagMark;
+  if (badgeId === "ten_units") return ProgressMark;
+  if (badgeId.startsWith("weeks_")) return CalendarMark;
+  if (badgeId.startsWith("xp_")) return EnergyMark;
+  return AwardMark;
 };
 
 const achievementToneEmblemClass = (tone: AchievementTone) => {
@@ -480,7 +477,7 @@ export default function Progress() {
                     <Link href="/vocabulary">
                       <Button variant="outline" className="min-h-11 gap-2">
                         {t("progress.cta.practiceVocabulary")}
-                        <Star className="h-4 w-4" />
+                        <VocabularyQuizMark className="h-4 w-4" scale={1.2} />
                       </Button>
                     </Link>
                   </div>
@@ -515,7 +512,7 @@ export default function Progress() {
                   </div>
                 </div>
                 <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)]">
-                  <Zap className="h-10 w-10 text-[color:var(--gold-deep)]" />
+                  <EnergyMark className="h-10 w-10" scale={1.16} />
                 </div>
               </CardContent>
             </Card>
@@ -539,7 +536,7 @@ export default function Progress() {
                   </div>
                 </div>
                 <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--red-soft)]">
-                  <Flame className="h-10 w-10 text-[color:var(--red-deep)]" />
+                  <StreakMark className="h-10 w-10" />
                 </div>
               </CardContent>
             </Card>
@@ -549,7 +546,7 @@ export default function Progress() {
               <CardContent className="flex h-full flex-col justify-center p-6">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="rounded-[10px] bg-[color:var(--green-soft)] p-3 text-[color:var(--green)]">
-                    <Target className="h-6 w-6" />
+                    <TargetMark className="h-6 w-6" />
                   </div>
                   <div>
                     <div className="text-sm text-muted-foreground">{t("progress.cards.weeklyGoal.title")}</div>
@@ -596,7 +593,7 @@ export default function Progress() {
                     <span className="text-sm text-muted-foreground">{t("progress.cards.weeklyGoal.howXpCalculated")}</span>
                     <GamificationModal trigger={
                       <Button variant="ghost" size="sm" className="min-h-11 gap-2">
-                        <Info className="h-4 w-4" />
+                        <InfoMark className="h-4 w-4" />
                         {t("progress.cards.weeklyGoal.learnMore")}
                       </Button>
                     } />
@@ -618,7 +615,7 @@ export default function Progress() {
                     </div>
                     <div className="flex justify-between text-sm mt-2">
                       <span className="text-muted-foreground flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[color:var(--green)]" />
+                        <CheckCircleMark className="h-4 w-4" />
                         {t("progress.cards.summary.masteryEfficiency")}
                       </span>
                       <span className="font-medium">{masteryEfficiencyLabel}</span>
@@ -646,7 +643,7 @@ export default function Progress() {
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                     <div>
                       <CardTitle className="flex items-center gap-2">
-                        <TrendingUp className="h-5 w-5 text-primary" />
+                        <TrendUpMark className="h-5 w-5" />
                         {t("progress.activity.title")}
                       </CardTitle>
                       <CardDescription>
@@ -716,7 +713,7 @@ export default function Progress() {
                       <div className="w-full rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--bg)] p-4">
                         <div className="flex items-center gap-3">
                           <div className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--paper)]">
-                            <Calendar className="h-5 w-5 text-muted-foreground" />
+                            <CalendarMark className="h-5 w-5" />
                           </div>
                           <div className="space-y-1">
                             <div className="text-sm font-semibold text-[color:var(--ink)]">{t("progress.activity.loading.title")}</div>
@@ -730,7 +727,7 @@ export default function Progress() {
                       <div className="flex w-full flex-col gap-4 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--bg)] p-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--paper)]">
-                            <Calendar className="h-5 w-5 text-muted-foreground" />
+                            <CalendarMark className="h-5 w-5" />
                           </div>
                           <div>
                             <div className="text-sm font-semibold text-[color:var(--ink)]">
@@ -836,7 +833,7 @@ export default function Progress() {
               <Card className="h-full">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Target className="h-5 w-5 text-primary" />
+                    <TargetMark className="h-5 w-5" />
                     {t("progress.accuracy.title")}
                   </CardTitle>
                   <CardDescription>{t("progress.accuracy.subtitle")}</CardDescription>
@@ -961,7 +958,7 @@ export default function Progress() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-[color:var(--ink)]">
-                  <Award className="h-5 w-5 text-[color:var(--gold-deep)]" />
+                  <AwardMark className="h-5 w-5" />
                   {t("progress.achievements")}
                 </CardTitle>
                 <CardDescription>{t("progress.achievements.desc")}</CardDescription>
@@ -1031,7 +1028,7 @@ export default function Progress() {
                                   </div>
                                   {!isUnlocked && (
                                     <div className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border border-[color:var(--line-soft)] bg-[color:var(--paper)]">
-                                      <Lock className="h-3.5 w-3.5 text-[color:var(--ink-soft)]" />
+                                      <UnitLockMark className="h-3.5 w-3.5" />
                                     </div>
                                   )}
                                 </div>

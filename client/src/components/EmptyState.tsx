@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
 import { Link } from "wouter";
 
 export interface EmptyStateProps {
-  icon?: LucideIcon;
+  icon?: ComponentType<{ className?: string }>;
   title: string;
   description: string;
   action?: {

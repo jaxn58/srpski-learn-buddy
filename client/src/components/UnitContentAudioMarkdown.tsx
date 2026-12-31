@@ -3,7 +3,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Loader2, Volume2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { AudioMark } from "@/components/illustrations/featureMarks";
 import { useUnitContentAudioPlayback } from "@/hooks/useUnitContentAudioPlayback";
 import { formCaption, isCompactForm, isGlossHeader, isNoteHeader } from "@/components/MarkdownContent";
 
@@ -222,7 +223,7 @@ function AudioTable({
                   {anchorHash && loadingTextHash === anchorHash ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Volume2 className={`h-4 w-4 ${anchorHash && playingTextHash === anchorHash ? "text-primary" : "text-muted-foreground"}`} />
+                    <AudioMark className="h-4 w-4" />
                   )}
                 </Button>
               ) : null}
@@ -313,7 +314,7 @@ function AudioTable({
                             {showSpinner ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
                             ) : (
-                              <Volume2 className={`h-4 w-4 ${isPlaying ? "text-primary" : "text-muted-foreground"}`} />
+                              <AudioMark className="h-4 w-4" />
                             )}
                           </Button>
                           <span>{cellText}</span>

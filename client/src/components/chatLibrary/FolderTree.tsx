@@ -10,14 +10,12 @@ import {
   FolderOpen,
   FolderPlus,
   FolderSymlink,
-  Inbox,
   Pencil,
   Trash2,
   MoreHorizontal,
-  FileDown,
   Loader2,
-  Archive,
 } from "lucide-react";
+import { ArchiveMark, ExportPdfMark, InboxMark } from "@/components/illustrations/appMarks";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "@/hooks/useMobile";
 import {
@@ -255,7 +253,7 @@ function FolderRow({
                     {isExporting ? (
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                     ) : (
-                      <FileDown className="h-4 w-4 mr-2" />
+                      <ExportPdfMark className="h-4 w-4 mr-2" />
                     )}
                     {isExporting
                       ? t("chatLibrary.export.bulkProgress")
@@ -432,7 +430,7 @@ export function FolderTree({
                 : "text-foreground/90 hover:bg-muted/70",
               isUncategorizedDragOver && "ring-2 library-accent-ring ring-inset"
             )}
-            icon={<Inbox className="h-4 w-4 shrink-0 text-muted-foreground" />}
+            icon={<InboxMark className="h-4 w-4 shrink-0" />}
             label={<span className="truncate">{t("chatLibrary.uncategorized")}</span>}
             count={uncategorizedCount}
             actions={
@@ -464,7 +462,7 @@ export function FolderTree({
                       {isExportingUncategorized ? (
                         <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                       ) : (
-                        <FileDown className="h-4 w-4 mr-2" />
+                        <ExportPdfMark className="h-4 w-4 mr-2" />
                       )}
                       {isExportingUncategorized
                         ? t("chatLibrary.export.bulkProgress")
@@ -535,7 +533,7 @@ export function FolderTree({
                     ? "library-accent-bg text-[color:var(--blue)] font-medium"
                     : "text-foreground/90 hover:bg-muted/70"
                 )}
-                icon={<Archive className="h-4 w-4 shrink-0 text-muted-foreground" />}
+                icon={<ArchiveMark className="h-4 w-4 shrink-0" />}
                 label={<span className="truncate">{archiveEntry.label}</span>}
                 count={archiveEntry.count}
                 onClick={() => onSelectFolder(archiveEntry.id)}

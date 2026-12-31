@@ -14,7 +14,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Link } from "wouter";
-import { ListTodo, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { WishlistMark } from "@/components/illustrations/appMarks";
 import { formatDateTimeEU } from "@/lib/utils";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -118,7 +119,7 @@ export default function Wishlist() {
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="space-y-2">
           <div className="flex items-center gap-3">
-            <ListTodo className="h-7 w-7 text-primary" />
+            <WishlistMark className="h-7 w-7" />
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">{t("wishlist.title")}</h1>
           </div>
           <p className="text-sm md:text-base text-muted-foreground max-w-3xl">

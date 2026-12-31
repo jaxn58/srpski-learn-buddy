@@ -48,15 +48,14 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn, formatDateEU } from "@/lib/utils";
 import { getFolderMoveOptions, type LibraryFolder } from "@/lib/libraryTree";
 import {
-  FileText,
   FolderInput,
   Image,
   Loader2,
   MoreHorizontal,
   Pencil,
-  Search,
   Trash2,
 } from "lucide-react";
+import { DictionaryMark, SearchMark } from "@/components/illustrations/appMarks";
 import { useIsMobile } from "@/hooks/useMobile";
 
 const ALLOWED_EXTENSIONS = [".pdf", ".txt", ".md", ".jpg", ".jpeg", ".png", ".webp"];
@@ -64,7 +63,7 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 function fileIcon(fileType: string) {
   if (fileType.startsWith("image/")) return Image;
-  return FileText;
+  return DictionaryMark;
 }
 
 function formatSize(bytes: number): string {
@@ -274,7 +273,7 @@ export function DocumentList({
       <div className="flex flex-col gap-2 px-4 py-2 shrink-0">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative flex-1 min-w-0">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+            <SearchMark className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2" />
             <Input
               className="h-11 pl-8 text-sm"
               placeholder={t("knowledgeBase.searchPlaceholder")}
@@ -350,7 +349,7 @@ export function DocumentList({
 
       {!results.length ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-2 min-h-[240px] text-center px-6">
-          <FileText className="h-10 w-10 text-muted-foreground/40" />
+          <DictionaryMark className="h-10 w-10" />
           <p className="text-sm font-medium text-foreground">{t("knowledgeBase.empty.title")}</p>
           <p className="text-sm text-muted-foreground max-w-sm">{t("knowledgeBase.empty.hint")}</p>
           {uploadInputId && !uploadDisabled ? (

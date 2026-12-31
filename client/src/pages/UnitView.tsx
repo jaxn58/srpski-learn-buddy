@@ -7,8 +7,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { BookOpen, CheckCircle2, Lightbulb, Star, MessageSquare, Mic, PenTool, ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
+import { VocabularyMark } from "@/components/illustrations/featureMarks";
+import {
+  CheckCircleMark,
+  DialoguesMark,
+  ExercisesMark,
+  FeedbackMark,
+  GrammarMark,
+  LightbulbMark,
+  MasteryStarMark,
+} from "@/components/illustrations/appMarks";
 import { cn } from "@/lib/utils";
 import { Link, useLocation, useParams } from "wouter";
 import { MarkdownContent } from "@/components/MarkdownContent";
@@ -753,12 +763,12 @@ export default function UnitView() {
               <div className="flex gap-2">
                 {isCompleted && (
                   <Badge>
-                    <CheckCircle2 className="w-4 h-4 mr-1" /> {t("unit.completed")}
+                    <CheckCircleMark className="w-4 h-4 mr-1" /> {t("unit.completed")}
                   </Badge>
                 )}
                 {isMastered && (
                   <Badge>
-                    <Star className="w-4 h-4 mr-1" /> {t('unit.mastered')}
+                    <MasteryStarMark className="w-4 h-4 mr-1" /> {t('unit.mastered')}
                   </Badge>
                 )}
               </div>
@@ -775,12 +785,12 @@ export default function UnitView() {
           className="w-full"
         >
           <TabsList className="grid h-auto w-full grid-cols-3 gap-1 bg-muted p-1 md:grid-cols-6">
-            <TabsTrigger value="overview" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><Lightbulb className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.overview")}</span></TabsTrigger>
-            <TabsTrigger value="vocabulary" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><BookOpen className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.vocabulary")}</span></TabsTrigger>
-            <TabsTrigger value="grammar" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><BrainMark className="h-5 w-6 shrink-0 md:h-6 md:w-7"/> <span className="md:truncate">{tUnit("unit.tab.grammar")}</span></TabsTrigger>
-            <TabsTrigger value="phrases" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><MessageSquare className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.phrases")}</span></TabsTrigger>
-            <TabsTrigger value="dialogues" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><Mic className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.dialogues")}</span></TabsTrigger>
-            <TabsTrigger value="test" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><PenTool className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.exercises")}</span></TabsTrigger>
+            <TabsTrigger value="overview" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><LightbulbMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.overview")}</span></TabsTrigger>
+            <TabsTrigger value="vocabulary" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><VocabularyMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4" scale={1.14}/> <span className="md:truncate">{tUnit("unit.tab.vocabulary")}</span></TabsTrigger>
+            <TabsTrigger value="grammar" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><GrammarMark className="h-5 w-6 shrink-0 md:h-6 md:w-7"/> <span className="md:truncate">{tUnit("unit.tab.grammar")}</span></TabsTrigger>
+            <TabsTrigger value="phrases" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><FeedbackMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.phrases")}</span></TabsTrigger>
+            <TabsTrigger value="dialogues" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><DialoguesMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.dialogues")}</span></TabsTrigger>
+            <TabsTrigger value="test" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><ExercisesMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.exercises")}</span></TabsTrigger>
           </TabsList>
 
           <div className="mt-3 space-y-2 md:hidden">
@@ -800,12 +810,12 @@ export default function UnitView() {
               <div className="flex flex-wrap gap-2">
                 {isCompleted && (
                   <Badge>
-                    <CheckCircle2 className="w-4 h-4 mr-1" /> {t("unit.completed")}
+                    <CheckCircleMark className="w-4 h-4 mr-1" /> {t("unit.completed")}
                   </Badge>
                 )}
                 {isMastered && (
                   <Badge>
-                    <Star className="w-4 h-4 mr-1" /> {t("unit.mastered")}
+                    <MasteryStarMark className="w-4 h-4 mr-1" /> {t("unit.mastered")}
                   </Badge>
                 )}
               </div>

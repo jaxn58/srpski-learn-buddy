@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Zap } from "lucide-react";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 
 import { useFeatureAccess } from "@/hooks/useFeatureAccess";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -46,7 +46,7 @@ export function AvatarEnergyGauge({
       style={{ height: GAUGE_HEIGHT }}
       aria-label={label}
     >
-      <Zap className={cn("mb-0.5 h-2.5 w-2.5 shrink-0", statusClasses.text)} aria-hidden="true" />
+      <EnergyMark className="mb-0.5 h-2.5 w-2.5 shrink-0" scale={1.16} />
       <div className="relative w-[6px] flex-1 overflow-hidden rounded-full bg-muted/40">
         <div
           className={cn(

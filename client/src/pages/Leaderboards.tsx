@@ -5,7 +5,9 @@ import { XP_PER_LEVEL, WEEKLY_XP_TARGET } from "../../../convex/gamification";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { ChevronDown, Lock, Trophy } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { ProgressMark } from "@/components/illustrations/featureMarks";
+import { UnitLockMark } from "@/components/illustrations/appMarks";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -25,7 +27,7 @@ function RankBadge({ rank }: { rank: number }) {
         className={cn(base, "bg-[color:var(--gold)] text-[color:var(--on-gold)] border-[color:var(--ink)]")}
         aria-label={`Rank ${rank}`}
       >
-        <Trophy className="h-4 w-4" aria-hidden="true" />
+        <ProgressMark className="h-4 w-4" />
         <span className="sr-only">{`Rank ${rank}`}</span>
       </div>
     );
@@ -40,7 +42,7 @@ function RankBadge({ rank }: { rank: number }) {
         )}
         aria-label={`Rank ${rank}`}
       >
-        <Trophy className="h-4 w-4" aria-hidden="true" />
+        <ProgressMark className="h-4 w-4" />
         <span className="sr-only">{`Rank ${rank}`}</span>
       </div>
     );
@@ -55,7 +57,7 @@ function RankBadge({ rank }: { rank: number }) {
         )}
         aria-label={`Rank ${rank}`}
       >
-        <Trophy className="h-4 w-4" aria-hidden="true" />
+        <ProgressMark className="h-4 w-4" />
         <span className="sr-only">{`Rank ${rank}`}</span>
       </div>
     );
@@ -289,7 +291,7 @@ export default function Leaderboards() {
                                 )}
                               >
                                 {isLocked ? (
-                                  <Lock className="h-4 w-4" />
+                                  <UnitLockMark className="h-4 w-4" />
                                 ) : (
                                   <span className="font-bold">{level}</span>
                                 )}
@@ -333,7 +335,7 @@ export default function Leaderboards() {
                                 isLocked ? "bg-muted text-muted-foreground" : "bg-[color:var(--gold)] text-[color:var(--on-gold)]"
                               )}
                             >
-                              {isLocked ? <Lock className="h-4 w-4" /> : <span className="font-bold">{level}</span>}
+                              {isLocked ? <UnitLockMark className="h-4 w-4" /> : <span className="font-bold">{level}</span>}
                             </div>
                             <div className="min-w-0">
                               <div className="text-sm font-semibold">{t("progress.hero.levelBadge", { level })}</div>

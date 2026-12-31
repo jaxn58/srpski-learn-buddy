@@ -1,4 +1,4 @@
-import { ThumbsDown, ThumbsUp } from "lucide-react";
+import { ThumbsDownMark, ThumbsUpMark } from "@/components/illustrations/appMarks";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +58,7 @@ export function ChatMessageFeedback({
           )}
           aria-label={t("chat.feedback.helpful")}
         >
-          <ThumbsUp className="h-4 w-4" />
+          <ThumbsUpMark className="h-4 w-4" />
         </button>
         <button
           type="button"
@@ -71,7 +71,7 @@ export function ChatMessageFeedback({
           )}
           aria-label={t("chat.feedback.notHelpful")}
         >
-          <ThumbsDown className="h-4 w-4" />
+          <ThumbsDownMark className="h-4 w-4" />
         </button>
       </div>
     </div>

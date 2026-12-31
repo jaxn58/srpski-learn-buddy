@@ -16,7 +16,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, ThumbsUp, Shield } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { ShieldMark, ThumbsUpMark } from "@/components/illustrations/appMarks";
 import { formatDateTimeEU } from "@/lib/utils";
 import { toast } from "sonner";
 import { useEffect, useMemo, useState } from "react";
@@ -224,7 +225,7 @@ export default function WishlistItem() {
               }}
               disabled={voteBusy || !canUpvote}
             >
-              <ThumbsUp className="mr-2 h-4 w-4" />
+              <ThumbsUpMark className="mr-2 h-4 w-4" />
               {myHasUpvoted ? t("wishlistItem.upvote.remove") : t("wishlistItem.upvote.add")}
             </Button>
             {!canUpvote && (
@@ -240,7 +241,7 @@ export default function WishlistItem() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Shield className="h-5 w-5 text-primary" />
+              <ShieldMark className="h-5 w-5" />
               {t("wishlistItem.admin.title")}
             </CardTitle>
             <CardDescription>{t("wishlistItem.admin.desc")}</CardDescription>

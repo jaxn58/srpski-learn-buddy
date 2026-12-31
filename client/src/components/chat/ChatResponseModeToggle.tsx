@@ -1,4 +1,6 @@
-import { AlignLeft, AlignJustify, Zap, type LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+import { ModeCompactMark, ModeDetailedMark } from "@/components/illustrations/appMarks";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
@@ -21,9 +23,9 @@ type EnergyEstimate = {
   teaserOnly: boolean;
 };
 
-const MODES: { mode: ResponseMode; Icon: LucideIcon; labelKey: string }[] = [
-  { mode: "compact", Icon: AlignLeft, labelKey: "buddy.modeSelect.compact" },
-  { mode: "detailed", Icon: AlignJustify, labelKey: "buddy.modeSelect.detailed" },
+const MODES: { mode: ResponseMode; Icon: ComponentType<{ className?: string }>; labelKey: string }[] = [
+  { mode: "compact", Icon: ModeCompactMark, labelKey: "buddy.modeSelect.compact" },
+  { mode: "detailed", Icon: ModeDetailedMark, labelKey: "buddy.modeSelect.detailed" },
 ];
 
 /**
@@ -107,7 +109,7 @@ export function ChatResponseModeToggle({
                 <div className="font-semibold">{label}</div>
                 {costLabel && (
                   <div className="flex items-center gap-1 pt-0.5 tabular-nums">
-                    <Zap className="h-3 w-3 shrink-0" />
+                    <EnergyMark className="h-3 w-3 shrink-0" scale={1.16} />
                     {costLabel}
                   </div>
                 )}

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Construction, Sparkles } from "lucide-react";
+import { InDevelopmentMark, SparklesMark } from "@/components/illustrations/appMarks";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrainMark } from "@/components/illustrations/BrainMark";
 import {
@@ -61,7 +61,7 @@ export function HomeFeaturesSection(props: {
             <CardHeader>
               <BrainMark className={FEATURE_ICON_CLASS} />
               <div className="mb-1 inline-flex w-fit items-center gap-1 text-sm font-semibold text-[color:var(--ink-soft)]">
-                <Sparkles className="h-3 w-3" /> {t("home.features.aiBuddyContext.badge")}
+                <SparklesMark className="h-3 w-3" /> {t("home.features.aiBuddyContext.badge")}
               </div>
               <CardTitle>{t("home.features.aiBuddyContext.title")}</CardTitle>
               <CardDescription>{t("home.features.aiBuddyContext.desc")}</CardDescription>
@@ -73,8 +73,8 @@ export function HomeFeaturesSection(props: {
               <KnowledgeBaseMark className={FEATURE_ICON_CLASS} />
               {betaPhaseActive && (
                 <div className="mb-1 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[color:var(--ink-soft)]">
-                  <Sparkles className="h-3 w-3 shrink-0" />
-                  <Construction className="h-3 w-3 shrink-0" />
+                  <SparklesMark className="h-3 w-3 shrink-0" />
+                  <InDevelopmentMark className="h-3 w-3 shrink-0" />
                   {t("home.features.knowledgeRack.devBadge")}
                 </div>
               )}

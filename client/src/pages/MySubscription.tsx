@@ -8,7 +8,14 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useAction, useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { Calendar, Check, Clock, CreditCard, Sparkles, TrendingUp } from "lucide-react";
+import { Check } from "lucide-react";
+import {
+  CalendarMark,
+  ClockMark,
+  PaymentMark,
+  SparklesMark,
+  TrendUpMark,
+} from "@/components/illustrations/appMarks";
 import { EnergyMark } from "@/components/illustrations/featureMarks";
 import { useFeatureAccess } from "@/hooks/useFeatureAccess";
 import { TopupOptions } from "@/components/energy/TopupOptions";
@@ -139,7 +146,7 @@ function BetaAccessCard({ maxUnits, energyQuota, discountPercent }: BetaAccessCa
     <Card className="border border-[color:var(--line-soft)] bg-[color:var(--paper)] shadow-none">
       <CardHeader>
         <div className="flex items-center gap-3">
-          <Sparkles className="h-8 w-8 text-[color:var(--gold-deep)] shrink-0" />
+          <SparklesMark className="h-8 w-8 shrink-0" />
           <div>
             <CardTitle className="text-2xl">{t("subscription.betaAccess")}</CardTitle>
             <CardDescription className="text-base mt-1">
@@ -574,7 +581,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
                                       disabled={!checkoutReady || isPricingLockedForBeta}
                                       className="w-full"
                                     >
-                                      <CreditCard className="h-4 w-4 mr-2" />
+                                      <PaymentMark className="h-4 w-4 mr-2" />
                                       {t("subscription.continuePurchase")}
                                     </Button>
                                   </span>
@@ -666,7 +673,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
                                     disabled={!checkoutReady || isPricingLockedForBeta}
                                     className="w-full"
                                   >
-                                    <CreditCard className="h-4 w-4 mr-2" />
+                                    <PaymentMark className="h-4 w-4 mr-2" />
                                     {t("subscription.continuePurchase")}
                                   </Button>
                                 </span>
@@ -783,7 +790,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
                                       disabled={!checkoutReady || isPricingLockedForBeta}
                                       className="w-full"
                                     >
-                                      <CreditCard className="h-4 w-4 mr-2" />
+                                      <PaymentMark className="h-4 w-4 mr-2" />
                                       {t("subscription.continuePurchase")}
                                     </Button>
                                   </span>
@@ -921,7 +928,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <Clock className="h-5 w-5 text-primary" />
+                      <ClockMark className="h-5 w-5" />
                       <span className="font-semibold">{t('subscription.timeRemaining')}</span>
                     </div>
                     <span className="text-2xl font-bold">
@@ -937,7 +944,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
 
                 {/* Expiration Date */}
                 <div className="flex items-center gap-2 p-4 bg-muted rounded-lg">
-                  <Calendar className="h-5 w-5 text-primary" />
+                  <CalendarMark className="h-5 w-5" />
                   <div>
                     <div className="font-semibold">{t('subscription.expiresOn')}</div>
                     <div className="text-sm text-muted-foreground">
@@ -960,7 +967,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="h-5 w-5" />
+                <TrendUpMark className="h-5 w-5" />
                 {t('subscription.upgradeTitle')}
               </CardTitle>
               <CardDescription>
@@ -1026,7 +1033,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
                                 disabled={isCalculating || !checkoutReady || isPricingLockedForBeta}
                                 className="w-full"
                               >
-                                <CreditCard className="h-4 w-4 mr-2" />
+                                <PaymentMark className="h-4 w-4 mr-2" />
                                 {isCalculating ? t('subscription.calculating') : t('subscription.upgradeNow')}
                               </Button>
                             </span>

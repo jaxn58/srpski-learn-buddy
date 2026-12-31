@@ -35,10 +35,12 @@ import {
   ChevronRight,
   FolderSymlink,
   Loader2,
-  MessageSquare,
-  PanelLeft,
-  Upload,
 } from "lucide-react";
+import {
+  FeedbackMark,
+  SidebarPanelMark,
+  UploadMark,
+} from "@/components/illustrations/appMarks";
 import JSZip from "jszip";
 import { exportChatToPdfBlob } from "@/lib/exportChatPdf";
 
@@ -643,7 +645,7 @@ export function UnifiedLibraryExplorer({
                 onClick={() => setSidebarCollapsed((v) => !v)}
                 aria-label={t("chatLibrary.tree.toggleSidebar")}
               >
-                <PanelLeft className="h-4 w-4" />
+                <SidebarPanelMark className="h-4 w-4" />
               </Button>
             )}
 
@@ -689,7 +691,7 @@ export function UnifiedLibraryExplorer({
               {activeSection === "chats" && selectedSessionId && (
                 <Button variant="default" size="sm" className="h-11 text-sm" asChild>
                   <Link href={`/chat?session=${selectedSessionId}`}>
-                    <MessageSquare className="h-3.5 w-3.5 mr-1.5" />
+                    <FeedbackMark className="h-3.5 w-3.5 mr-1.5" />
                     {t("chatLibrary.sessions.open")}
                   </Link>
                 </Button>
@@ -706,7 +708,7 @@ export function UnifiedLibraryExplorer({
                     {isUploading ? (
                       <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
                     ) : (
-                      <Upload className="h-3.5 w-3.5 mr-1.5" />
+                      <UploadMark className="h-3.5 w-3.5 mr-1.5" />
                     )}
                     {t("myLibrary.uploadFile")}
                   </Button>
@@ -724,7 +726,7 @@ export function UnifiedLibraryExplorer({
                       {isUploading ? (
                         <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
                       ) : (
-                        <Upload className="h-3.5 w-3.5 mr-1.5" />
+                        <UploadMark className="h-3.5 w-3.5 mr-1.5" />
                       )}
                       {t("myLibrary.uploadFile")}
                     </label>

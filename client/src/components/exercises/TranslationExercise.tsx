@@ -4,7 +4,8 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Check, X, Eye, RotateCcw, Star, HelpCircle } from 'lucide-react';
+import { Check, X, Eye, HelpCircle } from 'lucide-react';
+import { MasteryStarMark, RepeatMark } from '@/components/illustrations/appMarks';
 import { useMutation, useQuery } from 'convex/react';
 import { api } from '../../../../convex/_generated/api';
 import type { Doc } from '../../../../convex/_generated/dataModel';
@@ -363,7 +364,7 @@ export function TranslationExercise({ title, instructions, questions, exerciseId
                           if (xpForQuestion > 0) {
                             return (
                               <Badge className="gap-1 bg-[color:var(--gold)] text-[color:var(--on-gold)] animate-bounce">
-                                <Star className="h-3 w-3 fill-current" />
+                                <MasteryStarMark className="h-3 w-3" />
                                 +{xpForQuestion} XP
                               </Badge>
                             );
@@ -401,7 +402,7 @@ export function TranslationExercise({ title, instructions, questions, exerciseId
             variant="outline"
             className="min-h-11 gap-2"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RepeatMark className="h-4 w-4" />
             Reset
           </Button>
         </div>
@@ -421,7 +422,7 @@ export function TranslationExercise({ title, instructions, questions, exerciseId
                 </div>
                 {sessionXP > 0 && (
                   <div className="flex items-center gap-2 font-semibold text-[color:var(--ink)]">
-                    <Star className="h-5 w-5 fill-[color:var(--gold)] text-[color:var(--gold)]" />
+                    <MasteryStarMark className="h-5 w-5" />
                     <span>Total session: +{sessionXP} XP</span>
                   </div>
                 )}

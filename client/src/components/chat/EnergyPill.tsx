@@ -1,7 +1,7 @@
 import { useFeatureAccess } from "@/hooks/useFeatureAccess";
 import { cn } from "@/lib/utils";
 import { getEnergyStatus, isEnergyBlockedByDebt, shouldShowEnergyTopUpCta } from "@/lib/energyStatus";
-import { Zap } from "lucide-react";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 import {
   Tooltip,
   TooltipContent,
@@ -49,7 +49,7 @@ export function EnergyPill({ className }: EnergyPillProps) {
               )}
               aria-label={`AI Energy available: ${available}`}
             >
-              <Zap className="h-3 w-3" />
+              <EnergyMark className="h-3 w-3" scale={1.16} />
               <span className="tabular-nums">{available}</span>
             </span>
           </TooltipTrigger>
@@ -57,7 +57,7 @@ export function EnergyPill({ className }: EnergyPillProps) {
             <div className="space-y-px text-sm leading-snug">
               <div className="font-semibold">{t("energy.title")}</div>
               <div className="flex items-center gap-1 pt-0.5 tabular-nums">
-                <Zap className="h-3 w-3 shrink-0" />
+                <EnergyMark className="h-3 w-3 shrink-0" scale={1.16} />
                 <span className="font-medium">{Math.max(0, quotaMonthly - usedThisPeriod)}</span>
                 <span className="opacity-60">/ {quotaMonthly}</span>
               </div>
