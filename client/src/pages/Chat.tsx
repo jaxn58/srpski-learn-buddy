@@ -316,6 +316,8 @@ export default function Chat() {
 
   const scrollRafRef = useRef(0);
   const chatWasEmptyRef = useRef(true);
+  const emptyChatRef = useRef(true);
+  emptyChatRef.current = messages.length === 0;
   useEffect(() => {
     const scroller = scrollRef.current;
     if (!scroller) return;
@@ -683,6 +685,11 @@ export default function Chat() {
     if (!isMobile) return;
     // Warte auf Tastatur-Animation, dann scrolle Input ins Sichtfeld
     setTimeout(() => {
+      // Leerer Chat bleibt oben. Der Autofokus darf den Begruessungskreis nicht unter die Tabs schieben.
+      if (emptyChatRef.current) {
+        if (scrollRef.current) scrollRef.current.scrollTop = 0;
+        return;
+      }
       inputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
       if (scrollRef.current) {
         scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
