@@ -222,7 +222,9 @@ function UnitTabContinueButton({
       const currentPad = parseFloat(row.style.paddingRight) || 0;
       const currentMargin = parseFloat(row.style.marginRight) || 0;
       const buttonRight = button.getBoundingClientRect().right;
-      const naturalRight = buttonRight + currentPad - currentMargin;
+      // Padding moves a right-aligned button left. A negative margin moves it right.
+      // Add both back so a later measurement still sees the uncorrected edge.
+      const naturalRight = buttonRight + currentPad + currentMargin;
       const idealRight = buddy.getBoundingClientRect().left - 24;
       const rightAligned = window.matchMedia("(min-width: 768px)").matches;
       // Desktop row is right-aligned: a gap larger than 24px is closed by
@@ -244,6 +246,7 @@ function UnitTabContinueButton({
     };
 
     updateClearance();
+    const frame = window.requestAnimationFrame(() => updateClearance());
     const observer = new MutationObserver(updateClearance);
     observer.observe(document.body, { childList: true, subtree: true });
     const resizeObserver = new ResizeObserver(updateClearance);
@@ -253,6 +256,7 @@ function UnitTabContinueButton({
     if (row.parentElement) resizeObserver.observe(row.parentElement);
     window.addEventListener("resize", updateClearance);
     return () => {
+      window.cancelAnimationFrame(frame);
       observer.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("resize", updateClearance);
