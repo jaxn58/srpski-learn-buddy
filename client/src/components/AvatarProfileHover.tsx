@@ -46,7 +46,7 @@ export function AvatarEnergyGauge({
       style={{ height: GAUGE_HEIGHT }}
       aria-label={label}
     >
-      <EnergyMark className={cn("mb-0.5 h-2.5 w-2.5 shrink-0", statusClasses.text)} scale={1.16} tone="current" />
+      <EnergyMark className="mb-0.5 h-2.5 w-2.5 shrink-0" scale={1.16} />
       <div className="relative w-[6px] flex-1 overflow-hidden rounded-full bg-muted/40">
         <div
           className={cn(

@@ -5,7 +5,7 @@ type AppMarkProps = {
   className?: string;
   /** Use the simplified drawing for sizes of about 16px and below. */
   small?: boolean;
-  /** Recolor the drawing with currentColor. Default keeps Nina's fixed colors. */
+  /** Recolor contours with currentColor. Fills stay Nina's colors. */
   tone?: "current";
 };
 
@@ -930,10 +930,10 @@ export function RepeatMark({ className, small }: AppMarkProps) {
 }
 
 /** star */
-export function MasteryStarMark({ className, small, tone }: AppMarkProps) {
+export function MasteryStarMark({ className, small }: AppMarkProps) {
   const useSmall = small ?? isSmallClass(className);
   return (
-    <AppMarkSvg className={className} tone={tone}>
+    <AppMarkSvg className={className}>
       {useSmall ? (
         <>
       <path d="M32 4l7.2 14.5 16 2.3-11.6 11.3 2.8 16L32 40.5 17.6 48.1l2.8-16L8.8 20.8l16-2.3z" fill="var(--gold)" stroke="var(--stroke)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"/>

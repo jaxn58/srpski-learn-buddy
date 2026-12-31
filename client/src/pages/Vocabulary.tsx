@@ -1073,7 +1073,7 @@ export default function Vocabulary() {
                   }}
                   className="min-h-11 flex-1 gap-2"
                 >
-                  <VocabularyMark className="h-4 w-4" scale={1.14} tone={mode === "learn" ? "current" : undefined} />
+                  <VocabularyMark className="h-4 w-4" scale={1.14} />
                   {t('vocabulary.learnMode')}
                 </Button>
                 <Button
@@ -1088,7 +1088,7 @@ export default function Vocabulary() {
                       : "min-h-11 flex-1 gap-2 border-[color:var(--accent)] text-foreground hover:bg-[color:var(--accent)]/10 hover:border-[color:var(--accent)]"
                   }
                 >
-                  <VocabularyQuizMark className="h-4 w-4" scale={1.2} tone={mode === "quiz" ? "current" : undefined} />
+                  <VocabularyQuizMark className="h-4 w-4" scale={1.2} />
                   {t('vocabulary.quizMode')}
                 </Button>
               </div>
@@ -1168,7 +1168,7 @@ export default function Vocabulary() {
                       }}
                     >
                       {mastered && (
-                        <MasteryStarMark className="mr-1.5 h-4 w-4" tone={isSelected ? "current" : undefined} />
+                        <MasteryStarMark className="mr-1.5 h-4 w-4" />
                       )}
                       {t('vocabulary.unit', { number: unit })}
                     </Button>
@@ -1237,7 +1237,7 @@ export default function Vocabulary() {
                             <Loader2 className="h-5 w-5 animate-spin" />
                           ) : (
                             <AudioMark
-                              className={`h-5 w-5 ${playingAudioId === displayWord._id ? "text-primary" : ""}`}
+                              className={playingAudioId === displayWord._id ? "h-5 w-5 text-primary" : "h-5 w-5"}
                               tone={playingAudioId === displayWord._id ? "current" : undefined}
                             />
                           )}

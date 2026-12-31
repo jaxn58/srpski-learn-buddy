@@ -692,12 +692,9 @@
   color: var(--destructive);
 }
 
-/* State recolor for marks that opt in via tone="current". Form and size stay. */
+/* State recolor for marks that opt in via tone="current". Only contours change. */
 .mark-tone-current :is(path, rect, circle, line, polyline, polygon)[stroke]:not([stroke="none"]) {
   stroke: currentColor;
-}
-.mark-tone-current :is(path, rect, circle, line, polyline, polygon)[fill]:not([fill="none"]) {
-  fill: currentColor;
 }
 
 /* Playful visual foundation */
