@@ -20,6 +20,7 @@ import {
   usdPerEnergy,
 } from "./ai/modelPricing";
 import { loadBetaPhaseActive, loadBetaEnergyQuota } from "./platform";
+import { resolveGeminiModelId } from "./contentStudio/_modelCapabilities";
 
 // ============= Launch defaults (mirror 02_TOKEN_SYSTEM.md) =============
 
@@ -130,21 +131,49 @@ export type EnergyPreviewBand = {
 };
 
 /**
- * Chat-preview estimate for one image.
- * Gemini counts a small image as 258 tokens. The chat preview uses that
- * figure for every image; the charge still uses the measured tokens.
+ * Gemini 2.5 image and PDF page estimate.
+ * Source: https://ai.google.dev/gemini-api/docs/document-processing
+ * (Gemini 2.5: flat 258 tokens per page) and the older 258-token image rule.
  */
-export const ATTACHMENT_PREVIEW_IMAGE_INPUT_TOKENS = 258;
+export const GEMINI_25_IMAGE_INPUT_TOKENS = 258;
+export const GEMINI_25_TOKENS_PER_PDF_PAGE = 258;
 
-/** Chat-preview estimate for one PDF page (Gemini document rule). */
-export const ATTACHMENT_PREVIEW_TOKENS_PER_PDF_PAGE = 258;
+/**
+ * Gemini 3 default media tokens. The chat does not set media_resolution.
+ * Source: https://ai.google.dev/gemini-api/docs/media-resolution
+ * Gemini 4 and Gemini 3, unspecified default: Image 1120, PDF 560.
+ */
+export const GEMINI_3_IMAGE_INPUT_TOKENS = 1120;
+export const GEMINI_3_TOKENS_PER_PDF_PAGE = 560;
+
+/** Image and PDF-page token estimate for the model that will answer. */
+export function attachmentMediaTokens(modelName: string): {
+  imageInputTokens: number;
+  tokensPerPdfPage: number;
+} {
+  const resolved = resolveGeminiModelId(modelName).toLowerCase();
+  if (resolved.startsWith("gemini-2.5")) {
+    return {
+      imageInputTokens: GEMINI_25_IMAGE_INPUT_TOKENS,
+      tokensPerPdfPage: GEMINI_25_TOKENS_PER_PDF_PAGE,
+    };
+  }
+  return {
+    imageInputTokens: GEMINI_3_IMAGE_INPUT_TOKENS,
+    tokensPerPdfPage: GEMINI_3_TOKENS_PER_PDF_PAGE,
+  };
+}
 
 /** Character cap applied before a text attachment is inlined into the prompt. */
 export const ATTACHMENT_PREVIEW_TEXT_CHAR_CAP = 8_000;
 
 /** Input tokens the preview adds for an attachment. Zero when the file shape is unknown. */
-export function attachmentPreviewInputTokens(input: EnergyEstimateInput): number {
-  if (input.hasImageAttachment) return ATTACHMENT_PREVIEW_IMAGE_INPUT_TOKENS;
+export function attachmentPreviewInputTokens(
+  input: EnergyEstimateInput,
+  modelName: string,
+): number {
+  const media = attachmentMediaTokens(modelName);
+  if (input.hasImageAttachment) return media.imageInputTokens;
   const textChars = input.attachmentTextChars ?? 0;
   if (Number.isFinite(textChars) && textChars > 0) {
     const capped = Math.min(textChars, ATTACHMENT_PREVIEW_TEXT_CHAR_CAP);
@@ -152,7 +181,7 @@ export function attachmentPreviewInputTokens(input: EnergyEstimateInput): number
   }
   const pages = Math.floor(input.attachmentPageCount ?? 0);
   if (Number.isFinite(pages) && pages > 0) {
-    return pages * ATTACHMENT_PREVIEW_TOKENS_PER_PDF_PAGE;
+    return pages * media.tokensPerPdfPage;
   }
   return 0;
 }
@@ -168,7 +197,7 @@ export function previewEnergyBandForChat(
   // Token heuristics derived from measured production data (June 2026).
   // Compact answers stay short; detailed answers with RAG consistently
   // produce 1000-3000 output tokens with 3000-8000 input tokens.
-  const attachmentTokens = attachmentPreviewInputTokens(input);
+  const attachmentTokens = attachmentPreviewInputTokens(input, modelName);
   const inputMin = (isDetailed
     ? (withRag ? 3000 : 800)
     : (withRag ? 600 : 400)) + attachmentTokens;
@@ -279,9 +308,10 @@ export function estimateEnergyCost(config: EnergyConfig, input: EnergyEstimateIn
 /**
  * Energy actually charged for one chat reply.
  *
- * Measured tokens are the charge. The flat estimate is used only for a
- * non-image file when the provider reports no token usage. Same branch as
- * the previous inline check in `finalizeStreamedMessage`.
+ * Measured tokens are the charge. When usage is missing, an image or a PDF
+ * with a page count is billed from the model-specific media token estimate.
+ * A non-image file without usage and without a page count still uses the
+ * flat upload estimate.
  */
 export function resolveChatEnergyCharge(
   config: EnergyConfig,
@@ -290,8 +320,23 @@ export function resolveChatEnergyCharge(
   hasMeasuredUsage: boolean,
   modelName: string,
 ): number {
-  if (input.hasFileAttachment && !input.hasImageAttachment && !hasMeasuredUsage) {
-    return estimateEnergyCost(config, input).cost;
+  if (!hasMeasuredUsage) {
+    const pages = Math.floor(input.attachmentPageCount ?? 0);
+    const canEstimatePdfPages =
+      input.hasFileAttachment === true &&
+      input.hasImageAttachment !== true &&
+      Number.isFinite(pages) &&
+      pages > 0;
+    if (input.hasImageAttachment || canEstimatePdfPages) {
+      const estimated = {
+        inputTokens: usage.inputTokens + attachmentPreviewInputTokens(input, modelName),
+        outputTokens: usage.outputTokens,
+      };
+      return measuredTokensToEnergy(estimated, modelName, config);
+    }
+    if (input.hasFileAttachment && !input.hasImageAttachment) {
+      return estimateEnergyCost(config, input).cost;
+    }
   }
   return measuredTokensToEnergy(usage, modelName, config);
 }

@@ -1014,6 +1014,8 @@ export const finalizeStreamedMessage = internalMutation({
       hasImageAttachment: args.hasImageAttachment ?? false,
       hasFileAttachment: args.hasFileAttachment ?? false,
       attachmentBytes: args.attachmentBytes ?? 0,
+      attachmentPageCount: args.attachmentPageCount,
+      attachmentTextChars: args.attachmentTextChars,
     };
     const flatEstimate = estimateEnergyCost(cfg, chargeInput);
 

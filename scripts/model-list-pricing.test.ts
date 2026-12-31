@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MODEL_META } from "../client/src/components/admin/contentStudio/constants";
 import {
   classifyChatModel,
@@ -99,6 +99,58 @@ describe("every listed model has a price entry", () => {
     const row = MODEL_PRICING[model.id];
     expect(row.inputUsdPer1M).toBe(model.inputPricePer1M);
     expect(row.outputUsdPer1M).toBe(model.outputPricePer1M);
+  });
+
+  it("prices gemini-3.8-flash at the 2027-01-01 rate and bills shut-down 2.5 Pro at that rate", () => {
+    expect(MODEL_PRICING["gemini-3.8-flash"]).toMatchObject({
+      inputUsdPer1M: 1.50,
+      outputUsdPer1M: 7.50,
+    });
+    expect(MODEL_PRICING["gemini-2.5-pro"]).toMatchObject({
+      inputUsdPer1M: 1.50,
+      outputUsdPer1M: 7.50,
+    });
+    expect(getModelPricing("gemini-2.5-pro")).toMatchObject({
+      inputUsdPer1M: 1.50,
+      outputUsdPer1M: 7.50,
+    });
+    const studioPro = MODEL_META.gemini.find((model) => model.id === "gemini-2.5-pro");
+    expect(studioPro?.shutdown).toBe(true);
+    expect(studioPro?.inputPricePer1M).toBe(1.50);
+    expect(studioPro?.outputPricePer1M).toBe(7.50);
+  });
+
+  it("falls back to the Gemini 3.5 Flash-Lite rate for an unknown model", () => {
+    expect(FALLBACK_MODEL_PRICING).toMatchObject({
+      inputUsdPer1M: 0.30,
+      outputUsdPer1M: 2.50,
+    });
+    expect(getModelPricing("unknown-model-without-price")).toEqual(FALLBACK_MODEL_PRICING);
+  });
+});
+
+describe("AI_PRICING_USD_PER_1M_JSON override", () => {
+  it("lets Content Studio cost use the env table and leaves Energy on MODEL_PRICING", async () => {
+    const previous = process.env.AI_PRICING_USD_PER_1M_JSON;
+    process.env.AI_PRICING_USD_PER_1M_JSON = JSON.stringify({
+      "gemini:gemini-3.5-flash-lite": { input: 9, output: 9 },
+    });
+    vi.resetModules();
+    try {
+      const { estimateCostUsdFromEnv } = await import("../convex/contentStudio/_shared");
+      expect(
+        estimateCostUsdFromEnv({
+          provider: "gemini",
+          model: "gemini-3.5-flash-lite",
+          usage: { inputTokens: 1_000_000, outputTokens: 0 },
+        }),
+      ).toBe(9);
+      expect(getModelPricing("gemini-3.5-flash-lite").inputUsdPer1M).toBe(0.30);
+    } finally {
+      if (previous === undefined) delete process.env.AI_PRICING_USD_PER_1M_JSON;
+      else process.env.AI_PRICING_USD_PER_1M_JSON = previous;
+      vi.resetModules();
+    }
   });
 });
 

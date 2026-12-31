@@ -4,6 +4,11 @@ import {
   DEFAULT_ENERGY_USD_PER_UNIT,
   DEFAULT_TIER_QUOTAS,
   DEFAULT_UPLOAD_MAX_FILE_BYTES,
+  GEMINI_25_IMAGE_INPUT_TOKENS,
+  GEMINI_25_TOKENS_PER_PDF_PAGE,
+  GEMINI_3_IMAGE_INPUT_TOKENS,
+  GEMINI_3_TOKENS_PER_PDF_PAGE,
+  attachmentMediaTokens,
   estimateEnergyCost,
   previewEnergyBandForChat,
   resolveChatEnergyCharge,
@@ -12,9 +17,11 @@ import {
 } from "../convex/energy";
 
 /**
- * Characterization of the 2026-10-23 Dev measurement.
- * Prints the gap between the chat preview and the charge.
- * Does not require the two numbers to match.
+ * Gemini 3 preview and missing-usage charge use 1120 tokens per image and
+ * 560 tokens per PDF page. Source:
+ * https://ai.google.dev/gemini-api/docs/media-resolution
+ * The 2026-10-23 Dev measurement was taken on gemini-2.5-flash at 258
+ * tokens per PDF page. Those measured token pairs stay the historical charge.
  */
 const MODEL = "gemini-3.5-flash-lite";
 
@@ -29,143 +36,46 @@ const config: EnergyConfig = {
   usdPerEnergyUnit: DEFAULT_ENERGY_USD_PER_UNIT,
 };
 
-type Case = {
-  name: string;
-  previewInput: EnergyEstimateInput;
-  chargeInput: EnergyEstimateInput;
-  inputTokens: number;
-  outputTokens: number;
-  hasMeasuredUsage: boolean;
-  previewMin: number;
-  previewMax: number;
-  previewMid: number;
-  charge: number;
-};
-
-const measured: Case[] = [
-  {
-    name: "image 513346 bytes, usage present",
-    previewInput: {
-      responseMode: "compact",
-      ragUsed: true,
-      hasImageAttachment: true,
-      attachmentBytes: 513346,
-    },
-    chargeInput: {
-      responseMode: "compact",
-      ragUsed: true,
-      hasImageAttachment: true,
-      attachmentBytes: 513346,
-    },
-    inputTokens: 4004,
-    outputTokens: 39,
-    hasMeasuredUsage: true,
-    previewMin: 1,
-    previewMax: 2,
-    previewMid: 2,
-    charge: 1,
-  },
-  {
-    name: "pdf 1220928 bytes, 400 pages, usage present",
-    previewInput: {
-      responseMode: "compact",
-      ragUsed: true,
-      hasFileAttachment: true,
-      attachmentBytes: 1220928,
-      attachmentPageCount: 400,
-    },
-    chargeInput: {
-      responseMode: "compact",
-      ragUsed: true,
-      hasFileAttachment: true,
-      attachmentBytes: 1220928,
-    },
-    inputTokens: 106962,
-    outputTokens: 55,
-    hasMeasuredUsage: true,
-    previewMin: 19,
-    previewMax: 20,
-    previewMid: 20,
-    charge: 20,
-  },
-  {
-    name: "text 20480 bytes, inlined at charge time",
-    previewInput: {
-      responseMode: "compact",
-      ragUsed: true,
-      hasFileAttachment: true,
-      attachmentBytes: 20480,
-      attachmentTextChars: 20480,
-    },
-    chargeInput: {
-      responseMode: "compact",
-      ragUsed: true,
-      hasFileAttachment: false,
-      attachmentBytes: 20480,
-    },
-    inputTokens: 6104,
-    outputTokens: 55,
-    hasMeasuredUsage: true,
-    previewMin: 1,
-    previewMax: 2,
-    previewMid: 2,
-    charge: 2,
-  },
-  {
-    name: "plain message, usage present",
-    previewInput: { responseMode: "compact", ragUsed: true },
-    chargeInput: { responseMode: "compact", ragUsed: true },
-    inputTokens: 3824,
-    outputTokens: 45,
-    hasMeasuredUsage: true,
-    previewMin: 1,
-    previewMax: 2,
-    previewMid: 2,
-    charge: 1,
-  },
-];
-
-function report(row: {
-  name: string;
-  previewMin: number;
-  previewMax: number;
-  previewMid: number;
-  charge: number;
-}) {
-  const gap = row.previewMid - row.charge;
-  console.log(
-    `${row.name}: preview ${row.previewMin}-${row.previewMax} (mid ${row.previewMid}), charge ${row.charge}, gap ${gap}`
-  );
-}
-
-describe("energy preview vs charge", () => {
-  it("prints the measured gap and keeps today's split", () => {
-    for (const row of measured) {
-      const preview = previewEnergyBandForChat(config, row.previewInput, MODEL);
-      const charge = resolveChatEnergyCharge(
-        config,
-        row.chargeInput,
-        { inputTokens: row.inputTokens, outputTokens: row.outputTokens },
-        row.hasMeasuredUsage,
-        MODEL
-      );
-      report({
-        name: row.name,
-        previewMin: preview.costMin,
-        previewMax: preview.costMax,
-        previewMid: preview.costMid,
-        charge,
-      });
-      expect(preview.costMin).toBe(row.previewMin);
-      expect(preview.costMax).toBe(row.previewMax);
-      expect(preview.costMid).toBe(row.previewMid);
-      expect(charge).toBe(row.charge);
-      expect(preview.costMin).toBeLessThanOrEqual(charge);
-      expect(preview.costMax).toBeGreaterThanOrEqual(charge);
-    }
+describe("Gemini 3 attachment token estimates", () => {
+  it("uses 1120 image tokens and 560 PDF tokens for Gemini 3, and 258 for Gemini 2.5", () => {
+    expect(GEMINI_3_IMAGE_INPUT_TOKENS).toBe(1120);
+    expect(GEMINI_3_TOKENS_PER_PDF_PAGE).toBe(560);
+    expect(attachmentMediaTokens("gemini-3.5-flash-lite")).toEqual({
+      imageInputTokens: 1120,
+      tokensPerPdfPage: 560,
+    });
+    expect(attachmentMediaTokens("gemini-3.8-flash")).toEqual({
+      imageInputTokens: 1120,
+      tokensPerPdfPage: 560,
+    });
+    expect(attachmentMediaTokens("gemini-2.5-flash")).toEqual({
+      imageInputTokens: 1120,
+      tokensPerPdfPage: 560,
+    });
+    expect(attachmentMediaTokens("gemini-2.5-flash-lite")).toEqual({
+      imageInputTokens: GEMINI_25_IMAGE_INPUT_TOKENS,
+      tokensPerPdfPage: GEMINI_25_TOKENS_PER_PDF_PAGE,
+    });
   });
 
-  it("uses the flat upload estimate only when a non-image file has no usage", () => {
+  it("shows about 41-42 Energy for a 400-page PDF on gemini-3.5-flash-lite", () => {
+    const preview = previewEnergyBandForChat(
+      config,
+      {
+        responseMode: "compact",
+        ragUsed: true,
+        hasFileAttachment: true,
+        attachmentBytes: 1220928,
+        attachmentPageCount: 400,
+      },
+      MODEL,
+    );
+    expect(preview.costMin).toBe(41);
+    expect(preview.costMax).toBe(42);
+    expect(preview.costMid).toBe(42);
+  });
+
+  it("charges the Gemini 3 page estimate when a PDF reports no usage", () => {
     const input: EnergyEstimateInput = {
       responseMode: "compact",
       ragUsed: true,
@@ -173,20 +83,79 @@ describe("energy preview vs charge", () => {
       attachmentBytes: 1220928,
       attachmentPageCount: 400,
     };
+    const charge = resolveChatEnergyCharge(
+      config,
+      input,
+      { inputTokens: 956, outputTokens: 20 },
+      false,
+      MODEL,
+    );
+    expect(charge).toBe(41);
+    expect(charge).not.toBe(estimateEnergyCost(config, input).cost);
+  });
+
+  it("keeps the flat upload estimate when a PDF has no usage and no page count", () => {
+    const input: EnergyEstimateInput = {
+      responseMode: "compact",
+      ragUsed: true,
+      hasFileAttachment: true,
+      attachmentBytes: 1220928,
+    };
     const flat = estimateEnergyCost(config, input);
     const charge = resolveChatEnergyCharge(
       config,
       input,
       { inputTokens: 0, outputTokens: 0 },
       false,
-      MODEL
-    );
-    const preview = previewEnergyBandForChat(config, input, MODEL);
-    console.log(
-      `pdf without usage: preview mid ${preview.costMid}, flat charge ${charge}`
+      MODEL,
     );
     expect(charge).toBe(flat.cost);
     expect(charge).toBe(31);
-    expect(preview.costMid).toBe(20);
+  });
+
+  it("bills measured tokens when the provider reports usage", () => {
+    const charge = resolveChatEnergyCharge(
+      config,
+      {
+        responseMode: "compact",
+        ragUsed: true,
+        hasFileAttachment: true,
+        attachmentBytes: 1220928,
+        attachmentPageCount: 400,
+      },
+      { inputTokens: 3824 + 400 * 560, outputTokens: 55 },
+      true,
+      MODEL,
+    );
+    expect(charge).toBe(42);
+  });
+});
+
+describe("historical 2026-10-23 measurement", () => {
+  it("still charges the measured 2.5 token pairs", () => {
+    const imageCharge = resolveChatEnergyCharge(
+      config,
+      { responseMode: "compact", ragUsed: true, hasImageAttachment: true },
+      { inputTokens: 4004, outputTokens: 39 },
+      true,
+      MODEL,
+    );
+    const pdfCharge = resolveChatEnergyCharge(
+      config,
+      { responseMode: "compact", ragUsed: true, hasFileAttachment: true },
+      { inputTokens: 106962, outputTokens: 55 },
+      true,
+      MODEL,
+    );
+    const plainCharge = resolveChatEnergyCharge(
+      config,
+      { responseMode: "compact", ragUsed: true },
+      { inputTokens: 3824, outputTokens: 45 },
+      true,
+      MODEL,
+    );
+    expect(imageCharge).toBe(1);
+    expect(pdfCharge).toBe(20);
+    expect(plainCharge).toBe(1);
   });
 });

@@ -20,6 +20,7 @@ import { resolveGeminiModelId } from "../contentStudio/_modelCapabilities";
  *     From 2027-01-01 the Standard rates are 1.50 / 7.50.
  *   - gemini-2.5-flash and gemini-2.5-pro shut down on 2026-12-01. Their rows
  *     stay so a leftover config name still resolves; chat calls remap those ids.
+ *     The shut-down rows carry the replacement price, not the retired tariff.
  *   - "Cached input" is intentionally ignored — context caching adds another
  *     dimension and is not used uniformly across our endpoints.
  *   - Keep in sync with client/src/components/admin/contentStudio/constants.ts
@@ -82,9 +83,9 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
     provider: "google",
   },
   "gemini-2.5-pro": {
-    displayName: "Gemini 2.5 Pro (shut down 2026-12-01, \u2264200k ctx)",
-    inputUsdPer1M: 1.25,
-    outputUsdPer1M: 10.00,
+    displayName: "Gemini 2.5 Pro (shut down 2026-12-01, billed as gemini-3.8-flash)",
+    inputUsdPer1M: 1.50,
+    outputUsdPer1M: 7.50,
     provider: "google",
   },
   "gemini-3.1-pro-preview": {

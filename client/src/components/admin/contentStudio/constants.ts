@@ -30,10 +30,10 @@ export const MODEL_META: Record<Provider, ModelEntry[]> = {
     {
       id: "gemini-2.5-pro",
       title: "gemini-2.5-pro (shut down)",
-      blurb: "Shut down on 2026-12-01. Google redirects this id to gemini-3.8-flash. Select gemini-3.8-flash instead.",
+      blurb: "Shut down on 2026-12-01. Google redirects this id to gemini-3.8-flash. The listed price is the replacement rate from 2027-01-01: 1.50 / 7.50. Select gemini-3.8-flash instead.",
       tier: "premium",
-      inputPricePer1M: 1.25,
-      outputPricePer1M: 10.0,
+      inputPricePer1M: 1.50,
+      outputPricePer1M: 7.50,
       shutdown: true,
     },
     {
