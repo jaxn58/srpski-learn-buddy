@@ -225,7 +225,7 @@ function AudioTable({
                   ) : (
                     <AudioMark
                       className="h-4 w-4"
-                      scale={1.2}
+                      scale={1.48}
                       playing={Boolean(anchorHash && playingTextHash === anchorHash)}
                     />
                   )}
@@ -320,7 +320,7 @@ function AudioTable({
                             ) : (
                               <AudioMark
                                 className="h-4 w-4"
-                                scale={1.2}
+                                scale={1.48}
                                 playing={isPlaying}
                               />
                             )}

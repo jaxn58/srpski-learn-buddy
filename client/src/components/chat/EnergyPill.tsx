@@ -49,7 +49,7 @@ export function EnergyPill({ className }: EnergyPillProps) {
               )}
               aria-label={`AI Energy available: ${available}`}
             >
-              <EnergyMark className="h-3 w-3" scale={1.16} />
+              <EnergyMark className="h-3 w-3" scale={1.1} contour />
               <span className="tabular-nums">{available}</span>
             </span>
           </TooltipTrigger>
@@ -57,7 +57,7 @@ export function EnergyPill({ className }: EnergyPillProps) {
             <div className="space-y-px text-sm leading-snug">
               <div className="font-semibold">{t("energy.title")}</div>
               <div className="flex items-center gap-1 pt-0.5 tabular-nums">
-                <EnergyMark className="h-3 w-3 shrink-0" scale={1.16} />
+                <EnergyMark className="h-3 w-3 shrink-0" scale={1.1} contour />
                 <span className="font-medium">{Math.max(0, quotaMonthly - usedThisPeriod)}</span>
                 <span className="opacity-60">/ {quotaMonthly}</span>
               </div>

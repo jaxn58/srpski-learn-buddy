@@ -120,10 +120,17 @@ export function PlansMark({ className, scale }: FeatureMarkProps) {
 }
 
 /** Lightning bolt for AI Energy display and top-ups. */
-export function EnergyMark({ className, scale }: FeatureMarkProps) {
+export function EnergyMark({ className, scale, contour = false }: FeatureMarkProps & { contour?: boolean }) {
   return (
     <FeatureMarkSvg className={className} scale={scale}>
-      <path d="M40 0.5 L8.5 30.5 h15 L21 51.5 L55.5 20 H40 Z" fill="#FDF3D6" stroke="none" />
+      <path
+        d="M40 0.5 L8.5 30.5 h15 L21 51.5 L55.5 20 H40 Z"
+        fill="#FDF3D6"
+        stroke={contour ? "var(--stroke)" : "none"}
+        strokeWidth={contour ? 1.6 : undefined}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
       <path d="M39 2.5 L11.5 30 h13.5 L23 50 L52.5 21 H38.5 Z" fill="var(--gold-soft)" stroke="none" />
       <path d="M37.5 5.5 L16.5 29 h11.3 L26 46.5 L47.5 22.5 H36.2 Z" fill="var(--gold)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
       <path d="M34.8 10.5 L23.5 24.5" fill="none" stroke="var(--gold-soft)" strokeWidth="2.2" strokeLinecap="round" />

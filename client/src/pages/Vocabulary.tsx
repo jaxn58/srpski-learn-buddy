@@ -1239,7 +1239,7 @@ export default function Vocabulary() {
                           ) : (
                             <AudioMark
                               className="h-5 w-5"
-                              scale={1.2}
+                              scale={1.56}
                               playing={playingAudioId === displayWord._id}
                             />
                           )}
@@ -1740,7 +1740,7 @@ export default function Vocabulary() {
                   <span>{t('vocabulary.tip1')}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <AudioMark className="mt-0.5 h-4 w-4 flex-shrink-0" />
+                  <AudioMark className="mt-0.5 h-4 w-4 flex-shrink-0" scale={1.48} />
                   <span>{t('vocabulary.tip2')}</span>
                 </li>
                 <li className="flex items-start gap-2">
