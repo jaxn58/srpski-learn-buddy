@@ -5,6 +5,8 @@ type AppMarkProps = {
   className?: string;
   /** Use the simplified drawing for sizes of about 16px and below. */
   small?: boolean;
+  /** Recolor the drawing with currentColor. Default keeps Nina's fixed colors. */
+  tone?: "current";
 };
 
 function isSmallClass(className?: string): boolean {
@@ -15,14 +17,16 @@ function isSmallClass(className?: string): boolean {
 
 function AppMarkSvg({
   className,
+  tone,
   children,
 }: {
   className?: string;
+  tone?: "current";
   children: React.ReactNode;
 }) {
   return (
     <svg
-      className={cn("inline-block max-w-full shrink-0", className)}
+      className={cn("inline-block max-w-full shrink-0", tone === "current" && "mark-tone-current", className)}
       viewBox="0 0 64 52"
       fill="none"
       role="presentation"
@@ -583,10 +587,10 @@ export function UploadMark({ className, small }: AppMarkProps) {
 }
 
 /** thumbs-up */
-export function ThumbsUpMark({ className, small }: AppMarkProps) {
+export function ThumbsUpMark({ className, small, tone }: AppMarkProps) {
   const useSmall = small ?? isSmallClass(className);
   return (
-    <AppMarkSvg className={className}>
+    <AppMarkSvg className={className} tone={tone}>
       {useSmall ? (
         <>
       <rect x="9" y="23" width="12" height="22" rx="3" fill="var(--flag-blue)" stroke="var(--stroke)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"/>
@@ -604,10 +608,10 @@ export function ThumbsUpMark({ className, small }: AppMarkProps) {
 }
 
 /** thumbs-down */
-export function ThumbsDownMark({ className, small }: AppMarkProps) {
+export function ThumbsDownMark({ className, small, tone }: AppMarkProps) {
   const useSmall = small ?? isSmallClass(className);
   return (
-    <AppMarkSvg className={className}>
+    <AppMarkSvg className={className} tone={tone}>
       {useSmall ? (
         <>
       <rect x="9" y="7" width="12" height="22" rx="3" fill="var(--flag-blue)" stroke="var(--stroke)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"/>
@@ -926,10 +930,10 @@ export function RepeatMark({ className, small }: AppMarkProps) {
 }
 
 /** star */
-export function MasteryStarMark({ className, small }: AppMarkProps) {
+export function MasteryStarMark({ className, small, tone }: AppMarkProps) {
   const useSmall = small ?? isSmallClass(className);
   return (
-    <AppMarkSvg className={className}>
+    <AppMarkSvg className={className} tone={tone}>
       {useSmall ? (
         <>
       <path d="M32 4l7.2 14.5 16 2.3-11.6 11.3 2.8 16L32 40.5 17.6 48.1l2.8-16L8.8 20.8l16-2.3z" fill="var(--gold)" stroke="var(--stroke)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"/>

@@ -225,7 +225,7 @@ export default function WishlistItem() {
               }}
               disabled={voteBusy || !canUpvote}
             >
-              <ThumbsUpMark className="mark-state mr-2 h-4 w-4" />
+              <ThumbsUpMark className="mr-2 h-4 w-4" />
               {myHasUpvoted ? t("wishlistItem.upvote.remove") : t("wishlistItem.upvote.add")}
             </Button>
             {!canUpvote && (

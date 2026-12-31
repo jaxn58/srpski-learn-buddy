@@ -5,16 +5,19 @@ type FeatureMarkProps = {
   className?: string;
   /** Optical scale of the drawing. The CSS box stays the layout size. */
   scale?: number;
+  /** Recolor the drawing with currentColor. Default keeps Nina's fixed colors. */
+  tone?: "current";
 };
 
 function FeatureMarkSvg({
   className,
   scale = 1,
+  tone,
   children,
 }: FeatureMarkProps & { children: React.ReactNode }) {
   return (
     <svg
-      className={cn("inline-block max-w-full", className)}
+      className={cn("inline-block max-w-full", tone === "current" && "mark-tone-current", className)}
       viewBox="0 0 64 52"
       fill="none"
       role="presentation"
@@ -117,9 +120,9 @@ export function PlansMark({ className, scale }: FeatureMarkProps) {
 }
 
 /** Lightning bolt for AI Energy display and top-ups. */
-export function EnergyMark({ className, scale }: FeatureMarkProps) {
+export function EnergyMark({ className, scale, tone }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className} scale={scale}>
+    <FeatureMarkSvg className={className} scale={scale} tone={tone}>
       <path d="M40 0.5 L8.5 30.5 h15 L21 51.5 L55.5 20 H40 Z" fill="#FDF3D6" stroke="none" />
       <path d="M39 2.5 L11.5 30 h13.5 L23 50 L52.5 21 H38.5 Z" fill="var(--gold-soft)" stroke="none" />
       <path d="M37.5 5.5 L16.5 29 h11.3 L26 46.5 L47.5 22.5 H36.2 Z" fill="var(--gold)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
@@ -131,9 +134,9 @@ export function EnergyMark({ className, scale }: FeatureMarkProps) {
 }
 
 /** Open book with a flashcard for the vocabulary trainer. */
-export function VocabularyMark({ className, scale }: FeatureMarkProps) {
+export function VocabularyMark({ className, scale, tone }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className} scale={scale}>
+    <FeatureMarkSvg className={className} scale={scale} tone={tone}>
       <g transform="rotate(7 45 12)">
         <rect x="36" y="3.5" width="18" height="13" rx="2.5" fill="var(--brain)" stroke="var(--stroke)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         <path d="M40 9.5h9" fill="none" stroke="var(--stroke)" strokeWidth="1.6" strokeLinecap="round" />
@@ -148,18 +151,18 @@ export function VocabularyMark({ className, scale }: FeatureMarkProps) {
 }
 
 /** Open vocabulary book with a small gold star for the vocabulary quiz. */
-export function VocabularyQuizMark({ className, scale }: FeatureMarkProps) {
+export function VocabularyQuizMark({ className, scale, tone }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className} scale={scale}>
+    <FeatureMarkSvg className={className} scale={scale} tone={tone}>
       <g transform="rotate(7 45 12)"><rect x="36" y="3.5" width="18" height="13" rx="2.5" fill="#F4C7C2" stroke="#3B2A22" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" /><path d="M40 9.5h9" fill="none" stroke="#3B2A22" strokeWidth="1.6" strokeLinecap="round" /></g><path d="M32 16c-4.5-3.8-11.5-5-20.5-4v28.5c9-1 16 .2 20.5 4 4.5-3.8 11.5-5 20.5-4V12c-9-1-16 .2-20.5 4z" fill="#FBEBC0" stroke="#3B2A22" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" /><path d="M11.5 43.2c9-1 16 .2 20.5 4 4.5-3.8 11.5-5 20.5-4v2.2c-9-1-16 .2-20.5 4-4.5-3.8-11.5-5-20.5-4z" fill="#E6D7C3" stroke="#3B2A22" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" /><path d="M32 16v28.5" fill="none" stroke="#3B2A22" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" /><path d="M17 20.5c4.2-.3 7.8.4 10.5 2M17 27c4.2-.3 7.8.4 10.5 2M17 33.5c4.2-.3 7.8.4 10.5 2" fill="none" stroke="#3B2A22" strokeWidth="2" strokeLinecap="round" /><path d="M47 20.5c-4.2-.3-7.8.4-10.5 2M47 27c-4.2-.3-7.8.4-10.5 2M47 33.5c-4.2-.3-7.8.4-10.5 2" fill="none" stroke="#3B2A22" strokeWidth="2" strokeLinecap="round" /><path d="M46.20 25.00 L49.00 31.74 L56.28 32.32 L50.74 37.07 L52.43 44.18 L46.20 40.37 L39.97 44.18 L41.66 37.07 L36.12 32.32 L43.40 31.74 Z" fill="#FFFCF6" stroke="#FFFCF6" strokeWidth="4.6" strokeLinejoin="round" strokeLinecap="round" /><path d="M46.20 25.00 L49.00 31.74 L56.28 32.32 L50.74 37.07 L52.43 44.18 L46.20 40.37 L39.97 44.18 L41.66 37.07 L36.12 32.32 L43.40 31.74 Z" fill="#F3C64F" stroke="#3B2A22" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
     </FeatureMarkSvg>
   );
 }
 
 /** Speaker with sound waves for audio and pronunciation. */
-export function AudioMark({ className, scale }: FeatureMarkProps) {
+export function AudioMark({ className, scale, tone }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className} scale={scale}>
+    <FeatureMarkSvg className={className} scale={scale} tone={tone}>
       <path d="M42 4.5h15c1.7 0 3 1.3 3 3v6c0 1.7-1.3 3-3 3h-7.5l-4 3.3.6-3.3H42c-1.7 0-3-1.3-3-3v-6c0-1.7 1.3-3 3-3z" fill="var(--brain)" stroke="var(--stroke)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
       <circle cx="45.5" cy="10.5" r="1.2" fill="var(--stroke)" />
       <circle cx="49.5" cy="10.5" r="1.2" fill="var(--stroke)" />

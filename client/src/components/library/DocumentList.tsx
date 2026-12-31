@@ -441,7 +441,7 @@ export function DocumentList({
                         <div className="flex items-center gap-2.5 min-w-0">
                           <Icon
                             className={cn(
-                              "mark-state h-4 w-4 shrink-0",
+                              "h-4 w-4 shrink-0",
                               isSelected ? "text-[color:var(--blue)]" : "text-muted-foreground"
                             )}
                           />

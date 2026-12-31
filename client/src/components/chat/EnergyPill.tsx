@@ -49,7 +49,7 @@ export function EnergyPill({ className }: EnergyPillProps) {
               )}
               aria-label={`AI Energy available: ${available}`}
             >
-              <EnergyMark className="mark-state h-3 w-3" scale={1.16} />
+              <EnergyMark className="h-3 w-3" scale={1.16} tone="current" />
               <span className="tabular-nums">{available}</span>
             </span>
           </TooltipTrigger>

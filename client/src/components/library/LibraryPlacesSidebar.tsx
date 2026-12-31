@@ -104,10 +104,7 @@ function DriveSection({
             aria-hidden
           />
           <StorageMark
-            className={cn(
-              "mark-state h-4 w-4 shrink-0",
-              isActive ? "text-[color:var(--blue)]" : "text-muted-foreground"
-            )}
+            className="h-4 w-4 shrink-0"
           />
           <span
             className={cn(

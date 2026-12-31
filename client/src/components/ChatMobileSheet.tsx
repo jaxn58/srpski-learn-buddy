@@ -313,7 +313,7 @@ export function ChatMobileSheet({
                   >
                     <FeedbackMark
                       className={cn(
-                        "mark-state h-4 w-4 shrink-0",
+                        "h-4 w-4 shrink-0",
                         isActive ? "text-[color:var(--on-gold)]" : "text-muted-foreground"
                       )}
                     />

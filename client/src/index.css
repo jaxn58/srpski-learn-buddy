@@ -692,12 +692,12 @@
   color: var(--destructive);
 }
 
-/* State cue for fixed-color marks: same state color as the previous lucide icon,
-   without changing the drawing or the size classes. */
-.mark-state {
-  outline: 2px solid currentColor;
-  outline-offset: 1px;
-  border-radius: 3px;
+/* State recolor for marks that opt in via tone="current". Form and size stay. */
+.mark-tone-current :is(path, rect, circle, line, polyline, polygon)[stroke]:not([stroke="none"]) {
+  stroke: currentColor;
+}
+.mark-tone-current :is(path, rect, circle, line, polyline, polygon)[fill]:not([fill="none"]) {
+  fill: currentColor;
 }
 
 /* Playful visual foundation */

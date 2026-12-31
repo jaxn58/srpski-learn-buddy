@@ -1073,7 +1073,7 @@ export default function Vocabulary() {
                   }}
                   className="min-h-11 flex-1 gap-2"
                 >
-                  <VocabularyMark className="mark-state h-4 w-4" scale={1.14} />
+                  <VocabularyMark className="h-4 w-4" scale={1.14} tone={mode === "learn" ? "current" : undefined} />
                   {t('vocabulary.learnMode')}
                 </Button>
                 <Button
@@ -1088,10 +1088,7 @@ export default function Vocabulary() {
                       : "min-h-11 flex-1 gap-2 border-[color:var(--accent)] text-foreground hover:bg-[color:var(--accent)]/10 hover:border-[color:var(--accent)]"
                   }
                 >
-                  <VocabularyQuizMark
-                    className={mode === "quiz" ? "mark-state h-4 w-4" : "mark-state h-4 w-4 text-[color:var(--accent)]"}
-                    scale={1.2}
-                  />
+                  <VocabularyQuizMark className="h-4 w-4" scale={1.2} tone={mode === "quiz" ? "current" : undefined} />
                   {t('vocabulary.quizMode')}
                 </Button>
               </div>
@@ -1171,7 +1168,7 @@ export default function Vocabulary() {
                       }}
                     >
                       {mastered && (
-                        <MasteryStarMark className={`mark-state mr-1.5 h-4 w-4 ${isSelected ? "text-primary-foreground" : ""}`} />
+                        <MasteryStarMark className="mr-1.5 h-4 w-4" tone={isSelected ? "current" : undefined} />
                       )}
                       {t('vocabulary.unit', { number: unit })}
                     </Button>
@@ -1239,7 +1236,10 @@ export default function Vocabulary() {
                           {loadingAudioId === displayWord._id ? (
                             <Loader2 className="h-5 w-5 animate-spin" />
                           ) : (
-                            <AudioMark className={`h-5 w-5 ${playingAudioId === displayWord._id ? "mark-state text-primary" : ""}`} />
+                            <AudioMark
+                              className={`h-5 w-5 ${playingAudioId === displayWord._id ? "text-primary" : ""}`}
+                              tone={playingAudioId === displayWord._id ? "current" : undefined}
+                            />
                           )}
                         </Button>
                       </div>

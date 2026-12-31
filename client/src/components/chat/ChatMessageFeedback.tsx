@@ -58,7 +58,7 @@ export function ChatMessageFeedback({
           )}
           aria-label={t("chat.feedback.helpful")}
         >
-          <ThumbsUpMark className="mark-state h-4 w-4" />
+          <ThumbsUpMark className="h-4 w-4" tone={rating === "up" ? "current" : undefined} />
         </button>
         <button
           type="button"
@@ -71,7 +71,7 @@ export function ChatMessageFeedback({
           )}
           aria-label={t("chat.feedback.notHelpful")}
         >
-          <ThumbsDownMark className="mark-state h-4 w-4" />
+          <ThumbsDownMark className="h-4 w-4" tone={rating === "down" ? "current" : undefined} />
         </button>
       </div>
     </div>
