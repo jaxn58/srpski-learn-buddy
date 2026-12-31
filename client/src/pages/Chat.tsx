@@ -43,7 +43,7 @@ import {
 import { ChatMessageFeedback, getChatFeedbackPrompt } from "@/components/chat/ChatMessageFeedback";
 import { useChatPdfExport } from "@/hooks/useChatPdfExport";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageFolderTabs } from "@/components/PageFolderTabs";
 import { UnifiedLibraryExplorer } from "@/components/library/UnifiedLibraryExplorer";
 
 type ChatMessageDoc = Doc<"chatMessages">;
@@ -764,24 +764,24 @@ export default function Chat() {
       )}
 
       {canUseLibrary && (
-        <div className="px-3 pt-2 sm:px-0">
-          <Tabs
+        <div className="px-3 pt-2 sm:px-4 sm:pt-3">
+          <PageFolderTabs
             value={buddyTab}
             onValueChange={(value) => {
               setLocation(value === "library" ? "/chat?tab=library" : "/chat");
             }}
-          >
-            <TabsList aria-label={t("sidebar.aiBuddy")}>
-              <TabsTrigger value="chat">{t("chat.tab.chat")}</TabsTrigger>
-              <TabsTrigger value="library">{t("chat.tab.library")}</TabsTrigger>
-            </TabsList>
-          </Tabs>
+            label={t("sidebar.aiBuddy")}
+            items={[
+              { value: "chat", label: t("chat.tab.chat") },
+              { value: "library", label: t("chat.tab.library") },
+            ]}
+          />
         </div>
       )}
 
       {buddyTab === "library" ? (
-        <div className="flex-1 min-h-0 overflow-y-auto pt-3">
-          <UnifiedLibraryExplorer />
+        <div className="flex-1 min-h-0 overflow-y-auto px-3 pt-3 sm:px-4">
+          <UnifiedLibraryExplorer routeBase="/chat" />
         </div>
       ) : (
       <div className="flex w-full gap-6 flex-1 min-h-0">

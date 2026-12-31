@@ -9,7 +9,7 @@ type LibraryTreeRowProps = {
   isMobile?: boolean;
   chevron?: ReactNode;
   chevronHidden?: boolean;
-  icon: ReactNode;
+  icon?: ReactNode;
   label: ReactNode;
   count?: ReactNode;
   actions?: ReactNode;
@@ -64,7 +64,9 @@ export function LibraryTreeRow({
         {chevron}
       </span>
 
-      <span className="shrink-0 flex h-4 w-4 items-center justify-center">{icon}</span>
+      {icon ? (
+        <span className="shrink-0 flex h-4 w-4 items-center justify-center">{icon}</span>
+      ) : null}
 
       <div className="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-left">{label}</div>
 
