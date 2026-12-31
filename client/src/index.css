@@ -449,7 +449,8 @@
   }
 
   .library-accent-bg {
-    background: color-mix(in oklch, var(--serbian-blue-from) 12%, transparent);
+    background: var(--gold-soft);
+    box-shadow: inset 3px 0 0 var(--blue);
   }
 
   .library-accent-bar {

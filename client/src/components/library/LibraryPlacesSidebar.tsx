@@ -2,7 +2,6 @@ import { useMemo, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight, FolderPlus, MoreHorizontal } from "lucide-react";
-import { StorageMark } from "@/components/illustrations/appMarks";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
@@ -102,9 +101,6 @@ function DriveSection({
               isActive ? "library-accent-bar" : "bg-transparent"
             )}
             aria-hidden
-          />
-          <StorageMark
-            className="h-4 w-4 shrink-0"
           />
           <span
             className={cn(

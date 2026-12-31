@@ -49,7 +49,6 @@ import { cn, formatDateEU } from "@/lib/utils";
 import { getFolderMoveOptions, type LibraryFolder } from "@/lib/libraryTree";
 import {
   FolderInput,
-  Image,
   Loader2,
   MoreHorizontal,
   Pencil,
@@ -60,11 +59,6 @@ import { useIsMobile } from "@/hooks/useMobile";
 
 const ALLOWED_EXTENSIONS = [".pdf", ".txt", ".md", ".jpg", ".jpeg", ".png", ".webp"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
-
-function fileIcon(fileType: string) {
-  if (fileType.startsWith("image/")) return Image;
-  return DictionaryMark;
-}
 
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -408,7 +402,6 @@ export function DocumentList({
               <TableBody>
                 {results.map((doc) => {
                   const idStr = doc._id as string;
-                  const Icon = fileIcon(doc.fileType);
                   const isSelected = selectedDocumentId === idStr;
                   const isRenaming = renamingId === idStr;
                   const isDragging = dragDocumentId === idStr;
@@ -439,12 +432,6 @@ export function DocumentList({
                       </TableCell>
                       <TableCell className="py-2.5">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <Icon
-                            className={cn(
-                              "h-4 w-4 shrink-0",
-                              isSelected ? "text-[color:var(--blue)]" : "text-muted-foreground"
-                            )}
-                          />
                           {isRenaming ? (
                             <Input
                               value={renameValue}
@@ -463,7 +450,7 @@ export function DocumentList({
                             <span className="truncate text-sm font-medium">{doc.fileName}</span>
                           )}
                         </div>
-                        <p className="sm:hidden text-sm text-muted-foreground mt-1 pl-6">
+                        <p className="sm:hidden text-sm text-muted-foreground mt-1">
                           {formatSize(doc.fileSizeBytes)} · {formatDateEU(doc._creationTime)}
                         </p>
                       </TableCell>
