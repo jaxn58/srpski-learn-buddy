@@ -744,7 +744,7 @@ export default function Dashboard() {
                             className="flex h-10 items-center gap-2 px-1 text-sm"
                           >
                             <Folder className="h-3.5 w-3.5 shrink-0 text-[color:var(--blue)]" />
-                            <span className="truncate font-medium">{folder.name}</span>
+                            <span className="min-w-0 truncate font-medium">{folder.name}</span>
                           </div>
                         ))
                       ) : (
@@ -755,7 +755,7 @@ export default function Dashboard() {
                       {hasKnowledgeRack && libraryHubStats && libraryHubStats.documentCount > 0 && (
                         <div className="flex h-10 items-center gap-2 px-1 text-sm">
                           <FileText className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                          <span className="truncate">
+                          <span className="min-w-0 truncate">
                             {t("dashboard.libraryPreview.documents", { count: libraryHubStats.documentCount })}
                           </span>
                         </div>
@@ -785,7 +785,7 @@ export default function Dashboard() {
                     {(["demo1", "demo2", "demo3"] as const).map((key) => (
                       <div key={key} className="flex h-10 items-center gap-2 px-1 text-sm">
                         <Folder className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                        <span className="truncate text-muted-foreground">
+                        <span className="min-w-0 truncate text-muted-foreground">
                           {t(`dashboard.libraryPreview.${key}`)}
                         </span>
                       </div>
@@ -937,9 +937,9 @@ export default function Dashboard() {
             </span>
           </div>
 
-          <AnimatedStagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatedStagger className="grid min-w-0 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {/* Top-5 Leaderboard */}
-            <AnimatedItem>
+            <AnimatedItem className="min-w-0">
               <Card className="flex h-full flex-col">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
@@ -998,7 +998,7 @@ export default function Dashboard() {
                             ) : (
                               <div className="h-6 w-6 rounded-full bg-muted shrink-0" />
                             )}
-                            <span className="truncate font-medium text-sm flex-1">
+                            <span className="min-w-0 truncate font-medium text-sm flex-1">
                               {entry.nickname}
                             </span>
                             <span className="text-sm tabular-nums text-muted-foreground shrink-0">
@@ -1025,7 +1025,7 @@ export default function Dashboard() {
                         <div className="mt-2 pt-2 border-t border-dashed border-border">
                           <div className="flex h-10 items-center gap-2 rounded-[10px] bg-[color:var(--gold-soft)] px-2 text-sm">
                             <RankPill rank={leaderboardTop5.self.rank} />
-                            <span className="truncate flex-1 font-medium">
+                            <span className="min-w-0 truncate flex-1 font-medium">
                               {t("dashboard.community.leaderboard.yourRank", {
                                 rank: leaderboardTop5.self.rank,
                                 xp: leaderboardTop5.self.xp.toLocaleString(),
@@ -1047,7 +1047,7 @@ export default function Dashboard() {
             </AnimatedItem>
 
             {/* Wunschliste */}
-            <AnimatedItem>
+            <AnimatedItem className="min-w-0">
               <Card className="flex h-full flex-col">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
@@ -1121,7 +1121,7 @@ export default function Dashboard() {
             </AnimatedItem>
 
             {/* Feedback-CTA */}
-            <AnimatedItem>
+            <AnimatedItem className="min-w-0">
               <Card className="flex h-full flex-col">
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-2">
