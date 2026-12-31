@@ -38,19 +38,21 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  MessageSquarePlus,
-  MessageSquare,
   MoreHorizontal,
   Pencil,
-  Archive,
   RotateCcw,
   Trash2,
   ChevronDown,
   ChevronRight,
-  FileDown,
-  Library,
   Folder,
 } from "lucide-react";
+import {
+  ArchiveMark,
+  ExportPdfMark,
+  FeedbackMark,
+  NewChatMark,
+} from "@/components/illustrations/appMarks";
+import { KnowledgeBaseMark } from "@/components/illustrations/featureMarks";
 import {
   Select,
   SelectContent,
@@ -246,7 +248,7 @@ export function ChatMobileSheet({
               disabled={isCreatingSession}
               className="shrink-0 mr-8"
             >
-              <MessageSquarePlus className="h-4 w-4 mr-1.5" />
+              <NewChatMark className="h-4 w-4 mr-1.5" />
               {t("chatSessions.button.newChat")}
             </Button>
           </SheetHeader>
@@ -255,7 +257,7 @@ export function ChatMobileSheet({
             <div className="px-4 py-2 border-b space-y-2 shrink-0">
               <Button variant="outline" className="w-full text-xs" size="sm" asChild>
                 <Link href="/library" onClick={() => setOpen(false)}>
-                  <Library className="h-4 w-4 mr-2" />
+                  <KnowledgeBaseMark className="h-4 w-4 mr-2" scale={1.26} />
                   {t("sidebar.myLibrary")}
                 </Link>
               </Button>
@@ -309,7 +311,7 @@ export function ChatMobileSheet({
                       isProcessing && "opacity-60"
                     )}
                   >
-                    <MessageSquare
+                    <FeedbackMark
                       className={cn(
                         "h-4 w-4 shrink-0",
                         isActive ? "text-[color:var(--on-gold)]" : "text-muted-foreground"
@@ -376,7 +378,7 @@ export function ChatMobileSheet({
                             onSelect={() => void exportSession(session._id, session.title)}
                             className="cursor-pointer"
                           >
-                            <FileDown className="h-4 w-4 mr-2" />
+                            <ExportPdfMark className="h-4 w-4 mr-2" />
                             {t("chatLibrary.export.action")}
                           </DropdownMenuItem>
                           <DropdownMenuItem
@@ -391,7 +393,7 @@ export function ChatMobileSheet({
                             onSelect={() => handleArchive(id)}
                             className="cursor-pointer text-destructive focus:text-destructive"
                           >
-                            <Archive className="h-4 w-4 mr-2" />
+                            <ArchiveMark className="h-4 w-4 mr-2" />
                             {t("chatSessions.action.archive", "Archive")}
                           </DropdownMenuItem>
                         </DropdownMenuContent>
@@ -413,7 +415,7 @@ export function ChatMobileSheet({
                 ) : (
                   <ChevronRight className="h-3.5 w-3.5" />
                 )}
-                <Archive className="h-3.5 w-3.5" />
+                <ArchiveMark className="h-3.5 w-3.5" />
                 {showArchived
                   ? t("chatSessions.toggle.hideArchive")
                   : t("chatSessions.toggle.showArchive")}
@@ -447,7 +449,7 @@ export function ChatMobileSheet({
                         isProcessing && "opacity-60"
                       )}
                     >
-                      <Archive className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      <ArchiveMark className="h-4 w-4 shrink-0" />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm line-clamp-2 break-words">{session.title}</p>
                         <p className="text-xs text-muted-foreground">

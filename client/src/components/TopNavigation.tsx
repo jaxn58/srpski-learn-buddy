@@ -6,27 +6,35 @@ import {
   ChevronDown,
   Database,
   FileText,
-  LayoutDashboard,
   LogOut,
   Mail,
   Menu,
   MessageCircle,
-  MessageSquare,
   ScrollText,
   Send,
   Sparkles,
-  Trophy,
   TrendingUp,
-  UserCircle,
   Users,
-  Layers,
-  Moon,
   Sun,
-  Lock,
   ListTodo,
   ChevronRight,
-  Library,
 } from "lucide-react";
+import {
+  DarkModeMark,
+  DictionaryMark,
+  FeedbackMark,
+  HomeMark,
+  TrendUpMark,
+  UnitLockMark,
+  UserMark,
+  WishlistMark,
+} from "@/components/illustrations/appMarks";
+import {
+  CourseMark,
+  KnowledgeBaseMark,
+  ProgressMark,
+  VocabularyMark,
+} from "@/components/illustrations/featureMarks";
 
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useFeatureAccess, canUseLearning, canUseBuddy, canUseChatLibrary } from "@/hooks/useFeatureAccess";
@@ -81,11 +89,11 @@ type NavItem = {
 };
 
 const PRIMARY_NAV_ICONS: Record<PrimaryNavId, ReactNode> = {
-  home: <LayoutDashboard className="h-4 w-4" />,
-  learn: <Layers className="h-4 w-4" />,
-  vocabulary: <BookOpen className="h-4 w-4" />,
+  home: <HomeMark className="h-4 w-4" />,
+  learn: <CourseMark className="h-4 w-4" scale={1.31} />,
+  vocabulary: <VocabularyMark className="h-4 w-4" scale={1.14} />,
   aiBuddy: <BrainMark className="h-5 w-6" />,
-  progress: <TrendingUp className="h-4 w-4" />,
+  progress: <TrendUpMark className="h-4 w-4" />,
 };
 
 type DbModuleForQuickSwitch = {
@@ -326,22 +334,22 @@ export function TopNavigation() {
       {
         label: t("sidebar.viewAllWords"),
         href: "/vocabulary-list",
-        icon: <FileText className="h-4 w-4" />,
+        icon: <DictionaryMark className="h-4 w-4" />,
       },
       {
         label: t("sidebar.leaderboards"),
         href: "/leaderboards",
-        icon: <Trophy className="h-4 w-4" />,
+        icon: <ProgressMark className="h-4 w-4" />,
       },
       {
         label: t("sidebar.sendFeedback"),
         href: "/feedback",
-        icon: <MessageSquare className="h-4 w-4" />,
+        icon: <FeedbackMark className="h-4 w-4" />,
       },
       {
         label: t("sidebar.wishlist"),
         href: "/wishlist",
-        icon: <ListTodo className="h-4 w-4" />,
+        icon: <WishlistMark className="h-4 w-4" />,
       },
     ],
     [t]
@@ -636,7 +644,7 @@ export function TopNavigation() {
                                               </span>
                                             ) : null}
                                             {locked ? (
-                                              <Lock className="h-3.5 w-3.5 opacity-60" />
+                                              <UnitLockMark className="h-3.5 w-3.5 opacity-60" />
                                             ) : null}
                                           </span>
                                         </SelectItem>
@@ -697,7 +705,7 @@ export function TopNavigation() {
               {theme === "dark" ? (
                 <Sun className="h-4 w-4" />
               ) : (
-                <Moon className="h-4 w-4" />
+                <DarkModeMark className="h-4 w-4" />
               )}
             </Button>
           )}
@@ -715,14 +723,14 @@ export function TopNavigation() {
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuItem asChild>
                   <Link href="/profile" className="cursor-pointer">
-                    <UserCircle className="mr-2 h-4 w-4" />
+                    <UserMark className="mr-2 h-4 w-4" />
                     <span>{t("sidebar.profile")}</span>
                   </Link>
                 </DropdownMenuItem>
                 {showChatLibrary && (
                   <DropdownMenuItem asChild>
                     <Link href="/library" className="cursor-pointer">
-                      <Library className="mr-2 h-4 w-4" />
+                      <KnowledgeBaseMark className="mr-2 h-4 w-4" scale={1.26} />
                       <span>{t("sidebar.myLibrary")}</span>
                     </Link>
                   </DropdownMenuItem>

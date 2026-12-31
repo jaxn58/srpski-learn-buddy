@@ -11,9 +11,9 @@ import {
   Pencil,
   Trash2,
   MoreHorizontal,
-  FileDown,
   Loader2,
 } from "lucide-react";
+import { ExportPdfMark } from "@/components/illustrations/appMarks";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "@/hooks/useMobile";
 import {
@@ -242,7 +242,7 @@ function FolderRow({
                     {isExporting ? (
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                     ) : (
-                      <FileDown className="h-4 w-4 mr-2" />
+                      <ExportPdfMark className="h-4 w-4 mr-2" />
                     )}
                     {isExporting
                       ? t("chatLibrary.export.bulkProgress")
@@ -450,7 +450,7 @@ export function FolderTree({
                       {isExportingUncategorized ? (
                         <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                       ) : (
-                        <FileDown className="h-4 w-4 mr-2" />
+                        <ExportPdfMark className="h-4 w-4 mr-2" />
                       )}
                       {isExportingUncategorized
                         ? t("chatLibrary.export.bulkProgress")

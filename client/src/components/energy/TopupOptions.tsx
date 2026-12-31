@@ -2,7 +2,6 @@ import { useAction, useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Zap } from "lucide-react";
 import { EnergyMark } from "@/components/illustrations/featureMarks";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -76,7 +75,7 @@ export function TopupOptions({ compact = false }: TopupOptionsProps) {
                 <>
                   <div className="min-w-0">
                     <div className="font-semibold text-sm flex items-center gap-1">
-                      <Zap className="h-3.5 w-3.5 text-primary shrink-0" />
+                      <EnergyMark className="h-3.5 w-3.5 shrink-0" scale={1.16} />
                       {t("energy.totalEnergy", { amount: total })}
                     </div>
                     {pack.bonusAmount > 0 && (

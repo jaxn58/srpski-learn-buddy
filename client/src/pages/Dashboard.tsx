@@ -17,20 +17,22 @@ type DashboardWishlistItem = NonNullable<
   FunctionReturnType<typeof api.wishlist.listWishlistItems>
 >[number];
 import {
-  BookOpen,
   ChevronRight,
   ChevronUp,
-  Flame,
-  Lock,
-  Paperclip,
   Loader2,
   X,
   Gift,
   Folder,
-  FileText,
 } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import { KnowledgeBaseMark, VocabularyMark, VocabularyQuizMark } from "@/components/illustrations/featureMarks";
+import {
+  AttachmentsMark,
+  CourseMark,
+  KnowledgeBaseMark,
+  VocabularyMark,
+  VocabularyQuizMark,
+} from "@/components/illustrations/featureMarks";
+import { DictionaryMark, StreakMark, UnitLockMark } from "@/components/illustrations/appMarks";
 import {
   CoffeeScene,
   HeroShapes,
@@ -475,7 +477,7 @@ export default function Dashboard() {
                 </div>
 
                 <div className="flex items-center gap-3 border-[color:var(--line)] py-1 sm:border-l sm:px-5 dark:border-[color:var(--line-soft)]">
-                  <Flame className="h-[22px] w-[22px] shrink-0 text-[color:var(--ink)]" strokeWidth={1.75} />
+                  <StreakMark className="h-[22px] w-[22px] shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
                       {t("dashboard.header.streak")}
@@ -534,7 +536,7 @@ export default function Dashboard() {
               <CardContent className="relative z-10 flex flex-wrap items-center gap-3 pt-2">
                 <Link href={`/unit/${safeCurrentUnit}`}>
                   <Button size="lg" className="lw-continue h-11 gap-2 bg-[color:var(--primary)] text-white">
-                    <BookOpen className="h-4 w-4" />
+                    <CourseMark className="h-4 w-4" scale={1.31} />
                     {t("dashboard.hero.continueCta")}
                   </Button>
                 </Link>
@@ -566,7 +568,7 @@ export default function Dashboard() {
                   <span>{t("dashboard.tools.buddy.chip.explanations")}</span>
                   {hasChatAttachments && (
                     <span className="inline-flex items-center gap-1">
-                      <Paperclip className="h-3.5 w-3.5" />
+                      <AttachmentsMark className="h-3.5 w-3.5" />
                       {t("dashboard.tools.buddy.chip.upload")}
                     </span>
                   )}
@@ -754,7 +756,7 @@ export default function Dashboard() {
                       )}
                       {hasKnowledgeRack && libraryHubStats && libraryHubStats.documentCount > 0 && (
                         <div className="flex h-10 items-center gap-2 px-1 text-sm">
-                          <FileText className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                          <DictionaryMark className="h-3.5 w-3.5 shrink-0" />
                           <span className="min-w-0 truncate">
                             {t("dashboard.libraryPreview.documents", { count: libraryHubStats.documentCount })}
                           </span>
@@ -801,7 +803,7 @@ export default function Dashboard() {
         <AnimatedItem className="mb-8">
           {sortedUnits.length === 0 ? (
             <EmptyState
-              icon={BookOpen}
+              icon={CourseMark}
               title={t("dashboard.emptyLearning.title")}
               description={t("dashboard.emptyLearning.desc")}
               action={{
@@ -851,7 +853,7 @@ export default function Dashboard() {
                           <div className="h-full rounded-[10px] bg-[color:var(--bg)] p-4 opacity-80">
                             <div className="mb-2 flex flex-wrap items-center gap-2">
                               <span className="text-sm font-semibold text-[color:var(--ink-soft)]">{unitMetaLabel}</span>
-                              <Lock className="h-[22px] w-[22px] text-[color:var(--ink)]" strokeWidth={1.75} />
+                              <UnitLockMark className="h-[22px] w-[22px]" />
                               <span className="text-sm font-semibold text-[color:var(--ink-soft)]">
                                 {t("dashboard.locked")}
                               </span>

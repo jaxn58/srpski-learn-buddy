@@ -1,4 +1,7 @@
-import { BookOpen, FileText, Search, X, type LucideIcon } from "lucide-react";
+import { X } from "lucide-react";
+import type { ComponentType } from "react";
+import { DictionaryMark, SearchMark } from "@/components/illustrations/appMarks";
+import { KnowledgeBaseMark } from "@/components/illustrations/featureMarks";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -10,10 +13,10 @@ export type ChatSearchScope = "both" | "documents" | "knowledge";
 
 const SCOPES: ChatSearchScope[] = ["both", "documents", "knowledge"];
 
-const SCOPE_ICONS: Record<ChatSearchScope, LucideIcon> = {
-  both: Search,
-  documents: FileText,
-  knowledge: BookOpen,
+const SCOPE_ICONS: Record<ChatSearchScope, ComponentType<{ className?: string }>> = {
+  both: SearchMark,
+  documents: DictionaryMark,
+  knowledge: KnowledgeBaseMark,
 };
 
 interface ChatSearchScopeButtonProps {

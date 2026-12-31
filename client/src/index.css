@@ -693,6 +693,11 @@
   color: var(--destructive);
 }
 
+/* State recolor for marks that opt in via tone="current". Only contours change. */
+.mark-tone-current :is(path, rect, circle, line, polyline, polygon)[stroke]:not([stroke="none"]) {
+  stroke: currentColor;
+}
+
 /* Playful visual foundation */
 .lw-card {
   background: var(--paper);

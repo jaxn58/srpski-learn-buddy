@@ -15,9 +15,16 @@ import {
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { Send, Sparkles, Info, ArrowLeft, Square, Languages, Globe, LifeBuoy, Paperclip, Loader2, FileDown, Zap, Shield } from "lucide-react";
+import { ArrowLeft, Square, Languages, Globe, LifeBuoy, Loader2 } from "lucide-react";
+import {
+  ExportPdfMark,
+  InfoMark,
+  SendMark,
+  ShieldMark,
+  SparklesMark,
+} from "@/components/illustrations/appMarks";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import { EnergyMark } from "@/components/illustrations/featureMarks";
+import { AttachmentsMark, EnergyMark } from "@/components/illustrations/featureMarks";
 import { useIsMobile } from "@/hooks/useMobile";
 import { useFeatureAccess, canUseChatAttachments, canUseChatLibrary } from "@/hooks/useFeatureAccess";
 import { ChatMobileSheet } from "@/components/ChatMobileSheet";
@@ -775,7 +782,7 @@ export default function Chat() {
             aria-label={t('chat.usage.title')}
             onClick={() => setUsageOpen(true)}
           >
-            <Info className="h-5 w-5" />
+            <InfoMark className="h-5 w-5" />
           </Button>
         </div>
       )}
@@ -825,19 +832,19 @@ export default function Chat() {
                   )
                 }
               >
-                <FileDown className="h-4 w-4" />
+                <ExportPdfMark className="h-4 w-4" />
                 <span className="hidden sm:inline">{t("chatLibrary.export.action")}</span>
               </Button>
             )}
             <Button variant="outline" size="sm" className="gap-2" onClick={() => setUsageOpen(true)}>
-              <Info className="h-4 w-4" />
+              <InfoMark className="h-4 w-4" />
               <span className="hidden sm:inline">{t('chat.usage.title')}</span>
             </Button>
           </div>
           {/* Beta Banner */}
           {betaBannerVisible && (
             <div className="mx-3 mt-2 flex items-start gap-2 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] px-3 py-2 text-sm text-[color:var(--ink)] sm:mx-4">
-              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[color:var(--blue)]" />
+              <SparklesMark className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span className="flex-1 leading-relaxed">{t('chat.beta.banner')}</span>
               <button
                 type="button"
@@ -1012,7 +1019,7 @@ export default function Chat() {
                   const analysisCost = formatEnergyRange(upcomingEnergyEstimate);
                   return analysisCost ? (
                     <span className="inline-flex items-center gap-1 text-sm tabular-nums text-muted-foreground">
-                      <Zap className="h-3 w-3 shrink-0" />
+                      <EnergyMark className="h-3 w-3 shrink-0" scale={1.16} />
                       {t('chat.attachHint.analysisCost', {
                         cost: analysisCost,
                         defaultValue: '≈ {{cost}} Energy to analyze',
@@ -1068,7 +1075,7 @@ export default function Chat() {
                     >
                       {isUploading
                         ? <Loader2 className="h-4 w-4 animate-spin" />
-                        : <Paperclip className="h-4 w-4" />}
+                        : <AttachmentsMark className="h-4 w-4" />}
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" align="end" collisionPadding={12} className="max-w-[240px] px-2.5 py-1.5">
@@ -1156,7 +1163,7 @@ export default function Chat() {
                           })
                       : undefined}
                   >
-                    <Send className="h-4 w-4" />
+                    <SendMark className="h-4 w-4" />
                   </Button>
                 )}
               </div>
@@ -1192,7 +1199,7 @@ export default function Chat() {
         <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Info className="h-5 w-5 text-primary" />
+              <InfoMark className="h-5 w-5" />
               {t('chat.usage.title')}
             </DialogTitle>
             <DialogDescription>
@@ -1241,7 +1248,7 @@ export default function Chat() {
             {/* Section 3: Spam protection */}
             <div className="space-y-2 rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-[color:var(--ink)]">
-                <Shield className="h-4 w-4" />
+                <ShieldMark className="h-4 w-4" />
                 {t('chat.usage.spam.title')}
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground">

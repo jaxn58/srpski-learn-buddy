@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Star, Check, XCircle } from "lucide-react";
+import { Check, XCircle } from "lucide-react";
+import { MasteryStarMark } from "@/components/illustrations/appMarks";
 import { toast } from "sonner";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { MasteryIndicator, MistakesIndicator } from "@/components/vocabulary/VocabularyDictionaryIndicators";
@@ -475,7 +476,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                       <div className="flex items-start gap-2">
                         <div className="shrink-0 flex items-center gap-2 pt-0.5">
                           <span className="font-medium text-muted-foreground">{q.order}.</span>
-                          {isMastered && <Star className="h-4 w-4 fill-[color:var(--gold)] text-[color:var(--gold)]" />}
+                          {isMastered && <MasteryStarMark className="h-4 w-4" />}
                         </div>
                         <div className="min-w-0 flex-1 space-y-2">
                           {/* Question text */}

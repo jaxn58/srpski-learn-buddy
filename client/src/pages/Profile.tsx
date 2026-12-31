@@ -30,7 +30,7 @@ import { api } from "../../../convex/_generated/api";
 import { useFeatureAccess, canUseChatLibrary, canUseLearning } from "@/hooks/useFeatureAccess";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { AlertTriangle, UserCircle } from "lucide-react";
+import { UserMark, WarningMark } from "@/components/illustrations/appMarks";
 import { Textarea } from "@/components/ui/textarea";
 import { MySubscriptionContent } from "./MySubscription";
 import { GamificationModal } from "@/components/GamificationModal";
@@ -337,7 +337,7 @@ export default function Profile() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4">
       <div className="flex items-center gap-3">
-        <UserCircle className="h-7 w-7 text-primary" />
+        <UserMark className="h-7 w-7" />
         <div>
           <h1 className="text-2xl font-bold">{t("profile.title")}</h1>
           <p className="text-sm text-muted-foreground">
@@ -634,7 +634,7 @@ export default function Profile() {
       <Card className="border-destructive/50">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-destructive">
-            <AlertTriangle className="h-5 w-5" />
+            <WarningMark className="h-5 w-5" />
             {t("profile.dangerZone.title")}
           </CardTitle>
           <CardDescription>{t("profile.dangerZone.desc")}</CardDescription>

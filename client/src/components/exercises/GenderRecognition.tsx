@@ -3,7 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Check, X, RotateCcw, HelpCircle, Eye, Star } from 'lucide-react';
+import { Check, X, HelpCircle, Eye } from 'lucide-react';
+import { RepeatMark } from '@/components/illustrations/appMarks';
 import { cn } from "@/lib/utils";
 import { useMutation, useQuery } from 'convex/react';
 import { api } from '../../../../convex/_generated/api';
@@ -369,7 +370,7 @@ export function GenderRecognitionExercise({ title, instructions, questions, exer
             variant="outline"
             className="min-h-11 gap-2"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RepeatMark className="h-4 w-4" />
             Reset
           </Button>
         </div>

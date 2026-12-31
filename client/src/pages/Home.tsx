@@ -18,10 +18,23 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BookOpen, TrendingUp, Clock, Target, Sparkles, Check, DollarSign, Shield, Calendar, Zap, Loader2, ListTodo, Minus, ChevronDown, ArrowRight, HardDrive, Percent } from "lucide-react";
+import { Check, Loader2, ChevronDown, ArrowRight } from "lucide-react";
+import type { ComponentType } from "react";
+import {
+  CalendarMark,
+  ClockMark,
+  DiscountMark,
+  MinusExcludedMark,
+  PaymentMark,
+  ShieldMark,
+  SparklesMark,
+  StorageMark,
+  TargetMark,
+  TrendUpMark,
+} from "@/components/illustrations/appMarks";
 import { FlagMark } from "@/components/illustrations/FlagMark";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import { CourseMark, EnergyMark, PlansMark } from "@/components/illustrations/featureMarks";
+import { CourseMark, EnergyMark, PlansMark, VocabularyMark } from "@/components/illustrations/featureMarks";
 import { HomeHeroShapes } from "@/components/illustrations/marks";
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
@@ -127,11 +140,11 @@ export default function Home() {
   // Tier configuration: presentation metadata only. Backend stays the
   // single source of truth for prices/features – this drives icons, ordering
   // and which tier gets the "most popular" highlight.
-  const TIER_META: Record<TierId, { icon: typeof Sparkles; highlight: boolean; allowsInstallments: boolean }> = {
-    course:        { icon: BookOpen,  highlight: false, allowsInstallments: true },
-    standalone:    { icon: Sparkles,  highlight: false, allowsInstallments: true },
-    course_ai:     { icon: Target,    highlight: false, allowsInstallments: true },
-    course_ai_pro: { icon: TrendingUp,highlight: true,  allowsInstallments: true },
+  const TIER_META: Record<TierId, { icon: ComponentType<{ className?: string }>; highlight: boolean; allowsInstallments: boolean }> = {
+    course:        { icon: VocabularyMark,  highlight: false, allowsInstallments: true },
+    standalone:    { icon: SparklesMark,  highlight: false, allowsInstallments: true },
+    course_ai:     { icon: TargetMark,    highlight: false, allowsInstallments: true },
+    course_ai_pro: { icon: TrendUpMark,highlight: true,  allowsInstallments: true },
   };
 
   // Feature comparison cell value:
@@ -859,7 +872,7 @@ export default function Home() {
                               </span>
                             </div>
                           )}
-                          {cell === false && <Minus className="h-5 w-5 text-muted-foreground" />}
+                          {cell === false && <MinusExcludedMark className="h-5 w-5" />}
                         </div>
                       );
                     })}
@@ -870,7 +883,7 @@ export default function Home() {
                 <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t-2 border-[color:var(--gold)] bg-[color:var(--gold-soft)]">
                   <div className="p-4">
                     <div className="text-sm font-semibold text-foreground flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-[color:var(--gold-deep)]" />
+                      <EnergyMark className="h-4 w-4" scale={1.16} />
                       {t("home.pricing.compare.energy.title")}
                     </div>
                     <div className="text-sm text-muted-foreground mt-0.5">
@@ -921,7 +934,7 @@ export default function Home() {
                 <div className="grid grid-cols-[minmax(220px,2fr)_repeat(4,1fr)] border-t-2 border-[color:var(--blue)] bg-[color:var(--blue-soft)]">
                   <div className="p-4">
                     <div className="text-sm font-semibold text-foreground flex items-center gap-2">
-                      <HardDrive className="h-4 w-4 text-[color:var(--blue)]" />
+                      <StorageMark className="h-4 w-4" />
                       {t("home.pricing.compare.storage.title")}
                     </div>
                     <div className="text-sm text-muted-foreground mt-0.5">
@@ -1165,7 +1178,7 @@ export default function Home() {
                           const scopeLabel = renderStorageScopeLabel(tier);
                           return (
                             <div className="mt-2 mb-1 p-3 rounded-lg bg-[color:var(--blue-soft)] border border-[color:var(--blue)] flex items-center gap-2.5">
-                              <HardDrive className="h-5 w-5 text-[color:var(--blue)] shrink-0" />
+                              <StorageMark className="h-5 w-5 shrink-0" />
                               <div className="flex-1">
                                 <div className="text-sm font-semibold text-foreground">
                                   {t("home.pricing.compare.storage.title")}
@@ -1226,7 +1239,7 @@ export default function Home() {
                             <ul className="space-y-1.5">
                               {excluded.map((feat) => (
                                 <li key={`mob-exc-${tier}-${feat}`} className="flex gap-2 items-start">
-                                  <Minus className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
+                                  <MinusExcludedMark className="h-4 w-4 mt-0.5 shrink-0" />
                                   <span className="text-sm text-muted-foreground">
                                     {t(`home.pricing.compare.feature.${feat}.title`)}
                                   </span>
@@ -1330,7 +1343,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
               <div className="flex-shrink-0 flex items-center gap-2">
                 <div className="h-10 w-10 rounded-full bg-[color:var(--blue-soft)] flex items-center justify-center">
-                  <HardDrive className="h-5 w-5 text-[color:var(--blue)]" />
+                  <StorageMark className="h-5 w-5" />
                 </div>
                 <h4 className="sm:hidden text-lg font-bold text-foreground">
                   {t("home.pricing.storageExamples.title")}
@@ -1365,15 +1378,15 @@ export default function Home() {
                     </div>
                     <ul className="space-y-2 text-sm text-foreground">
                       <li className="flex gap-2 items-start">
-                        <Minus className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
+                        <MinusExcludedMark className="h-4 w-4 mt-0.5 shrink-0" />
                         <span>{t("home.pricing.storageExamples.notCounts.courseContent")}</span>
                       </li>
                       <li className="flex gap-2 items-start">
-                        <Minus className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
+                        <MinusExcludedMark className="h-4 w-4 mt-0.5 shrink-0" />
                         <span>{t("home.pricing.storageExamples.notCounts.profilePhoto")}</span>
                       </li>
                       <li className="flex gap-2 items-start">
-                        <Minus className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
+                        <MinusExcludedMark className="h-4 w-4 mt-0.5 shrink-0" />
                         <span>{t("home.pricing.storageExamples.notCounts.exports")}</span>
                       </li>
                     </ul>
@@ -1514,7 +1527,7 @@ export default function Home() {
           <div className="mt-12 p-4 sm:p-6 md:p-8 bg-[color:var(--blue-soft)] rounded-2xl border-2 border-[color:var(--blue)]">
             <div className="text-center space-y-4">
               <div className="inline-block p-3 bg-primary/10 rounded-full">
-                <TrendingUp className="h-8 w-8 text-primary" />
+                <TrendUpMark className="h-8 w-8" />
               </div>
               <h4 className="text-xl sm:text-2xl font-bold text-foreground">{t('home.pricing.upgrade.title')}</h4>
               <p className="text-base sm:text-lg text-foreground max-w-2xl mx-auto">
@@ -1598,7 +1611,7 @@ export default function Home() {
               <AccordionItem value="item-1" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <TrendingUp className="h-5 w-5 shrink-0 text-primary" />
+                    <TrendUpMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q1.question')}
                   </div>
                 </AccordionTrigger>
@@ -1645,7 +1658,7 @@ export default function Home() {
               <AccordionItem value="item-3" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <Clock className="h-5 w-5 shrink-0 text-primary" />
+                    <ClockMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q3.question')}
                   </div>
                 </AccordionTrigger>
@@ -1668,7 +1681,7 @@ export default function Home() {
               <AccordionItem value="item-4" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <DollarSign className="h-5 w-5 shrink-0 text-primary" />
+                    <PaymentMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q4.question')}
                   </div>
                 </AccordionTrigger>
@@ -1750,7 +1763,7 @@ export default function Home() {
               <AccordionItem value="item-6" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <Shield className="h-5 w-5 shrink-0 text-primary" />
+                    <ShieldMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q6.question')}
                   </div>
                 </AccordionTrigger>
@@ -1771,7 +1784,7 @@ export default function Home() {
               <AccordionItem value="item-7" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <Calendar className="h-5 w-5 shrink-0 text-primary" />
+                    <CalendarMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q7.question')}
                   </div>
                 </AccordionTrigger>
@@ -1825,7 +1838,7 @@ export default function Home() {
               <AccordionItem value="item-9" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <Sparkles className="h-5 w-5 shrink-0 text-primary" />
+                    <SparklesMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q9.question')}
                   </div>
                 </AccordionTrigger>
@@ -1901,7 +1914,7 @@ export default function Home() {
                       </p>
                     </div>
                     <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4 sm:col-span-2 lg:col-span-1">
-                      <Percent className="h-7 w-7 text-primary mb-2" />
+                      <DiscountMark className="h-7 w-7 mb-2" />
                       <h5 className="font-semibold text-foreground mb-1">
                         {t('home.beta.banner.feature3.title', HOME_BETA_SCOPE)}
                       </h5>
@@ -1977,7 +1990,7 @@ export default function Home() {
                 <CardContent>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <BookOpen className="h-4 w-4 text-primary" />
+                      <VocabularyMark className="h-4 w-4" scale={1.14} />
                       <span>
                         {t("home.units.lessonsPlaceholder")}
                       </span>
