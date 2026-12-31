@@ -984,7 +984,10 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                       )}
                     </div>
                     {msg.role === "assistant" && !isStreamingMsg ? (
-                      <ChatSearchScopeCaption scope={msg.searchScope} />
+                      <ChatSearchScopeCaption
+                        scope={msg.searchScope}
+                        hasReadyDocuments={hasReadyDocuments === true}
+                      />
                     ) : null}
                     {msg.role === "assistant" && msg._id && !isStreamingMsg && currentSessionId ? (
                       <ChatMessageFeedback

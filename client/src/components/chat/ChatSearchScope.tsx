@@ -125,25 +125,39 @@ export function ChatSearchScopeChip({
   );
 }
 
+export function chatSearchScopeCaptionKey(
+  scope: ChatSearchScope | undefined,
+  hasReadyDocuments: boolean,
+): string | null {
+  if (scope === "both") {
+    return hasReadyDocuments
+      ? "chat.searchScope.captionBothWithDocuments"
+      : "chat.searchScope.captionBothCourseOnly";
+  }
+  if (scope === "documents") {
+    return "chat.searchScope.captionDocuments";
+  }
+  if (scope === "knowledge") {
+    return "chat.searchScope.captionKnowledge";
+  }
+  return null;
+}
+
 export function ChatSearchScopeCaption({
   scope,
+  hasReadyDocuments,
 }: {
   scope: ChatSearchScope | undefined;
+  hasReadyDocuments: boolean;
 }) {
   const { t } = useTranslation();
-  if (scope !== "both" && scope !== "documents" && scope !== "knowledge") {
+  const captionKey = chatSearchScopeCaptionKey(scope, hasReadyDocuments);
+  if (!captionKey) {
     return null;
   }
 
-  const captionKey =
-    scope === "both"
-      ? "chat.searchScope.both"
-      : scope === "documents"
-        ? "chat.searchScope.fromDocuments"
-        : "chat.searchScope.fromKnowledge";
-
   return (
-    <p className="mt-1 px-2 text-sm text-muted-foreground">
+    <p className="mt-1 px-2 text-xs text-muted-foreground">
       {t(captionKey)}
     </p>
   );
