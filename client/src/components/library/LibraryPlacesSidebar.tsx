@@ -162,7 +162,9 @@ function DriveSection({
           ) : null}
         </LibraryTreeMenuSlot>
 
-        <LibraryTreeCount>{totalCount}</LibraryTreeCount>
+        <span className="ml-0.5 flex shrink-0">
+          <LibraryTreeCount>{totalCount}</LibraryTreeCount>
+        </span>
       </div>
 
       <AnimatePresence initial={false}>
