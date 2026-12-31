@@ -265,9 +265,11 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     if (hideBuddyButton) return;
 
+    // Admin desktop wraps TopNavigation in SidebarInset, which is itself a <main>.
+    // Padding must land on the page frame, otherwise the header shrinks with the content.
     const frame = () =>
-      document.querySelector<HTMLElement>("main") ??
-      document.querySelector<HTMLElement>("[data-slot='sidebar-inset'] > div");
+      document.querySelector<HTMLElement>("[data-slot='sidebar-inset'] > div") ??
+      document.querySelector<HTMLElement>("main");
 
     const update = () => {
       const el = frame();
@@ -279,12 +281,17 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
         if (el.style.paddingRight) el.style.paddingRight = "";
         return;
       }
-      const pad = parseFloat(getComputedStyle(el).paddingRight) || 0;
-      const inlinePad = parseFloat(el.style.paddingRight) || 0;
-      const contentRight = el.getBoundingClientRect().right - pad;
-      const buddyLeft = buddy.getBoundingClientRect().left;
-      const nextInline = Math.max(0, Math.ceil(inlinePad + (contentRight - buddyLeft)));
-      const nextValue = nextInline > 0 ? `${nextInline}px` : "";
+      // Inline padding replaces the frame's stylesheet padding, so the clearance
+      // has to be measured from the frame edge, not added on top of the class padding.
+      const previousInline = el.style.paddingRight;
+      el.style.paddingRight = "";
+      const basePad = parseFloat(getComputedStyle(el).paddingRight) || 0;
+      const needed = Math.max(
+        0,
+        Math.ceil(el.getBoundingClientRect().right - buddy.getBoundingClientRect().left)
+      );
+      const nextValue = needed > basePad ? `${needed}px` : "";
+      el.style.paddingRight = previousInline;
       if (el.style.paddingRight !== nextValue) el.style.paddingRight = nextValue;
     };
 

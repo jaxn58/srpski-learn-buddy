@@ -335,7 +335,7 @@ export default function Profile() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-4">
+    <div className="mx-auto w-full space-y-4">
       <div className="flex items-center gap-3">
         <UserCircle className="h-7 w-7 text-primary" />
         <div>
