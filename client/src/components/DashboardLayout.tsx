@@ -275,6 +275,9 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
       const el = frame();
       const buddy = document.querySelector<HTMLElement>("[data-ai-buddy]");
       if (!el) return;
+      // prefers-reduced-motion transitions every property. Padding changes must apply
+      // immediately, otherwise the clearance is measured and painted from a stale value.
+      el.style.setProperty("transition-property", "none", "important");
       // Below md the page keeps the normal 16px side inset. The buddy is cleared
       // by the existing bottom padding, so the last content can scroll above it.
       if (!buddy || window.innerWidth < 768) {
@@ -283,7 +286,6 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
       }
       // Inline padding replaces the frame's stylesheet padding, so the clearance
       // has to be measured from the frame edge, not added on top of the class padding.
-      const previousInline = el.style.paddingRight;
       el.style.paddingRight = "";
       const basePad = parseFloat(getComputedStyle(el).paddingRight) || 0;
       const needed = Math.max(
@@ -291,7 +293,6 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
         Math.ceil(el.getBoundingClientRect().right - buddy.getBoundingClientRect().left)
       );
       const nextValue = needed > basePad ? `${needed}px` : "";
-      el.style.paddingRight = previousInline;
       if (el.style.paddingRight !== nextValue) el.style.paddingRight = nextValue;
     };
 
@@ -307,7 +308,10 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
       resizeObserver.disconnect();
       window.removeEventListener("resize", update);
       const el = frame();
-      if (el) el.style.paddingRight = "";
+      if (el) {
+        el.style.paddingRight = "";
+        el.style.removeProperty("transition-property");
+      }
     };
   }, [hideBuddyButton, location, isMobile]);
 
