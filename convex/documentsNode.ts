@@ -9,13 +9,16 @@
  *   3. Images (JPEG, PNG, WebP) — Gemini Vision OCR
  */
 import { v } from "convex/values";
-import { internalAction } from "./_generated/server";
+import { internalAction, type ActionCtx } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { generateText } from "ai";
-import { buildAiSdkThinkingConfig } from "./contentStudio/_modelCapabilities";
+import {
+  GEMINI_FLASH_DEFAULT_MODEL,
+  buildAiSdkThinkingConfig,
+  resolveGeminiModelId,
+} from "./contentStudio/_modelCapabilities";
 
-const VISION_MODEL = "gemini-3.5-flash-lite";
 const MIN_TEXT_LENGTH_FOR_PDF = 50;
 
 const VISION_PROMPT =
@@ -27,7 +30,19 @@ const VISION_PROMPT =
  * Use Gemini Vision to extract text from an image or scanned PDF.
  * Works with both raw images (JPEG/PNG/WebP) and native PDF bytes.
  */
+async function resolveVisionModel(ctx: ActionCtx): Promise<string> {
+  const cfg = await ctx.runQuery(internal.admin.internalGetChatAiConfig, {});
+  if (cfg?.primaryProvider === "google" && cfg.primaryModel) {
+    return resolveGeminiModelId(cfg.primaryModel);
+  }
+  if (cfg?.fallbackProvider === "google" && cfg.fallbackModel) {
+    return resolveGeminiModelId(cfg.fallbackModel);
+  }
+  return GEMINI_FLASH_DEFAULT_MODEL;
+}
+
 async function extractTextWithVision(
+  ctx: ActionCtx,
   fileBytes: ArrayBuffer,
   mimeType: string
 ): Promise<string> {
@@ -36,13 +51,14 @@ async function extractTextWithVision(
     throw new Error("GEMINI_API_KEY not set — required for Vision-based text extraction");
   }
 
+  const visionModel = await resolveVisionModel(ctx);
   const google = createGoogleGenerativeAI({ apiKey });
   const base64 = Buffer.from(fileBytes).toString("base64");
 
   const isImage = mimeType.startsWith("image/");
 
   const result = await generateText({
-    model: google(VISION_MODEL),
+    model: google(visionModel),
     messages: [
       {
         role: "user",
@@ -58,11 +74,11 @@ async function extractTextWithVision(
       },
     ],
     maxOutputTokens: 8192,
-    ...(buildAiSdkThinkingConfig("google", VISION_MODEL)
+    ...(buildAiSdkThinkingConfig("google", visionModel)
       ? {
           providerOptions: {
             google: {
-              thinkingConfig: buildAiSdkThinkingConfig("google", VISION_MODEL),
+              thinkingConfig: buildAiSdkThinkingConfig("google", visionModel),
             },
           },
         }
@@ -105,7 +121,7 @@ export const extractKnowledgeDocument = internalAction({
 
       if (args.fileType.startsWith("image/")) {
         extractionMethod = "vision";
-        extractedText = await extractTextWithVision(buffer, args.fileType);
+        extractedText = await extractTextWithVision(ctx, buffer, args.fileType);
         console.log(`[extractKnowledge] Image → Vision OCR (${args.fileType})`);
       } else if (args.fileType === "application/pdf") {
         const pdfParse = (await import("pdf-parse")).default;
@@ -116,7 +132,7 @@ export const extractKnowledgeDocument = internalAction({
           console.log(`[extractKnowledge] PDF → text extraction (${pdfData.text.trim().length} chars)`);
         } else {
           extractionMethod = "vision";
-          extractedText = await extractTextWithVision(buffer, "application/pdf");
+          extractedText = await extractTextWithVision(ctx, buffer, "application/pdf");
           console.log(`[extractKnowledge] PDF → Vision fallback (pdf-parse yielded ${pdfData.text?.trim().length ?? 0} chars)`);
         }
       } else {
@@ -194,7 +210,7 @@ export const processDocument = internalAction({
 
       if (args.fileType.startsWith("image/")) {
         extractionMethod = "vision";
-        extractedText = await extractTextWithVision(buffer, args.fileType);
+        extractedText = await extractTextWithVision(ctx, buffer, args.fileType);
         console.log(`[processDocument] Image → Vision OCR (${args.fileType})`);
       } else if (args.fileType === "application/pdf") {
         const pdfParse = (await import("pdf-parse")).default;
@@ -205,7 +221,7 @@ export const processDocument = internalAction({
           console.log(`[processDocument] PDF → text extraction (${pdfData.text.trim().length} chars)`);
         } else {
           extractionMethod = "vision";
-          extractedText = await extractTextWithVision(buffer, "application/pdf");
+          extractedText = await extractTextWithVision(ctx, buffer, "application/pdf");
           console.log(`[processDocument] PDF → Vision fallback (pdf-parse yielded ${pdfData.text?.trim().length ?? 0} chars)`);
         }
       } else {

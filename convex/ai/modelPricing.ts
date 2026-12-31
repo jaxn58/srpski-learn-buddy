@@ -143,6 +143,12 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
     outputUsdPer1M: 10.00,
     provider: "openai",
   },
+  "gpt-4.1": {
+    displayName: "GPT-4.1",
+    inputUsdPer1M: 2.00,
+    outputUsdPer1M: 8.00,
+    provider: "openai",
+  },
   "gpt-4.1-mini": {
     displayName: "GPT-4.1 Mini",
     inputUsdPer1M: 0.40,

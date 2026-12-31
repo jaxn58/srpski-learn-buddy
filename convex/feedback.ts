@@ -13,11 +13,10 @@ import {
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { assertLearnerAccountActive } from "./authz";
+import { resolveModelConfig } from "./ai/chatConfig";
 import {
-  GEMINI_FLASH_DEFAULT_MODEL,
   buildChatThinkingParams,
   effectiveMaxTokens,
-  resolveGeminiModelId,
 } from "./contentStudio/_modelCapabilities";
 
 // Helper to get the current user
@@ -609,17 +608,18 @@ async function callAi(
   ctx: ActionCtx,
   args: { systemPrompt: string; userPrompt: string }
 ): Promise<{ model: string; text: string }> {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY;
+  const config = await resolveModelConfig(ctx);
+  const isGemini = config.primaryProvider === "google";
+  const apiKey = isGemini ? process.env.GEMINI_API_KEY : process.env.OPENAI_API_KEY;
   if (!apiKey) {
     throw new Error("No AI API key configured. Please set GEMINI_API_KEY or OPENAI_API_KEY in Convex environment variables.");
   }
 
-  const isGemini = !!process.env.GEMINI_API_KEY;
   const apiUrl = isGemini
     ? "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
     : "https://api.openai.com/v1/chat/completions";
 
-  const model = isGemini ? resolveGeminiModelId(GEMINI_FLASH_DEFAULT_MODEL) : "gpt-4o-mini";
+  const model = config.primaryModel;
   const maxTokens = isGemini
     ? effectiveMaxTokens({
         provider: "gemini",

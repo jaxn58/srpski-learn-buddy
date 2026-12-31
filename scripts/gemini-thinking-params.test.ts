@@ -39,7 +39,7 @@ describe("chat thinking parameters per model", () => {
   });
 
   it("does not send thinkingBudget 0 or reasoning_effort none to 3.x models", () => {
-    for (const model of ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-pro-preview"]) {
+    for (const model of ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-3.1-pro-preview"]) {
       const extras = openAiCompatGeminiExtras(model);
       expect(extras.reasoning_effort).not.toBe("none");
       expect(JSON.stringify(extras)).not.toContain("thinkingBudget");
@@ -54,6 +54,16 @@ describe("chat thinking parameters per model", () => {
       extra_body: { google: { thinking_config: { thinking_level: "minimal" } } },
     });
     expect(aiSdkGoogleProviderOptions("gemini-3.5-flash-lite")).toEqual({
+      google: { thinkingConfig: { thinkingLevel: "minimal" } },
+    });
+  });
+
+  it("sends thinking_level minimal for gemini-3.1-flash-lite chat", () => {
+    expect(buildChatThinkingParams("google", "gemini-3.1-flash-lite")).toEqual({
+      reasoning_effort: "minimal",
+      extra_body: { google: { thinking_config: { thinking_level: "minimal" } } },
+    });
+    expect(aiSdkGoogleProviderOptions("gemini-3.1-flash-lite")).toEqual({
       google: { thinkingConfig: { thinkingLevel: "minimal" } },
     });
   });
@@ -91,6 +101,13 @@ describe("temperature support", () => {
     expect(supportsCustomTemperature("google", "gemini-2.5-flash-lite")).toBe(true);
     expect(supportsCustomTemperature("google", "gemini-3.1-pro-preview")).toBe(true);
     expect(temperatureRequestField("google", "gemini-2.5-flash-lite", 0.6)).toEqual({
+      temperature: 0.6,
+    });
+  });
+
+  it("still allows temperature on gemini-3.1-flash-lite", () => {
+    expect(supportsCustomTemperature("google", "gemini-3.1-flash-lite")).toBe(true);
+    expect(temperatureRequestField("google", "gemini-3.1-flash-lite", 0.6)).toEqual({
       temperature: 0.6,
     });
   });

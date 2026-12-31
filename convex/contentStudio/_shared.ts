@@ -477,7 +477,10 @@ function resolvePricingRate(provider: string, model: string): { input: number; o
   }
 
   // 2) Fallback: the verified pricing table that also drives the Energy admin UI.
-  const known = MODEL_PRICING[model];
+  const resolved = provider === "gemini" || provider === "google"
+    ? resolveGeminiModelId(model)
+    : model;
+  const known = MODEL_PRICING[resolved] ?? MODEL_PRICING[model];
   if (known) return { input: known.inputUsdPer1M, output: known.outputUsdPer1M };
   return null;
 }
