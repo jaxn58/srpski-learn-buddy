@@ -16,7 +16,12 @@ import {
 import { FolderTree } from "@/components/chatLibrary/FolderTree";
 import { StoragePieInline } from "@/components/library/StoragePieIndicator";
 import { buildAggregatedItemCounts, nextDefaultFolderName, type LibraryFolder } from "@/lib/libraryTree";
-import { treeRowPaddingLeft } from "@/components/library/libraryTreeLayout";
+import {
+  TREE_CHEVRON_SLOT,
+  TREE_ICON_NAME_GAP,
+  TREE_ICON_SIZE,
+  treeRowPaddingLeft,
+} from "@/components/library/libraryTreeLayout";
 import {
   LibraryTreeCount,
   LibraryTreeMenuSlot,
@@ -73,14 +78,15 @@ function DriveSection({
     >
       <div
         className={cn(
-          "library-drive-row flex h-11 min-w-0 items-center gap-0.5 rounded-[8px] pr-1 text-sm transition-colors duration-200 select-none md:h-10 md:text-[13px]",
+          "library-drive-row flex h-11 min-w-0 items-center gap-0 rounded-[8px] pr-1 text-sm transition-colors duration-200 select-none md:h-10 md:text-[13px]",
           isActive && "library-tree-row-ancestor"
         )}
-        style={{ paddingLeft: `${treeRowPaddingLeft(0)}px` }}
+        style={{ paddingLeft: `${treeRowPaddingLeft()}px` }}
       >
         <button
           type="button"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm hover:bg-muted/80 md:h-5 md:w-5"
+          className="flex h-11 shrink-0 items-center justify-center rounded-sm hover:bg-muted/80 md:h-5"
+          style={{ width: TREE_CHEVRON_SLOT }}
           onClick={(e) => {
             e.stopPropagation();
             if (expanded) {
@@ -101,16 +107,21 @@ function DriveSection({
 
         <button
           type="button"
-          className="flex min-h-11 min-w-0 flex-1 items-center gap-2 py-0.5 pl-0.5 text-left md:min-h-10"
+          className="flex min-h-11 min-w-0 flex-1 items-center gap-0 py-0.5 text-left md:min-h-10"
           onClick={onActivate}
         >
-          <span className="w-0.5 shrink-0" aria-hidden />
-          <span className="library-tree-icon flex h-4 w-4 shrink-0 items-center justify-center">{icon}</span>
+          <span
+            className="library-tree-icon flex shrink-0 items-center justify-center"
+            style={{ width: TREE_ICON_SIZE, height: TREE_ICON_SIZE }}
+          >
+            {icon}
+          </span>
           <span
             className={cn(
               "shrink-0",
               isActive ? "font-bold text-[color:var(--ink)]" : "text-muted-foreground"
             )}
+            style={{ marginLeft: TREE_ICON_NAME_GAP }}
           >
             {label}
           </span>
@@ -314,7 +325,7 @@ export function LibraryPlacesSidebar({
       </div>
 
       <ScrollArea className="flex-1 min-h-0 [&>[data-slot=scroll-area-viewport]]:pr-1.5 [&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full">
-        <div role="tree" aria-label={t("myLibrary.title")} className="box-border w-full min-w-0 max-w-full space-y-2 px-1.5 pb-3 pt-0.5">
+        <div role="tree" aria-label={t("myLibrary.title")} className="box-border w-full min-w-0 max-w-full space-y-2 pl-0 pr-1.5 pb-3 pt-0.5">
           <DriveSection
             driveId="chats"
             label={t("myLibrary.chatArchive.title")}

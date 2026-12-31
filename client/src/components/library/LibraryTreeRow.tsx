@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import {
+  TREE_CHEVRON_SLOT,
   TREE_COUNT_WIDTH,
+  TREE_ICON_NAME_GAP,
+  TREE_ICON_SIZE,
   TREE_MENU_SIZE,
   TREE_MENU_SIZE_MOBILE,
   treeNestedPaddingLeft,
@@ -97,20 +100,31 @@ export function LibraryTreeRow({
     >
       <span
         className={cn(
-          "flex h-11 w-1.5 shrink-0 items-center justify-center overflow-visible md:h-5 md:w-1.5",
+          "flex h-11 shrink-0 items-center justify-center md:h-5",
           chevronHidden && "invisible"
         )}
+        style={{ width: TREE_CHEVRON_SLOT }}
       >
         {chevron}
       </span>
 
       {icon ? (
-        <span className="library-tree-icon shrink-0 flex h-4 w-4 items-center justify-center">{icon}</span>
+        <span
+          className="library-tree-icon flex shrink-0 items-center justify-center"
+          style={{ width: TREE_ICON_SIZE, height: TREE_ICON_SIZE }}
+        >
+          {icon}
+        </span>
       ) : null}
 
-      <div className="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-left">{label}</div>
+      <div
+        className="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-left"
+        style={{ marginLeft: TREE_ICON_NAME_GAP }}
+      >
+        {label}
+      </div>
 
-      <span className="ml-0.5 flex shrink-0">
+      <span className="flex shrink-0">
         <LibraryTreeMenuSlot isMobile={isMobile}>{actions}</LibraryTreeMenuSlot>
       </span>
 

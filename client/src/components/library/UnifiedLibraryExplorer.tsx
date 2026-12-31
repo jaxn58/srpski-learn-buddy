@@ -644,7 +644,8 @@ export function UnifiedLibraryExplorer({
             "flex flex-col rounded-[16px] border border-[color:var(--line-soft)] bg-card shadow-none",
             isMobile
               ? "min-h-[60vh] max-h-[calc(100vh-8rem)]"
-              : "min-h-[min(70vh,720px)] max-h-[calc(100vh-10rem)]"
+              : "min-h-[min(70vh,720px)] max-h-[calc(100vh-10rem)]",
+            !isMobile && !sidebarCollapsed && "lg:-ml-6 lg:w-[calc(100%+1.5rem)]"
           )}
         >
           <div className="flex flex-wrap items-center gap-2 border-b border-[color:var(--line)] px-3 py-2 shrink-0">
@@ -767,7 +768,7 @@ export function UnifiedLibraryExplorer({
                     ? "w-full"
                     : sidebarCollapsed
                       ? "hidden"
-                      : "w-[280px] border-r border-[color:var(--line)] lg:w-[304px]"
+                      : "w-[280px] border-r border-[color:var(--line)] lg:w-[328px]"
                 )}
               >
                 <LibraryPlacesSidebar
