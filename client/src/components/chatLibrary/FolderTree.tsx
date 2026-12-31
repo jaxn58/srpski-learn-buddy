@@ -13,7 +13,7 @@ import {
   MoreHorizontal,
   Loader2,
 } from "lucide-react";
-import { ExportPdfMark } from "@/components/illustrations/appMarks";
+import { ArchiveMark, ExportPdfMark, InboxMark, StorageMark } from "@/components/illustrations/appMarks";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "@/hooks/useMobile";
 import {
@@ -167,6 +167,7 @@ function FolderRow({
             "ring-2 library-accent-ring ring-inset bg-[color-mix(in_oklch,var(--serbian-blue-from)_5%,transparent)]"
         )}
         chevronHidden={!hasChildren}
+        icon={<StorageMark className="h-4 w-4 shrink-0" />}
         chevron={
           <button
             type="button"
@@ -429,6 +430,7 @@ export function FolderTree({
             depth={0}
             isMobile={isMobile}
             chevronHidden
+            icon={<InboxMark className="h-4 w-4 shrink-0" />}
             rowClassName={cn(
               isUncategorizedSelected
                 ? "library-tree-row-selected"
@@ -533,6 +535,7 @@ export function FolderTree({
                 depth={0}
                 isMobile={isMobile}
                 chevronHidden
+                icon={<ArchiveMark className="h-4 w-4 shrink-0" />}
                 rowClassName={cn(
                   sectionActive && selectedFolderId === archiveEntry.id
                     ? "library-tree-row-selected"

@@ -2,6 +2,8 @@ import { useMemo, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight, FolderPlus, MoreHorizontal } from "lucide-react";
+import { InboxMark } from "@/components/illustrations/appMarks";
+import { KnowledgeBaseMark } from "@/components/illustrations/featureMarks";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
@@ -36,6 +38,7 @@ type DriveSectionProps = {
   expandLabel: string;
   collapseLabel: string;
   onNewRootFolder?: () => void;
+  icon: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -52,6 +55,7 @@ function DriveSection({
   expandLabel,
   collapseLabel,
   onNewRootFolder,
+  icon,
   children,
 }: DriveSectionProps) {
   const { t } = useTranslation();
@@ -101,6 +105,7 @@ function DriveSection({
           onClick={onActivate}
         >
           <span className="w-0.5 shrink-0" aria-hidden />
+          <span className="library-tree-icon flex h-4 w-4 shrink-0 items-center justify-center">{icon}</span>
           <span
             className={cn(
               "shrink-0",
@@ -321,6 +326,7 @@ export function LibraryPlacesSidebar({
             expandLabel={expandLabel}
             collapseLabel={collapseLabel}
             onNewRootFolder={() => void handleCreateChatRootFolder()}
+            icon={<InboxMark className="h-4 w-4" />}
           >
             <FolderTree
               embedded
@@ -363,6 +369,7 @@ export function LibraryPlacesSidebar({
                 expandLabel={expandLabel}
                 collapseLabel={collapseLabel}
                 onNewRootFolder={() => void handleCreateDocRootFolder()}
+                icon={<KnowledgeBaseMark className="h-4 w-4" />}
               >
                 <FolderTree
                   embedded

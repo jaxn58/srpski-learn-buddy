@@ -15,7 +15,7 @@ export function treeRowPaddingLeft(depth: number): number {
   return TREE_ROW_GUTTER + depth * TREE_DEPTH_STEP;
 }
 
-/** Start of the drive label: gutter + chevron + gaps + reserved mark space. */
+/** Start of the drive label: gutter + chevron + gaps + reserved mark space + icon. */
 export function treeDriveLabelOffset(isMobile: boolean): number {
   const chevron = isMobile ? TREE_CHEVRON_SIZE_MOBILE : TREE_CHEVRON_SIZE;
   return (
@@ -24,14 +24,16 @@ export function treeDriveLabelOffset(isMobile: boolean): number {
     TREE_ROW_GAP +
     TREE_LABEL_INSET +
     TREE_DRIVE_MARK_SPACE +
+    TREE_DRIVE_LABEL_GAP +
+    TREE_ICON_SIZE +
     TREE_DRIVE_LABEL_GAP
   );
 }
 
-/** Distance from a folder row start to its name: chevron plus row gap. */
+/** Distance from a folder row start to its name: chevron, icon, and the row gaps around them. */
 export function treeFolderNameOffset(isMobile: boolean): number {
   const chevron = isMobile ? TREE_CHEVRON_SIZE_MOBILE : TREE_CHEVRON_SIZE;
-  return chevron + TREE_ROW_GAP;
+  return chevron + TREE_ROW_GAP + TREE_ICON_SIZE + TREE_ROW_GAP;
 }
 
 /**
