@@ -25,12 +25,17 @@ import {
 import {
   buildFolderTree,
   canDeleteFolder,
+  getFolderPath,
   isRootFolder,
   nextDefaultFolderName,
   type FolderTreeNode,
   type LibraryFolder,
 } from "@/lib/libraryTree";
-import { LibraryTreeRow, LibraryTreeSectionLabel } from "@/components/library/LibraryTreeRow";
+import {
+  LibraryTreeRow,
+  LibraryTreeSectionLabel,
+  libraryTreeMenuButtonClass,
+} from "@/components/library/LibraryTreeRow";
 
 export type { LibraryFolder as ChatFolder };
 
@@ -111,6 +116,12 @@ function FolderRow({
   const [expanded, setExpanded] = useState(true);
   const idStr = node._id;
   const isSelected = sectionActive && selectedFolderId === node._id;
+  const isAncestor =
+    sectionActive &&
+    !isSelected &&
+    selectedFolderId !== "uncategorized" &&
+    selectedFolderId !== "__archived__" &&
+    getFolderPath(selectedFolderId, folders).some((seg) => seg.id === node._id);
   const count = itemCounts[idStr] ?? 0;
   const deletable = canDeleteFolder(idStr, folders, directItemCounts);
   const directCount = directItemCounts[idStr] ?? 0;
@@ -148,8 +159,10 @@ function FolderRow({
         isMobile={isMobile}
         rowClassName={cn(
           isSelected
-            ? "library-accent-bg text-[color:var(--blue)] font-medium"
-            : "text-foreground/90 hover:bg-muted/70",
+            ? "library-tree-row-selected"
+            : isAncestor
+              ? "library-tree-row-ancestor"
+              : "text-foreground/90",
           isDragOver &&
             "ring-2 library-accent-ring ring-inset bg-[color-mix(in_oklch,var(--serbian-blue-from)_5%,transparent)]"
         )}
@@ -207,8 +220,9 @@ function FolderRow({
                   variant="ghost"
                   size="icon"
                   className={cn(
-                    "shrink-0 focus-visible:opacity-100",
-                    isMobile ? "h-11 w-11 opacity-60" : "h-6 w-6 opacity-0 group-hover:opacity-100"
+                    libraryTreeMenuButtonClass(isMobile),
+                    "focus-visible:opacity-100",
+                    isMobile ? "opacity-60" : "opacity-0 group-hover:opacity-100"
                   )}
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -403,11 +417,13 @@ export function FolderTree({
         className={cn(
           "flex-1",
           "[&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full",
-          embedded ? "px-0" : "px-2",
+          embedded
+            ? "px-0 [&_[data-slot=scroll-area-viewport]]:pr-0"
+            : "px-2",
           compact && !embedded ? "max-h-none" : embedded ? "max-h-none" : "max-h-[420px]"
         )}
       >
-        <div role="tree" aria-label={t("chatLibrary.foldersHeading")} className="w-full min-w-0 max-w-full space-y-0.5 pb-2">
+        <div role="tree" aria-label={t("chatLibrary.foldersHeading")} className="w-full min-w-0 max-w-full pb-2">
           <LibraryTreeRow
             role="treeitem"
             depth={0}
@@ -415,8 +431,8 @@ export function FolderTree({
             chevronHidden
             rowClassName={cn(
               isUncategorizedSelected
-                ? "library-accent-bg text-[color:var(--blue)] font-medium"
-                : "text-foreground/90 hover:bg-muted/70",
+                ? "library-tree-row-selected"
+                : "text-foreground/90",
               isUncategorizedDragOver && "ring-2 library-accent-ring ring-inset"
             )}
             label={<span className="truncate">{t("chatLibrary.uncategorized")}</span>}
@@ -429,8 +445,9 @@ export function FolderTree({
                       variant="ghost"
                       size="icon"
                       className={cn(
-                        "shrink-0 focus-visible:opacity-100",
-                        isMobile ? "h-11 w-11 opacity-60" : "h-6 w-6 opacity-0 group-hover:opacity-100"
+                        libraryTreeMenuButtonClass(isMobile),
+                        "focus-visible:opacity-100",
+                        isMobile ? "opacity-60" : "opacity-0 group-hover:opacity-100"
                       )}
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -518,8 +535,8 @@ export function FolderTree({
                 chevronHidden
                 rowClassName={cn(
                   sectionActive && selectedFolderId === archiveEntry.id
-                    ? "library-accent-bg text-[color:var(--blue)] font-medium"
-                    : "text-foreground/90 hover:bg-muted/70"
+                    ? "library-tree-row-selected"
+                    : "text-foreground/90"
                 )}
                 label={<span className="truncate">{archiveEntry.label}</span>}
                 count={archiveEntry.count}

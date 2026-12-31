@@ -647,7 +647,7 @@ export function UnifiedLibraryExplorer({
               : "min-h-[min(70vh,720px)] max-h-[calc(100vh-10rem)]"
           )}
         >
-          <div className="flex flex-wrap items-center gap-2 px-3 py-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 border-b border-[color:var(--line)] px-3 py-2 shrink-0">
             {isMobile && mobileShowContent && (
               <Button
                 variant="ghost"
@@ -763,7 +763,11 @@ export function UnifiedLibraryExplorer({
               <aside
                 className={cn(
                   "relative z-[1] shrink-0 bg-transparent flex flex-col min-h-0 min-w-0 overflow-hidden",
-                  isMobile ? "w-full" : sidebarCollapsed ? "hidden" : "w-[280px] lg:w-[304px]"
+                  isMobile
+                    ? "w-full"
+                    : sidebarCollapsed
+                      ? "hidden"
+                      : "w-[280px] border-r border-[color:var(--line)] lg:w-[304px]"
                 )}
               >
                 <LibraryPlacesSidebar
