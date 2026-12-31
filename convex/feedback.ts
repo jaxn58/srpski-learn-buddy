@@ -13,6 +13,12 @@ import {
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { assertLearnerAccountActive } from "./authz";
+import {
+  GEMINI_FLASH_DEFAULT_MODEL,
+  buildChatThinkingParams,
+  effectiveMaxTokens,
+  resolveGeminiModelId,
+} from "./contentStudio/_modelCapabilities";
 
 // Helper to get the current user
 async function getCurrentUser(ctx: QueryCtx | MutationCtx) {
@@ -613,7 +619,16 @@ async function callAi(
     ? "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
     : "https://api.openai.com/v1/chat/completions";
 
-  const model = isGemini ? "gemini-2.5-flash" : "gpt-4o-mini";
+  const model = isGemini ? resolveGeminiModelId(GEMINI_FLASH_DEFAULT_MODEL) : "gpt-4o-mini";
+  const maxTokens = isGemini
+    ? effectiveMaxTokens({
+        provider: "gemini",
+        model,
+        requestedMaxTokens: 900,
+        defaultMaxTokens: 900,
+        reasoningEffort: undefined,
+      })
+    : 900;
 
   const response = await fetch(apiUrl, {
     method: "POST",
@@ -628,7 +643,8 @@ async function callAi(
         { role: "user", content: args.userPrompt },
       ],
       response_format: { type: "json_object" },
-      max_tokens: 900,
+      max_tokens: maxTokens,
+      ...(isGemini ? buildChatThinkingParams("gemini", model) : {}),
     }),
   });
 

@@ -16,7 +16,7 @@ import {
  * Prints the gap between the chat preview and the charge.
  * Does not require the two numbers to match.
  */
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.5-flash-lite";
 
 const config: EnergyConfig = {
   costs: { ...DEFAULT_ENERGY_COSTS },

@@ -1,4 +1,5 @@
 import { ENV } from "./env";
+import { buildChatThinkingParams } from "../../convex/contentStudio/_modelCapabilities";
 
 export type Role = "system" | "user" | "assistant" | "tool" | "function";
 
@@ -286,7 +287,7 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
   } = params;
 
   // Use Gemini model if GEMINI_API_KEY is set, otherwise use OpenAI
-  const model = process.env.GEMINI_API_KEY ? "gemini-2.5-flash" : "gpt-4o-mini";
+  const model = process.env.GEMINI_API_KEY ? "gemini-3.5-flash-lite" : "gpt-4o-mini";
   
   const payload: Record<string, unknown> = {
     model,
@@ -305,7 +306,10 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     payload.tool_choice = normalizedToolChoice;
   }
 
-  payload.max_tokens = 4096
+  payload.max_tokens = 4096;
+  if (process.env.GEMINI_API_KEY) {
+    Object.assign(payload, buildChatThinkingParams("gemini", model));
+  }
 
   const normalizedResponseFormat = normalizeResponseFormat({
     responseFormat,

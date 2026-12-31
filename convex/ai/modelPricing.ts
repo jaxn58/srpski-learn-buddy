@@ -1,3 +1,5 @@
+import { resolveGeminiModelId } from "../contentStudio/_modelCapabilities";
+
 /**
  * LLM model pricing (USD per 1M tokens).
  *
@@ -6,7 +8,7 @@
  *   - Google AI pricing (https://ai.google.dev/gemini-api/docs/pricing)
  *   - OpenAI pricing (https://platform.openai.com/docs/pricing)
  *
- * Verified September 2026. Update via PR whenever Google/OpenAI publishes new
+ * Verified 31 December 2026. Update via PR whenever Google/OpenAI publishes new
  * prices — there is no runtime override (admin UI shows these read-only).
  *
  * Notes:
@@ -14,9 +16,10 @@
  *     tokens). We list the entry-level tariff (≤200k) which covers our typical
  *     payloads; if/when we hit the high-context tier regularly, add a separate
  *     entry or expose a context-size selector in the admin UI.
- *   - Gemini 3.6 / 3.7 / 3.8 Flash carry introductory prices until
- *     2026-12-31 (0.75 / 3.75) and double from 2027-01-01 (1.50 / 7.50).
- *     Re-verify and bump this table at the turn of the year.
+ *   - Gemini 3.6 / 3.7 / 3.8 Flash introductory prices ended on 2026-12-31.
+ *     From 2027-01-01 the Standard rates are 1.50 / 7.50.
+ *   - gemini-2.5-flash and gemini-2.5-pro shut down on 2026-12-01. Their rows
+ *     stay so a leftover config name still resolves; chat calls remap those ids.
  *   - "Cached input" is intentionally ignored — context caching adds another
  *     dimension and is not used uniformly across our endpoints.
  *   - Keep in sync with client/src/components/admin/contentStudio/constants.ts
@@ -45,7 +48,7 @@ export type ModelPricing = {
  * https://ai.google.dev/gemini-api/docs/pricing and
  * https://platform.openai.com/docs/pricing.
  */
-export const PRICING_LAST_VERIFIED_AT = "2026-09-16";
+export const PRICING_LAST_VERIFIED_AT = "2026-12-31";
 
 /** Days until the admin UI shows an amber "may be outdated" hint. */
 export const PRICING_STALENESS_WARN_DAYS = 90;
@@ -67,7 +70,7 @@ export const PRICING_SOURCE_URLS = {
 export const MODEL_PRICING: Record<string, ModelPricing> = {
   // ===== Google Gemini =====
   "gemini-2.5-flash": {
-    displayName: "Gemini 2.5 Flash",
+    displayName: "Gemini 2.5 Flash (shut down 2026-12-01)",
     inputUsdPer1M: 0.30,
     outputUsdPer1M: 2.50,
     provider: "google",
@@ -79,7 +82,7 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
     provider: "google",
   },
   "gemini-2.5-pro": {
-    displayName: "Gemini 2.5 Pro (\u2264200k ctx)",
+    displayName: "Gemini 2.5 Pro (shut down 2026-12-01, \u2264200k ctx)",
     inputUsdPer1M: 1.25,
     outputUsdPer1M: 10.00,
     provider: "google",
@@ -91,21 +94,21 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
     provider: "google",
   },
   "gemini-3.8-flash": {
-    displayName: "Gemini 3.8 Flash (intro price until 2026-12-31)",
-    inputUsdPer1M: 0.75,
-    outputUsdPer1M: 3.75,
+    displayName: "Gemini 3.8 Flash",
+    inputUsdPer1M: 1.50,
+    outputUsdPer1M: 7.50,
     provider: "google",
   },
   "gemini-3.7-flash": {
-    displayName: "Gemini 3.7 Flash (intro price until 2026-12-31)",
-    inputUsdPer1M: 0.75,
-    outputUsdPer1M: 3.75,
+    displayName: "Gemini 3.7 Flash",
+    inputUsdPer1M: 1.50,
+    outputUsdPer1M: 7.50,
     provider: "google",
   },
   "gemini-3.6-flash": {
-    displayName: "Gemini 3.6 Flash (intro price until 2026-12-31)",
-    inputUsdPer1M: 0.75,
-    outputUsdPer1M: 3.75,
+    displayName: "Gemini 3.6 Flash",
+    inputUsdPer1M: 1.50,
+    outputUsdPer1M: 7.50,
     provider: "google",
   },
   "gemini-3.5-flash": {
@@ -172,7 +175,7 @@ export const DEFAULT_AVG_TOKENS_PER_ENERGY = {
 
 /** Fallback pricing used when a model name is not (yet) listed above. */
 export const FALLBACK_MODEL_PRICING: ModelPricing = {
-  displayName: "Unknown model (using Gemini 2.5 Flash fallback)",
+  displayName: "Unknown model (using Gemini 3.5 Flash-Lite fallback)",
   inputUsdPer1M: 0.30,
   outputUsdPer1M: 2.50,
   provider: "google",
@@ -180,7 +183,8 @@ export const FALLBACK_MODEL_PRICING: ModelPricing = {
 
 /** Resolve pricing for a given model name; falls back to a safe default. */
 export function getModelPricing(modelName: string): ModelPricing {
-  return MODEL_PRICING[modelName] ?? FALLBACK_MODEL_PRICING;
+  const resolved = resolveGeminiModelId(modelName);
+  return MODEL_PRICING[resolved] ?? MODEL_PRICING[modelName] ?? FALLBACK_MODEL_PRICING;
 }
 
 /**

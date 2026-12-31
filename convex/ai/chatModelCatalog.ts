@@ -3,10 +3,11 @@
  *
  * The provider list endpoints do not include prices. A model is selectable
  * for Learn Buddy only when MODEL_PRICING has a row for that provider, so
- * Energy never falls back to Gemini 2.5 Flash rates for an unknown model.
+ * Energy never falls back to Gemini 3.5 Flash-Lite rates for an unknown model.
  */
 import {
   isGeminiThinkingModel,
+  isShutdownGeminiModel,
   supportsThinkingOff,
 } from "../contentStudio/_modelCapabilities";
 import {
@@ -80,8 +81,10 @@ export function classifyChatModel(
   return {
     provider,
     id,
-    displayName: pricing?.displayName ?? (trimmedName && trimmedName.length > 0 ? trimmedName : id),
-    selectable: pricing !== null,
+    displayName: isShutdownGeminiModel(id)
+      ? `${pricing?.displayName ?? id}`
+      : (pricing?.displayName ?? (trimmedName && trimmedName.length > 0 ? trimmedName : id)),
+    selectable: pricing !== null && !(provider === "google" && isShutdownGeminiModel(id)),
     thinkingAlwaysOn: chatThinkingAlwaysOn(provider, id),
     pricingSourceUrl: PRICING_SOURCE_URLS[provider],
     inputUsdPer1M: pricing?.inputUsdPer1M ?? null,

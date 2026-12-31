@@ -7,6 +7,13 @@ import type { Id } from "../_generated/dataModel";
 import type { TokenUsage } from "../energy";
 import { buildChatTools } from "./chatTools";
 import type { ChatSearchScope } from "./embeddings";
+import {
+  GEMINI_FLASH_DEFAULT_MODEL,
+  buildAiSdkThinkingConfig,
+  buildChatThinkingParams,
+  resolveGeminiModelId,
+  temperatureRequestField,
+} from "../contentStudio/_modelCapabilities";
 
 export type ChatAiConfig = {
   primaryProvider: string;
@@ -21,7 +28,7 @@ export type ChatAiConfig = {
 
 const DEFAULT_CONFIG: ChatAiConfig = {
   primaryProvider: "google",
-  primaryModel: "gemini-2.5-flash",
+  primaryModel: GEMINI_FLASH_DEFAULT_MODEL,
   fallbackProvider: "openai",
   fallbackModel: "gpt-4o-mini",
   maxTokens: 4096,
@@ -38,6 +45,12 @@ export async function resolveModelConfig(
   }
 
   const config = { ...(dbConfig ?? DEFAULT_CONFIG) };
+  if (config.primaryProvider === "google") {
+    config.primaryModel = resolveGeminiModelId(config.primaryModel);
+  }
+  if (config.fallbackProvider === "google" && config.fallbackModel) {
+    config.fallbackModel = resolveGeminiModelId(config.fallbackModel);
+  }
 
   const hasGoogle = !!process.env.GEMINI_API_KEY;
   const hasOpenAI = !!process.env.OPENAI_API_KEY;
@@ -53,7 +66,7 @@ export async function resolveModelConfig(
     config.primaryModel = config.fallbackModel ?? "gpt-4o-mini";
   } else if (config.primaryProvider === "openai" && !hasOpenAI) {
     config.primaryProvider = "google";
-    config.primaryModel = config.fallbackModel ?? "gemini-2.5-flash";
+    config.primaryModel = config.fallbackModel ?? GEMINI_FLASH_DEFAULT_MODEL;
   }
 
   return config;
@@ -72,7 +85,7 @@ function buildFetchParams(provider: string, model: string): FetchParams {
     if (!apiKey) throw new Error("GEMINI_API_KEY not set");
     return {
       url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      model,
+      model: resolveGeminiModelId(model),
       apiKey,
       headers: {
         "Content-Type": "application/json",
@@ -117,29 +130,34 @@ export type StreamChatResult = {
 
 const FALLBACK_RESPONSE = "I'm sorry, I couldn't generate a response.";
 
-/** Gemini 2.5 Flash uses dynamic thinking by default; thinking tokens count against maxOutputTokens. */
-function isGemini25Flash(model: string): boolean {
-  const m = model.toLowerCase();
-  return m.includes("2.5") && m.includes("flash") && !m.includes("pro");
+/** OpenAI-compat Gemini chat/completions thinking fields for the resolved model. */
+export function openAiCompatGeminiExtras(model: string): Record<string, unknown> {
+  return buildChatThinkingParams("google", model);
 }
 
-/** OpenAI-compat Gemini chat/completions: disable thinking for Flash (see contentStudio/_shared.ts). */
-function openAiCompatGeminiExtras(model: string): Record<string, unknown> {
-  if (isGemini25Flash(model)) {
-    return { reasoning_effort: "none" };
-  }
-  return {};
-}
-
-/** AI SDK Google provider: disable thinking budget for chat responses. */
-function aiSdkGoogleProviderOptions(model: string) {
-  if (!isGemini25Flash(model)) return undefined;
+/** AI SDK Google provider thinkingConfig for chat responses. */
+export function aiSdkGoogleProviderOptions(model: string) {
+  const thinkingConfig = buildAiSdkThinkingConfig("google", model);
+  if (!thinkingConfig) return undefined;
   return {
     google: {
-      thinkingConfig: {
-        thinkingBudget: 0,
-      },
+      thinkingConfig,
     },
+  };
+}
+
+/** Resolved Gemini id plus sampling fields that the target model still accepts. */
+export function buildChatGenerationFields(
+  provider: string,
+  model: string,
+  config: Pick<ChatAiConfig, "maxTokens" | "temperature">,
+): Record<string, unknown> {
+  const resolved = provider === "google" ? resolveGeminiModelId(model) : model;
+  return {
+    model: resolved,
+    max_tokens: config.maxTokens,
+    ...temperatureRequestField(provider, resolved, config.temperature),
+    ...(provider === "google" ? openAiCompatGeminiExtras(resolved) : {}),
   };
 }
 
@@ -219,11 +237,8 @@ async function doGenerate(
     method: "POST",
     headers: params.headers,
     body: JSON.stringify({
-      model: params.model,
+      ...buildChatGenerationFields(provider, params.model, config),
       messages: messages.map((m) => ({ role: m.role, content: toOpenAiContent(m.content) })),
-      max_tokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      ...openAiCompatGeminiExtras(params.model),
     }),
   });
 
@@ -281,13 +296,10 @@ async function doStream(
     method: "POST",
     headers: params.headers,
     body: JSON.stringify({
-      model: params.model,
+      ...buildChatGenerationFields(provider, params.model, config),
       messages: messages.map((m) => ({ role: m.role, content: toOpenAiContent(m.content) })),
-      max_tokens: config.maxTokens,
       stream: true,
       stream_options: { include_usage: true },
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      ...openAiCompatGeminiExtras(params.model),
     }),
   });
 
@@ -411,7 +423,7 @@ function getAiSdkModel(provider: string, model: string) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) throw new Error("GEMINI_API_KEY not set");
     const google = createGoogleGenerativeAI({ apiKey });
-    return google(model);
+    return google(resolveGeminiModelId(model));
   }
   if (provider === "openai") {
     const apiKey = process.env.OPENAI_API_KEY;
@@ -446,7 +458,7 @@ export async function streamMultimodalResponse(
       model,
       messages: sdkMessages,
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(config.primaryProvider, config.primaryModel, config.temperature),
       providerOptions: aiSdkGoogleProviderOptions(config.primaryModel),
     });
 
@@ -461,7 +473,11 @@ export async function streamMultimodalResponse(
       model: fallbackModel,
       messages: toAiSdkMessages(messages),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(
+        config.fallbackProvider ?? config.primaryProvider,
+        config.fallbackModel ?? config.primaryModel,
+        config.temperature,
+      ),
       providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel),
     });
 
@@ -508,7 +524,7 @@ export async function generateAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(config.primaryProvider, config.primaryModel, config.temperature),
       providerOptions: aiSdkGoogleProviderOptions(config.primaryModel),
     });
 
@@ -528,7 +544,11 @@ export async function generateAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(
+        config.fallbackProvider ?? config.primaryProvider,
+        config.fallbackModel ?? config.primaryModel,
+        config.temperature,
+      ),
       providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel),
     });
 
@@ -559,7 +579,7 @@ export async function streamAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(config.primaryProvider, config.primaryModel, config.temperature),
       providerOptions: aiSdkGoogleProviderOptions(config.primaryModel),
     });
 
@@ -579,7 +599,11 @@ export async function streamAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(
+        config.fallbackProvider ?? config.primaryProvider,
+        config.fallbackModel ?? config.primaryModel,
+        config.temperature,
+      ),
       providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel),
     });
 

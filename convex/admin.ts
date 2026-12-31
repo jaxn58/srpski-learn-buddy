@@ -406,7 +406,7 @@ export const getChatUsageStats = query({
     if (!admin) throw new Error("Unauthorized");
 
     const aiConfig = await ctx.db.query("chatAiConfig").order("desc").first();
-    const estimateModelName = aiConfig?.primaryModel ?? "gemini-2.5-flash";
+    const estimateModelName = aiConfig?.primaryModel ?? "gemini-3.5-flash-lite";
     const estimatePricing = getModelPricing(estimateModelName);
     const estimatePricingVerified = Object.prototype.hasOwnProperty.call(
       MODEL_PRICING,

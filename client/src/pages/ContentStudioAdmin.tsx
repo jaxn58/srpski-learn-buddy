@@ -337,9 +337,9 @@ export default function ContentStudioAdmin() {
 
   // Model config local state (editable)
   const [cfgSpecialistProvider, setCfgSpecialistProvider] = useState<Provider>("gemini");
-  const [cfgSpecialistModel, setCfgSpecialistModel] = useState<string>("gemini-2.5-pro");
+  const [cfgSpecialistModel, setCfgSpecialistModel] = useState<string>("gemini-3.8-flash");
   const [cfgAuditorProvider, setCfgAuditorProvider] = useState<Provider>("gemini");
-  const [cfgAuditorModel, setCfgAuditorModel] = useState<string>("gemini-2.5-flash");
+  const [cfgAuditorModel, setCfgAuditorModel] = useState<string>("gemini-3.5-flash-lite");
   const [cfgSpecialistCustom, setCfgSpecialistCustom] = useState(false);
   const [cfgAuditorCustom, setCfgAuditorCustom] = useState(false);
   /** Vocabulary guideline per unit; text so the field can be emptied while typing. */

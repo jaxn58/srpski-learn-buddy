@@ -897,7 +897,7 @@ export const checkMessageRateLimit = mutation({
 
       const cfg = await loadEnergyConfig(ctx);
       const aiConfig = await ctx.db.query("chatAiConfig").first();
-      const modelName = aiConfig?.primaryModel ?? "gemini-2.5-flash";
+      const modelName = aiConfig?.primaryModel ?? "gemini-3.5-flash-lite";
       const estInput: EnergyEstimateInput = {
         responseMode: args.responseMode,
         ragUsed: args.ragHinted ?? false,
@@ -1006,7 +1006,7 @@ export const finalizeStreamedMessage = internalMutation({
 
     const cfg = await loadEnergyConfig(ctx);
     const aiConfig = await ctx.db.query("chatAiConfig").first();
-    const modelName = args.modelName ?? aiConfig?.primaryModel ?? "gemini-2.5-flash";
+    const modelName = args.modelName ?? aiConfig?.primaryModel ?? "gemini-3.5-flash-lite";
 
     const chargeInput: EnergyEstimateInput = {
       responseMode: args.responseMode,
@@ -1099,7 +1099,7 @@ export const estimateEnergyForAction = query({
   handler: async (ctx, args) => {
     const cfg = await loadEnergyConfig(ctx);
     const aiConfig = await ctx.db.query("chatAiConfig").first();
-    const modelName = aiConfig?.primaryModel ?? "gemini-2.5-flash";
+    const modelName = aiConfig?.primaryModel ?? "gemini-3.5-flash-lite";
     const flatEstimate = estimateEnergyCost(cfg, {
       responseMode: args.responseMode,
       ragUsed: args.ragHinted ?? false,

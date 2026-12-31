@@ -318,7 +318,7 @@ export function SettingsSheet(props: SettingsSheetProps) {
                           </SelectTrigger>
                           <SelectContent align="start" className="w-[min(420px,90vw)]">
                             {stageOrderedModels(cfgSpecialistProvider, "specialist").map((m) => (
-                              <SelectItem key={m.id} value={m.id} className="py-2">
+                              <SelectItem key={m.id} value={m.id} className="py-2" disabled={m.shutdown === true}>
                                 <div className="flex flex-col gap-1">
                                   <div className="flex items-center gap-2">
                                     <span className="font-medium text-sm">{m.title}</span>
@@ -425,7 +425,7 @@ export function SettingsSheet(props: SettingsSheetProps) {
                           </SelectTrigger>
                           <SelectContent align="start" className="w-[min(420px,90vw)]">
                             {stageOrderedModels(cfgAuditorProvider, "auditor").map((m) => (
-                              <SelectItem key={m.id} value={m.id} className="py-2">
+                              <SelectItem key={m.id} value={m.id} className="py-2" disabled={m.shutdown === true}>
                                 <div className="flex flex-col gap-1">
                                   <div className="flex items-center gap-2">
                                     <span className="font-medium text-sm">{m.title}</span>

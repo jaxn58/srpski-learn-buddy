@@ -1356,7 +1356,7 @@ export const getPublicEnergyInfo = query({
     const photoScan = previewEnergyBandForChat(
       cfg,
       { responseMode: "detailed", ragUsed: true, hasImageAttachment: true },
-      aiConfig?.primaryModel ?? "gemini-2.5-flash",
+      aiConfig?.primaryModel ?? "gemini-3.5-flash-lite",
     ).costMid;
     return {
       quotas: {

@@ -6,7 +6,15 @@ import { assertLearnerAccountActive } from "../authz";
 import { UnitPackageSchema, type ValidationIssue } from "../../scripts/unitPackage/schema";
 import { autofixUnitPackage } from "../../scripts/unitPackage/autofix";
 import { validateMarkdownStructure } from "../../scripts/markdownParser/parser";
-import { buildReasoningParams, effectiveMaxTokens, type ReasoningEffort } from "./_modelCapabilities";
+import {
+  GEMINI_FLASH_DEFAULT_MODEL,
+  GEMINI_PRO_DEFAULT_MODEL,
+  buildReasoningParams,
+  effectiveMaxTokens,
+  resolveGeminiModelId,
+  temperatureRequestField,
+  type ReasoningEffort,
+} from "./_modelCapabilities";
 import { MODEL_PRICING } from "../ai/modelPricing";
 import { CS_PROMPT_KEYS } from "./prompts";
 import { parseBriefText } from "../../shared/contentStudio/briefTemplate";
@@ -223,13 +231,13 @@ export function resolveProviderAndModel(params: {
 
   const defaultByStage = (stage: Stage): { provider: Provider; model: string } => {
     if (stage === "specialist") {
-      return hasGemini ? { provider: "gemini", model: "gemini-2.5-pro" } : { provider: "openai", model: "gpt-4o" };
+      return hasGemini ? { provider: "gemini", model: GEMINI_PRO_DEFAULT_MODEL } : { provider: "openai", model: "gpt-4o" };
     }
-    return hasGemini ? { provider: "gemini", model: "gemini-2.5-flash" } : { provider: "openai", model: "gpt-4o-mini" };
+    return hasGemini ? { provider: "gemini", model: GEMINI_FLASH_DEFAULT_MODEL } : { provider: "openai", model: "gpt-4o-mini" };
   };
 
   const defaultModelFor = (provider: Provider, stage: Stage): string => {
-    if (provider === "gemini") return stage === "specialist" ? "gemini-2.5-pro" : "gemini-2.5-flash";
+    if (provider === "gemini") return stage === "specialist" ? GEMINI_PRO_DEFAULT_MODEL : GEMINI_FLASH_DEFAULT_MODEL;
     return stage === "specialist" ? "gpt-4o" : "gpt-4o-mini";
   };
 
@@ -267,7 +275,10 @@ export function resolveProviderAndModel(params: {
       ? chosen.model
       : defaultByStage(params.stage).model;
 
-  return { ...base, model };
+  return {
+    ...base,
+    model: finalProvider === "gemini" ? resolveGeminiModelId(model) : model,
+  };
 }
 
 export function coerceMessageContentToString(content: any): string | null {
@@ -550,7 +561,7 @@ export async function callAiJson(ctx: ActionCtx, params: {
         { role: "user", content: params.user },
       ],
       response_format: { type: "json_object" },
-      temperature: 0.2,
+      ...temperatureRequestField(provider, model, 0.2),
       max_tokens: maxTokens,
       ...buildReasoningParams(provider, model, params.reasoningEffort),
     }),
@@ -636,7 +647,7 @@ export async function callAiText(ctx: ActionCtx, params: {
         { role: "system", content: params.system },
         { role: "user", content: params.user },
       ],
-      temperature: 0.2,
+      ...temperatureRequestField(provider, model, 0.2),
       max_tokens: maxTokens,
       ...buildReasoningParams(provider, model, params.reasoningEffort),
     }),

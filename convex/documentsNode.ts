@@ -13,8 +13,9 @@ import { internalAction } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { generateText } from "ai";
+import { buildAiSdkThinkingConfig } from "./contentStudio/_modelCapabilities";
 
-const VISION_MODEL = "gemini-2.5-flash";
+const VISION_MODEL = "gemini-3.5-flash-lite";
 const MIN_TEXT_LENGTH_FOR_PDF = 50;
 
 const VISION_PROMPT =
@@ -57,6 +58,15 @@ async function extractTextWithVision(
       },
     ],
     maxOutputTokens: 8192,
+    ...(buildAiSdkThinkingConfig("google", VISION_MODEL)
+      ? {
+          providerOptions: {
+            google: {
+              thinkingConfig: buildAiSdkThinkingConfig("google", VISION_MODEL),
+            },
+          },
+        }
+      : {}),
   });
 
   return result.text;
