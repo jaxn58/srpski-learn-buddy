@@ -171,7 +171,7 @@ function FolderRow({
         chevron={
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-sm hover:bg-muted/80 md:h-5 md:w-5"
+            className="flex h-11 w-3 -ml-1.5 items-center justify-center overflow-visible rounded-sm hover:bg-muted/80 md:h-5 md:w-3"
             onClick={(e) => {
               e.stopPropagation();
               setExpanded((v) => !v);
@@ -180,7 +180,7 @@ function FolderRow({
           >
             <ChevronRight
               className={cn(
-                "h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 ease-out",
+                "h-3 w-3 text-muted-foreground transition-transform duration-200 ease-out",
                 expanded && "rotate-90"
               )}
             />

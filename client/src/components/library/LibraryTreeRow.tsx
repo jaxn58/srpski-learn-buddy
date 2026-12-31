@@ -85,11 +85,11 @@ export function LibraryTreeRow({
       {...(role !== undefined ? { role } : {})}
       {...(ariaExpanded !== undefined ? { "aria-expanded": ariaExpanded } : {})}
       className={cn(
-        "library-tree-row group mt-0.5 flex h-11 w-full min-w-0 items-center gap-0.5 rounded-[8px] pr-1 text-sm transition-colors duration-200 ease-out cursor-default select-none md:h-10 md:text-[13px]",
+        "library-tree-row group mt-0.5 flex h-11 w-full min-w-0 items-center gap-0 rounded-[8px] pr-1 text-sm transition-colors duration-200 ease-out cursor-default select-none md:h-10 md:text-[13px]",
         rowClassName,
         className
       )}
-      style={{ paddingLeft: `${treeNestedPaddingLeft(depth, isMobile)}px` }}
+      style={{ paddingLeft: `${treeNestedPaddingLeft(depth)}px` }}
       onClick={onClick}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
@@ -97,8 +97,7 @@ export function LibraryTreeRow({
     >
       <span
         className={cn(
-          "flex shrink-0 items-center justify-center",
-          chevronHidden ? "h-11 w-5 md:h-5 md:w-5" : "h-11 w-11 md:h-5 md:w-5",
+          "flex h-11 w-1.5 shrink-0 items-center justify-center overflow-visible md:h-5 md:w-1.5",
           chevronHidden && "invisible"
         )}
       >
@@ -111,13 +110,17 @@ export function LibraryTreeRow({
 
       <div className="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-left">{label}</div>
 
-      <LibraryTreeMenuSlot isMobile={isMobile}>{actions}</LibraryTreeMenuSlot>
+      <span className="ml-0.5 flex shrink-0">
+        <LibraryTreeMenuSlot isMobile={isMobile}>{actions}</LibraryTreeMenuSlot>
+      </span>
 
-      {count !== undefined && count !== null ? (
-        <LibraryTreeCount>{count}</LibraryTreeCount>
-      ) : (
-        <LibraryTreeCount>{null}</LibraryTreeCount>
-      )}
+      <span className="ml-0.5 flex shrink-0">
+        {count !== undefined && count !== null ? (
+          <LibraryTreeCount>{count}</LibraryTreeCount>
+        ) : (
+          <LibraryTreeCount>{null}</LibraryTreeCount>
+        )}
+      </span>
     </div>
   );
 }
