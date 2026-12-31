@@ -419,7 +419,7 @@ export function TopNavigation() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-11 @min-[62rem]:hidden"
+                className="lw-nav-menu size-11 md:hidden"
                 aria-label={t("topNav.openMenu")}
               >
                 <Menu className="h-5 w-5" />
@@ -519,7 +519,7 @@ export function TopNavigation() {
           </div>
         </div>
 
-        <nav className="hidden min-w-0 @min-[62rem]:flex flex-1 items-center justify-center gap-1">
+        <nav className="lw-nav-desktop hidden md:flex flex-1 items-center justify-center gap-1">
           {mainItems.map((item) => {
             const active = isItemActive(item);
             const isUnitsItem = item.href === "/units";
@@ -684,7 +684,7 @@ export function TopNavigation() {
           </DropdownMenu>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:ml-auto">
           {/* Dark Mode Toggle - Visible */}
           {switchable && toggleTheme && (
             <Button
