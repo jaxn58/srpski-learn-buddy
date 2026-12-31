@@ -5,6 +5,7 @@ import { SpeakerMark } from "@/components/illustrations/marks";
 import { useTranslation } from "react-i18next";
 import { useBuddyModal } from "@/contexts/BuddyModalContext";
 import { MasteryIndicator, MistakesIndicator } from "@/components/vocabulary/VocabularyDictionaryIndicators";
+import { VocabNoteText } from "@/components/vocabulary/VocabNoteText";
 
 export type VocabularyDictionaryRow = {
   id: string;
@@ -111,7 +112,11 @@ export function VocabularyDictionaryTable({
                 <span>{row.translation}</span>
               </div>
               {row.note && row.note.trim() && (
-                <div className="mt-1 text-sm text-muted-foreground italic">{row.note}</div>
+                <VocabNoteText
+                  note={row.note}
+                  language={contentLanguage}
+                  className="mt-1 text-sm text-muted-foreground italic"
+                />
               )}
               {/* Compact mastery/mistakes only visible on mobile */}
               <div className="mt-1 flex items-start gap-3 sm:hidden">

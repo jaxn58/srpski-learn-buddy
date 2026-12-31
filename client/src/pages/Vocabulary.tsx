@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { GamificationModal } from "@/components/GamificationModal";
 import { BuddyHelpHint } from "@/components/BuddyHelpHint";
 import { gradeVocabularyAnswer } from "@/lib/vocabQuizAnswer";
+import { VocabNoteText } from "@/components/vocabulary/VocabNoteText";
 import { whenAudioCanPlayThrough } from "@/lib/whenAudioCanPlayThrough";
 import { cumulativeSpacedRepetitionXp } from "../../../convex/gamification";
 
@@ -1258,9 +1259,11 @@ export default function Vocabulary() {
                       const word = answeredWord || displayWord;
                       const note = noteForLanguage(word, userLanguage);
                       return note ? (
-                        <p className="mt-2 text-sm italic text-muted-foreground">
-                          {note}
-                        </p>
+                        <VocabNoteText
+                          note={note}
+                          language={userLanguage}
+                          className="mt-2 text-sm italic text-muted-foreground"
+                        />
                       ) : null;
                     })()}
                     {/* Uebersetzung nur im Learn-Mode anzeigen (im Quiz-Modus wird sie im Feedback-Bereich angezeigt) */}
@@ -1276,9 +1279,11 @@ export default function Vocabulary() {
                           const word = showAnswer && answeredWord ? answeredWord : displayWord;
                           const note = noteForLanguage(word, userLanguage);
                           return note ? (
-                            <p className="mt-2 text-sm italic text-muted-foreground">
-                              {note}
-                            </p>
+                            <VocabNoteText
+                              note={note}
+                              language={userLanguage}
+                              className="mt-2 text-sm italic text-muted-foreground"
+                            />
                           ) : null;
                         })()}
                       </>
@@ -1447,7 +1452,13 @@ export default function Vocabulary() {
                                   const note = noteForLanguage(word, userLanguage);
                                   return note ? (
                                     <span className="text-muted-foreground italic text-sm ml-2">
-                                      ({note})
+                                      (
+                                      <VocabNoteText
+                                        note={note}
+                                        language={userLanguage}
+                                        inline
+                                      />
+                                      )
                                     </span>
                                   ) : null;
                                 })()}
@@ -1483,9 +1494,11 @@ export default function Vocabulary() {
                                   const word = answeredWord || currentWord;
                                   const note = noteForLanguage(word, userLanguage);
                                   return note ? (
-                                    <div className="text-muted-foreground mt-2 italic text-sm">
-                                      {note}
-                                    </div>
+                                    <VocabNoteText
+                                      note={note}
+                                      language={userLanguage}
+                                      className="text-muted-foreground mt-2 italic text-sm"
+                                    />
                                   ) : null;
                                 })()}
                               </motion.div>
