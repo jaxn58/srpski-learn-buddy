@@ -24,14 +24,10 @@ import {
   PolarAngleAxis,
 } from "recharts";
 import {
-  TrendingUp,
   Calendar,
   Zap,
-  Target,
-  BookOpen,
   CheckCircle2,
   Trophy,
-  Flame,
   ArrowRight,
   Star,
   Award,
@@ -39,6 +35,9 @@ import {
   Footprints,
   Flag,
   Info,
+  Flame,
+  Target,
+  TrendingUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -48,6 +47,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { formatDateEU, formatDateShortEU, formatMonthYearShortEU } from "@/lib/utils";
 import { GamificationModal } from "@/components/GamificationModal";
+import { CourseMark } from "@/components/illustrations/featureMarks";
 
 type AchievementTone = "units" | "xp" | "misc";
 type AchievementIconComponent = React.ComponentType<{ className?: string }>;
@@ -903,7 +903,7 @@ export default function Progress() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <BookOpen className="h-5 w-5 text-primary" />
+                  <CourseMark className="h-5 w-5" scale={1.31} />
                   {t("progress.unitsOverview")}
                 </CardTitle>
                 <CardDescription>{t("progress.unitsOverviewDesc")}</CardDescription>

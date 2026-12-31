@@ -64,18 +64,21 @@ function replaceBetween(source: string, startMarker: string, endMarker: string, 
 async function fetchLandingData(convexUrl: string) {
   const client = new ConvexHttpClient(convexUrl);
 
-  const [modules, unitsEn, vocab] = await Promise.all([
+  const [modules, unitsEn, vocab, betaScope] = await Promise.all([
     client.query(api.modules.getAllModulesConsolidated, {}),
     client.query(api.units.getAllUnitsMetadata, { language: "en" }),
     // Prerender assumes a non-privileged, logged-out visitor - never bake
     // preview/offline content into the static landing page.
     client.query(api.vocabulary.getAllCourseVocabulary, { learnerView: true }),
+    client.query(api.platform.getPublicBetaScope, {}),
   ]);
 
   const counts = computeLandingCounts({ modules: modules as any, unitsEn: unitsEn as any, vocab: vocab as any });
   const modulesData = buildLandingModuleCards({ modules: modules as any, unitsEn: unitsEn as any, vocab: vocab as any });
+  // Same fallback as Home.tsx while the public beta scope query is unresolved.
+  const betaPhaseActive = (betaScope as { betaPhaseActive?: boolean } | null)?.betaPhaseActive ?? true;
 
-  return { counts, modulesData };
+  return { counts, modulesData, betaPhaseActive };
 }
 
 async function main() {
@@ -92,7 +95,7 @@ async function main() {
   await initI18nForNode();
   const t = (key: string, options?: Record<string, any>) => i18n.t(key, options) as string;
 
-  const { counts, modulesData } = await fetchLandingData(convexUrl);
+  const { counts, modulesData, betaPhaseActive } = await fetchLandingData(convexUrl);
 
   const heroDescriptionPlain = stripHtml(showWaitlist ? t("home.hero.descriptionWaitlist") : t("home.hero.description", counts));
   const guaranteePlain = stripHtml(t("home.guarantee.line"));
@@ -182,6 +185,7 @@ async function main() {
       counts,
       modules: modulesData,
       showWaitlist,
+      betaPhaseActive,
     })
   );
 

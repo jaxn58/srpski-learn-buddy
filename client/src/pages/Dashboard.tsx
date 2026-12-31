@@ -21,10 +21,8 @@ import {
   ChevronRight,
   ChevronUp,
   Flame,
-  HardDrive,
   Lock,
   Paperclip,
-  Star,
   Loader2,
   X,
   Gift,
@@ -32,6 +30,7 @@ import {
   FileText,
 } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
+import { KnowledgeBaseMark, VocabularyMark, VocabularyQuizMark } from "@/components/illustrations/featureMarks";
 import {
   CoffeeScene,
   HeroShapes,
@@ -593,7 +592,7 @@ export default function Dashboard() {
               <Link href={`/vocabulary?mode=quiz&unit=${safeCurrentUnit}`}>
                 <Card className="h-full cursor-pointer">
                   <CardContent className="flex items-center gap-4">
-                    <Star className="h-[22px] w-[22px] shrink-0 text-[color:var(--ink)]" strokeWidth={1.75} />
+                    <VocabularyQuizMark className="h-[22px] w-[22px] shrink-0" scale={1.2} />
                     <div className="min-w-0 flex-1">
                       <p className="font-heading text-[22px] font-bold">{t("dashboard.tools.quiz.title")}</p>
                       <p className="text-sm text-[color:var(--ink-soft)]">
@@ -610,7 +609,7 @@ export default function Dashboard() {
               <Link href={`/vocabulary?mode=learn&unit=${safeCurrentUnit}`}>
                 <Card className="h-full cursor-pointer">
                   <CardContent className="flex items-center gap-4">
-                    <BookOpen className="h-[22px] w-[22px] shrink-0 text-[color:var(--ink)]" strokeWidth={1.75} />
+                    <VocabularyMark className="h-[22px] w-[22px] shrink-0" scale={1.14} />
                     <div className="min-w-0 flex-1">
                       <p className="font-heading text-[22px] font-bold">{t("dashboard.tools.vocabulary.title")}</p>
                       <p className="line-clamp-2 text-sm text-[color:var(--ink-soft)]">
@@ -720,7 +719,7 @@ export default function Dashboard() {
                   <CardHeader className="pb-2">
                     <div className="flex items-center justify-between gap-2">
                       <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
-                        <HardDrive className="h-5 w-5 text-[color:var(--blue)]" />
+                        <KnowledgeBaseMark className="h-5 w-5" scale={1.26} />
                         {t("dashboard.tools.library.title")}
                       </CardTitle>
                       <ChevronRight className="h-5 w-5 text-[color:var(--ink-soft)]" />
@@ -770,7 +769,7 @@ export default function Dashboard() {
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-2">
                     <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
-                      <HardDrive className="h-5 w-5 text-[color:var(--ink-soft)]" />
+                      <KnowledgeBaseMark className="h-5 w-5" scale={1.26} />
                       {t("dashboard.tools.library.title")}
                     </CardTitle>
                     <Badge variant="outline" className="text-sm px-1.5 py-0">
