@@ -30,7 +30,7 @@ import {
   FileText,
 } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import { KnowledgeBaseMark, VocabularyMark } from "@/components/illustrations/featureMarks";
+import { KnowledgeBaseMark, VocabularyMark, VocabularyQuizMark } from "@/components/illustrations/featureMarks";
 import {
   CoffeeScene,
   HeroShapes,
@@ -592,7 +592,7 @@ export default function Dashboard() {
               <Link href={`/vocabulary?mode=quiz&unit=${safeCurrentUnit}`}>
                 <Card className="h-full cursor-pointer">
                   <CardContent className="flex items-center gap-4">
-                    <VocabularyMark className="h-[22px] w-[22px] shrink-0" scale={1.2} />
+                    <VocabularyQuizMark className="h-[22px] w-[22px] shrink-0" scale={1.16} />
                     <div className="min-w-0 flex-1">
                       <p className="font-heading text-[22px] font-bold">{t("dashboard.tools.quiz.title")}</p>
                       <p className="text-sm text-[color:var(--ink-soft)]">
