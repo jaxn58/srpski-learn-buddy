@@ -100,7 +100,7 @@ export function TopupOptions({ compact = false }: TopupOptionsProps) {
               ) : (
                 <>
                   <div className="flex items-center gap-2">
-                    <EnergyMark className="h-5 w-5" />
+                    <EnergyMark className="h-5 w-5" scale={1.16} />
                     <span className="font-semibold">{pack.name}</span>
                   </div>
                   <div className="text-2xl font-bold text-primary tabular-nums">

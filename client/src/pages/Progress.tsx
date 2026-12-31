@@ -47,7 +47,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { formatDateEU, formatDateShortEU, formatMonthYearShortEU } from "@/lib/utils";
 import { GamificationModal } from "@/components/GamificationModal";
-import { CourseMark, ProgressMark } from "@/components/illustrations/featureMarks";
+import { CourseMark } from "@/components/illustrations/featureMarks";
 
 type AchievementTone = "units" | "xp" | "misc";
 type AchievementIconComponent = React.ComponentType<{ className?: string }>;
@@ -903,7 +903,7 @@ export default function Progress() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <CourseMark className="h-5 w-5" />
+                  <CourseMark className="h-5 w-5" scale={1.31} />
                   {t("progress.unitsOverview")}
                 </CardTitle>
                 <CardDescription>{t("progress.unitsOverviewDesc")}</CardDescription>
@@ -961,7 +961,7 @@ export default function Progress() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-[color:var(--ink)]">
-                  <ProgressMark className="h-5 w-5" />
+                  <Award className="h-5 w-5 text-[color:var(--gold-deep)]" />
                   {t("progress.achievements")}
                 </CardTitle>
                 <CardDescription>{t("progress.achievements.desc")}</CardDescription>

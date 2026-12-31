@@ -1205,7 +1205,7 @@ export default function Chat() {
             {/* Section 2: How Energy works */}
             <div className="space-y-2 rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4">
               <h3 className="font-semibold text-sm flex items-center gap-2">
-                <EnergyMark className="h-4 w-4" />
+                <EnergyMark className="h-4 w-4" scale={1.16} />
                 {t('chat.usage.energy.title')}
               </h3>
               <ul className="space-y-1.5 text-sm text-muted-foreground">

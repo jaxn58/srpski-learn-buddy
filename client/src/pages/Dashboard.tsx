@@ -30,7 +30,7 @@ import {
   FileText,
 } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import { AudioMark, KnowledgeBaseMark, VocabularyMark } from "@/components/illustrations/featureMarks";
+import { KnowledgeBaseMark, VocabularyMark } from "@/components/illustrations/featureMarks";
 import {
   CoffeeScene,
   HeroShapes,
@@ -592,7 +592,7 @@ export default function Dashboard() {
               <Link href={`/vocabulary?mode=quiz&unit=${safeCurrentUnit}`}>
                 <Card className="h-full cursor-pointer">
                   <CardContent className="flex items-center gap-4">
-                    <VocabularyMark className="h-[22px] w-[22px] shrink-0" />
+                    <VocabularyMark className="h-[22px] w-[22px] shrink-0" scale={1.2} />
                     <div className="min-w-0 flex-1">
                       <p className="font-heading text-[22px] font-bold">{t("dashboard.tools.quiz.title")}</p>
                       <p className="text-sm text-[color:var(--ink-soft)]">
@@ -609,7 +609,7 @@ export default function Dashboard() {
               <Link href={`/vocabulary?mode=learn&unit=${safeCurrentUnit}`}>
                 <Card className="h-full cursor-pointer">
                   <CardContent className="flex items-center gap-4">
-                    <VocabularyMark className="h-[22px] w-[22px] shrink-0" />
+                    <VocabularyMark className="h-[22px] w-[22px] shrink-0" scale={1.14} />
                     <div className="min-w-0 flex-1">
                       <p className="font-heading text-[22px] font-bold">{t("dashboard.tools.vocabulary.title")}</p>
                       <p className="line-clamp-2 text-sm text-[color:var(--ink-soft)]">
@@ -631,7 +631,7 @@ export default function Dashboard() {
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
-                    <AudioMark className="h-5 w-5" />
+                    <SpeakerMark />
                     {t("dashboard.practicePreview.audio.title")}
                   </CardTitle>
                   <div className="flex shrink-0 gap-1.5">
@@ -719,7 +719,7 @@ export default function Dashboard() {
                   <CardHeader className="pb-2">
                     <div className="flex items-center justify-between gap-2">
                       <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
-                        <KnowledgeBaseMark className="h-5 w-5" />
+                        <KnowledgeBaseMark className="h-5 w-5" scale={1.26} />
                         {t("dashboard.tools.library.title")}
                       </CardTitle>
                       <ChevronRight className="h-5 w-5 text-[color:var(--ink-soft)]" />
@@ -769,7 +769,7 @@ export default function Dashboard() {
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-2">
                     <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
-                      <KnowledgeBaseMark className="h-5 w-5" />
+                      <KnowledgeBaseMark className="h-5 w-5" scale={1.26} />
                       {t("dashboard.tools.library.title")}
                     </CardTitle>
                     <Badge variant="outline" className="text-sm px-1.5 py-0">

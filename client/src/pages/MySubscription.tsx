@@ -8,8 +8,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useAction, useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { Calendar, Check, Clock, CreditCard, Sparkles } from "lucide-react";
-import { EnergyMark, PlansMark } from "@/components/illustrations/featureMarks";
+import { Calendar, Check, Clock, CreditCard, Sparkles, TrendingUp } from "lucide-react";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 import { useFeatureAccess } from "@/hooks/useFeatureAccess";
 import { TopupOptions } from "@/components/energy/TopupOptions";
 import { BetaLockedPrice } from "@/components/BetaLockedPrice";
@@ -62,7 +62,7 @@ function EnergyCard() {
     <Card className="mb-6">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <EnergyMark className="h-5 w-5" />
+          <EnergyMark className="h-5 w-5" scale={1.16} />
           {t("energy.title")}
         </CardTitle>
       </CardHeader>
@@ -960,7 +960,7 @@ export function MySubscriptionContent({ embedded = false }: { embedded?: boolean
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <PlansMark className="h-5 w-5" />
+                <TrendingUp className="h-5 w-5" />
                 {t('subscription.upgradeTitle')}
               </CardTitle>
               <CardDescription>

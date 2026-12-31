@@ -1,7 +1,6 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Info, CheckCircle, CheckCircle2, Award, Unlock, Lightbulb, Target, BarChart3, Check, Calendar, RotateCcw, Star, Activity } from "lucide-react";
-import { ProgressMark } from "@/components/illustrations/featureMarks";
+import { Info, CheckCircle, CheckCircle2, Award, Unlock, Lightbulb, Target, TrendingUp, BarChart3, Check, Calendar, RotateCcw, Star, Activity } from "lucide-react";
 
 interface GamificationModalProps {
   trigger?: React.ReactNode;
@@ -31,7 +30,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
           {/* Progressive XP System */}
           <div>
             <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-              <ProgressMark className="h-5 w-5" />
+              <TrendingUp className="h-5 w-5 text-[color:var(--blue)]" />
               Progressive XP System
             </h3>
             <p className="text-sm text-muted-foreground mb-4">

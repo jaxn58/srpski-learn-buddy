@@ -3,29 +3,37 @@ import { cn } from "../../lib/utils";
 
 type FeatureMarkProps = {
   className?: string;
+  /** Optical scale of the drawing. The CSS box stays the layout size. */
+  scale?: number;
 };
 
 function FeatureMarkSvg({
   className,
+  scale = 1,
   children,
 }: FeatureMarkProps & { children: React.ReactNode }) {
   return (
     <svg
-      className={cn("inline-block shrink-0", className)}
+      className={cn("inline-block max-w-full", className)}
       viewBox="0 0 64 52"
       fill="none"
       role="presentation"
       aria-hidden="true"
+      style={scale === 1 ? undefined : { overflow: "visible", minWidth: 0, minHeight: 0 }}
     >
-      {children}
+      {scale === 1 ? (
+        children
+      ) : (
+        <g transform={`translate(32 26) scale(${scale}) translate(-32 -26)`}>{children}</g>
+      )}
     </svg>
   );
 }
 
 /** Stacked lesson cards for the structured course. */
-export function CourseMark({ className }: FeatureMarkProps) {
+export function CourseMark({ className, scale }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className}>
+    <FeatureMarkSvg className={className} scale={scale}>
       <g transform="translate(3 9) rotate(-7 30 30)">
         <rect x="12" y="21" width="36" height="20" rx="4" fill="var(--blue-soft)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
       </g>
@@ -44,9 +52,9 @@ export function CourseMark({ className }: FeatureMarkProps) {
 }
 
 /** Book with bookmark for the Knowledge Base / My Library. */
-export function KnowledgeBaseMark({ className }: FeatureMarkProps) {
+export function KnowledgeBaseMark({ className, scale }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className}>
+    <FeatureMarkSvg className={className} scale={scale}>
       <g transform="rotate(-6 32 27)">
         <path d="M44 9.5h3.2c1 0 1.8.8 1.8 1.8v29.4c0 1-.8 1.8-1.8 1.8H44z" fill="var(--paper)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
         <path d="M45.8 14v24M47.4 14v24" fill="none" stroke="var(--line)" strokeWidth="1.2" />
@@ -63,9 +71,9 @@ export function KnowledgeBaseMark({ className }: FeatureMarkProps) {
 }
 
 /** Paperclip holding a photo for chat attachments. */
-export function AttachmentsMark({ className }: FeatureMarkProps) {
+export function AttachmentsMark({ className, scale }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className}>
+    <FeatureMarkSvg className={className} scale={scale}>
       <g transform="rotate(9 46 24)">
         <rect x="34" y="9" width="26" height="23" rx="3" fill="var(--paper)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
         <path d="M36.6 28.5l6.2-7.2 4.3 4.6 3.2-3.4 7.1 6.2c-.3 1.2-1.2 1.8-2.6 1.8H39.2c-1.4 0-2.4-.7-2.6-2z" fill="#B9DCC2" stroke="none" />
@@ -81,9 +89,9 @@ export function AttachmentsMark({ className }: FeatureMarkProps) {
 }
 
 /** Four plan tiles for pricing and subscriptions. */
-export function PlansMark({ className }: FeatureMarkProps) {
+export function PlansMark({ className, scale }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className}>
+    <FeatureMarkSvg className={className} scale={scale}>
       <g transform="rotate(-6 20.0 14.5)">
         <rect x="10.5" y="5" width="19" height="19" rx="4.5" fill="var(--gold)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
         <path d="M20.0 12.3c-1.6-1.3-3.6-1.6-5.6-1.2v6.6c2-.4 4-.1 5.6 1.2 1.6-1.3 3.6-1.6 5.6-1.2v-6.6c-2-.4-4-.1-5.6 1.2z" fill="var(--paper)" stroke="var(--stroke)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
@@ -109,9 +117,9 @@ export function PlansMark({ className }: FeatureMarkProps) {
 }
 
 /** Lightning bolt for AI Energy display and top-ups. */
-export function EnergyMark({ className }: FeatureMarkProps) {
+export function EnergyMark({ className, scale }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className}>
+    <FeatureMarkSvg className={className} scale={scale}>
       <path d="M40 0.5 L8.5 30.5 h15 L21 51.5 L55.5 20 H40 Z" fill="#FDF3D6" stroke="none" />
       <path d="M39 2.5 L11.5 30 h13.5 L23 50 L52.5 21 H38.5 Z" fill="var(--gold-soft)" stroke="none" />
       <path d="M37.5 5.5 L16.5 29 h11.3 L26 46.5 L47.5 22.5 H36.2 Z" fill="var(--gold)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
@@ -123,9 +131,9 @@ export function EnergyMark({ className }: FeatureMarkProps) {
 }
 
 /** Open book with a flashcard for the vocabulary trainer. */
-export function VocabularyMark({ className }: FeatureMarkProps) {
+export function VocabularyMark({ className, scale }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className}>
+    <FeatureMarkSvg className={className} scale={scale}>
       <g transform="rotate(7 45 12)">
         <rect x="36" y="3.5" width="18" height="13" rx="2.5" fill="var(--brain)" stroke="var(--stroke)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         <path d="M40 9.5h9" fill="none" stroke="var(--stroke)" strokeWidth="1.6" strokeLinecap="round" />
@@ -140,9 +148,9 @@ export function VocabularyMark({ className }: FeatureMarkProps) {
 }
 
 /** Speaker with sound waves for audio and pronunciation. */
-export function AudioMark({ className }: FeatureMarkProps) {
+export function AudioMark({ className, scale }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className}>
+    <FeatureMarkSvg className={className} scale={scale}>
       <path d="M42 4.5h15c1.7 0 3 1.3 3 3v6c0 1.7-1.3 3-3 3h-7.5l-4 3.3.6-3.3H42c-1.7 0-3-1.3-3-3v-6c0-1.7 1.3-3 3-3z" fill="var(--brain)" stroke="var(--stroke)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
       <circle cx="45.5" cy="10.5" r="1.2" fill="var(--stroke)" />
       <circle cx="49.5" cy="10.5" r="1.2" fill="var(--stroke)" />
@@ -156,9 +164,9 @@ export function AudioMark({ className }: FeatureMarkProps) {
 }
 
 /** Trophy for progress, XP, and badges. */
-export function ProgressMark({ className }: FeatureMarkProps) {
+export function ProgressMark({ className, scale }: FeatureMarkProps) {
   return (
-    <FeatureMarkSvg className={className}>
+    <FeatureMarkSvg className={className} scale={scale}>
       <path d="M19.5 11H11v4.2c0 4.8 3.5 8.2 8.8 8.8" fill="none" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
       <path d="M44.5 11H53v4.2c0 4.8-3.5 8.2-8.8 8.8" fill="none" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
       <path d="M19 6h26v13c0 7.4-5.4 13-13 13S19 26.4 19 19z" fill="var(--gold)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
