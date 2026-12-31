@@ -17,16 +17,19 @@ export function FloatingChatButton() {
 
   return (
     <>
-      <div className="fixed right-4 z-50 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] sm:right-12">
+      <div
+        data-ai-buddy=""
+        className="fixed right-4 z-[60] bottom-[calc(4rem+1px+1rem+env(safe-area-inset-bottom))] md:bottom-6 md:right-6"
+      >
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
               onClick={() => setIsOpen(true)}
               size="icon"
               aria-label={label}
-              className="size-11 rounded-full border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-0 text-[color:var(--ink)] shadow-[var(--shadow-soft)] hover:bg-[color:var(--paper)]"
+              className="size-[52px] rounded-full border border-[color:var(--line)] bg-[color:var(--paper)] p-0 text-[color:var(--ink)] shadow-[var(--shadow-soft)]! hover:bg-[color:var(--paper)] md:size-14"
             >
-              <BrainMark className="h-[26px] w-[30px]" />
+              <BrainMark className="h-8 w-8 md:h-[34px] md:w-[34px]" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="left">{label}</TooltipContent>

@@ -2,7 +2,7 @@ import { RedirectToSignIn, SignedIn, SignedOut } from "@clerk/clerk-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import { Link, Redirect, useLocation } from "wouter";
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo } from "react";
 import { useQuery } from "convex/react";
 
 import { TopNavigation } from "@/components/TopNavigation";
@@ -256,6 +256,51 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
   // The current app has no dedicated first-login route. Hide the Buddy button
   // on the AI Buddy page; public first-visit screens never mount this layout.
   const hideBuddyButton = isChatRoute;
+  // px-* keeps lg padding from overriding the bottom clearance for the Buddy button.
+  const pageFrame = "w-full max-w-7xl mx-auto px-4 pt-6 md:px-6 lg:px-8";
+  const pageBottomPad = hideBuddyButton
+    ? "pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0"
+    : "pb-[calc(9.75rem+env(safe-area-inset-bottom))] md:pb-[104px]";
+
+  useLayoutEffect(() => {
+    if (hideBuddyButton) return;
+
+    const frame = () =>
+      document.querySelector<HTMLElement>("main") ??
+      document.querySelector<HTMLElement>("[data-slot='sidebar-inset'] > div");
+
+    const update = () => {
+      const el = frame();
+      const buddy = document.querySelector<HTMLElement>("[data-ai-buddy]");
+      if (!el) return;
+      if (!buddy) {
+        if (el.style.paddingRight) el.style.paddingRight = "";
+        return;
+      }
+      const pad = parseFloat(getComputedStyle(el).paddingRight) || 0;
+      const inlinePad = parseFloat(el.style.paddingRight) || 0;
+      const contentRight = el.getBoundingClientRect().right - pad;
+      const buddyLeft = buddy.getBoundingClientRect().left;
+      const nextInline = Math.max(0, Math.ceil(inlinePad + (contentRight - buddyLeft)));
+      const nextValue = nextInline > 0 ? `${nextInline}px` : "";
+      if (el.style.paddingRight !== nextValue) el.style.paddingRight = nextValue;
+    };
+
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, { childList: true, subtree: true });
+    const resizeObserver = new ResizeObserver(update);
+    const observed = frame();
+    if (observed) resizeObserver.observe(observed);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", update);
+      const el = frame();
+      if (el) el.style.paddingRight = "";
+    };
+  }, [hideBuddyButton, location, isMobile]);
 
   if (loading) {
     return <DashboardLayoutSkeleton />;
@@ -275,9 +320,10 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
               <TopNavigation />
               <div
                 className={cn(
-                  "flex-1 w-full max-w-7xl mx-auto p-4 md:p-6 lg:p-8 pt-6",
-                  isChatRoute && "flex flex-col min-h-0 overflow-hidden pt-0",
-                  !isChatRoute && "md:pb-[104px]"
+                  "flex-1",
+                  pageFrame,
+                  pageBottomPad,
+                  isChatRoute && "flex flex-col min-h-0 overflow-hidden pt-0 pb-0"
                 )}
               >
                 {children}
@@ -296,11 +342,10 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
             {!(isChatRoute && isMobile) && <TopNavigation />}
             <main
               className={cn(
-                "w-full max-w-7xl mx-auto p-4 md:p-6 lg:p-8 pt-6",
-                isChatRoute && "flex-1 flex flex-col min-h-0 overflow-hidden pt-0",
+                pageFrame,
+                pageBottomPad,
+                isChatRoute && "flex-1 flex flex-col min-h-0 overflow-hidden pt-0 pb-0",
                 isChatRoute && isMobile && "px-0 pt-0",
-                "pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0",
-                !hideBuddyButton && "md:pb-[104px]"
               )}
             >
               {children}

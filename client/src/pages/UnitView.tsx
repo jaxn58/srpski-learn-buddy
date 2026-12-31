@@ -206,9 +206,51 @@ function UnitTabContinueButton({
   label: string;
   onContinue: () => void;
 }) {
+  const rowRef = React.useRef<HTMLDivElement>(null);
+
+  React.useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+
+    const updateClearance = () => {
+      const buddy = document.querySelector<HTMLElement>("[data-ai-buddy]");
+      const button = row.querySelector("button");
+      if (!buddy || !button || row.getClientRects().length === 0) {
+        if (row.style.paddingRight) row.style.paddingRight = "";
+        return;
+      }
+      const currentPad = parseFloat(row.style.paddingRight) || 0;
+      const buttonRight = button.getBoundingClientRect().right;
+      const targetRight = buddy.getBoundingClientRect().left - 24;
+      const nextPad = Math.max(0, Math.ceil(currentPad + (buttonRight - targetRight)));
+      const nextValue = nextPad > 0 ? `${nextPad}px` : "";
+      if (row.style.paddingRight !== nextValue) row.style.paddingRight = nextValue;
+    };
+
+    updateClearance();
+    const observer = new MutationObserver(updateClearance);
+    observer.observe(document.body, { childList: true, subtree: true });
+    const resizeObserver = new ResizeObserver(updateClearance);
+    resizeObserver.observe(row);
+    const button = row.querySelector("button");
+    if (button) resizeObserver.observe(button);
+    if (row.parentElement) resizeObserver.observe(row.parentElement);
+    window.addEventListener("resize", updateClearance);
+    return () => {
+      observer.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", updateClearance);
+      row.style.paddingRight = "";
+    };
+  }, []);
+
   return (
-    <div className="mt-6 flex md:justify-end">
-      <Button className="w-full md:w-auto" onClick={onContinue}>
+    <div ref={rowRef} className="mt-6 flex md:justify-end">
+      <Button
+        size="lg"
+        className="lw-continue h-11 w-full gap-2 bg-[color:var(--primary)] text-white md:w-auto"
+        onClick={onContinue}
+      >
         {label}
       </Button>
     </div>
