@@ -717,6 +717,19 @@
   background: var(--nav);
   border-bottom: 1px solid var(--line-soft);
 }
+/* Users keep the md menu switch. The admin sidebar can narrow the header
+   below the desktop nav width; only then the existing compact menu returns.
+   Below md the compact header stays unchanged. */
+@media (width >= 48rem) {
+  @container (width < 62rem) {
+    [data-slot="sidebar-inset"] .lw-nav-menu {
+      display: inline-flex;
+    }
+    [data-slot="sidebar-inset"] .lw-nav-desktop {
+      display: none;
+    }
+  }
+}
 .lw-continue {
   box-shadow: var(--shadow-continue);
 }

@@ -265,26 +265,34 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     if (hideBuddyButton) return;
 
+    // Admin desktop wraps TopNavigation in SidebarInset, which is itself a <main>.
+    // Padding must land on the page frame, otherwise the header shrinks with the content.
     const frame = () =>
-      document.querySelector<HTMLElement>("main") ??
-      document.querySelector<HTMLElement>("[data-slot='sidebar-inset'] > div");
+      document.querySelector<HTMLElement>("[data-slot='sidebar-inset'] > div") ??
+      document.querySelector<HTMLElement>("main");
 
     const update = () => {
       const el = frame();
       const buddy = document.querySelector<HTMLElement>("[data-ai-buddy]");
       if (!el) return;
+      // prefers-reduced-motion transitions every property. Padding changes must apply
+      // immediately, otherwise the clearance is measured and painted from a stale value.
+      el.style.setProperty("transition-property", "none", "important");
       // Below md the page keeps the normal 16px side inset. The buddy is cleared
       // by the existing bottom padding, so the last content can scroll above it.
       if (!buddy || window.innerWidth < 768) {
         if (el.style.paddingRight) el.style.paddingRight = "";
         return;
       }
-      const pad = parseFloat(getComputedStyle(el).paddingRight) || 0;
-      const inlinePad = parseFloat(el.style.paddingRight) || 0;
-      const contentRight = el.getBoundingClientRect().right - pad;
-      const buddyLeft = buddy.getBoundingClientRect().left;
-      const nextInline = Math.max(0, Math.ceil(inlinePad + (contentRight - buddyLeft)));
-      const nextValue = nextInline > 0 ? `${nextInline}px` : "";
+      // Inline padding replaces the frame's stylesheet padding, so the clearance
+      // has to be measured from the frame edge, not added on top of the class padding.
+      el.style.paddingRight = "";
+      const basePad = parseFloat(getComputedStyle(el).paddingRight) || 0;
+      const needed = Math.max(
+        0,
+        Math.ceil(el.getBoundingClientRect().right - buddy.getBoundingClientRect().left)
+      );
+      const nextValue = needed > basePad ? `${needed}px` : "";
       if (el.style.paddingRight !== nextValue) el.style.paddingRight = nextValue;
     };
 
@@ -300,7 +308,10 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
       resizeObserver.disconnect();
       window.removeEventListener("resize", update);
       const el = frame();
-      if (el) el.style.paddingRight = "";
+      if (el) {
+        el.style.paddingRight = "";
+        el.style.removeProperty("transition-property");
+      }
     };
   }, [hideBuddyButton, location, isMobile]);
 
