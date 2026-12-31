@@ -13,11 +13,11 @@ import {
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<PrimaryNavId, ReactNode> = {
-  home: <HomeMark className="h-5 w-5" />,
-  learn: <CourseMark className="h-5 w-5" scale={1.31} />,
-  vocabulary: <VocabularyMark className="h-5 w-5" scale={1.14} />,
+  home: <HomeMark className="mark-state h-5 w-5" />,
+  learn: <CourseMark className="mark-state h-5 w-5" scale={1.31} />,
+  vocabulary: <VocabularyMark className="mark-state h-5 w-5" scale={1.14} />,
   aiBuddy: <BrainMark className="h-5 w-6" />,
-  progress: <TrendUpMark className="h-5 w-5" />,
+  progress: <TrendUpMark className="mark-state h-5 w-5" />,
 };
 
 export function BottomNavigation() {

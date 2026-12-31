@@ -101,7 +101,7 @@ export function ChatResponseModeToggle({
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="mark-state h-3.5 w-3.5" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="top" collisionPadding={12} className="px-2.5 py-1.5">

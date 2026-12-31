@@ -341,7 +341,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
               >
                 <FeedbackMark
                   className={cn(
-                    "h-4 w-4 flex-shrink-0",
+                    "mark-state h-4 w-4 flex-shrink-0",
                     isActive ? "text-[color:var(--on-gold)]" : "text-muted-foreground"
                   )}
                 />

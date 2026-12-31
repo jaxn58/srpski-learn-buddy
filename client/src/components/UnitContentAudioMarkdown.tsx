@@ -223,7 +223,7 @@ function AudioTable({
                   {anchorHash && loadingTextHash === anchorHash ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <AudioMark className="h-4 w-4" />
+                    <AudioMark className={`mark-state h-4 w-4 ${anchorHash && playingTextHash === anchorHash ? "text-primary" : "text-muted-foreground"}`} />
                   )}
                 </Button>
               ) : null}
@@ -314,7 +314,7 @@ function AudioTable({
                             {showSpinner ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
                             ) : (
-                              <AudioMark className="h-4 w-4" />
+                              <AudioMark className={`mark-state h-4 w-4 ${isPlaying ? "text-primary" : "text-muted-foreground"}`} />
                             )}
                           </Button>
                           <span>{cellText}</span>

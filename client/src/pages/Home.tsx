@@ -819,7 +819,7 @@ export default function Home() {
                         className={`p-4 text-center border-l border-[color:var(--line)] ${meta.highlight ? "bg-primary/5" : ""}`}
                       >
                         <div className="flex flex-col items-center gap-1.5">
-                          <Icon className={`h-5 w-5 ${meta.highlight ? "text-primary" : "text-muted-foreground"}`} />
+                          <Icon className={`mark-state h-5 w-5 ${meta.highlight ? "text-primary" : "text-muted-foreground"}`} />
                           <div className={`text-sm font-bold leading-tight ${meta.highlight ? "text-primary" : "text-foreground"}`}>
                             {t(`home.pricing.matrix.${tier}.title`)}
                           </div>
@@ -1120,7 +1120,7 @@ export default function Home() {
                       aria-expanded={isOpen}
                     >
                       <div className="flex items-center gap-3">
-                        <Icon className={`h-5 w-5 ${meta.highlight ? "text-primary" : "text-muted-foreground"}`} />
+                        <Icon className={`mark-state h-5 w-5 ${meta.highlight ? "text-primary" : "text-muted-foreground"}`} />
                         <div>
                           <div className={`text-base font-bold ${meta.highlight ? "text-primary" : "text-foreground"}`}>
                             {t(`home.pricing.matrix.${tier}.title`)}

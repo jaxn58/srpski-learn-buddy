@@ -692,6 +692,14 @@
   color: var(--destructive);
 }
 
+/* State cue for fixed-color marks: same state color as the previous lucide icon,
+   without changing the drawing or the size classes. */
+.mark-state {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
 /* Playful visual foundation */
 .lw-card {
   background: var(--paper);

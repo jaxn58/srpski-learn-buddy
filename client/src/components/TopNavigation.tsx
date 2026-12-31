@@ -89,11 +89,11 @@ type NavItem = {
 };
 
 const PRIMARY_NAV_ICONS: Record<PrimaryNavId, ReactNode> = {
-  home: <HomeMark className="h-4 w-4" />,
-  learn: <CourseMark className="h-4 w-4" scale={1.31} />,
-  vocabulary: <VocabularyMark className="h-4 w-4" scale={1.14} />,
+  home: <HomeMark className="mark-state h-4 w-4" />,
+  learn: <CourseMark className="mark-state h-4 w-4" scale={1.31} />,
+  vocabulary: <VocabularyMark className="mark-state h-4 w-4" scale={1.14} />,
   aiBuddy: <BrainMark className="h-5 w-6" />,
-  progress: <TrendUpMark className="h-4 w-4" />,
+  progress: <TrendUpMark className="mark-state h-4 w-4" />,
 };
 
 type DbModuleForQuickSwitch = {
@@ -334,22 +334,22 @@ export function TopNavigation() {
       {
         label: t("sidebar.viewAllWords"),
         href: "/vocabulary-list",
-        icon: <DictionaryMark className="h-4 w-4" />,
+        icon: <DictionaryMark className="mark-state h-4 w-4" />,
       },
       {
         label: t("sidebar.leaderboards"),
         href: "/leaderboards",
-        icon: <ProgressMark className="h-4 w-4" />,
+        icon: <ProgressMark className="mark-state h-4 w-4" />,
       },
       {
         label: t("sidebar.sendFeedback"),
         href: "/feedback",
-        icon: <FeedbackMark className="h-4 w-4" />,
+        icon: <FeedbackMark className="mark-state h-4 w-4" />,
       },
       {
         label: t("sidebar.wishlist"),
         href: "/wishlist",
-        icon: <WishlistMark className="h-4 w-4" />,
+        icon: <WishlistMark className="mark-state h-4 w-4" />,
       },
     ],
     [t]
