@@ -1238,8 +1238,9 @@ export default function Vocabulary() {
                             <Loader2 className="h-5 w-5 animate-spin" />
                           ) : (
                             <AudioMark
-                              className={playingAudioId === displayWord._id ? "h-5 w-5 text-primary" : "h-5 w-5"}
-                              tone={playingAudioId === displayWord._id ? "current" : undefined}
+                              className="h-5 w-5"
+                              scale={1.2}
+                              playing={playingAudioId === displayWord._id}
                             />
                           )}
                         </Button>
