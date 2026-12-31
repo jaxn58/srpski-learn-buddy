@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { ClerkProvider, useAuth } from "@clerk/clerk-react";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
 import { ConvexReactClient } from "convex/react";
-import { createRoot, hydrateRoot } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import { I18nextProvider } from "react-i18next";
 import { useTranslation } from "react-i18next";
 import { deDE } from "@clerk/localizations";
@@ -68,16 +68,21 @@ const appTree = (
   </Suspense>
 );
 
-// Store root in a way that survives HMR. If the root contains prerendered HTML,
-// hydrate instead of replacing it (used by `/landing.html`).
+// Store root in a way that survives HMR.
+//
+// The production build injects prerendered landing HTML into index.html.
+// vercel.json then serves that same file for every SPA route. The client tree
+// does not match that markup: `/` hydrates Home (lazy, language select, Clerk)
+// against LandingSsg, and every other route hydrates Sign-in/Dashboard against
+// the landing page. React reports that as minified error #418.
+// Keep the prerendered HTML for the first paint and crawlers, then mount the
+// SPA with createRoot instead of hydrating a mismatched tree.
 if (!(window as any).__react_root__) {
-  const hasPrerendered = rootElement.hasAttribute("data-prerendered") || rootElement.childNodes.length > 0;
-  if (hasPrerendered) {
-    (window as any).__react_root__ = hydrateRoot(rootElement, appTree);
-  } else {
-    (window as any).__react_root__ = createRoot(rootElement);
+  if (rootElement.hasAttribute("data-prerendered") || rootElement.childNodes.length > 0) {
+    rootElement.replaceChildren();
+    rootElement.removeAttribute("data-prerendered");
   }
+  (window as any).__react_root__ = createRoot(rootElement);
 }
 
-// Render is safe for both createRoot and hydrateRoot (no-op update when already hydrated).
 (window as any).__react_root__.render(appTree);
