@@ -1301,8 +1301,8 @@ export async function verifySerbianGermanAlignment(
           user,
           maxTokens: VERIFIER_MAX_TOKENS,
           timeoutMs: 90_000,
-          // Flash accepts thinking off. The token budget is then the JSON answer,
-          // not internal reasoning that cuts the object off mid-string.
+          // 2.5 Flash-Lite accepts thinking off. Gemini 3.x ignores "none"
+          // and keeps the model default thinking level.
           reasoningEffort: "none",
         });
         provider = ai.provider;

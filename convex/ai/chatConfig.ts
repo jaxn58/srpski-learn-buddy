@@ -7,6 +7,13 @@ import type { Id } from "../_generated/dataModel";
 import type { TokenUsage } from "../energy";
 import { buildChatTools } from "./chatTools";
 import type { ChatSearchScope } from "./embeddings";
+import {
+  GEMINI_FLASH_DEFAULT_MODEL,
+  buildAiSdkThinkingConfig,
+  buildChatThinkingParams,
+  resolveGeminiModelId,
+  temperatureRequestField,
+} from "../contentStudio/_modelCapabilities";
 
 export type ChatAiConfig = {
   primaryProvider: string;
@@ -21,7 +28,7 @@ export type ChatAiConfig = {
 
 const DEFAULT_CONFIG: ChatAiConfig = {
   primaryProvider: "google",
-  primaryModel: "gemini-2.5-flash",
+  primaryModel: GEMINI_FLASH_DEFAULT_MODEL,
   fallbackProvider: "openai",
   fallbackModel: "gpt-4o-mini",
   maxTokens: 4096,
@@ -38,6 +45,12 @@ export async function resolveModelConfig(
   }
 
   const config = { ...(dbConfig ?? DEFAULT_CONFIG) };
+  if (config.primaryProvider === "google") {
+    config.primaryModel = resolveGeminiModelId(config.primaryModel);
+  }
+  if (config.fallbackProvider === "google" && config.fallbackModel) {
+    config.fallbackModel = resolveGeminiModelId(config.fallbackModel);
+  }
 
   const hasGoogle = !!process.env.GEMINI_API_KEY;
   const hasOpenAI = !!process.env.OPENAI_API_KEY;
@@ -53,7 +66,7 @@ export async function resolveModelConfig(
     config.primaryModel = config.fallbackModel ?? "gpt-4o-mini";
   } else if (config.primaryProvider === "openai" && !hasOpenAI) {
     config.primaryProvider = "google";
-    config.primaryModel = config.fallbackModel ?? "gemini-2.5-flash";
+    config.primaryModel = config.fallbackModel ?? GEMINI_FLASH_DEFAULT_MODEL;
   }
 
   return config;
@@ -72,7 +85,7 @@ function buildFetchParams(provider: string, model: string): FetchParams {
     if (!apiKey) throw new Error("GEMINI_API_KEY not set");
     return {
       url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      model,
+      model: resolveGeminiModelId(model),
       apiKey,
       headers: {
         "Content-Type": "application/json",
@@ -115,31 +128,130 @@ export type StreamChatResult = {
   model: string;
 };
 
+/**
+ * Provider usage fields that can carry thinking tokens.
+ * Google bills thoughts as output. Native usage keeps thoughtsTokenCount
+ * outside candidatesTokenCount. OpenAI-compat may report the same count as
+ * completion_tokens_details.reasoning_tokens, sometimes already inside
+ * completion_tokens and sometimes only in total_tokens.
+ * Sources:
+ *   https://ai.google.dev/gemini-api/docs/thinking
+ *   https://ai.google.dev/api/generate-content#UsageMetadata
+ *   https://ai.google.dev/gemini-api/docs/pricing ("including thinking tokens")
+ */
+export type ProviderTokenUsage = {
+  prompt_tokens?: number;
+  completion_tokens?: number;
+  total_tokens?: number;
+  thoughtsTokenCount?: number;
+  thoughtTokenCount?: number;
+  completion_tokens_details?: { reasoning_tokens?: number };
+  inputTokens?: number;
+  outputTokens?: number;
+  promptTokens?: number;
+  completionTokens?: number;
+  totalTokens?: number;
+  reasoningTokens?: number;
+  outputTokenDetails?: {
+    textTokens?: number;
+    reasoningTokens?: number;
+  };
+  raw?: {
+    promptTokenCount?: number;
+    candidatesTokenCount?: number;
+    thoughtsTokenCount?: number;
+    totalTokenCount?: number;
+  };
+};
+
+function finiteToken(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}
+
+/**
+ * Input tokens plus billed output tokens, with thinking counted as output.
+ * Does not add reasoning twice when completion_tokens or outputTokens
+ * already include it.
+ */
+export function tokenUsageFromProviderUsage(
+  usage: ProviderTokenUsage,
+  provider?: string,
+): TokenUsage {
+  const inputTokens =
+    finiteToken(usage.prompt_tokens) ??
+    finiteToken(usage.inputTokens) ??
+    finiteToken(usage.promptTokens) ??
+    finiteToken(usage.raw?.promptTokenCount) ??
+    0;
+  const completionTokens =
+    finiteToken(usage.completion_tokens) ??
+    finiteToken(usage.completionTokens) ??
+    finiteToken(usage.outputTokens) ??
+    finiteToken(usage.raw?.candidatesTokenCount) ??
+    0;
+  const thinkingTokens =
+    finiteToken(usage.completion_tokens_details?.reasoning_tokens) ??
+    finiteToken(usage.thoughtsTokenCount) ??
+    finiteToken(usage.thoughtTokenCount) ??
+    finiteToken(usage.reasoningTokens) ??
+    finiteToken(usage.outputTokenDetails?.reasoningTokens) ??
+    finiteToken(usage.raw?.thoughtsTokenCount) ??
+    0;
+  const totalTokens =
+    finiteToken(usage.total_tokens) ??
+    finiteToken(usage.totalTokens) ??
+    finiteToken(usage.raw?.totalTokenCount);
+  const textTokens = finiteToken(usage.outputTokenDetails?.textTokens);
+
+  let outputTokens = completionTokens;
+  if (totalTokens != null && totalTokens > 0) {
+    outputTokens = Math.max(completionTokens, totalTokens - inputTokens);
+  } else if (thinkingTokens > 0) {
+    const alreadyIncluded =
+      textTokens != null && completionTokens >= textTokens + thinkingTokens;
+    const openaiSubset =
+      provider === "openai" && thinkingTokens <= completionTokens;
+    if (!alreadyIncluded && !openaiSubset) {
+      outputTokens = completionTokens + thinkingTokens;
+    }
+  }
+
+  return {
+    inputTokens: Math.max(0, inputTokens),
+    outputTokens: Math.max(0, outputTokens),
+  };
+}
+
 const FALLBACK_RESPONSE = "I'm sorry, I couldn't generate a response.";
 
-/** Gemini 2.5 Flash uses dynamic thinking by default; thinking tokens count against maxOutputTokens. */
-function isGemini25Flash(model: string): boolean {
-  const m = model.toLowerCase();
-  return m.includes("2.5") && m.includes("flash") && !m.includes("pro");
+/** OpenAI-compat Gemini chat/completions thinking fields for the resolved model. */
+export function openAiCompatGeminiExtras(model: string): Record<string, unknown> {
+  return buildChatThinkingParams("google", model);
 }
 
-/** OpenAI-compat Gemini chat/completions: disable thinking for Flash (see contentStudio/_shared.ts). */
-function openAiCompatGeminiExtras(model: string): Record<string, unknown> {
-  if (isGemini25Flash(model)) {
-    return { reasoning_effort: "none" };
-  }
-  return {};
-}
-
-/** AI SDK Google provider: disable thinking budget for chat responses. */
-function aiSdkGoogleProviderOptions(model: string) {
-  if (!isGemini25Flash(model)) return undefined;
+/** AI SDK Google provider thinkingConfig for chat responses. */
+export function aiSdkGoogleProviderOptions(model: string) {
+  const thinkingConfig = buildAiSdkThinkingConfig("google", model);
+  if (!thinkingConfig) return undefined;
   return {
     google: {
-      thinkingConfig: {
-        thinkingBudget: 0,
-      },
+      thinkingConfig,
     },
+  };
+}
+
+/** Resolved Gemini id plus sampling fields that the target model still accepts. */
+export function buildChatGenerationFields(
+  provider: string,
+  model: string,
+  config: Pick<ChatAiConfig, "maxTokens" | "temperature">,
+): Record<string, unknown> {
+  const resolved = provider === "google" ? resolveGeminiModelId(model) : model;
+  return {
+    model: resolved,
+    max_tokens: config.maxTokens,
+    ...temperatureRequestField(provider, resolved, config.temperature),
+    ...(provider === "google" ? openAiCompatGeminiExtras(resolved) : {}),
   };
 }
 
@@ -219,11 +331,8 @@ async function doGenerate(
     method: "POST",
     headers: params.headers,
     body: JSON.stringify({
-      model: params.model,
+      ...buildChatGenerationFields(provider, params.model, config),
       messages: messages.map((m) => ({ role: m.role, content: toOpenAiContent(m.content) })),
-      max_tokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      ...openAiCompatGeminiExtras(params.model),
     }),
   });
 
@@ -281,13 +390,10 @@ async function doStream(
     method: "POST",
     headers: params.headers,
     body: JSON.stringify({
-      model: params.model,
+      ...buildChatGenerationFields(provider, params.model, config),
       messages: messages.map((m) => ({ role: m.role, content: toOpenAiContent(m.content) })),
-      max_tokens: config.maxTokens,
       stream: true,
       stream_options: { include_usage: true },
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
-      ...openAiCompatGeminiExtras(params.model),
     }),
   });
 
@@ -322,7 +428,7 @@ async function doStream(
       try {
         const parsed = JSON.parse(data) as {
           choices?: Array<{ delta?: { content?: string }; finish_reason?: string | null }>;
-          usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number };
+          usage?: ProviderTokenUsage;
         };
         const delta = parsed.choices?.[0]?.delta?.content;
         if (delta) {
@@ -332,10 +438,7 @@ async function doStream(
         const reason = parsed.choices?.[0]?.finish_reason;
         if (reason) finishReason = reason;
         if (parsed.usage) {
-          usage = {
-            inputTokens: parsed.usage.prompt_tokens ?? 0,
-            outputTokens: parsed.usage.completion_tokens ?? 0,
-          };
+          usage = tokenUsageFromProviderUsage(parsed.usage, provider);
         }
       } catch {
         // skip malformed SSE chunks
@@ -359,22 +462,15 @@ async function doStream(
 type SdkTextStream = {
   textStream: AsyncIterable<string>;
   finishReason: PromiseLike<string | undefined>;
-  usage: PromiseLike<
-    | {
-        inputTokens?: number;
-        outputTokens?: number;
-        promptTokens?: number;
-        completionTokens?: number;
-      }
-    | undefined
-  >;
+  usage: PromiseLike<ProviderTokenUsage | undefined>;
 };
 
 async function collectSdkTextStream(
   result: SdkTextStream,
   model: string,
   maxTokens: number,
-  onChunk: (delta: string) => Promise<void>
+  onChunk: (delta: string) => Promise<void>,
+  provider?: string,
 ): Promise<StreamChatResult> {
   let fullText = "";
   for await (const part of result.textStream) {
@@ -386,10 +482,7 @@ async function collectSdkTextStream(
   const finishReason = await result.finishReason;
   const rawUsage = await result.usage;
   const usage: TokenUsage | null = rawUsage
-    ? {
-        inputTokens: rawUsage.inputTokens ?? rawUsage.promptTokens ?? 0,
-        outputTokens: rawUsage.outputTokens ?? rawUsage.completionTokens ?? 0,
-      }
+    ? tokenUsageFromProviderUsage(rawUsage, provider)
     : null;
   return {
     text: fullText || FALLBACK_RESPONSE,
@@ -411,7 +504,7 @@ function getAiSdkModel(provider: string, model: string) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) throw new Error("GEMINI_API_KEY not set");
     const google = createGoogleGenerativeAI({ apiKey });
-    return google(model);
+    return google(resolveGeminiModelId(model));
   }
   if (provider === "openai") {
     const apiKey = process.env.OPENAI_API_KEY;
@@ -446,11 +539,17 @@ export async function streamMultimodalResponse(
       model,
       messages: sdkMessages,
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(config.primaryProvider, config.primaryModel, config.temperature),
       providerOptions: aiSdkGoogleProviderOptions(config.primaryModel),
     });
 
-    return await collectSdkTextStream(result, config.primaryModel, config.maxTokens, onChunk);
+    return await collectSdkTextStream(
+      result,
+      config.primaryModel,
+      config.maxTokens,
+      onChunk,
+      config.primaryProvider,
+    );
   } catch (primaryError) {
     if (!config.fallbackProvider || !config.fallbackModel) throw primaryError;
 
@@ -461,7 +560,11 @@ export async function streamMultimodalResponse(
       model: fallbackModel,
       messages: toAiSdkMessages(messages),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(
+        config.fallbackProvider ?? config.primaryProvider,
+        config.fallbackModel ?? config.primaryModel,
+        config.temperature,
+      ),
       providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel),
     });
 
@@ -469,7 +572,8 @@ export async function streamMultimodalResponse(
       result,
       config.fallbackModel ?? config.primaryModel,
       config.maxTokens,
-      onChunk
+      onChunk,
+      config.fallbackProvider ?? config.primaryProvider,
     );
   }
 }
@@ -508,7 +612,7 @@ export async function generateAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(config.primaryProvider, config.primaryModel, config.temperature),
       providerOptions: aiSdkGoogleProviderOptions(config.primaryModel),
     });
 
@@ -528,7 +632,11 @@ export async function generateAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(
+        config.fallbackProvider ?? config.primaryProvider,
+        config.fallbackModel ?? config.primaryModel,
+        config.temperature,
+      ),
       providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel),
     });
 
@@ -559,11 +667,17 @@ export async function streamAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(config.primaryProvider, config.primaryModel, config.temperature),
       providerOptions: aiSdkGoogleProviderOptions(config.primaryModel),
     });
 
-    return await collectSdkTextStream(result, config.primaryModel, config.maxTokens, onChunk);
+    return await collectSdkTextStream(
+      result,
+      config.primaryModel,
+      config.maxTokens,
+      onChunk,
+      config.primaryProvider,
+    );
   } catch (primaryError) {
     if (!config.fallbackProvider || !config.fallbackModel) throw primaryError;
 
@@ -579,7 +693,11 @@ export async function streamAgenticResponse(
       tools,
       stopWhen: stepCountIs(5),
       maxOutputTokens: config.maxTokens,
-      ...(config.temperature != null ? { temperature: config.temperature } : {}),
+      ...temperatureRequestField(
+        config.fallbackProvider ?? config.primaryProvider,
+        config.fallbackModel ?? config.primaryModel,
+        config.temperature,
+      ),
       providerOptions: aiSdkGoogleProviderOptions(config.fallbackModel ?? config.primaryModel),
     });
 
@@ -587,7 +705,8 @@ export async function streamAgenticResponse(
       result,
       config.fallbackModel ?? config.primaryModel,
       config.maxTokens,
-      onChunk
+      onChunk,
+      config.fallbackProvider ?? config.primaryProvider,
     );
   }
 }

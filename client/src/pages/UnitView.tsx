@@ -188,6 +188,75 @@ function extractVocabularyGroupsFromMarkdown(markdown: string): VocabularyGroup[
   return groups;
 }
 
+const UNIT_TAB_SEQUENCE = [
+  { value: "overview", labelKey: "unit.tab.overview" },
+  { value: "vocabulary", labelKey: "unit.tab.vocabulary" },
+  { value: "grammar", labelKey: "unit.tab.grammar" },
+  { value: "phrases", labelKey: "unit.tab.phrases" },
+  { value: "dialogues", labelKey: "unit.tab.dialogues" },
+  { value: "test", labelKey: "unit.tab.exercises" },
+] as const;
+
+type UnitTabValue = (typeof UNIT_TAB_SEQUENCE)[number]["value"];
+
+function UnitTabContinueButton({
+  label,
+  onContinue,
+}: {
+  label: string;
+  onContinue: () => void;
+}) {
+  const rowRef = React.useRef<HTMLDivElement>(null);
+
+  React.useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+
+    const updateClearance = () => {
+      const buddy = document.querySelector<HTMLElement>("[data-ai-buddy]");
+      const button = row.querySelector("button");
+      if (!buddy || !button || row.getClientRects().length === 0) {
+        if (row.style.paddingRight) row.style.paddingRight = "";
+        return;
+      }
+      const currentPad = parseFloat(row.style.paddingRight) || 0;
+      const buttonRight = button.getBoundingClientRect().right;
+      const targetRight = buddy.getBoundingClientRect().left - 24;
+      const nextPad = Math.max(0, Math.ceil(currentPad + (buttonRight - targetRight)));
+      const nextValue = nextPad > 0 ? `${nextPad}px` : "";
+      if (row.style.paddingRight !== nextValue) row.style.paddingRight = nextValue;
+    };
+
+    updateClearance();
+    const observer = new MutationObserver(updateClearance);
+    observer.observe(document.body, { childList: true, subtree: true });
+    const resizeObserver = new ResizeObserver(updateClearance);
+    resizeObserver.observe(row);
+    const button = row.querySelector("button");
+    if (button) resizeObserver.observe(button);
+    if (row.parentElement) resizeObserver.observe(row.parentElement);
+    window.addEventListener("resize", updateClearance);
+    return () => {
+      observer.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", updateClearance);
+      row.style.paddingRight = "";
+    };
+  }, []);
+
+  return (
+    <div ref={rowRef} className="mt-6 flex md:justify-end">
+      <Button
+        size="lg"
+        className="lw-continue h-11 w-full gap-2 bg-[color:var(--primary)] text-white md:w-auto"
+        onClick={onContinue}
+      >
+        {label}
+      </Button>
+    </div>
+  );
+}
+
 function UnitStepButtons({
   prevUnit,
   nextUnit,
@@ -251,10 +320,18 @@ export default function UnitView() {
   }, []);
   const displayLanguage = forcedLanguage || user?.learningLanguage || (i18n.language === "de" ? "de" : "en");
   const contentLng = displayLanguage === "de" ? "de" : "en";
-  const tUnit = (key: string, defaultValue?: string) =>
-    defaultValue === undefined
-      ? t(key, { lng: contentLng })
-      : t(key, { lng: contentLng, defaultValue });
+  const tUnit = (
+    key: string,
+    defaultValueOrOptions?: string | Record<string, string>
+  ) => {
+    if (defaultValueOrOptions === undefined) {
+      return t(key, { lng: contentLng });
+    }
+    if (typeof defaultValueOrOptions === "string") {
+      return t(key, { lng: contentLng, defaultValue: defaultValueOrOptions });
+    }
+    return t(key, { lng: contentLng, ...defaultValueOrOptions });
+  };
 
   // ContentStudio Preview toggle:
   //   /unit/3?view=published  -> superadmin sees the LIVE (published) content
@@ -456,6 +533,12 @@ export default function UnitView() {
   const accessInfo = useQuery(api.subscriptions.getAccessibleUnits);
   const unitCatalog = useQuery(api.units.getAllUnitsMetadata, { language: contentLng });
   const [isScrolled, setIsScrolled] = React.useState(false);
+  const [activeTab, setActiveTab] = React.useState<UnitTabValue>("overview");
+
+  const goToUnitTab = React.useCallback((tab: UnitTabValue) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, []);
 
   // Derived values
   const accessPending =
@@ -686,7 +769,11 @@ export default function UnitView() {
 
       {/* New 6-Tab Structure */}
       <AnimatedItem className="max-md:!transform-none">
-        <Tabs defaultValue="overview" className="w-full">
+        <Tabs
+          value={activeTab}
+          onValueChange={(value) => setActiveTab(value as UnitTabValue)}
+          className="w-full"
+        >
           <TabsList className="grid h-auto w-full grid-cols-3 gap-1 bg-muted p-1 md:grid-cols-6">
             <TabsTrigger value="overview" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><Lightbulb className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.overview")}</span></TabsTrigger>
             <TabsTrigger value="vocabulary" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><BookOpen className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.vocabulary")}</span></TabsTrigger>
@@ -743,6 +830,10 @@ export default function UnitView() {
                   )}
                 </CardContent>
               </Card>
+              <UnitTabContinueButton
+                label={tUnit("unit.continueToTab", { tab: tUnit("unit.tab.vocabulary") })}
+                onContinue={() => goToUnitTab("vocabulary")}
+              />
             </TabsContent>
 
             {/* 2. Vocabulary */}
@@ -803,6 +894,10 @@ export default function UnitView() {
                   </div>
                 </CardContent>
               </Card>
+              <UnitTabContinueButton
+                label={tUnit("unit.continueToTab", { tab: tUnit("unit.tab.grammar") })}
+                onContinue={() => goToUnitTab("grammar")}
+              />
             </TabsContent>
 
             {/* 3. Grammar */}
@@ -839,6 +934,10 @@ export default function UnitView() {
                   )}
                 </CardContent>
               </Card>
+              <UnitTabContinueButton
+                label={tUnit("unit.continueToTab", { tab: tUnit("unit.tab.phrases") })}
+                onContinue={() => goToUnitTab("phrases")}
+              />
             </TabsContent>
 
             {/* 4. Phrases */}
@@ -877,6 +976,10 @@ export default function UnitView() {
                   )}
                 </CardContent>
               </Card>
+              <UnitTabContinueButton
+                label={tUnit("unit.continueToTab", { tab: tUnit("unit.tab.dialogues") })}
+                onContinue={() => goToUnitTab("dialogues")}
+              />
             </TabsContent>
 
             {/* 5. Dialogues */}
@@ -915,6 +1018,10 @@ export default function UnitView() {
                   )}
                 </CardContent>
               </Card>
+              <UnitTabContinueButton
+                label={tUnit("unit.continueToTab", { tab: tUnit("unit.tab.exercises") })}
+                onContinue={() => goToUnitTab("test")}
+              />
             </TabsContent>
 
             {/* 6. Interactive Test */}

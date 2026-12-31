@@ -16,6 +16,7 @@ export type ModelEntry = {
   tier: ModelTier;
   inputPricePer1M: number;
   outputPricePer1M: number;
+  shutdown?: boolean;
 };
 
 export type BatchResult = {
