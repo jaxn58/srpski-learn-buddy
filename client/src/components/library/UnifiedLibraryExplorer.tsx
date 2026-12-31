@@ -33,7 +33,6 @@ import { useIsMobile } from "@/hooks/useMobile";
 import {
   ArrowLeft,
   ChevronRight,
-  FolderSymlink,
   Loader2,
   MessageSquare,
   PanelLeft,
@@ -41,6 +40,7 @@ import {
 } from "lucide-react";
 import JSZip from "jszip";
 import { exportChatToPdfBlob } from "@/lib/exportChatPdf";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 
 export type LibrarySection = "chats" | "documents";
 
@@ -48,6 +48,8 @@ export const LIBRARY_UPLOAD_INPUT_ID = "library-knowledge-upload";
 
 type UnifiedLibraryExplorerProps = {
   openUploadOnMount?: boolean;
+  /** Path that owns the explorer query string when the library is embedded. */
+  routeBase?: "/library" | "/chat" | "/profile";
 };
 
 function parseSectionFromSearch(
@@ -60,16 +62,34 @@ function parseSectionFromSearch(
   return "chats";
 }
 
+function libraryPathForLocation(
+  location: string,
+  routeBase?: UnifiedLibraryExplorerProps["routeBase"]
+): "/library" | "/chat" | "/profile" {
+  if (routeBase) return routeBase;
+  if (location === "/chat" || location.startsWith("/chat/")) return "/chat";
+  if (location === "/profile" || location.startsWith("/profile")) return "/profile";
+  return "/library";
+}
+
+function withLibraryRouteParams(
+  params: URLSearchParams,
+  libraryPath: "/library" | "/chat" | "/profile"
+) {
+  if (libraryPath === "/chat") params.set("tab", "library");
+  return params;
+}
+
 export function UnifiedLibraryExplorer({
   openUploadOnMount = false,
+  routeBase,
 }: UnifiedLibraryExplorerProps) {
   const { t, i18n } = useTranslation();
   const convex = useConvex();
   const isMobile = useIsMobile();
   const [location, setLocation] = useLocation();
   const searchString = useSearch();
-  const libraryPath =
-    location === "/chat" || location.startsWith("/chat/") ? "/chat" : "/library";
+  const libraryPath = libraryPathForLocation(location, routeBase);
   const featureAccess = useFeatureAccess();
   const showKnowledgeBase = canUseKnowledgeRack(featureAccess);
 
@@ -81,10 +101,9 @@ export function UnifiedLibraryExplorer({
   const setActiveSection = useCallback(
     (section: LibrarySection) => {
       if (section === "documents" && !showKnowledgeBase) return;
-      const params = new URLSearchParams(searchString);
+      const params = withLibraryRouteParams(new URLSearchParams(searchString), libraryPath);
       params.set("section", section);
       params.delete("upload");
-      if (libraryPath === "/chat") params.set("tab", "library");
       setLocation(`${libraryPath}?${params.toString()}`);
       setExpandedDrives((prev) => ({ ...prev, [section]: true }));
     },
@@ -544,14 +563,14 @@ export function UnifiedLibraryExplorer({
     if (shouldUpload && showKnowledgeBase && activeSection === "documents" && !uploadDisabled) {
       document.getElementById(LIBRARY_UPLOAD_INPUT_ID)?.click();
       params.delete("upload");
-      if (libraryPath === "/chat") params.set("tab", "library");
+      withLibraryRouteParams(params, libraryPath);
       const next = params.toString();
       setLocation(
         next
           ? `${libraryPath}?${next}`
           : libraryPath === "/chat"
             ? "/chat?tab=library&section=documents"
-            : "/library?section=documents"
+            : `${libraryPath}?section=documents`
       );
     }
   }, [libraryPath, openUploadOnMount, searchString, showKnowledgeBase, activeSection, setLocation, uploadDisabled]);
@@ -599,7 +618,10 @@ export function UnifiedLibraryExplorer({
       <AnimatedItem>
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">{t("myLibrary.title")}</h1>
+            <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+              <BrainMark className="h-[23px] w-[34px]" />
+              {t("myLibrary.title")}
+            </h1>
             <p className="text-sm text-muted-foreground">{t("myLibrary.explorerSubtitle")}</p>
           </div>
         </div>
@@ -802,7 +824,6 @@ export function UnifiedLibraryExplorer({
                               onDoubleClick={() => handleSelectFolder(folder._id)}
                               onClick={() => handleSelectFolder(folder._id)}
                             >
-                              <FolderSymlink className="h-4 w-4 shrink-0 text-muted-foreground" />
                               <span className="truncate flex-1 font-medium">{folder.name}</span>
                               <span className="text-sm tabular-nums text-muted-foreground">
                                 {t(subfolderCountKey, { count: subCount })}

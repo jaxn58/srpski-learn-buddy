@@ -6,17 +6,13 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   ChevronRight,
-  Folder,
-  FolderOpen,
   FolderPlus,
   FolderSymlink,
-  Inbox,
   Pencil,
   Trash2,
   MoreHorizontal,
   FileDown,
   Loader2,
-  Archive,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "@/hooks/useMobile";
@@ -175,15 +171,6 @@ function FolderRow({
               )}
             />
           </button>
-        }
-        icon={
-          isSelected ? (
-            <FolderOpen className="h-4 w-4 shrink-0 text-[color:var(--blue)]" />
-          ) : isMainFolder ? (
-            <Folder className="h-4 w-4 shrink-0 text-muted-foreground" />
-          ) : (
-            <FolderSymlink className="h-4 w-4 shrink-0 text-muted-foreground" />
-          )
         }
         label={
           <button
@@ -432,7 +419,6 @@ export function FolderTree({
                 : "text-foreground/90 hover:bg-muted/70",
               isUncategorizedDragOver && "ring-2 library-accent-ring ring-inset"
             )}
-            icon={<Inbox className="h-4 w-4 shrink-0 text-muted-foreground" />}
             label={<span className="truncate">{t("chatLibrary.uncategorized")}</span>}
             count={uncategorizedCount}
             actions={
@@ -535,7 +521,6 @@ export function FolderTree({
                     ? "library-accent-bg text-[color:var(--blue)] font-medium"
                     : "text-foreground/90 hover:bg-muted/70"
                 )}
-                icon={<Archive className="h-4 w-4 shrink-0 text-muted-foreground" />}
                 label={<span className="truncate">{archiveEntry.label}</span>}
                 count={archiveEntry.count}
                 onClick={() => onSelectFolder(archiveEntry.id)}

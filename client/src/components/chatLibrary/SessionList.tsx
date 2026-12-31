@@ -323,12 +323,6 @@ export function SessionList({
                   </TableCell>
                   <TableCell className="py-2.5">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <MessageSquare
-                        className={cn(
-                          "h-4 w-4 shrink-0",
-                          isSelected ? "text-[color:var(--blue)]" : "text-muted-foreground"
-                        )}
-                      />
                       {isRenaming ? (
                         <input
                           value={renameValue}
@@ -360,7 +354,7 @@ export function SessionList({
                         </div>
                       )}
                     </div>
-                    <p className="sm:hidden text-sm text-muted-foreground mt-1 pl-6">
+                    <p className="sm:hidden text-sm text-muted-foreground mt-1">
                       {formatDateEU(session._creationTime)} ·{" "}
                       {t("chatLibrary.sessions.messageCount", { count: session.messageCount })}
                     </p>

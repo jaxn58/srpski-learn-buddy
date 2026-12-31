@@ -44,7 +44,7 @@ import {
 import { ChatMessageFeedback, getChatFeedbackPrompt } from "@/components/chat/ChatMessageFeedback";
 import { useChatPdfExport } from "@/hooks/useChatPdfExport";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageFolderTabs } from "@/components/PageFolderTabs";
 import { UnifiedLibraryExplorer } from "@/components/library/UnifiedLibraryExplorer";
 
 type ChatMessageDoc = Doc<"chatMessages">;
@@ -315,9 +315,20 @@ export default function Chat() {
   const feedbackPrompt = useMemo(() => getChatFeedbackPrompt(t, user), [t, user]);
 
   const scrollRafRef = useRef(0);
+  const chatWasEmptyRef = useRef(true);
+  const emptyChatRef = useRef(true);
+  emptyChatRef.current = messages.length === 0;
   useEffect(() => {
-    if (!scrollRef.current) return;
+    const scroller = scrollRef.current;
+    if (!scroller) return;
     cancelAnimationFrame(scrollRafRef.current);
+    // Leerer neuer Chat bleibt oben, damit der Begruessungskreis nicht unter die Tabs scrollt.
+    if (messages.length === 0) {
+      if (!chatWasEmptyRef.current) scroller.scrollTop = 0;
+      chatWasEmptyRef.current = true;
+      return;
+    }
+    chatWasEmptyRef.current = false;
     scrollRafRef.current = requestAnimationFrame(() => {
       scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
     });
@@ -674,6 +685,11 @@ export default function Chat() {
     if (!isMobile) return;
     // Warte auf Tastatur-Animation, dann scrolle Input ins Sichtfeld
     setTimeout(() => {
+      // Leerer Chat bleibt oben. Der Autofokus darf den Begruessungskreis nicht unter die Tabs schieben.
+      if (emptyChatRef.current) {
+        if (scrollRef.current) scrollRef.current.scrollTop = 0;
+        return;
+      }
       inputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
       if (scrollRef.current) {
         scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -765,24 +781,24 @@ export default function Chat() {
       )}
 
       {canUseLibrary && (
-        <div className="px-3 pt-2 sm:px-0">
-          <Tabs
+        <div className="px-3 pt-2 sm:px-4 sm:pt-3">
+          <PageFolderTabs
             value={buddyTab}
             onValueChange={(value) => {
               setLocation(value === "library" ? "/chat?tab=library" : "/chat");
             }}
-          >
-            <TabsList aria-label={t("sidebar.aiBuddy")}>
-              <TabsTrigger value="chat">{t("chat.tab.chat")}</TabsTrigger>
-              <TabsTrigger value="library">{t("chat.tab.library")}</TabsTrigger>
-            </TabsList>
-          </Tabs>
+            label={t("sidebar.aiBuddy")}
+            items={[
+              { value: "chat", label: t("chat.tab.chat") },
+              { value: "library", label: t("chat.tab.library") },
+            ]}
+          />
         </div>
       )}
 
       {buddyTab === "library" ? (
-        <div className="flex-1 min-h-0 overflow-y-auto pt-3">
-          <UnifiedLibraryExplorer />
+        <div className="flex-1 min-h-0 overflow-y-auto px-3 pt-3 sm:px-4">
+          <UnifiedLibraryExplorer routeBase="/chat" />
         </div>
       ) : (
       <div className="flex w-full gap-6 flex-1 min-h-0">
@@ -840,7 +856,7 @@ export default function Chat() {
           >
             {messages.length === 0 && (() => {
               return (
-                <div className="flex flex-col items-center justify-center h-full text-center space-y-4 sm:space-y-6">
+                <div className="flex flex-col items-center justify-center min-h-full text-center space-y-4 sm:space-y-6">
                   <div className="h-14 w-14 sm:h-20 sm:w-20 rounded-full bg-[color:var(--red-soft)] flex items-center justify-center">
                     <BrainMark className="h-10 w-12 sm:h-12 sm:w-14" />
                   </div>
