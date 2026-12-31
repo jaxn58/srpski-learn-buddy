@@ -3,14 +3,16 @@
  *
  * The provider list endpoints do not include prices. A model is selectable
  * for Learn Buddy only when MODEL_PRICING has a row for that provider, so
- * Energy never falls back to Gemini 2.5 Flash rates for an unknown model.
+ * Energy never falls back to Gemini 3.5 Flash-Lite rates for an unknown model.
  */
 import {
   isGeminiThinkingModel,
+  isShutdownGeminiModel,
   supportsThinkingOff,
 } from "../contentStudio/_modelCapabilities";
 import {
   getVerifiedModelPricing,
+  MODEL_PRICING,
   PRICING_SOURCE_URLS,
 } from "./modelPricing";
 
@@ -80,13 +82,32 @@ export function classifyChatModel(
   return {
     provider,
     id,
-    displayName: pricing?.displayName ?? (trimmedName && trimmedName.length > 0 ? trimmedName : id),
-    selectable: pricing !== null,
+    displayName: isShutdownGeminiModel(id)
+      ? `${pricing?.displayName ?? id}`
+      : (pricing?.displayName ?? (trimmedName && trimmedName.length > 0 ? trimmedName : id)),
+    selectable: pricing !== null && !(provider === "google" && isShutdownGeminiModel(id)),
     thinkingAlwaysOn: chatThinkingAlwaysOn(provider, id),
     pricingSourceUrl: PRICING_SOURCE_URLS[provider],
     inputUsdPer1M: pricing?.inputUsdPer1M ?? null,
     outputUsdPer1M: pricing?.outputUsdPer1M ?? null,
   };
+}
+
+/**
+ * Priced chat models from MODEL_PRICING, including the cheap Gemini ids.
+ * The live provider list is merged with this set so a later admin switch
+ * does not depend on models.list returning every priced id.
+ */
+export function pricedChatCatalogEntries(): ChatCatalogEntry[] {
+  return Object.entries(MODEL_PRICING).map(([id, row]) =>
+    classifyChatModel(row.provider, id),
+  );
+}
+
+export function mergePricedChatModels(
+  apiEntries: ChatCatalogEntry[],
+): ChatCatalogEntry[] {
+  return sortChatCatalog([...apiEntries, ...pricedChatCatalogEntries()]);
 }
 
 export function sortChatCatalog(entries: ChatCatalogEntry[]): ChatCatalogEntry[] {

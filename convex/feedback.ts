@@ -13,6 +13,11 @@ import {
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { assertLearnerAccountActive } from "./authz";
+import { resolveModelConfig } from "./ai/chatConfig";
+import {
+  buildChatThinkingParams,
+  effectiveMaxTokens,
+} from "./contentStudio/_modelCapabilities";
 
 // Helper to get the current user
 async function getCurrentUser(ctx: QueryCtx | MutationCtx) {
@@ -603,17 +608,27 @@ async function callAi(
   ctx: ActionCtx,
   args: { systemPrompt: string; userPrompt: string }
 ): Promise<{ model: string; text: string }> {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY;
+  const config = await resolveModelConfig(ctx);
+  const isGemini = config.primaryProvider === "google";
+  const apiKey = isGemini ? process.env.GEMINI_API_KEY : process.env.OPENAI_API_KEY;
   if (!apiKey) {
     throw new Error("No AI API key configured. Please set GEMINI_API_KEY or OPENAI_API_KEY in Convex environment variables.");
   }
 
-  const isGemini = !!process.env.GEMINI_API_KEY;
   const apiUrl = isGemini
     ? "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
     : "https://api.openai.com/v1/chat/completions";
 
-  const model = isGemini ? "gemini-2.5-flash" : "gpt-4o-mini";
+  const model = config.primaryModel;
+  const maxTokens = isGemini
+    ? effectiveMaxTokens({
+        provider: "gemini",
+        model,
+        requestedMaxTokens: 900,
+        defaultMaxTokens: 900,
+        reasoningEffort: undefined,
+      })
+    : 900;
 
   const response = await fetch(apiUrl, {
     method: "POST",
@@ -628,7 +643,8 @@ async function callAi(
         { role: "user", content: args.userPrompt },
       ],
       response_format: { type: "json_object" },
-      max_tokens: 900,
+      max_tokens: maxTokens,
+      ...(isGemini ? buildChatThinkingParams("gemini", model) : {}),
     }),
   });
 

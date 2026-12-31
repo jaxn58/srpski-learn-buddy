@@ -773,11 +773,11 @@ export const getEnergyEconomics = query({
     // ---- 1) Active model + pricing ----
     // @ts-ignore TS2589 - Convex schema depth limit (large schema)
     const chatCfg = await ctx.db.query("chatAiConfig").first();
-    const modelName = chatCfg?.primaryModel ?? "gemini-2.5-flash";
+    const modelName = chatCfg?.primaryModel ?? "gemini-3.5-flash-lite";
     const provider = chatCfg?.primaryProvider ?? "google";
     const pricing = getModelPricing(modelName);
     const pricingVerified =
-      pricing.displayName !== "Unknown model (using Gemini 2.5 Flash fallback)";
+      pricing.displayName !== "Unknown model (using Gemini 3.5 Flash-Lite fallback)";
 
     // ---- 2) Energy config + USD per Energy band ----
     const energyCfg = await loadEnergyConfig(ctx);

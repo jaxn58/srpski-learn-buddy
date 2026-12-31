@@ -14,6 +14,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { MODEL_PRICING, PRICING_SOURCE_URLS } from "../../../convex/ai/modelPricing";
+import { isShutdownGeminiModel } from "../../../convex/contentStudio/_modelCapabilities";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { cn } from "@/lib/utils";
@@ -93,7 +94,7 @@ export default function ChatAdmin() {
   const usageStats = useQuery(api.admin.getChatUsageStats, { nowMs: usageNowMs });
 
   const [primaryProvider, setPrimaryProvider] = useState("google");
-  const [primaryModel, setPrimaryModel] = useState("gemini-2.5-flash");
+  const [primaryModel, setPrimaryModel] = useState("gemini-3.5-flash-lite");
   const [fallbackProvider, setFallbackProvider] = useState("openai");
   const [fallbackModel, setFallbackModel] = useState("gpt-4o-mini");
   const [maxTokens, setMaxTokens] = useState(2048);
@@ -207,7 +208,7 @@ export default function ChatAdmin() {
         provider: key,
         id: selectedId,
         displayName: verified ? priced.displayName : selectedId,
-        selectable: true,
+        selectable: !(key === "google" && isShutdownGeminiModel(selectedId)),
         thinkingAlwaysOn: false,
         pricingSourceUrl: PRICING_SOURCE_URLS[key],
         inputUsdPer1M: verified ? priced.inputUsdPer1M : null,
@@ -471,7 +472,7 @@ export default function ChatAdmin() {
               <p className="text-xs text-muted-foreground mb-4">
                 Cost figures are a character-length estimate (~4 characters = 1 token) at the current primary model
                 {" "}({usageStats.costEstimate.displayName}). Messages do not record which model answered, so this is not the Energy ledger.
-                {usageStats.costEstimate.pricingVerified ? "" : " This model has no verified price, so the Gemini 2.5 Flash fallback rate is used."}
+                {usageStats.costEstimate.pricingVerified ? "" : " This model has no verified price, so the Gemini 3.5 Flash-Lite fallback rate is used."}
               </p>
             )}
 

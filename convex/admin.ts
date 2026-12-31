@@ -11,10 +11,12 @@ import {
   catalogFromGeminiList,
   catalogFromOpenAiList,
   geminiNextPageToken,
+  mergePricedChatModels,
   sortChatCatalog,
   type ChatCatalogEntry,
 } from "./ai/chatModelCatalog";
 import { getModelPricing, getVerifiedModelPricing, MODEL_PRICING } from "./ai/modelPricing";
+import { isShutdownGeminiModel } from "./contentStudio/_modelCapabilities";
 import {
   deleteAllDocumentFoldersForUser,
   deleteAllUserDocumentsForUser,
@@ -141,6 +143,11 @@ function assertPricedChatModel(provider: string, model: string): void {
   if (!getVerifiedModelPricing(model, provider)) {
     throw new Error(
       `Model "${model}" cannot be used for chat: it has no verified price for ${provider}. Add it to MODEL_PRICING before selecting it.`
+    );
+  }
+  if (provider === "google" && isShutdownGeminiModel(model)) {
+    throw new Error(
+      `Model "${model}" is shut down and cannot be selected for chat.`
     );
   }
 }
@@ -280,7 +287,7 @@ export const listChatModels = action({
     }
 
     return {
-      models: sortChatCatalog([...googleModels, ...openaiModels]),
+      models: mergePricedChatModels([...googleModels, ...openaiModels]),
       googleError,
       openaiError,
     };
@@ -406,7 +413,7 @@ export const getChatUsageStats = query({
     if (!admin) throw new Error("Unauthorized");
 
     const aiConfig = await ctx.db.query("chatAiConfig").order("desc").first();
-    const estimateModelName = aiConfig?.primaryModel ?? "gemini-2.5-flash";
+    const estimateModelName = aiConfig?.primaryModel ?? "gemini-3.5-flash-lite";
     const estimatePricing = getModelPricing(estimateModelName);
     const estimatePricingVerified = Object.prototype.hasOwnProperty.call(
       MODEL_PRICING,

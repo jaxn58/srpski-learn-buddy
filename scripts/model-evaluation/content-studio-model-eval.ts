@@ -19,6 +19,7 @@ import { MODEL_PRICING } from "../../convex/ai/modelPricing";
 import {
   buildReasoningParams,
   effectiveMaxTokens,
+  temperatureRequestField,
 } from "../../convex/contentStudio/_modelCapabilities";
 import { CS_PROMPT_KEYS, formatKnownVocabularyKeys, getSpecialistUserPromptBase } from "../../convex/contentStudio/prompts";
 import { parseMarkdownToUnitPackage, validateMarkdownStructure } from "../markdownParser/parser";
@@ -318,7 +319,7 @@ async function callGemini(params: {
           { role: "system", content: params.system },
           { role: "user", content: params.user },
         ],
-        temperature: 0.2,
+        ...temperatureRequestField("gemini", params.model, 0.2),
         max_tokens: maxTokens,
         ...(params.json ? { response_format: { type: "json_object" } } : {}),
         ...buildReasoningParams("gemini", params.model, undefined),

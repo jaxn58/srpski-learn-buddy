@@ -3,6 +3,7 @@ import {
   buildReasoningParams,
   effectiveMaxTokens,
   isGeminiThinkingModel,
+  resolveGeminiModelId,
   supportsThinkingOff,
   THINKING_MAX_TOKENS_FLOOR,
   THINKING_MAX_TOKENS_MULTIPLIER,
@@ -10,17 +11,17 @@ import {
 
 /**
  * Locks the Gemini thinking rules used by callAiJson/callAiText:
- *   - all 2.5 and 3.x models think (budget must be inflated),
- *   - thinking can only be switched off on 2.5 Flash / Flash-Lite,
+ *   - all remaining 2.5 and 3.x models think (budget must be inflated),
+ *   - thinking can only be switched off on 2.5 Flash-Lite,
+ *   - Gemini 3.x requests carry thinking_level,
+ *   - shut-down 2.5 Flash / Pro ids resolve to their replacements,
  *   - non-Gemini providers never receive reasoning params.
- * Reference: https://ai.google.dev/gemini-api/docs/openai (Thinking section).
  */
 
 const THINKING_MODELS = [
   "gemini-2.5-flash",
   "gemini-2.5-flash-lite",
   "gemini-2.5-pro",
-  "gemini-2.5-flash-preview-09-2025",
   "gemini-3-flash-preview",
   "gemini-3.1-pro-preview",
   "gemini-3.1-flash-lite",
@@ -31,7 +32,19 @@ const THINKING_MODELS = [
   "gemini-3.8-flash",
 ];
 
-const THINKING_OFF_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash-preview-09-2025"];
+const THINKING_OFF_MODELS = ["gemini-2.5-flash-lite"];
+
+describe("resolveGeminiModelId", () => {
+  it("maps shut-down ids to the replacement models", () => {
+    expect(resolveGeminiModelId("gemini-2.5-flash")).toBe("gemini-3.5-flash-lite");
+    expect(resolveGeminiModelId("gemini-2.5-pro")).toBe("gemini-3.8-flash");
+  });
+
+  it("leaves live ids unchanged", () => {
+    expect(resolveGeminiModelId("gemini-2.5-flash-lite")).toBe("gemini-2.5-flash-lite");
+    expect(resolveGeminiModelId("gemini-3.5-flash-lite")).toBe("gemini-3.5-flash-lite");
+  });
+});
 
 describe("isGeminiThinkingModel", () => {
   it.each(THINKING_MODELS)("treats %s as a thinking model", (model) => {
@@ -67,15 +80,31 @@ describe("buildReasoningParams", () => {
     expect(buildReasoningParams("gemini", "gemini-3.8-flash", undefined)).toEqual({});
   });
 
-  it("passes low/medium/high through for every thinking model", () => {
-    for (const model of THINKING_MODELS) {
-      expect(buildReasoningParams("gemini", model, "low")).toEqual({ reasoning_effort: "low" });
-      expect(buildReasoningParams("gemini", model, "high")).toEqual({ reasoning_effort: "high" });
-    }
+  it("passes low/medium/high through for remaining 2.5 models", () => {
+    expect(buildReasoningParams("gemini", "gemini-2.5-flash-lite", "low")).toEqual({
+      reasoning_effort: "low",
+    });
+    expect(buildReasoningParams("gemini", "gemini-2.5-flash-lite", "high")).toEqual({
+      reasoning_effort: "high",
+    });
+  });
+
+  it("sends thinking_level for Gemini 3.x", () => {
+    expect(buildReasoningParams("gemini", "gemini-3.8-flash", "low")).toEqual({
+      reasoning_effort: "low",
+      extra_body: { google: { thinking_config: { thinking_level: "low" } } },
+    });
+    expect(buildReasoningParams("gemini", "gemini-3.5-flash-lite", "high")).toEqual({
+      reasoning_effort: "high",
+      extra_body: { google: { thinking_config: { thinking_level: "high" } } },
+    });
   });
 
   it("sends none only where the model supports it", () => {
-    expect(buildReasoningParams("gemini", "gemini-2.5-flash", "none")).toEqual({ reasoning_effort: "none" });
+    expect(buildReasoningParams("gemini", "gemini-2.5-flash-lite", "none")).toEqual({
+      reasoning_effort: "none",
+    });
+    expect(buildReasoningParams("gemini", "gemini-2.5-flash", "none")).toEqual({});
     expect(buildReasoningParams("gemini", "gemini-2.5-pro", "none")).toEqual({});
     expect(buildReasoningParams("gemini", "gemini-3.8-flash", "none")).toEqual({});
     expect(buildReasoningParams("gemini", "gemini-3.1-pro-preview", "none")).toEqual({});
@@ -106,14 +135,14 @@ describe("effectiveMaxTokens", () => {
     const result = effectiveMaxTokens({
       ...base,
       provider: "gemini",
-      model: "gemini-2.5-flash",
+      model: "gemini-2.5-flash-lite",
       reasoningEffort: "none",
     });
     expect(result).toBe(3000);
   });
 
-  it("still inflates when none is requested but not supported (Pro, 3.x)", () => {
-    for (const model of ["gemini-2.5-pro", "gemini-3.8-flash", "gemini-3.1-pro-preview"]) {
+  it("still inflates when none is requested but not supported (shut down Flash, Pro, 3.x)", () => {
+    for (const model of ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-3.8-flash", "gemini-3.1-pro-preview"]) {
       const result = effectiveMaxTokens({ ...base, provider: "gemini", model, reasoningEffort: "none" });
       expect(result).toBe(THINKING_MAX_TOKENS_FLOOR);
     }

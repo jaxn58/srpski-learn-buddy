@@ -1,12 +1,13 @@
 import type { DraftStatusKey, ModelEntry, ModelTier, Provider, SectionOption, StageKey } from "./types";
 
-// Gemini entries verified 2026-09-16 against
+// Gemini entries verified 2026-12-31 against
 // https://ai.google.dev/gemini-api/docs/models and
 // https://ai.google.dev/gemini-api/docs/pricing (Standard tier, USD per 1M tokens).
 // Removed: gemini-3.1-flash-lite-preview (shut down 2026-05-25),
 //          gemini-3-flash-preview (legacy; Google recommends gemini-3.6-flash or newer).
-// Prices for gemini-3.6/3.7/3.8-flash are introductory until 2026-12-31 and
-// double from 2027-01-01 (1.50 / 7.50). Update this table and
+// gemini-2.5-flash and gemini-2.5-pro shut down on 2026-12-01 and stay listed
+// only as disabled entries. gemini-2.5-flash-lite remains available.
+// From 2027-01-01, gemini-3.6/3.8-flash cost 1.50 / 7.50. Update this table and
 // convex/ai/modelPricing.ts together.
 export const MODEL_META: Record<Provider, ModelEntry[]> = {
   gemini: [
@@ -21,31 +22,33 @@ export const MODEL_META: Record<Provider, ModelEntry[]> = {
     {
       id: "gemini-3.8-flash",
       title: "gemini-3.8-flash",
-      blurb: "Strong Creator candidate (stable) – Google's most capable Flash model (Sep 2026); handles long structured Markdown units at roughly half the cost of 2.5 Pro. Intro pricing until 2026-12-31 (then 1.50 / 7.50). Thinking always on. GA",
+      blurb: "Default Creator (stable) – Google's most capable Flash model (Sep 2026). Standard price from 2027-01-01: 1.50 / 7.50. Thinking always on. GA",
       tier: "premium",
-      inputPricePer1M: 0.75,
-      outputPricePer1M: 3.75,
+      inputPricePer1M: 1.50,
+      outputPricePer1M: 7.50,
     },
     {
       id: "gemini-2.5-pro",
-      title: "gemini-2.5-pro",
-      blurb: "Proven Creator (stable) – reliable unit generation with strong Serbian grammar understanding. Current baseline; best choice if newer models are not yet evaluated. Thinking always on. GA",
+      title: "gemini-2.5-pro (shut down)",
+      blurb: "Shut down on 2026-12-01. Google redirects this id to gemini-3.8-flash. The listed price is the replacement rate from 2027-01-01: 1.50 / 7.50. Select gemini-3.8-flash instead.",
       tier: "premium",
-      inputPricePer1M: 1.25,
-      outputPricePer1M: 10.0,
+      inputPricePer1M: 1.50,
+      outputPricePer1M: 7.50,
+      shutdown: true,
     },
     {
       id: "gemini-2.5-flash",
-      title: "gemini-2.5-flash",
-      blurb: "Recommended Lector (stable) – fast and accurate at spotting linguistic inconsistencies, grammar errors, and structural issues in generated units. Thinking can be disabled. GA",
+      title: "gemini-2.5-flash (shut down)",
+      blurb: "Shut down on 2026-12-01. Google redirects this id to gemini-3.5-flash-lite. Select gemini-3.5-flash-lite instead.",
       tier: "balanced",
       inputPricePer1M: 0.30,
       outputPricePer1M: 2.50,
+      shutdown: true,
     },
     {
       id: "gemini-3.5-flash-lite",
       title: "gemini-3.5-flash-lite",
-      blurb: "Lector option (Gemini 3 generation, stable) – same price as 2.5 Flash with newer reasoning; suitable for audits and consistency checks, not for primary content creation. GA (Jul 2026)",
+      blurb: "Default Lector (Gemini 3 generation, stable) – replacement for gemini-2.5-flash at the same 0.30 / 2.50 price; suitable for audits and consistency checks. GA (Jul 2026)",
       tier: "balanced",
       inputPricePer1M: 0.30,
       outputPricePer1M: 2.50,
