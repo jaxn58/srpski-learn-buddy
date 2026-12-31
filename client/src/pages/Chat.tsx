@@ -315,9 +315,18 @@ export default function Chat() {
   const feedbackPrompt = useMemo(() => getChatFeedbackPrompt(t, user), [t, user]);
 
   const scrollRafRef = useRef(0);
+  const chatWasEmptyRef = useRef(true);
   useEffect(() => {
-    if (!scrollRef.current) return;
+    const scroller = scrollRef.current;
+    if (!scroller) return;
     cancelAnimationFrame(scrollRafRef.current);
+    // Leerer neuer Chat bleibt oben, damit der Begruessungskreis nicht unter die Tabs scrollt.
+    if (messages.length === 0) {
+      if (!chatWasEmptyRef.current) scroller.scrollTop = 0;
+      chatWasEmptyRef.current = true;
+      return;
+    }
+    chatWasEmptyRef.current = false;
     scrollRafRef.current = requestAnimationFrame(() => {
       scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
     });
