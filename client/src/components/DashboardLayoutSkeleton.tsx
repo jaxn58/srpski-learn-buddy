@@ -1,4 +1,5 @@
 import { useLocation } from "wouter";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "./ui/skeleton";
 
 export function DashboardLayoutSkeleton() {
@@ -16,7 +17,7 @@ export function DashboardLayoutSkeleton() {
     | "admin"
     | "generic" = (() => {
     if (location === "/dashboard") return "dashboard";
-    if (location === "/units") return "units";
+    if (location === "/units" || location === "/learn") return "units";
     if (location.startsWith("/unit/")) return "unit";
     if (location === "/chat") return "chat";
     if (location === "/progress") return "progress";
@@ -46,7 +47,10 @@ export function DashboardLayoutSkeleton() {
       </div>
 
       {/* Main content skeleton */}
-      <main className="w-full max-w-7xl mx-auto p-4 md:p-6 lg:p-8 pt-6">
+      <main className={cn(
+        "w-full max-w-7xl mx-auto p-4 md:p-6 lg:p-8 pt-6",
+        "pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-[104px]"
+      )}>
         {pageType === "dashboard" ? (
           <div className="space-y-6">
             <div className="space-y-2">

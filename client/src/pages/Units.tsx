@@ -1,6 +1,7 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslation } from "react-i18next";
@@ -11,6 +12,10 @@ import { api } from "../../../convex/_generated/api";
 import { AnimatedPage, AnimatedItem } from "@/components/AnimatedPage";
 import { useEffect, useState, useMemo } from "react";
 import { toast } from "sonner";
+import {
+  currentModuleNumberForUnit,
+  visibleModuleCount,
+} from "@/lib/learnModuleVisibility";
 
 type UnitLockReason = "curriculum" | "plan" | "unavailable";
 
@@ -86,6 +91,7 @@ export default function Units() {
   const [openModule, setOpenModule] = useState<string | undefined>(
     moduleIdFromHash ? `module-${moduleIdFromHash}` : undefined
   );
+  const [extraModules, setExtraModules] = useState(0);
 
   // Use DB modules only
   const modules = useMemo(() => {
@@ -166,6 +172,39 @@ export default function Units() {
     return result;
   }, [dbUnitsEn, dbUnitsDe, dbModules]);
 
+  const modulesWithUnits = useMemo(
+    () => modules.filter((module) => (unitsByModule[module.id] || []).length > 0),
+    [modules, unitsByModule],
+  );
+
+  const currentUnitNumber =
+    typeof progress?.currentUnit === "number" &&
+    Number.isFinite(progress.currentUnit) &&
+    progress.currentUnit > 0
+      ? progress.currentUnit
+      : 1;
+
+  const currentModuleNumber = currentModuleNumberForUnit(
+    modulesWithUnits.map((module) => ({
+      number: module.number,
+      unitNumbers: (unitsByModule[module.id] || []).map((unit) => unit.number),
+    })),
+    currentUnitNumber,
+  );
+
+  const hashModuleNumber = moduleIdFromHash
+    ? (modulesWithUnits.find((module) => module.id === moduleIdFromHash)?.number ?? null)
+    : null;
+
+  const shownModuleCount = visibleModuleCount(
+    modulesWithUnits.map((module) => module.number),
+    currentModuleNumber,
+    extraModules,
+    hashModuleNumber,
+  );
+  const visibleModules = modulesWithUnits.slice(0, shownModuleCount);
+  const canShowMoreModules = shownModuleCount < modulesWithUnits.length;
+
   // Calculate module progress based on database units
   const getModuleProgressFromDB = (moduleId: string, completedUnits: number[]) => {
     const moduleUnits = unitsByModule[moduleId] || [];
@@ -224,14 +263,8 @@ export default function Units() {
     <AnimatedPage>
       <div className="space-y-8">
         <div className="space-y-6">
-          {lockStates !== undefined && modules.map((module: ModuleView) => {
-            // Load units from database only
+          {lockStates !== undefined && visibleModules.map((module: ModuleView) => {
             const moduleUnits = unitsByModule[module.id] || [];
-            
-            // Skip module if no units exist yet (Modules 2-5 will be empty until content is created)
-            if (moduleUnits.length === 0) {
-              return null;
-            }
             
             // Calculate progress from DB units
             const moduleProgress = getModuleProgressFromDB(module.id, completedUnits);
@@ -414,6 +447,18 @@ export default function Units() {
               </AnimatedItem>
             );
           })}
+          {lockStates !== undefined && canShowMoreModules && (
+            <div>
+              <Button
+                type="button"
+                variant="link"
+                className="h-11 px-0 text-[15px] font-semibold text-[color:var(--blue)] no-underline hover:no-underline"
+                onClick={() => setExtraModules((count) => count + 1)}
+              >
+                {t("units.showMore")}
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </AnimatedPage>

@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import { useQuery } from "convex/react";
 
 import { TopNavigation } from "@/components/TopNavigation";
+import { BottomNavigation } from "@/components/BottomNavigation";
 import { DashboardLayoutSkeleton } from "./DashboardLayoutSkeleton";
 import { FloatingChatButton } from "./FloatingChatButton";
 import { ChatModal } from "./ChatModal";
@@ -275,13 +276,15 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
               <div
                 className={cn(
                   "flex-1 w-full max-w-7xl mx-auto p-4 md:p-6 lg:p-8 pt-6",
-                  isChatRoute && "flex flex-col min-h-0 overflow-hidden pt-0"
+                  isChatRoute && "flex flex-col min-h-0 overflow-hidden pt-0",
+                  !isChatRoute && "md:pb-[104px]"
                 )}
               >
                 {children}
               </div>
             </SidebarInset>
             {!hideBuddyButton && <FloatingChatButton />}
+            <BottomNavigation />
           </SidebarProvider>
         ) : (
           <div
@@ -295,13 +298,15 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
               className={cn(
                 "w-full max-w-7xl mx-auto p-4 md:p-6 lg:p-8 pt-6",
                 isChatRoute && "flex-1 flex flex-col min-h-0 overflow-hidden pt-0",
-                isChatRoute && isMobile && "p-0",
-                !hideBuddyButton && "pb-24 md:pb-[104px]"
+                isChatRoute && isMobile && "px-0 pt-0",
+                "pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0",
+                !hideBuddyButton && "md:pb-[104px]"
               )}
             >
               {children}
             </main>
             {!hideBuddyButton && <FloatingChatButton />}
+            <BottomNavigation />
           </div>
         )}
       </SignedIn>

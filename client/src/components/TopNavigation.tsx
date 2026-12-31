@@ -12,13 +12,11 @@ import {
   Menu,
   MessageCircle,
   MessageSquare,
-  Shield,
   ScrollText,
   Send,
   Sparkles,
   Trophy,
   TrendingUp,
-  Upload,
   UserCircle,
   Users,
   Layers,
@@ -31,7 +29,12 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "@/_core/hooks/useAuth";
-import { useFeatureAccess, canUseLearning, canUseBuddy, canUseKnowledgeRack, canUseChatLibrary } from "@/hooks/useFeatureAccess";
+import { useFeatureAccess, canUseLearning, canUseBuddy, canUseChatLibrary } from "@/hooks/useFeatureAccess";
+import {
+  isPrimaryNavItemActive,
+  visiblePrimaryNavItems,
+  type PrimaryNavId,
+} from "@/lib/primaryNav";
 import { APP_TITLE } from "@/const";
 import { FlagMark } from "@/components/illustrations/FlagMark";
 import { BrainMark } from "@/components/illustrations/BrainMark";
@@ -75,6 +78,14 @@ type NavItem = {
   href: string;
   icon: ReactNode;
   isActive?: (location: string) => boolean;
+};
+
+const PRIMARY_NAV_ICONS: Record<PrimaryNavId, ReactNode> = {
+  home: <LayoutDashboard className="h-4 w-4" />,
+  learn: <Layers className="h-4 w-4" />,
+  vocabulary: <BookOpen className="h-4 w-4" />,
+  aiBuddy: <BrainMark className="h-5 w-6" />,
+  progress: <TrendingUp className="h-4 w-4" />,
 };
 
 type DbModuleForQuickSwitch = {
@@ -156,7 +167,6 @@ export function TopNavigation() {
   const featureAccess = useFeatureAccess();
   const showLearning = canUseLearning(featureAccess);
   const showBuddy = canUseBuddy(featureAccess);
-  const showDocuments = canUseKnowledgeRack(featureAccess);
   const showChatLibrary = canUseChatLibrary(featureAccess);
   // Standalone Buddy (buddy tier): no learning features → the learning
   // dashboard is irrelevant, the chat is their home.
@@ -197,36 +207,14 @@ export function TopNavigation() {
   });
 
   const mainItems: NavItem[] = useMemo(
-    () => [
-      {
-        label: t("sidebar.dashboard"),
-        href: "/dashboard",
-        icon: <LayoutDashboard className="h-4 w-4" />,
-      },
-      {
-        label: t("sidebar.units"),
-        href: "/units",
-        icon: <Layers className="h-4 w-4" />,
-        isActive: (loc) => loc === "/units" || loc.startsWith("/unit/"),
-      },
-      {
-        label: t("sidebar.practiceVocab"),
-        href: "/vocabulary",
-        icon: <BookOpen className="h-4 w-4" />,
-      },
-      {
-        label: t("sidebar.aiLearnBuddy"),
-        href: "/chat",
-        icon: <BrainMark className="h-5 w-6" />,
-      },
-      {
-        label: t("sidebar.myLibrary"),
-        href: "/library",
-        icon: <Library className="h-4 w-4" />,
-        isActive: (loc) => loc === "/library" || loc.startsWith("/library/"),
-      },
-    ],
-    [t]
+    () =>
+      visiblePrimaryNavItems({ isBuddyOnly, showLearning, showBuddy }).map((item) => ({
+        label: t(item.labelKey),
+        href: item.href,
+        icon: PRIMARY_NAV_ICONS[item.id],
+        isActive: (loc) => isPrimaryNavItemActive(item, loc),
+      })),
+    [t, isBuddyOnly, showLearning, showBuddy]
   );
 
   const modulesForQuickSwitch = useMemo<QuickSwitchModule[]>(() => {
@@ -401,21 +389,6 @@ export function TopNavigation() {
     [t]
   );
 
-  // Feature gating (Phase 2): hard-hide entry points the user's plan does not
-  // include. Learning items require the `learning` feature; the Buddy requires
-  // `buddyChat` or the course `teaser`. Backend + route guards enforce too.
-  const visibleMainItems = useMemo(
-    () =>
-      mainItems.filter((item) => {
-        if (item.href === "/dashboard") return !isBuddyOnly;
-        if (item.href === "/units" || item.href === "/vocabulary") return showLearning;
-        if (item.href === "/chat") return showBuddy;
-        if (item.href === "/library") return showChatLibrary;
-        return true;
-      }),
-    [mainItems, showLearning, showBuddy, showChatLibrary, isBuddyOnly]
-  );
-
   const visibleMoreItems = useMemo(
     () =>
       moreItems.filter((item) => {
@@ -461,10 +434,15 @@ export function TopNavigation() {
               </SheetHeader>
 
               <nav className="flex-1 flex flex-col gap-1 p-2 overflow-y-auto">
-                {visibleMainItems.map((item) => {
+                {mainItems.map((item) => {
                   const active = isItemActive(item);
                   return (
-                    <Link key={item.href} href={item.href} onClick={closeMobile}>
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeMobile}
+                      aria-current={active ? "page" : undefined}
+                    >
                       <Button
                         variant="ghost"
                         className={cn(
@@ -542,7 +520,7 @@ export function TopNavigation() {
         </div>
 
         <nav className="hidden md:flex flex-1 items-center justify-center gap-1">
-          {visibleMainItems.map((item) => {
+          {mainItems.map((item) => {
             const active = isItemActive(item);
             const isUnitsItem = item.href === "/units";
             return (
@@ -554,7 +532,7 @@ export function TopNavigation() {
                   active && activeClass
                 )}
               >
-                <Link href={item.href}>
+                <Link href={item.href} aria-current={active ? "page" : undefined}>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -735,20 +713,20 @@ export function TopNavigation() {
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                {showLearning && (
-                  <DropdownMenuItem asChild>
-                    <Link href="/progress" className="cursor-pointer">
-                      <TrendingUp className="mr-2 h-4 w-4" />
-                      <span>{t("sidebar.viewProgress")}</span>
-                    </Link>
-                  </DropdownMenuItem>
-                )}
                 <DropdownMenuItem asChild>
                   <Link href="/profile" className="cursor-pointer">
                     <UserCircle className="mr-2 h-4 w-4" />
                     <span>{t("sidebar.profile")}</span>
                   </Link>
                 </DropdownMenuItem>
+                {showChatLibrary && (
+                  <DropdownMenuItem asChild>
+                    <Link href="/library" className="cursor-pointer">
+                      <Library className="mr-2 h-4 w-4" />
+                      <span>{t("sidebar.myLibrary")}</span>
+                    </Link>
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem asChild>
                   <Link href="/changelog" className="cursor-pointer">
                     <ScrollText className="mr-2 h-4 w-4" />
