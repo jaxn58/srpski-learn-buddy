@@ -457,6 +457,43 @@
     background: var(--serbian-blue-from);
   }
 
+  .library-places-sidebar .library-tree-row,
+  .library-places-sidebar .library-drive-row {
+    border-radius: 8px;
+    box-shadow: none;
+    border-left-width: 0;
+  }
+
+  .library-places-sidebar .library-tree-row-selected {
+    background: var(--gold-soft);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .library-places-sidebar .library-tree-row-ancestor {
+    background: transparent;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .library-places-sidebar .library-tree-row-selected .library-tree-icon,
+  .library-places-sidebar .library-tree-row-ancestor .library-tree-icon,
+  .library-places-sidebar .library-tree-row-selected .library-tree-icon svg,
+  .library-places-sidebar .library-tree-row-ancestor .library-tree-icon svg {
+    color: var(--ink);
+  }
+
+  .library-places-sidebar .library-tree-row:not(.library-tree-row-selected):hover,
+  .library-places-sidebar .library-drive-row:not(.library-tree-row-selected):hover {
+    background: color-mix(in srgb, var(--gold-soft) 45%, transparent);
+    border-radius: 8px;
+  }
+
+  .library-places-sidebar .library-tree-count {
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
   .library-accent-ring {
     --tw-ring-color: color-mix(in oklch, var(--serbian-blue-from) 40%, transparent);
   }

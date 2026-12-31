@@ -266,7 +266,7 @@ export function SessionList({
       <ScrollArea className="flex-1 min-h-0">
         <Table>
           <TableHeader className="sticky top-0 z-10 bg-muted/30 backdrop-blur-sm">
-            <TableRow className="hover:bg-transparent border-b border-border/80">
+            <TableRow className="hover:bg-transparent border-b border-[color:var(--line)]">
               <TableHead className="w-8">
                 <Checkbox
                   checked={allSelected ? true : indeterminate ? "indeterminate" : false}
