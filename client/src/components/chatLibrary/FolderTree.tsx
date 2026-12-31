@@ -418,7 +418,7 @@ export function FolderTree({
           "flex-1",
           "[&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full",
           embedded
-            ? "px-0 [&_[data-slot=scroll-area-viewport]]:pr-0"
+            ? "px-0 [&>[data-slot=scroll-area-viewport]]:pr-0"
             : "px-2",
           compact && !embedded ? "max-h-none" : embedded ? "max-h-none" : "max-h-[420px]"
         )}

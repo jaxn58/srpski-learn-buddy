@@ -308,7 +308,7 @@ export function LibraryPlacesSidebar({
         </p>
       </div>
 
-      <ScrollArea className="flex-1 min-h-0 [&_[data-slot=scroll-area-viewport]]:pr-1.5 [&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full">
+      <ScrollArea className="flex-1 min-h-0 [&>[data-slot=scroll-area-viewport]]:pr-1.5 [&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full">
         <div role="tree" aria-label={t("myLibrary.title")} className="box-border w-full min-w-0 max-w-full space-y-2 px-1.5 pb-3 pt-0.5">
           <DriveSection
             driveId="chats"

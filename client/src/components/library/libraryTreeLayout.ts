@@ -28,10 +28,17 @@ export function treeDriveLabelOffset(isMobile: boolean): number {
   );
 }
 
+/** Distance from a folder row start to its name: chevron plus row gap. */
+export function treeFolderNameOffset(isMobile: boolean): number {
+  const chevron = isMobile ? TREE_CHEVRON_SIZE_MOBILE : TREE_CHEVRON_SIZE;
+  return chevron + TREE_ROW_GAP;
+}
+
 /**
  * Nested rows: depth 0 is the first level under a drive.
- * The child symbol starts where the parent name starts; each further level +16px.
+ * Each child row starts where its parent name starts.
+ * Depth 0 uses the drive name offset; each deeper level adds the folder name offset.
  */
 export function treeNestedPaddingLeft(depth: number, isMobile: boolean): number {
-  return treeDriveLabelOffset(isMobile) + depth * TREE_DEPTH_STEP;
+  return treeDriveLabelOffset(isMobile) + depth * treeFolderNameOffset(isMobile);
 }
