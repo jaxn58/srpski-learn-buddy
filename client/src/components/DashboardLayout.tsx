@@ -273,7 +273,9 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
       const el = frame();
       const buddy = document.querySelector<HTMLElement>("[data-ai-buddy]");
       if (!el) return;
-      if (!buddy) {
+      // Below md the page keeps the normal 16px side inset. The buddy is cleared
+      // by the existing bottom padding, so the last content can scroll above it.
+      if (!buddy || window.innerWidth < 768) {
         if (el.style.paddingRight) el.style.paddingRight = "";
         return;
       }

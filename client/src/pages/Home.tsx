@@ -1611,7 +1611,7 @@ export default function Home() {
               <AccordionItem value="item-1" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <TrendUpMark className="h-5 w-5" />
+                    <TrendUpMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q1.question')}
                   </div>
                 </AccordionTrigger>
@@ -1635,7 +1635,7 @@ export default function Home() {
               <AccordionItem value="item-2" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <PlansMark className="h-5 w-5" scale={1.15} />
+                    <PlansMark className="h-5 w-5 shrink-0" scale={1.15} />
                     {t('home.faq.q2.question')}
                   </div>
                 </AccordionTrigger>
@@ -1658,7 +1658,7 @@ export default function Home() {
               <AccordionItem value="item-3" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <ClockMark className="h-5 w-5" />
+                    <ClockMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q3.question')}
                   </div>
                 </AccordionTrigger>
@@ -1681,7 +1681,7 @@ export default function Home() {
               <AccordionItem value="item-4" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <PaymentMark className="h-5 w-5" />
+                    <PaymentMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q4.question')}
                   </div>
                 </AccordionTrigger>
@@ -1711,7 +1711,7 @@ export default function Home() {
               <AccordionItem value="item-5" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <PlansMark className="h-5 w-5" scale={1.22} />
+                    <PlansMark className="h-5 w-5 shrink-0" scale={1.22} />
                     {t('home.faq.q5.question')}
                   </div>
                 </AccordionTrigger>
@@ -1763,7 +1763,7 @@ export default function Home() {
               <AccordionItem value="item-6" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <ShieldMark className="h-5 w-5" />
+                    <ShieldMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q6.question')}
                   </div>
                 </AccordionTrigger>
@@ -1784,7 +1784,7 @@ export default function Home() {
               <AccordionItem value="item-7" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <CalendarMark className="h-5 w-5" />
+                    <CalendarMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q7.question')}
                   </div>
                 </AccordionTrigger>
@@ -1806,7 +1806,7 @@ export default function Home() {
               <AccordionItem value="item-8" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <PlansMark className="h-5 w-5" scale={1.29} />
+                    <PlansMark className="h-5 w-5 shrink-0" scale={1.29} />
                     {t('home.faq.q8.question')}
                   </div>
                 </AccordionTrigger>
@@ -1838,7 +1838,7 @@ export default function Home() {
               <AccordionItem value="item-9" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <SparklesMark className="h-5 w-5" />
+                    <SparklesMark className="h-5 w-5 shrink-0" />
                     {t('home.faq.q9.question')}
                   </div>
                 </AccordionTrigger>
@@ -1860,7 +1860,7 @@ export default function Home() {
               <AccordionItem value="item-10" className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] px-6 shadow-none">
                 <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary">
                   <div className="flex items-center gap-3">
-                    <PlansMark className="h-5 w-5" scale={1.22} />
+                    <PlansMark className="h-5 w-5 shrink-0" scale={1.22} />
                     {t('home.faq.q10.question')}
                   </div>
                 </AccordionTrigger>

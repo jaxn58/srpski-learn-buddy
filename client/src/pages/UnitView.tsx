@@ -19,7 +19,6 @@ import {
   LightbulbMark,
   MasteryStarMark,
 } from "@/components/illustrations/appMarks";
-import { cn } from "@/lib/utils";
 import { Link, useLocation, useParams } from "wouter";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { UnitContentAudioMarkdown } from "@/components/UnitContentAudioMarkdown";
@@ -227,17 +226,37 @@ function UnitTabContinueButton({
       const button = row.querySelector("button");
       if (!buddy || !button || row.getClientRects().length === 0) {
         if (row.style.paddingRight) row.style.paddingRight = "";
+        if (row.style.marginRight) row.style.marginRight = "";
         return;
       }
       const currentPad = parseFloat(row.style.paddingRight) || 0;
+      const currentMargin = parseFloat(row.style.marginRight) || 0;
       const buttonRight = button.getBoundingClientRect().right;
-      const targetRight = buddy.getBoundingClientRect().left - 24;
-      const nextPad = Math.max(0, Math.ceil(currentPad + (buttonRight - targetRight)));
-      const nextValue = nextPad > 0 ? `${nextPad}px` : "";
-      if (row.style.paddingRight !== nextValue) row.style.paddingRight = nextValue;
+      // Padding moves a right-aligned button left. A negative margin moves it right.
+      // Add both back so a later measurement still sees the uncorrected edge.
+      const naturalRight = buttonRight + currentPad + currentMargin;
+      const idealRight = buddy.getBoundingClientRect().left - 24;
+      const rightAligned = window.matchMedia("(min-width: 768px)").matches;
+      // Desktop row is right-aligned: a gap larger than 24px is closed by
+      // shifting the row toward the buddy. Mobile keeps padding-only clearance,
+      // because a negative margin would widen the page.
+      const delta = naturalRight - idealRight;
+      if (delta > 0.5) {
+        const nextPad = `${Math.ceil(delta)}px`;
+        if (row.style.paddingRight !== nextPad) row.style.paddingRight = nextPad;
+        if (row.style.marginRight) row.style.marginRight = "";
+      } else if (rightAligned && delta < -0.5) {
+        const nextMargin = `${Math.floor(delta)}px`;
+        if (row.style.marginRight !== nextMargin) row.style.marginRight = nextMargin;
+        if (row.style.paddingRight) row.style.paddingRight = "";
+      } else {
+        if (row.style.paddingRight) row.style.paddingRight = "";
+        if (row.style.marginRight) row.style.marginRight = "";
+      }
     };
 
     updateClearance();
+    const frame = window.requestAnimationFrame(() => updateClearance());
     const observer = new MutationObserver(updateClearance);
     observer.observe(document.body, { childList: true, subtree: true });
     const resizeObserver = new ResizeObserver(updateClearance);
@@ -247,10 +266,12 @@ function UnitTabContinueButton({
     if (row.parentElement) resizeObserver.observe(row.parentElement);
     window.addEventListener("resize", updateClearance);
     return () => {
+      window.cancelAnimationFrame(frame);
       observer.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("resize", updateClearance);
       row.style.paddingRight = "";
+      row.style.marginRight = "";
     };
   }, []);
 
@@ -542,7 +563,6 @@ export default function UnitView() {
   const unitAccess = useQuery(api.units.getUnitAccess, unitNumberValid ? { unitNumber } : "skip");
   const accessInfo = useQuery(api.subscriptions.getAccessibleUnits);
   const unitCatalog = useQuery(api.units.getAllUnitsMetadata, { language: contentLng });
-  const [isScrolled, setIsScrolled] = React.useState(false);
   const [activeTab, setActiveTab] = React.useState<UnitTabValue>("overview");
 
   const goToUnitTab = React.useCallback((tab: UnitTabValue) => {
@@ -574,15 +594,6 @@ export default function UnitView() {
   const nextWithinCap = betaCap === null || nextCandidate <= betaCap;
   const nextUnit = nextExists && nextWithinCap ? nextCandidate : null;
   const prevUnit = unitNumber > 1 ? unitNumber - 1 : null;
-
-  // Track scroll state for breadcrumb styling
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   React.useEffect(() => {
     if (!unitAccess || unitAccess.allowed) return;
@@ -618,14 +629,7 @@ export default function UnitView() {
   return (
     <AnimatedPage className="md:[&_[data-slot=card-header]]:px-9 md:[&_[data-slot=card-content]]:px-9 md:[&_[data-slot=card-footer]]:px-9">
       <header
-        className={cn(
-          "sticky top-16 z-40 -mx-4 -mt-4 px-4 md:-mx-6 md:-mt-6 md:px-6 lg:-mx-8 lg:-mt-8 lg:px-8 transition-all duration-200",
-          "max-md:mb-0 max-md:flex max-md:h-16 max-md:items-center max-md:bg-background",
-          "md:mb-6 md:pt-4 md:pb-2",
-          isScrolled
-            ? "md:bg-gradient-to-b md:from-background/95 md:via-background/90 md:to-background/0 md:backdrop-blur supports-[backdrop-filter]:md:backdrop-blur"
-            : "md:bg-transparent"
-        )}
+        className="sticky top-16 z-40 -mx-4 -mt-4 bg-background px-4 md:-mx-6 md:-mt-6 md:px-6 lg:-mx-8 lg:-mt-8 lg:px-8 transition-all duration-200 max-md:mb-0 max-md:flex max-md:h-16 max-md:items-center md:mb-6 md:pt-4 md:pb-2"
       >
         <div className="hidden md:flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center text-sm text-muted-foreground">

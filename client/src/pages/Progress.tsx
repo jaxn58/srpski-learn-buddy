@@ -931,11 +931,11 @@ export default function Progress() {
                     return (
                       <div key={`module-${module.number}-${module.id}`} className="space-y-2">
                         <div className="flex items-center justify-between gap-4">
-                          <div className="flex items-center gap-3 min-w-0">
+                          <div className="flex min-w-0 flex-wrap items-center gap-3">
                             <Badge variant="outline" className="shrink-0 bg-[color:var(--bg)] text-sm">
                               {t("units.module", { number: module.number })}
                             </Badge>
-                            <span className="font-semibold text-[color:var(--ink)]">{moduleTitle}</span>
+                            <span className="min-w-0 font-semibold text-[color:var(--ink)]">{moduleTitle}</span>
                           </div>
                           <span className="text-sm text-muted-foreground shrink-0">
                             {t("progress.lessonsCompleted", { completed, total })}
