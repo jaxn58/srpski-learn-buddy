@@ -126,7 +126,7 @@ function DriveSection({
             {label}
           </span>
           {storagePercent !== undefined && storageLabel && (
-            <span className="hidden min-w-0 flex-1 lg:inline-flex items-center gap-1 text-sm text-muted-foreground tabular-nums">
+            <span className="ml-2 hidden min-w-0 flex-1 lg:inline-flex items-center gap-1 text-sm md:text-[13px] text-muted-foreground tabular-nums">
               <StoragePieInline percentUsed={storagePercent ?? null} />
               <span className="min-w-0 truncate" title={storageLabel}>{storageLabel}</span>
             </span>
