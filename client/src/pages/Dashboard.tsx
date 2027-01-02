@@ -22,21 +22,20 @@ import {
   Loader2,
   X,
   Gift,
-  Folder,
 } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
 import {
   AttachmentsMark,
+  AudioMark,
   CourseMark,
   KnowledgeBaseMark,
   VocabularyMark,
   VocabularyQuizMark,
 } from "@/components/illustrations/featureMarks";
-import { DictionaryMark, StreakMark, UnitLockMark } from "@/components/illustrations/appMarks";
+import { DictionaryMark, StorageMark, StreakMark, UnitLockMark } from "@/components/illustrations/appMarks";
 import {
   CoffeeScene,
   HeroShapes,
-  SpeakerMark,
 } from "@/components/illustrations/marks";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
@@ -633,7 +632,7 @@ export default function Dashboard() {
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
-                    <SpeakerMark />
+                    <AudioMark className="h-5 w-5" scale={1.32} />
                     {t("dashboard.practicePreview.audio.title")}
                   </CardTitle>
                   <div className="flex shrink-0 gap-1.5">
@@ -698,7 +697,11 @@ export default function Dashboard() {
                               {isLoading ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                               ) : (
-                                <SpeakerMark className="h-4 w-4" />
+                                <AudioMark
+                                  className="h-4 w-4"
+                                  scale={1.48}
+                                  playing={isPlaying}
+                                />
                               )}
                             </span>
                           </div>
@@ -745,7 +748,7 @@ export default function Dashboard() {
                             key={folder._id}
                             className="flex h-10 items-center gap-2 px-1 text-sm"
                           >
-                            <Folder className="h-3.5 w-3.5 shrink-0 text-[color:var(--blue)]" />
+                            <StorageMark className="h-4 w-4 shrink-0" />
                             <span className="min-w-0 truncate font-medium">{folder.name}</span>
                           </div>
                         ))
@@ -786,7 +789,7 @@ export default function Dashboard() {
                   <div className="space-y-0 opacity-80">
                     {(["demo1", "demo2", "demo3"] as const).map((key) => (
                       <div key={key} className="flex h-10 items-center gap-2 px-1 text-sm">
-                        <Folder className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                        <StorageMark className="h-4 w-4 shrink-0" />
                         <span className="min-w-0 truncate text-muted-foreground">
                           {t(`dashboard.libraryPreview.${key}`)}
                         </span>

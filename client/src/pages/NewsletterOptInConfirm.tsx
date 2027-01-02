@@ -3,7 +3,8 @@ import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, XCircle, Loader2, Home, MailCheck } from "lucide-react";
+import { Check, XCircle, Loader2, MailCheck } from "lucide-react";
+import { HomeMark } from "@/components/illustrations/appMarks";
 import { Link } from "wouter";
 import { AppFooter } from "@/components/AppFooter";
 
@@ -130,7 +131,7 @@ export default function NewsletterOptInConfirm() {
 
             <Link href="/">
               <Button variant="outline" className="w-full">
-                <Home className="mr-2 h-4 w-4" />
+                <HomeMark className="mr-2 h-4 w-4" />
                 Back to Homepage
               </Button>
             </Link>

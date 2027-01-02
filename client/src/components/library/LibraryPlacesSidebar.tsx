@@ -1,8 +1,8 @@
 import { useMemo, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, FolderPlus, MoreHorizontal } from "lucide-react";
-import { InboxMark } from "@/components/illustrations/appMarks";
+import { ChevronRight, MoreHorizontal } from "lucide-react";
+import { InboxMark, StorageMark } from "@/components/illustrations/appMarks";
 import { KnowledgeBaseMark } from "@/components/illustrations/featureMarks";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -154,7 +154,7 @@ function DriveSection({
                     onNewRootFolder();
                   }}
                 >
-                  <FolderPlus className="h-4 w-4 mr-2" />
+                  <StorageMark className="h-4 w-4 mr-2" />
                   {t("chatLibrary.folder.new")}
                 </DropdownMenuItem>
               </DropdownMenuContent>

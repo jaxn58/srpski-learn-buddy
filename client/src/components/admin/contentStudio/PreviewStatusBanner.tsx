@@ -8,11 +8,11 @@ import { cn, formatDateTimeEU, formatTimeEU } from "@/lib/utils";
 import {
   Loader2,
   CheckCircle2,
-  AlertCircle,
   RefreshCw,
   ChevronDown,
   ChevronRight,
 } from "lucide-react";
+import { WarningMark } from "@/components/illustrations/appMarks";
 
 // Sticky / inline banner for the last `createDraftPreview` run.
 // Backed by `contentDrafts.publishState` (DB field name kept for backward
@@ -184,7 +184,7 @@ export function PreviewStatusBanner({
       )}
     >
       <div className="flex items-start gap-2.5 text-sm">
-        <AlertCircle className="h-4 w-4 text-[color:var(--ink)] dark:text-[color:var(--red-deep)] shrink-0 mt-0.5" />
+        <WarningMark className="h-4 w-4 shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
           <div className="font-medium text-[color:var(--ink)] dark:text-[color:var(--red-deep)]">
             {t("admin.contentStudio.previewBanner.failedAtStage", {

@@ -44,13 +44,13 @@ import {
   Trash2,
   ChevronDown,
   ChevronRight,
-  Folder,
 } from "lucide-react";
 import {
   ArchiveMark,
   ExportPdfMark,
   FeedbackMark,
   NewChatMark,
+  StorageMark,
 } from "@/components/illustrations/appMarks";
 import { KnowledgeBaseMark } from "@/components/illustrations/featureMarks";
 import {
@@ -264,7 +264,7 @@ export function ChatMobileSheet({
               {folders && folders.length > 0 && (
                 <Select value={folderFilter} onValueChange={setFolderFilter}>
                   <SelectTrigger className="h-9 text-xs">
-                    <Folder className="h-3.5 w-3.5 mr-2 shrink-0" />
+                    <StorageMark className="h-3.5 w-3.5 mr-2 shrink-0" />
                     <SelectValue placeholder={t("chatLibrary.sidebar.filterFolders")} />
                   </SelectTrigger>
                   <SelectContent>

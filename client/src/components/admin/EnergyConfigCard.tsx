@@ -66,7 +66,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { Zap, CreditCard, AlertTriangle, Activity, TrendingUp } from "lucide-react";
+import { CreditCard, Activity } from "lucide-react";
+import { TrendUpMark, WarningMark } from "@/components/illustrations/appMarks";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 import { cn } from "@/lib/utils";
 
 // ============================================================================
@@ -369,7 +371,7 @@ export function EnergyConfigCard() {
       <Card className="mb-8">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Zap className="h-4 w-4 text-muted-foreground" />
+            <EnergyMark className="h-4 w-4" scale={1.16} />
             AI Energy configuration
           </CardTitle>
           <CardDescription>
@@ -390,7 +392,7 @@ export function EnergyConfigCard() {
               )}
             >
               <div className="flex items-start gap-2">
-                <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                <WarningMark className="h-4 w-4 mt-0.5 flex-shrink-0" />
                 <div className="flex-1">
                   <p className="font-medium">
                     {economics.pricingFreshness.status === "alert"
@@ -434,7 +436,7 @@ export function EnergyConfigCard() {
                 )}
               >
                 <div className="flex items-start gap-2">
-                  <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                  <WarningMark className="h-4 w-4 mt-0.5 flex-shrink-0" />
                   <div className="flex-1">
                     <p className="font-medium">
                       {economics.ledgerHealth.capReached
@@ -467,7 +469,7 @@ export function EnergyConfigCard() {
                 </p>
                 {!economics.activeModel.pricingVerified && (
                   <p className="text-xs text-[color:var(--ink)] mt-1 flex items-center gap-1">
-                    <AlertTriangle className="h-3 w-3" />
+                    <WarningMark className="h-3 w-3" />
                     Pricing for "{economics.activeModel.modelName}" not in pricing table — using fallback.
                   </p>
                 )}
@@ -479,7 +481,7 @@ export function EnergyConfigCard() {
 
               <div className="rounded-lg border bg-muted/30 p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                  <TrendUpMark className="h-4 w-4" />
                   <h4 className="text-sm font-medium">Cost per Energy unit</h4>
                 </div>
                 {livePreview && (
@@ -810,7 +812,7 @@ export function EnergyConfigCard() {
               {livePreview.warnings.length > 0 && (
                 <div className="rounded-md border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-3">
                   <div className="flex items-center gap-2 mb-2">
-                    <AlertTriangle className="h-4 w-4 text-[color:var(--ink)]" />
+                    <WarningMark className="h-4 w-4" />
                     <span className="font-medium text-[color:var(--ink)]">
                       {livePreview.warnings.length} warning(s)
                     </span>

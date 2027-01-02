@@ -21,14 +21,12 @@ import type { Id } from "../../../convex/_generated/dataModel";
 import {
   ArrowLeft,
   Ban,
-  BookOpen,
   CheckCircle,
-  Flame,
   RotateCcw,
-  Star,
   Trash2,
-  Zap,
 } from "lucide-react";
+import { MasteryStarMark, StreakMark } from "@/components/illustrations/appMarks";
+import { EnergyMark, VocabularyMark } from "@/components/illustrations/featureMarks";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
 import { formatDateEU } from "@/lib/utils";
@@ -407,7 +405,7 @@ export default function AdminUserDetail({ userId }: Props) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Level</CardTitle>
-            <Star className="h-4 w-4 text-muted-foreground" />
+            <MasteryStarMark className="h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{userDetail.level ?? 1}</div>
@@ -417,7 +415,7 @@ export default function AdminUserDetail({ userId }: Props) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total XP</CardTitle>
-            <Zap className="h-4 w-4 text-muted-foreground" />
+            <EnergyMark className="h-4 w-4" scale={1.16} />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{userDetail.totalXP ?? 0}</div>
@@ -427,7 +425,7 @@ export default function AdminUserDetail({ userId }: Props) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Current Streak</CardTitle>
-            <Flame className="h-4 w-4 text-muted-foreground" />
+            <StreakMark className="h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{userDetail.currentStreak ?? 0}</div>
@@ -438,7 +436,7 @@ export default function AdminUserDetail({ userId }: Props) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Units Done</CardTitle>
-            <BookOpen className="h-4 w-4 text-muted-foreground" />
+            <VocabularyMark className="h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{progress?.completedUnits?.length ?? 0}</div>

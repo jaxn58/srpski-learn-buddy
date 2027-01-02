@@ -43,7 +43,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Languages, Loader2, Plus, Edit, Trash2, CheckCircle, AlertTriangle } from "lucide-react";
+import { Languages, Loader2, Plus, Edit, Trash2, CheckCircle } from "lucide-react";
+import { WarningMark } from "@/components/illustrations/appMarks";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 
@@ -584,7 +585,7 @@ export default function ChangelogAdmin() {
                 </div>
 
                 <div className="flex items-center gap-2 pt-2">
-                  <AlertTriangle className="h-4 w-4 text-[color:var(--ink)] shrink-0" />
+                  <WarningMark className="h-4 w-4 shrink-0" />
                   <p className="text-xs text-muted-foreground">
                     Saving will replace all existing German entries for this version.
                   </p>

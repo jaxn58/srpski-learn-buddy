@@ -5,7 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { formatDateEU } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLanguage } from "@/contexts/LanguageContext";
+import type { ReactNode } from "react";
 import { BookOpen } from "lucide-react";
+import { BugMark, RepeatMark, SparklesMark } from "@/components/illustrations/appMarks";
 
 type CategoryType = "added" | "changed" | "fixed" | "removed";
 
@@ -49,11 +51,10 @@ const categoryLabels: Record<CategoryType, string> = {
   removed: "Removed",
 };
 
-const categoryIcons: Record<CategoryType, string> = {
-  added: "✨",
-  changed: "🔄",
-  fixed: "🐛",
-  removed: "🗑️",
+const categoryIcons: Record<Exclude<CategoryType, "removed">, ReactNode> = {
+  added: <SparklesMark className="h-5 w-5" />,
+  changed: <RepeatMark className="h-5 w-5" />,
+  fixed: <BugMark className="h-5 w-5" />,
 };
 
 export default function Changelog() {
@@ -137,7 +138,7 @@ export default function Changelog() {
                 {entries.added.length > 0 && (
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl">{categoryIcons.added}</span>
+                      {categoryIcons.added}
                       <Badge className={categoryColors.added}>
                         {categoryLabels.added}
                       </Badge>
@@ -161,7 +162,7 @@ export default function Changelog() {
                 {entries.changed.length > 0 && (
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl">{categoryIcons.changed}</span>
+                      {categoryIcons.changed}
                       <Badge className={categoryColors.changed}>
                         {categoryLabels.changed}
                       </Badge>
@@ -185,7 +186,7 @@ export default function Changelog() {
                 {entries.fixed.length > 0 && (
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl">{categoryIcons.fixed}</span>
+                      {categoryIcons.fixed}
                       <Badge className={categoryColors.fixed}>
                         {categoryLabels.fixed}
                       </Badge>
@@ -209,7 +210,6 @@ export default function Changelog() {
                 {entries.removed.length > 0 && (
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl">{categoryIcons.removed}</span>
                       <Badge className={categoryColors.removed}>
                         {categoryLabels.removed}
                       </Badge>

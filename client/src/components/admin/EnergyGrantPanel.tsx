@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Zap } from "lucide-react";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 import { formatDateEU } from "@/lib/utils";
 
 type SubInfo = {
@@ -74,7 +74,7 @@ export function EnergyGrantPanel({ userId, subscription, isSuperadmin }: Props) 
   return (
     <div>
       <div className="flex items-center gap-2 mb-2">
-        <Zap className="h-4 w-4 text-muted-foreground" />
+        <EnergyMark className="h-4 w-4" scale={1.16} />
         <p className="text-sm font-medium">AI Energy</p>
       </div>
 

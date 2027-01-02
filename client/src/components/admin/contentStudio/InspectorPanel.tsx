@@ -33,7 +33,8 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
-import { Loader2, CheckCircle, XCircle, Sparkles, RotateCcw, Wand2, X } from "lucide-react";
+import { Loader2, CheckCircle, XCircle, RotateCcw, Wand2, X } from "lucide-react";
+import { SparklesMark } from "@/components/illustrations/appMarks";
 import type { SectionId } from "./types";
 import { SECTION_OPTIONS } from "./constants";
 import { useSectionLabel } from "./utils/sectionLabel";
@@ -159,7 +160,7 @@ function GenerateContent(props: InspectorPanelProps) {
         onClick={onGenerate}
         disabled={isBusy}
       >
-        {runningCreateValidate ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+        {runningCreateValidate ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <SparklesMark className="mr-2 h-4 w-4" />}
         {t("admin.contentStudio.inspector.generateAuto", "Generate (auto)")}
       </Button>
 

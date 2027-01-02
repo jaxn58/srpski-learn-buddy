@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Zap } from "lucide-react";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { EnergyConfigCard } from "@/components/admin/EnergyConfigCard";
 
@@ -55,7 +55,7 @@ export default function AdminEnergyConfig() {
     <div className="container mx-auto p-4 sm:p-6 max-w-5xl">
       <div className="flex items-center gap-3 mb-6">
         <div className="h-10 w-10 rounded-full bg-[color:var(--gold-soft)] flex items-center justify-center">
-          <Zap className="h-5 w-5 text-[color:var(--ink)]" />
+          <EnergyMark className="h-5 w-5" scale={1.16} />
         </div>
         <div>
           <h1 className="text-2xl font-bold">

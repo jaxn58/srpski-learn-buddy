@@ -45,15 +45,15 @@ import {
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import {
-  Brain,
   Inbox,
   Archive,
   Pencil,
   Trash2,
   CheckCircle2,
-  Search,
   Plus,
 } from "lucide-react";
+import { SearchMark } from "@/components/illustrations/appMarks";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 import { cn } from "@/lib/utils";
 
 type ValidatorMemoryEntry = {
@@ -368,7 +368,7 @@ export function ValidatorMemoryPanel() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-xl font-semibold flex items-center gap-2">
-            <Brain className="h-5 w-5" />
+            <BrainMark className="h-5 w-5" />
             {t("admin.contentStudio.validatorMemory.title", "Validator memory")}
           </h2>
           <p className="text-sm text-muted-foreground max-w-2xl">
@@ -496,7 +496,7 @@ export function ValidatorMemoryPanel() {
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               <div className="relative">
-                <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+                <SearchMark className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5" />
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}

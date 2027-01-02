@@ -21,15 +21,13 @@ import type { Doc, Id } from "../../../convex/_generated/dataModel";
 import { 
   Download, 
   RefreshCw, 
-  Database, 
-  HardDrive, 
   Calendar, 
   CheckCircle, 
   XCircle, 
   Loader2,
-  AlertCircle,
   ArrowLeft
 } from "lucide-react";
+import { StorageMark, WarningMark } from "@/components/illustrations/appMarks";
 import { Link } from "wouter";
 import { toast } from "sonner";
 import { formatDateTimeEU } from "@/lib/utils";
@@ -196,7 +194,7 @@ export default function BackupManagement() {
       case "partial":
         return (
           <Badge variant="outline" className="gap-1">
-            <AlertCircle className="h-3 w-3" />
+            <WarningMark className="h-3 w-3" />
             Partial
           </Badge>
         );
@@ -287,7 +285,7 @@ export default function BackupManagement() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <Database className="h-4 w-4 text-primary" />
+              <StorageMark className="h-4 w-4" />
               <span className="text-2xl font-bold">{totalBackups}</span>
             </div>
           </CardContent>
@@ -329,7 +327,7 @@ export default function BackupManagement() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
-              <HardDrive className="h-4 w-4 text-primary" />
+              <StorageMark className="h-4 w-4" />
               <span className="text-2xl font-bold">{formatBytes(totalSize)}</span>
             </div>
           </CardContent>
@@ -413,7 +411,7 @@ export default function BackupManagement() {
         <CardContent>
           {!backups || backups.length === 0 ? (
             <div className="text-center py-12">
-              <Database className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <StorageMark className="h-12 w-12 mx-auto mb-4" />
               <p className="text-muted-foreground mb-4">No backups found</p>
               <p className="text-sm text-muted-foreground mb-4">
                 Backups run automatically every day at 3:00 UTC
@@ -485,7 +483,7 @@ export default function BackupManagement() {
                               <AlertDialog>
                                 <AlertDialogTrigger asChild>
                                   <Button size="sm" variant="ghost">
-                                    <AlertCircle className="h-3 w-3" />
+                                    <WarningMark className="h-3 w-3" />
                                   </Button>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>
@@ -506,7 +504,7 @@ export default function BackupManagement() {
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button size="sm" variant="ghost">
-                                <AlertCircle className="h-3 w-3 text-[color:var(--ink)]" />
+                                <WarningMark className="h-3 w-3" />
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
@@ -538,7 +536,7 @@ export default function BackupManagement() {
       <Card className="mt-6 border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] dark:bg-[color:var(--blue-soft)] dark:border-[color:var(--line-soft)]">
         <CardHeader>
           <CardTitle className="text-sm flex items-center gap-2">
-            <AlertCircle className="h-4 w-4" />
+            <WarningMark className="h-4 w-4" />
             Backup Information
           </CardTitle>
         </CardHeader>

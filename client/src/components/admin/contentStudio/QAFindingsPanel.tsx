@@ -5,7 +5,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn, formatDateTimeEU } from "@/lib/utils";
-import { CheckCircle, XCircle, Sparkles, Loader2, X, RotateCcw, Info } from "lucide-react";
+import { CheckCircle, XCircle, Loader2, X, RotateCcw } from "lucide-react";
+import { InfoMark, SparklesMark } from "@/components/illustrations/appMarks";
 import { useTranslation } from "react-i18next";
 import { AiRunTokenLine, formatAiRunTimestamp, useAiRunStageLabel } from "./AiRunMeta";
 
@@ -55,7 +56,7 @@ export function QAFindingsPanel({
               onClick={onRunRevise}
               disabled={isBusy || (errorFindings.length === 0 && warningFindings.length === 0 && !fixHumanNotes.trim())}
             >
-              {runningRevise ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+              {runningRevise ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <SparklesMark className="mr-2 h-4 w-4" />}
               {t("admin.contentStudio.findings.fixFindings", "Fix findings")}
             </Button>
             <Badge variant={errorFindings.length ? "destructive" : "secondary"}>
@@ -205,7 +206,7 @@ export function QAFindingsPanel({
                     <AccordionItem value="info-findings" className="border-0">
                       <AccordionTrigger className="py-1.5 text-xs text-muted-foreground hover:no-underline">
                         <span className="flex items-center gap-1.5">
-                          <Info className="h-3.5 w-3.5 text-[color:var(--ink)]" />
+                          <InfoMark className="h-3.5 w-3.5" />
                           {infoFindings.length === 1
                             ? t("admin.contentStudio.findings.infoNoteOne", "1 informational note (review words used etc.)")
                             : t("admin.contentStudio.findings.infoNotes", {
@@ -221,7 +222,7 @@ export function QAFindingsPanel({
                               key={f._id ?? `i-${idx}`}
                               className="flex gap-2 text-xs items-start text-muted-foreground"
                             >
-                              <Info className="h-3.5 w-3.5 text-[color:var(--blue)] mt-0.5 shrink-0" />
+                              <InfoMark className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                               <div className="min-w-0 flex-1">
                                 <div className="break-words">{f.message}</div>
                               </div>
