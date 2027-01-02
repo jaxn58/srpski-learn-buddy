@@ -22,7 +22,8 @@ import {
 import { cn } from "@/lib/utils";
 import { briefingStampAllowsCreator, type BriefingCheckStamp } from "@shared/contentStudio/briefingCheck";
 import { isLectorStale } from "./utils/draftReviewState";
-import { Check, ChevronDown, ChevronRight, FilePlus2, Folder, GitBranch, Search, Trash2 } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, FilePlus2, GitBranch, Search, Trash2 } from "lucide-react";
+import { StorageMark } from "@/components/illustrations/appMarks";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DRAFT_STATUS_LABEL } from "./constants";
@@ -280,7 +281,7 @@ export function DraftList({
                         ) : (
                           <ChevronDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                         )}
-                        <Folder className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                        <StorageMark className="h-3.5 w-3.5 shrink-0" />
                         <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground truncate">
                           {moduleLabel}
                         </span>

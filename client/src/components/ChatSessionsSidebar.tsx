@@ -5,12 +5,13 @@ import { Input } from "@/components/ui/input";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc } from "../../../convex/_generated/dataModel";
-import { RotateCcw, Trash2, MoreHorizontal, Pencil, CheckSquare, Folder } from "lucide-react";
+import { RotateCcw, Trash2, MoreHorizontal, Pencil, CheckSquare } from "lucide-react";
 import {
   ArchiveMark,
   ExportPdfMark,
   FeedbackMark,
   NewChatMark,
+  StorageMark,
 } from "@/components/illustrations/appMarks";
 import { KnowledgeBaseMark } from "@/components/illustrations/featureMarks";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -278,7 +279,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
         {canUseLibrary && folders && folders.length > 0 && (
           <Select value={folderFilter} onValueChange={setFolderFilter}>
             <SelectTrigger className="h-11 text-sm">
-              <Folder className="h-3.5 w-3.5 mr-2 shrink-0" />
+              <StorageMark className="h-3.5 w-3.5 mr-2 shrink-0" />
               <SelectValue placeholder={t("chatLibrary.sidebar.filterFolders")} />
             </SelectTrigger>
             <SelectContent>

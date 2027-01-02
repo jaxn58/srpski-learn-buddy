@@ -19,7 +19,8 @@ import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from "
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { cn, errorMessageOf } from "@/lib/utils";
-import { Sparkles, Loader2, Settings, Plus, LayoutList, PanelLeft, PanelRight, Volume2, Brain, FolderTree } from "lucide-react";
+import { Sparkles, Loader2, Settings, Plus, LayoutList, PanelLeft, PanelRight, Brain, FolderTree } from "lucide-react";
+import { AudioMark } from "@/components/illustrations/featureMarks";
 import { Progress } from "@/components/ui/progress";
 import {
   Sheet,
@@ -2835,7 +2836,7 @@ export default function ContentStudioAdmin() {
               className="h-7 text-xs"
               onClick={() => setStudioView("audioFiles")}
             >
-              <Volume2 className="mr-1.5 h-3.5 w-3.5" />
+              <AudioMark className="mr-1.5 h-3.5 w-3.5" scale={1.2} />
               {t("admin.contentStudio.page.tabAudioFiles", "Audio files")}
             </Button>
             <Button
