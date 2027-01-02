@@ -153,7 +153,7 @@ export function StackedMarkdownTable({ node, className }: { node: unknown; class
         });
 
         return (
-          <div key={rowIdx} className="px-3 py-3">
+          <div key={rowIdx} className="px-4 py-3">
             {anchor ? (
               <div className="text-[15px] font-semibold leading-snug text-foreground">
                 {renderHastInline((anchor.cell as { children?: unknown }).children)}

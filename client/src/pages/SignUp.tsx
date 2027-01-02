@@ -147,7 +147,7 @@ export default function SignUpPage() {
                     headerTitle: "text-2xl font-bold",
                     headerSubtitle: "text-muted-foreground",
                     formButtonPrimary: {
-                      backgroundColor: "var(--red)",
+                      backgroundColor: "var(--red-button)",
                       color: "#FFFFFF",
                     },
                     footerActionLink: "text-primary hover:text-primary/90",

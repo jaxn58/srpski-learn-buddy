@@ -106,6 +106,8 @@
   --line: #E0D4C4;
   --red: #C8453F;
   --red-deep: #A8362F;
+  --red-button: #C8453F;
+  --red-button-hover: #A8362F;
   --red-soft: #F8DFDC;
   --blue: #2F5D8C;
   --blue-deep: #234A73;
@@ -193,6 +195,8 @@
   --line: #4A3A31;
   --red: #E2706A;
   --red-deep: #F08A84;
+  --red-button: #C8453F;
+  --red-button-hover: #A8362F;
   --red-soft: #4A2C29;
   --blue: #8FB4DC;
   --blue-deep: #A9C6E6;
@@ -768,13 +772,13 @@
   }
 }
 .lw-continue {
-  background-color: var(--red) !important;
+  background-color: var(--red-button) !important;
   color: #ffffff !important;
-  border-color: var(--red-deep) !important;
+  border-color: var(--red-button-hover) !important;
   box-shadow: var(--shadow-continue);
 }
 .lw-continue:hover {
-  background-color: var(--red-deep) !important;
+  background-color: var(--red-button-hover) !important;
   color: #ffffff !important;
 }
 .lw-continue:focus-visible {
@@ -782,12 +786,12 @@
   outline-offset: 2px;
 }
 .cl-formButtonPrimary {
-  background-color: var(--red) !important;
+  background-color: var(--red-button) !important;
   color: #ffffff !important;
-  border-color: var(--red-deep) !important;
+  border-color: var(--red-button-hover) !important;
 }
 .cl-formButtonPrimary:hover {
-  background-color: var(--red-deep) !important;
+  background-color: var(--red-button-hover) !important;
   color: #ffffff !important;
 }
 .lw-current-unit {

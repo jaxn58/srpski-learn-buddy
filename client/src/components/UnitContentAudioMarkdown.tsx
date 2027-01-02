@@ -202,7 +202,7 @@ function AudioTable({
         const stacked = rest.filter((entry) => !useGrid || !formEntries.some((form) => form.cellIdx === entry.cellIdx));
 
         return (
-          <div key={rowIdx} className="px-3 py-3">
+          <div key={rowIdx} className="px-4 py-3">
             <div className="flex items-start gap-1">
               {hasSerbian && anchorText ? (
                 <Button
