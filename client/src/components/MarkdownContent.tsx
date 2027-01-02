@@ -8,6 +8,8 @@ interface MarkdownContentProps {
   className?: string;
   /** Tighter type scale below the md breakpoint. Desktop classes stay unchanged. */
   compactOnMobile?: boolean;
+  /** Unit-page heading sizes: 20px/600 for h2–h3, 18px/600 for h4. */
+  unitLayout?: boolean;
 }
 
 function extractTextFromReactNode(node: any): string {
@@ -125,7 +127,7 @@ export function StackedMarkdownTable({ node, className }: { node: unknown; class
   const bodyRows = bodySource.filter((child) => (child as { tagName?: string }).tagName === "tr");
 
   return (
-    <div className={cn("my-4 divide-y overflow-hidden rounded-lg border border-border bg-card md:hidden", className)}>
+    <div className={cn("lw-data-table my-4 divide-y divide-[color:var(--line)] md:hidden", className)}>
       {bodyRows.map((rowNode, rowIdx) => {
         const cells = ((rowNode as { children?: unknown[] }).children ?? []).filter((child) => {
           const tag = (child as { tagName?: string }).tagName;
@@ -151,7 +153,7 @@ export function StackedMarkdownTable({ node, className }: { node: unknown; class
         });
 
         return (
-          <div key={rowIdx} className="px-3 py-3">
+          <div key={rowIdx} className="px-4 py-3">
             {anchor ? (
               <div className="text-[15px] font-semibold leading-snug text-foreground">
                 {renderHastInline((anchor.cell as { children?: unknown }).children)}
@@ -197,7 +199,7 @@ export function StackedMarkdownTable({ node, className }: { node: unknown; class
  * Renders Markdown content with proper styling for educational content
  * Supports: headings, lists, tables, bold, italic, code blocks, etc.
  */
-export function MarkdownContent({ content, className, compactOnMobile = false }: MarkdownContentProps) {
+export function MarkdownContent({ content, className, compactOnMobile = false, unitLayout = false }: MarkdownContentProps) {
   return (
     <div className={cn("prose prose-slate max-w-none", className)}>
       <ReactMarkdown
@@ -210,17 +212,26 @@ export function MarkdownContent({ content, className, compactOnMobile = false }:
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className={cn("text-2xl font-bold mt-8 mb-3 text-foreground first:mt-0", compactOnMobile && "max-md:text-lg max-md:mt-5 max-md:mb-2")}>
+            <h2 className={cn(
+              unitLayout ? "mt-8 mb-3 text-[20px] font-semibold text-foreground first:mt-0" : "text-2xl font-bold mt-8 mb-3 text-foreground first:mt-0",
+              compactOnMobile && !unitLayout && "max-md:text-lg max-md:mt-5 max-md:mb-2",
+            )}>
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className={cn("text-xl font-semibold mt-7 mb-2 text-foreground first:mt-0", compactOnMobile && "max-md:text-base max-md:mt-4 max-md:mb-1.5")}>
+            <h3 className={cn(
+              unitLayout ? "mt-7 mb-2 text-[20px] font-semibold text-foreground first:mt-0" : "text-xl font-semibold mt-7 mb-2 text-foreground first:mt-0",
+              compactOnMobile && !unitLayout && "max-md:text-base max-md:mt-4 max-md:mb-1.5",
+            )}>
               {children}
             </h3>
           ),
           h4: ({ children }) => (
-            <h4 className={cn("text-lg font-semibold mt-6 mb-2 text-foreground first:mt-0", compactOnMobile && "max-md:text-[15px] max-md:mt-4 max-md:mb-1.5")}>
+            <h4 className={cn(
+              unitLayout ? "mt-6 mb-2 text-[18px] font-semibold text-foreground first:mt-0" : "text-lg font-semibold mt-6 mb-2 text-foreground first:mt-0",
+              compactOnMobile && !unitLayout && "max-md:text-[15px] max-md:mt-4 max-md:mb-1.5",
+            )}>
               {children}
             </h4>
           ),
@@ -261,8 +272,8 @@ export function MarkdownContent({ content, className, compactOnMobile = false }:
           // Tables - Modern Design
           table: ({ node, children }: { node?: unknown; children?: ReactNode }) => (
             <>
-              <div className="my-6 hidden overflow-x-auto rounded-lg border border-border shadow-none md:block">
-                <table className="min-w-full divide-y divide-border">
+              <div className="lw-data-table my-6 hidden overflow-x-auto shadow-none md:block">
+                <table className="min-w-full divide-y divide-[color:var(--line)]">
                   {children}
                 </table>
               </div>
@@ -270,12 +281,12 @@ export function MarkdownContent({ content, className, compactOnMobile = false }:
             </>
           ),
           thead: ({ children }) => (
-            <thead className="bg-[color:var(--blue-soft)]">
+            <thead className="bg-[color:var(--muted)]">
               {children}
             </thead>
           ),
           tbody: ({ children }) => (
-            <tbody className="bg-card divide-y divide-border/50">
+            <tbody className="bg-[color:var(--paper)] divide-y divide-[color:var(--line)]">
               {children}
             </tbody>
           ),
@@ -285,12 +296,12 @@ export function MarkdownContent({ content, className, compactOnMobile = false }:
             </tr>
           ),
           th: ({ children }) => (
-            <th className="px-4 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-foreground uppercase tracking-wider">
+            <th className="px-4 py-2 text-left text-sm font-semibold text-[color:var(--ink-soft)]">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="px-4 md:px-6 py-3 md:py-4 text-sm text-foreground">
+            <td className="px-4 py-3 text-sm text-foreground">
               {children}
             </td>
           ),

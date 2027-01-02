@@ -556,7 +556,7 @@ export default function Profile() {
             <Separator />
 
             <div className="flex items-center gap-3">
-              <Button onClick={handleSave} disabled={saving}>
+              <Button onClick={handleSave} disabled={saving} className="lw-continue">
                 {saving ? t("common.saving") : t("common.save")}
               </Button>
               <Button

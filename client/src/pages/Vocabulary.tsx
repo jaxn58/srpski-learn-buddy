@@ -1327,6 +1327,7 @@ export default function Vocabulary() {
                     <Button
                       onClick={handleNext}
                       disabled={currentIndex === filteredVocab.length - 1}
+                      className="lw-continue"
                     >
                       {t('vocabulary.next')}
                     </Button>
@@ -1566,7 +1567,7 @@ export default function Vocabulary() {
                             <Button
                               onClick={handleNextWord}
                               size="lg"
-                              className="min-w-[120px]"
+                              className="lw-continue min-w-[120px]"
                             >
                               {t('vocabulary.next')}
                             </Button>

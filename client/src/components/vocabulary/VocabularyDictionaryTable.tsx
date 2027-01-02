@@ -53,9 +53,9 @@ export function VocabularyDictionaryTable({
   if (!rows.length) return null;
 
   return (
-    <div className="overflow-hidden rounded-[16px] border border-[color:var(--line-soft)] bg-card">
+    <div className="lw-data-table">
       {/* Column header */}
-      <div className="grid grid-cols-[44px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-center gap-3 bg-muted/25 px-4 py-2 text-sm font-semibold text-[color:var(--ink-soft)]">
+      <div className="lw-data-table-head grid grid-cols-[44px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-center gap-3">
         <div className="flex items-center justify-center" title="Audio">
           <AudioMark className="h-4 w-4" scale={1.48} />
         </div>
@@ -79,7 +79,7 @@ export function VocabularyDictionaryTable({
         return (
           <div
             key={row.id}
-            className="grid grid-cols-[44px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-center gap-3 px-4 py-3 transition-colors hover:bg-accent/3"
+            className="lw-data-table-row grid grid-cols-[44px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-center gap-3 transition-colors hover:bg-accent/3"
           >
             <Button
               variant="ghost"
