@@ -82,6 +82,12 @@ function withLibraryRouteParams(
   return params;
 }
 
+const BREADCRUMB_LINK_CLASS =
+  "cursor-pointer text-[color:var(--ink-soft)] hover:text-[color:var(--blue)] hover:underline focus-visible:text-[color:var(--blue)] focus-visible:underline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--blue)]";
+
+const BREADCRUMB_PAGE_CLASS =
+  "font-semibold text-[color:var(--ink)]";
+
 export function UnifiedLibraryExplorer({
   openUploadOnMount = false,
   routeBase,
@@ -421,6 +427,24 @@ export function UnifiedLibraryExplorer({
     [activeSection, handleSelectChatFolder, handleSelectDocFolder]
   );
 
+  const handleBreadcrumbLibraryRoot = useCallback(() => {
+    const params = withLibraryRouteParams(new URLSearchParams(), libraryPath);
+    params.delete("section");
+    params.delete("upload");
+    const next = params.toString();
+    setLocation(next ? `${libraryPath}?${next}` : libraryPath);
+    setSelectedChatFolderId("uncategorized");
+    setSelectedDocFolderId("uncategorized");
+    setSelectedSessionId(null);
+    setSelectedDocumentId(null);
+    setExpandedDrives({ chats: true, documents: false });
+    setSidebarCollapsed(false);
+    setMobileShowContent(false);
+  }, [libraryPath, setLocation]);
+
+  const folderBreadcrumbs = breadcrumbPath.filter((seg) => seg.id !== "uncategorized");
+  const sectionIsCurrent = folderBreadcrumbs.length === 0;
+
   const exportChatFolderAsZip = useCallback(
     async (folderId: string | "uncategorized") => {
       setExportingFolderId(folderId);
@@ -674,26 +698,44 @@ export function UnifiedLibraryExplorer({
             <Breadcrumb className="min-w-0 flex-1">
               <BreadcrumbList className="flex-nowrap overflow-hidden text-sm">
                 <BreadcrumbItem>
-                  <BreadcrumbPage className="truncate font-medium">
-                    {t("myLibrary.title")}
-                  </BreadcrumbPage>
+                  <BreadcrumbLink asChild className={BREADCRUMB_LINK_CLASS}>
+                    <button
+                      type="button"
+                      className="truncate"
+                      onClick={handleBreadcrumbLibraryRoot}
+                    >
+                      {t("myLibrary.title")}
+                    </button>
+                  </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbPage className="truncate">{sectionLabel}</BreadcrumbPage>
+                  {sectionIsCurrent ? (
+                    <BreadcrumbPage className={`truncate ${BREADCRUMB_PAGE_CLASS}`}>
+                      {sectionLabel}
+                    </BreadcrumbPage>
+                  ) : (
+                    <BreadcrumbLink asChild className={BREADCRUMB_LINK_CLASS}>
+                      <button
+                        type="button"
+                        className="truncate"
+                        onClick={() => activateDrive(activeSection)}
+                      >
+                        {sectionLabel}
+                      </button>
+                    </BreadcrumbLink>
+                  )}
                 </BreadcrumbItem>
-                {breadcrumbPath
-                  .filter((seg) => seg.id !== "uncategorized")
-                  .map((seg, index, arr) => (
+                {folderBreadcrumbs.map((seg, index, arr) => (
                     <span key={seg.id as string} className="contents">
                       <BreadcrumbSeparator />
                       <BreadcrumbItem>
                         {index === arr.length - 1 ? (
-                          <BreadcrumbPage className="truncate max-w-[140px] sm:max-w-[240px]">
+                          <BreadcrumbPage className={`truncate max-w-[140px] sm:max-w-[240px] ${BREADCRUMB_PAGE_CLASS}`}>
                             {seg.name}
                           </BreadcrumbPage>
                         ) : (
-                          <BreadcrumbLink asChild>
+                          <BreadcrumbLink asChild className={BREADCRUMB_LINK_CLASS}>
                             <button
                               type="button"
                               className="truncate max-w-[100px] sm:max-w-[180px]"
