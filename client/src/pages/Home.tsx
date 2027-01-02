@@ -636,7 +636,7 @@ export default function Home() {
                   <Button 
                     size="lg" 
                     variant="default"
-                    className="text-base sm:text-lg px-6 sm:px-8"
+                    className="lw-continue text-base sm:text-lg px-6 sm:px-8"
                     onClick={() => setIsWaitlistModalOpen(true)}
                   >
                     {t("waitlist.title")}
@@ -646,7 +646,7 @@ export default function Home() {
                   <Button
                     size="lg"
                     variant="default"
-                    className="text-base sm:text-lg px-6 sm:px-8"
+                    className="lw-continue text-base sm:text-lg px-6 sm:px-8"
                     asChild
                   >
                     <a href="#beta-registration">{t('home.hero.ctaPrimary')}</a>
@@ -1927,7 +1927,7 @@ export default function Home() {
                   </div>
                   <div className="pt-4">
                     <a href="#beta-registration">
-                      <Button size="lg" className="bg-primary hover:bg-primary/90 text-lg px-8">
+                      <Button size="lg" className="lw-continue text-lg px-8">
                         {t('home.beta.banner.cta')}
                       </Button>
                     </a>

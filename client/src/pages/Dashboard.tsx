@@ -512,14 +512,14 @@ export default function Dashboard() {
         {/* Hero-Split: Weiterlernen · AI-Buddy */}
         <AnimatedItem interactive className="mb-8">
           <div className="grid gap-5 md:grid-cols-[1.55fr_1fr]">
-            <Card className="relative overflow-hidden">
+            <Card className="lw-current-unit relative overflow-hidden border-2 border-[color:var(--red)] bg-[color:var(--paper)]">
               <CoffeeScene className="pointer-events-none absolute right-4 top-4 hidden sm:block" />
               <CardHeader className="relative z-10 gap-2 pb-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-[color:var(--ink-soft)]">
+                  <span className="lw-current-unit-label text-sm">
                     {t("dashboard.hero.currentUnitEyebrow")}
                   </span>
-                  <span className="text-sm font-semibold text-[color:var(--ink-soft)]">
+                  <span className="lw-current-unit-label text-sm">
                     {t("dashboard.unit", { number: safeCurrentUnit })}
                   </span>
                 </div>
@@ -534,7 +534,7 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent className="relative z-10 flex flex-wrap items-center gap-3 pt-2">
                 <Link href={`/unit/${safeCurrentUnit}`}>
-                  <Button size="lg" className="lw-continue h-11 gap-2 bg-[color:var(--primary)] text-white">
+                  <Button size="lg" className="lw-continue h-11 gap-2">
                     <CourseMark className="h-4 w-4" scale={1.31} />
                     {t("dashboard.hero.continueCta")}
                   </Button>
@@ -878,7 +878,7 @@ export default function Dashboard() {
                           <div
                             className={`flex h-full min-h-[168px] flex-col rounded-[10px] p-4 ${
                               isCurrent
-                                ? "bg-[color:var(--gold-soft)]"
+                                ? "lw-current-unit border-2 border-[color:var(--red)] bg-[color:var(--paper)]"
                                 : "bg-[color:var(--bg)]"
                             }`}
                           >
@@ -891,7 +891,7 @@ export default function Dashboard() {
                                 <span className="text-sm font-semibold text-[color:var(--ink-soft)]">{t("dashboard.completedBadge")}</span>
                               )}
                               {isCurrent && !isCompleted && (
-                                <span className="text-sm font-semibold text-[color:var(--ink)]">
+                                <span className="lw-current-unit-label text-sm">
                                   {t("dashboard.currentLessonBadge")}
                                 </span>
                               )}
@@ -909,9 +909,11 @@ export default function Dashboard() {
                             )}
                             <div className="mt-3">
                               <Button
-                                variant="outline"
+                                variant={isCurrent && !isCompleted ? "default" : "outline"}
                                 size="sm"
-                                className="pointer-events-none min-h-11 w-full"
+                                className={`pointer-events-none min-h-11 w-full ${
+                                  isCurrent && !isCompleted ? "lw-continue" : ""
+                                }`}
                               >
                                 {isCompleted
                                   ? t("dashboard.review")

@@ -279,7 +279,7 @@ function UnitTabContinueButton({
     <div ref={rowRef} className="mt-6 flex md:justify-end">
       <Button
         size="lg"
-        className="lw-continue h-11 w-full gap-2 bg-[color:var(--primary)] text-white md:w-auto"
+        className="lw-continue h-11 w-full gap-2 md:w-auto"
         onClick={onContinue}
       >
         {label}
@@ -829,8 +829,8 @@ export default function UnitView() {
             {/* 1. Overview */}
             <TabsContent value="overview" className="mt-6">
               <Card>
-                <CardHeader className="max-md:hidden">
-                  <CardTitle>{tUnit("unit.section.overview.title")}</CardTitle>
+                <CardHeader>
+                  <CardTitle className="font-heading text-[22px] font-bold">{tUnit("unit.section.overview.title")}</CardTitle>
                   <CardDescription>{tUnit("unit.section.overview.desc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -838,6 +838,7 @@ export default function UnitView() {
                     <MarkdownContent
                       content={formatOverviewForDisplay(content.overview)}
                       compactOnMobile
+                      unitLayout
                     />
                   ) : (
                     <p className="text-muted-foreground text-center py-8">No overview available.</p>
@@ -853,8 +854,8 @@ export default function UnitView() {
             {/* 2. Vocabulary */}
             <TabsContent value="vocabulary" className="mt-6">
               <Card>
-                <CardHeader className="max-md:hidden">
-                  <CardTitle>{tUnit("unit.section.vocabulary.title")}</CardTitle>
+                <CardHeader>
+                  <CardTitle className="font-heading text-[22px] font-bold">{tUnit("unit.section.vocabulary.title")}</CardTitle>
                   <CardDescription>{tUnit("unit.section.vocabulary.desc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -869,7 +870,7 @@ export default function UnitView() {
                       <div className="space-y-10">
                         {vocabularyGroupsForUnitView.groups.map((group) => (
                           <div key={group.title}>
-                            <h3 className="text-lg font-semibold mb-4">{group.title}</h3>
+                            <h3 className="mb-4 text-[20px] font-semibold">{group.title}</h3>
                             <VocabularyDictionaryTable
                               contentLanguage={contentLng}
                               rows={group.rows}
@@ -897,13 +898,14 @@ export default function UnitView() {
                     <MarkdownContent
                       content={content.vocabulary.replace(/^##\s+[^\n]+\n+/, "")}
                       compactOnMobile
+                      unitLayout
                     />
                   ) : (
                     <p className="text-center py-8 text-muted-foreground">No vocabulary loaded.</p>
                   )}
                   <div className="mt-6 flex md:justify-end">
                     <Link href={`/vocabulary?unit=${unitNumber}`} className="w-full md:w-auto">
-                      <Button className="w-full md:w-auto">{tUnit("unit.practiceInVocabTrainer")}</Button>
+                      <Button variant="outline" className="w-full md:w-auto">{tUnit("unit.practiceInVocabTrainer")}</Button>
                     </Link>
                   </div>
                 </CardContent>
@@ -917,8 +919,8 @@ export default function UnitView() {
             {/* 3. Grammar */}
             <TabsContent value="grammar" className="mt-6">
               <Card>
-                <CardHeader className="max-md:hidden">
-                  <CardTitle>{tUnit("unit.section.grammar.title")}</CardTitle>
+                <CardHeader>
+                  <CardTitle className="font-heading text-[22px] font-bold">{tUnit("unit.section.grammar.title")}</CardTitle>
                   <CardDescription>{tUnit("unit.section.grammar.desc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -927,13 +929,14 @@ export default function UnitView() {
                       <MarkdownContent
                         content={content.grammar.replace(/^##\s+[^\n]+\n+/, "")}
                         compactOnMobile
+                        unitLayout
                       />
                       <div
                         role="button"
                         tabIndex={0}
                         onClick={() => openBuddyModal(t("buddy.prefill.explainGrammar", { unit: unitNumber }), unitNumber)}
                         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(t("buddy.prefill.explainGrammar", { unit: unitNumber }), unitNumber)}
-                        className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4 transition-colors hover:bg-[color:var(--blue-soft)]"
+                        className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--muted)] p-4 transition-colors hover:bg-[color:var(--muted)]"
                       >
                         <BrainMark className="h-8 w-9 shrink-0" />
                         <div className="flex-1 min-w-0">
@@ -957,8 +960,8 @@ export default function UnitView() {
             {/* 4. Phrases */}
             <TabsContent value="phrases" className="mt-6">
               <Card>
-                <CardHeader className="max-md:hidden">
-                  <CardTitle>{tUnit("unit.section.phrases.title")}</CardTitle>
+                <CardHeader>
+                  <CardTitle className="font-heading text-[22px] font-bold">{tUnit("unit.section.phrases.title")}</CardTitle>
                   <CardDescription>{tUnit("unit.section.phrases.desc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -975,7 +978,7 @@ export default function UnitView() {
                         tabIndex={0}
                         onClick={() => openBuddyModal(t("buddy.prefill.practicePhrases", { unit: unitNumber }), unitNumber)}
                         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(t("buddy.prefill.practicePhrases", { unit: unitNumber }), unitNumber)}
-                        className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4 transition-colors hover:bg-[color:var(--blue-soft)]"
+                        className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--muted)] p-4 transition-colors hover:bg-[color:var(--muted)]"
                       >
                         <BrainMark className="h-8 w-9 shrink-0" />
                         <div className="flex-1 min-w-0">
@@ -999,8 +1002,8 @@ export default function UnitView() {
             {/* 5. Dialogues */}
             <TabsContent value="dialogues" className="mt-6">
               <Card>
-                <CardHeader className="max-md:hidden">
-                  <CardTitle>{tUnit("unit.section.dialogues.title")}</CardTitle>
+                <CardHeader>
+                  <CardTitle className="font-heading text-[22px] font-bold">{tUnit("unit.section.dialogues.title")}</CardTitle>
                   <CardDescription>{tUnit("unit.section.dialogues.desc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -1017,7 +1020,7 @@ export default function UnitView() {
                         tabIndex={0}
                         onClick={() => openBuddyModal(t("buddy.prefill.practiceDialogues", { unit: unitNumber }), unitNumber)}
                         onKeyDown={(e) => e.key === "Enter" && openBuddyModal(t("buddy.prefill.practiceDialogues", { unit: unitNumber }), unitNumber)}
-                        className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4 transition-colors hover:bg-[color:var(--blue-soft)]"
+                        className="mt-6 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--muted)] p-4 transition-colors hover:bg-[color:var(--muted)]"
                       >
                         <BrainMark className="h-8 w-9 shrink-0" />
                         <div className="flex-1 min-w-0">
@@ -1041,8 +1044,8 @@ export default function UnitView() {
             {/* 6. Interactive Test */}
             <TabsContent value="test" className="mt-6">
               <Card>
-                <CardHeader className="max-md:hidden">
-                  <CardTitle>{tUnit("unit.section.exercises.title")}</CardTitle>
+                <CardHeader>
+                  <CardTitle className="font-heading text-[22px] font-bold">{tUnit("unit.section.exercises.title")}</CardTitle>
                   <CardDescription>{tUnit("unit.section.exercises.desc")}</CardDescription>
                 </CardHeader>
                 <CardContent>

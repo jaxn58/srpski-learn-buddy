@@ -47,7 +47,7 @@ function TabsTrigger({
           "disabled:pointer-events-none disabled:opacity-50",
           "text-[color:var(--ink-soft)]",
           "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--blue)]",
-          "data-[state=active]:bg-[color:var(--gold)] data-[state=active]:text-[color:var(--on-gold)] data-[state=active]:shadow-none",
+          "data-[state=active]:bg-[color:var(--paper)] data-[state=active]:text-[color:var(--ink)] data-[state=active]:shadow-[inset_0_-3px_0_0_var(--red)]",
           // Icons follow text color automatically (currentColor)
           "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-']):not([class*='h-'])]:size-4",
         ].join(" "),

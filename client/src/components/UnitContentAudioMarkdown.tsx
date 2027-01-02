@@ -179,7 +179,7 @@ function AudioTable({
 
   return (
     <>
-    <div className="my-4 divide-y overflow-hidden rounded-lg border border-border bg-card md:hidden">
+    <div className="lw-data-table my-4 divide-y divide-[color:var(--line)] md:hidden">
       {bodyRows.map((rowNode, rowIdx) => {
         const cells: any[] = Array.isArray(rowNode?.children)
           ? rowNode.children.filter(
@@ -261,21 +261,21 @@ function AudioTable({
         );
       })}
     </div>
-    <div className="my-6 hidden overflow-x-auto rounded-lg border border-border shadow-none md:block">
-      <table className="min-w-full divide-y divide-border">
-        <thead className="bg-[color:var(--blue-soft)]">
+    <div className="lw-data-table my-6 hidden overflow-x-auto shadow-none md:block">
+      <table className="min-w-full divide-y divide-[color:var(--line)]">
+        <thead className="bg-[color:var(--muted)]">
           <tr>
             {headers.map((h, idx) => (
               <th
                 key={idx}
-                className="px-4 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-semibold text-foreground uppercase tracking-wider"
+                className="px-4 py-2 text-left text-sm font-semibold text-[color:var(--ink-soft)]"
               >
                 {h}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/50 bg-card">
+        <tbody className="divide-y divide-[color:var(--line)] bg-[color:var(--paper)]">
           {bodyRows.map((rowNode, rowIdx) => {
             const cells: any[] = Array.isArray(rowNode?.children)
               ? rowNode.children.filter(
@@ -296,7 +296,7 @@ function AudioTable({
                   const showSpinner = !!cellHash && loadingTextHash === cellHash;
 
                   return (
-                    <td key={cellIdx} className="px-4 py-3 align-top text-sm text-foreground md:px-6 md:py-4">
+                    <td key={cellIdx} className="px-4 py-3 align-top text-sm text-foreground">
                       {hasAudioText ? (
                         <div className="flex items-start gap-2">
                           <Button
@@ -390,9 +390,9 @@ export function UnitContentAudioMarkdown({ content, unitNumber, language, conten
             h1: ({ children }) => (
               <h1 className="mt-10 mb-4 border-b pb-2 text-3xl font-bold text-foreground first:mt-0 max-md:mt-6 max-md:mb-2.5 max-md:text-2xl">{children}</h1>
             ),
-            h2: ({ children }) => <h2 className="mt-8 mb-3 text-2xl font-bold text-foreground first:mt-0 max-md:mt-5 max-md:mb-2 max-md:text-lg">{children}</h2>,
-            h3: ({ children }) => <h3 className="mt-7 mb-2 text-xl font-semibold text-foreground first:mt-0 max-md:mt-4 max-md:mb-1.5 max-md:text-base">{children}</h3>,
-            h4: ({ children }) => <h4 className="mt-6 mb-2 text-lg font-semibold text-foreground first:mt-0 max-md:mt-4 max-md:mb-1.5 max-md:text-[15px]">{children}</h4>,
+            h2: ({ children }) => <h2 className="mt-8 mb-3 text-[20px] font-semibold text-foreground first:mt-0">{children}</h2>,
+            h3: ({ children }) => <h3 className="mt-7 mb-2 text-[20px] font-semibold text-foreground first:mt-0">{children}</h3>,
+            h4: ({ children }) => <h4 className="mt-6 mb-2 text-[18px] font-semibold text-foreground first:mt-0">{children}</h4>,
             h5: ({ children }) => <h5 className="mt-5 mb-2 text-[17px] font-semibold text-foreground first:mt-0 max-md:mt-3 max-md:mb-1.5 max-md:text-sm">{children}</h5>,
             p: ({ children }) => <p className="mb-4 text-foreground leading-7 max-md:mb-2.5 max-md:text-[15px] max-md:leading-[1.4]">{children}</p>,
             ul: ({ children }) => <ul className="mb-4 list-disc list-outside space-y-2 pl-6 max-md:mb-2.5 max-md:space-y-1">{children}</ul>,

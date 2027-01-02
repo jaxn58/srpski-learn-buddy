@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Check, XCircle } from "lucide-react";
-import { MasteryStarMark } from "@/components/illustrations/appMarks";
 import { toast } from "sonner";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { MasteryIndicator, MistakesIndicator } from "@/components/vocabulary/VocabularyDictionaryIndicators";
@@ -340,6 +339,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
             content={sanitizeTestIntroduction(testIntro.testIntroduction)}
             className="text-[color:var(--ink-soft)]"
             compactOnMobile
+            unitLayout
           />
         </div>
       )}
@@ -354,7 +354,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
           <div key={category} className="space-y-6">
             {/* Category Title */}
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold mb-2">
+              <h2 className="mb-2 text-[20px] font-semibold">
                 {tUnit(`unit.exerciseCategory.${category}`, category.replace(/([A-Z])/g, " $1").trim())}
               </h2>
               {instructions && (
@@ -365,8 +365,8 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
             </div>
             
             {/* Questions (Vocabulary-like table with Mastery/Mistakes columns) */}
-            <div className="overflow-hidden rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)]">
-              <div className="grid grid-cols-[1fr] items-center gap-3 border-b border-[color:var(--line-soft)] bg-[color:var(--bg)] px-4 py-2 text-sm font-medium text-muted-foreground sm:grid-cols-[1fr_140px_120px]">
+            <div className="lw-data-table">
+              <div className="lw-data-table-head grid grid-cols-[1fr] items-center gap-3 sm:grid-cols-[1fr_160px_120px_56px]">
                 <div title="Question & answer">{tUnit("unit.tab.exercises")}</div>
                 <div className="hidden sm:block text-center" title="Progress toward mastery (3 correct)">
                   {tUnit("unit.vocabTable.mastery")}
@@ -374,6 +374,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                 <div className="hidden sm:block text-center" title="Incorrect attempts">
                   {tUnit("unit.vocabTable.mistakes")}
                 </div>
+                <div className="hidden sm:block" />
               </div>
 
               {categoryQuestions.map((q) => {
@@ -470,13 +471,12 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                 return (
                   <div
                     key={q.questionId}
-                    className="grid grid-cols-[1fr] sm:grid-cols-[1fr_140px_120px] items-start gap-3 px-4 py-3 transition-colors hover:bg-accent/3 border-b last:border-b-0"
+                    className="lw-data-table-row grid grid-cols-[1fr] sm:grid-cols-[1fr_160px_120px_56px] items-start gap-3 transition-colors hover:bg-accent/3"
                   >
                     <div className="min-w-0">
                       <div className="flex items-start gap-2">
                         <div className="shrink-0 flex items-center gap-2 pt-0.5">
                           <span className="font-medium text-muted-foreground">{q.order}.</span>
-                          {isMastered && <MasteryStarMark className="h-4 w-4" />}
                         </div>
                         <div className="min-w-0 flex-1 space-y-2">
                           {/* Question text */}
@@ -488,8 +488,8 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                           {renderAnswerInput()}
 
                           <div className="flex items-center gap-3 sm:hidden">
-                            <MasteryIndicator correctCount={correctAttempts} mastered={isMastered} />
-                            {incorrectAttempts > 0 && <MistakesIndicator count={incorrectAttempts} />}
+                            <MasteryIndicator correctCount={correctAttempts} mastered={isMastered} variant="dictionary" />
+                            <MistakesIndicator count={incorrectAttempts} variant="dictionary" />
                           </div>
 
                           {/* Hint */}
@@ -536,12 +536,14 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                     </div>
 
                     <div className="hidden sm:flex pt-0.5 justify-center">
-                      <MasteryIndicator correctCount={correctAttempts} mastered={isMastered} />
+                      <MasteryIndicator correctCount={correctAttempts} mastered={isMastered} variant="dictionary" />
                     </div>
 
                     <div className="hidden sm:flex pt-0.5 justify-center">
-                      <MistakesIndicator count={incorrectAttempts} />
+                      <MistakesIndicator count={incorrectAttempts} variant="dictionary" />
                     </div>
+
+                    <div className="hidden sm:block" />
                   </div>
                 );
               })}
@@ -554,7 +556,7 @@ export function InteractiveTest({ unitNumber, language, preferPublished }: Inter
                   <Button 
                     onClick={() => checkCategoryAnswers(category)} 
                     disabled={!allAnswered}
-                    className="h-11 w-full bg-primary hover:bg-primary/90 sm:w-auto"
+                    className="h-11 w-full bg-primary hover:bg-primary/90 sm:w-auto disabled:opacity-100 disabled:border disabled:border-[color:var(--line-soft)] disabled:bg-[color:var(--paper)] disabled:text-[color:var(--ink-soft)] disabled:hover:bg-[color:var(--paper)]"
                   >
                     Check Answers
                   </Button>

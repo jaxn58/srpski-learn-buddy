@@ -98,24 +98,24 @@
 }
 
 :root {
-  /* Approved mockup palette, 29.12.2026. Serbian flag colours, slightly toned down. */
-  --bg: #FBF4E8;
-  --paper: #FFFCF6;
+  /* Palette "Warmes Leinen", 02.01.2027. Serbian flag colours, slightly toned down. */
+  --bg: #F9F3EA;
+  --paper: #FFFCF8;
   --ink: #3B2A22;
   --ink-soft: #6B564A;
-  --line: #E6D7C3;
+  --line: #E0D4C4;
   --red: #C8453F;
   --red-deep: #A8362F;
-  --red-soft: #F7D9D4;
+  --red-soft: #F8DFDC;
   --blue: #2F5D8C;
   --blue-deep: #234A73;
-  --blue-soft: #D9E4F0;
+  --blue-soft: #DDE7F2;
   --gold: #F3C64F;
   --gold-deep: #8A6410;
-  --gold-soft: #FBEBC0;
+  --gold-soft: #F7ECD4;
   --on-gold: #3B2A22;
   --green: #2F7A4B;
-  --green-soft: #DDEEDD;
+  --green-soft: #DFEFE2;
   --purple: #6D4C9A;
   --purple-soft: #E7DDF3;
   --stroke: #3B2A22;
@@ -124,14 +124,14 @@
   --flag-blue: #A6BDD8;
   --flag-white: #FFF9EF;
   --flag-gold: #F1D69B;
-  --nav: #FFFCF6;
+  --nav: #FFFCF8;
   --shadow-ink: none;
   --shadow-btn: none;
   --shadow-continue: 2px 2px 0 color-mix(in srgb, #3B2A22 80%, transparent);
   --shadow-soft: 0 6px 18px rgba(59, 42, 34, 0.12);
   --outline-width: 1px;
   --outline-hero: 1.5px;
-  --line-soft: color-mix(in srgb, #3B2A22 18%, transparent);
+  --line-soft: color-mix(in srgb, #3B2A22 19%, transparent);
   --radius-hero: 20px;
   --radius-card: 16px;
   --radius-btn: 10px;
@@ -142,44 +142,44 @@
   --serbian-red-from: #C8453F;
   --serbian-red-to: #A8362F;
 
-  --form-focus-border: color-mix(in oklch, var(--red) 55%, var(--border));
-  --form-focus-ring: color-mix(in oklch, var(--red) 35%, transparent);
+  --form-focus-border: color-mix(in srgb, #2F5D8C 60%, var(--line));
+  --form-focus-ring: color-mix(in srgb, #2F5D8C 28%, transparent);
 
   --primary: #2F5D8C;
   --primary-foreground: #FFFFFF;
   --secondary: #2F5D8C;
-  --secondary-foreground: #FFFCF6;
+  --secondary-foreground: #FFFCF8;
   --brand-blue: var(--blue);
-  --brand-blue-foreground: #FFFCF6;
+  --brand-blue-foreground: #FFFCF8;
   --brand-blue-soft: var(--blue-soft);
   --brand-blue-soft-border: color-mix(in srgb, var(--blue) 28%, var(--paper));
   --brand-blue-strong-text: var(--blue-deep);
   --accent: #F3C64F;
   --accent-foreground: #3B2A22;
   --sidebar-primary: #C8453F;
-  --sidebar-primary-foreground: #FFFCF6;
+  --sidebar-primary-foreground: #FFFCF8;
   --chart-1: #C8453F;
   --chart-2: #2F5D8C;
   --chart-3: #F3C64F;
-  --chart-4: #FFFCF6;
+  --chart-4: #FFFCF8;
   --chart-5: #A8362F;
   --radius: 1.15rem;
-  --background: #FBF4E8;
+  --background: #F9F3EA;
   --foreground: #3B2A22;
-  --card: #FFFCF6;
+  --card: #FFFCF8;
   --card-foreground: #3B2A22;
-  --popover: #FFFCF6;
+  --popover: #FFFCF8;
   --popover-foreground: #3B2A22;
-  --muted: #F3E8D6;
+  --muted: #F0E7DA;
   --muted-foreground: #6B564A;
   --destructive: #A8362F;
-  --destructive-foreground: #FFFCF6;
-  --border: color-mix(in srgb, #3B2A22 18%, transparent);
-  --input: #E6D7C3;
+  --destructive-foreground: #FFFCF8;
+  --border: color-mix(in srgb, #3B2A22 19%, transparent);
+  --input: #E0D4C4;
   --ring: #2F5D8C;
-  --sidebar: #FFFCF6;
+  --sidebar: #FFFCF8;
   --sidebar-foreground: #3B2A22;
-  --sidebar-accent: #F3E8D6;
+  --sidebar-accent: #F0E7DA;
   --sidebar-accent-foreground: #3B2A22;
   --sidebar-border: #3B2A22;
   --sidebar-ring: #2F5D8C;
@@ -768,7 +768,57 @@
   }
 }
 .lw-continue {
+  background-color: var(--red) !important;
+  color: #ffffff !important;
+  border-color: var(--red-deep) !important;
   box-shadow: var(--shadow-continue);
+}
+.lw-continue:hover {
+  background-color: var(--red-deep) !important;
+  color: #ffffff !important;
+}
+.lw-continue:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.cl-formButtonPrimary {
+  background-color: var(--red) !important;
+  color: #ffffff !important;
+  border-color: var(--red-deep) !important;
+}
+.cl-formButtonPrimary:hover {
+  background-color: var(--red-deep) !important;
+  color: #ffffff !important;
+}
+.lw-current-unit {
+  background-color: var(--paper);
+  border: 2px solid var(--red);
+}
+.lw-current-unit-label {
+  color: var(--red-deep);
+  font-weight: 700;
+}
+.lw-data-table {
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+.lw-data-table-head {
+  background: var(--muted);
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 16px;
+}
+.lw-data-table-row {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.lw-data-table-row:last-child {
+  border-bottom: 0;
 }
 .lw-focus:focus-visible,
 :focus-visible {

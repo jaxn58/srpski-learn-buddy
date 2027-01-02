@@ -384,7 +384,7 @@ export default function Units() {
                                     locked
                                       ? "opacity-60 cursor-not-allowed border-dashed"
                                       : isCurrent
-                                        ? "cursor-pointer bg-[color:var(--gold-soft)] hover:border-[color:var(--blue)]"
+                                        ? "lw-current-unit cursor-pointer border-2 border-[color:var(--red)] bg-[color:var(--paper)] hover:border-[color:var(--red)]"
                                         : "cursor-pointer hover:border-[color:var(--blue)]"
                                   }`}
                                 >
@@ -405,7 +405,7 @@ export default function Units() {
                                         </Badge>
                                       )}
                                       {isCurrent && !isCompleted && !locked && (
-                                        <Badge variant="default">{t("dashboard.currentLessonBadge")}</Badge>
+                                        <span className="lw-current-unit-label text-sm">{t("dashboard.currentLessonBadge")}</span>
                                       )}
                                       {locked && (
                                         <Badge variant="outline" className="gap-1 text-[color:var(--ink-soft)]">

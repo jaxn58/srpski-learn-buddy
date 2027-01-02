@@ -40,7 +40,7 @@ export function PageFolderTabs({
               "relative -mb-[1.5px] h-auto flex-none rounded-none rounded-t-[12px] border-0 border-b-[3px] border-transparent",
               "bg-transparent px-[22px] py-[11px] font-heading text-base font-bold text-[color:var(--ink-soft)] shadow-none",
               "hover:text-[color:var(--ink)]",
-              "data-[state=active]:border-b-[color:var(--ink)] data-[state=active]:bg-[color:var(--gold)]",
+              "data-[state=active]:border-b-[color:var(--red)] data-[state=active]:bg-[color:var(--paper)]",
               "data-[state=active]:font-extrabold data-[state=active]:text-[color:var(--ink)] data-[state=active]:shadow-none",
               "max-md:min-w-0 max-md:flex-1 max-md:px-2 max-md:py-2.5 max-md:text-[15px]"
             )}
