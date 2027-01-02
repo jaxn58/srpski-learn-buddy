@@ -13,7 +13,13 @@ import {
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { Send, MessageSquarePlus, Zap, Paperclip, Loader2, Square, FileDown } from "lucide-react";
+import { Loader2, Square } from "lucide-react";
+import {
+  ExportPdfMark,
+  NewChatMark,
+  SendMark,
+} from "@/components/illustrations/appMarks";
+import { AttachmentsMark, EnergyMark } from "@/components/illustrations/featureMarks";
 import { BrainMark } from "@/components/illustrations/BrainMark";
 import { toast } from "sonner";
 import { useCallback, useEffect, useRef, useState, useMemo } from "react";
@@ -789,7 +795,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
               aria-label={t('chat.modal.newChat')}
               className="h-11 shrink-0 px-2 text-sm font-normal sm:px-2.5"
             >
-              <MessageSquarePlus className="h-4 w-4 sm:h-3 sm:w-3 sm:mr-1.5 shrink-0" />
+              <NewChatMark className="h-4 w-4 sm:h-3 sm:w-3 sm:mr-1.5 shrink-0" />
               <span className="hidden sm:inline">{t('chat.modal.newChat')}</span>
             </Button>
             {currentSessionId && currentSession && (
@@ -806,7 +812,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                 }
                 aria-label={t('chat.modal.exportPdf')}
               >
-                <FileDown className="h-4 w-4" />
+                <ExportPdfMark className="h-4 w-4" />
               </Button>
             )}
           </div>
@@ -829,7 +835,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                 }
                 aria-label={t('chat.modal.exportPdf')}
               >
-                <FileDown className="h-4 w-4" />
+                <ExportPdfMark className="h-4 w-4" />
                 <span className="hidden sm:inline">{t('chat.modal.exportPdf')}</span>
               </Button>
             </div>
@@ -858,7 +864,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                     <p className="text-sm text-muted-foreground">{t("buddy.modeSelect.compactDesc", "3-4 sentences, essentials only")}</p>
                     {compactEstimate && !compactEstimate.unlimited && (
                       <p className="mt-2 flex items-center gap-1 text-sm font-medium tabular-nums text-[color:var(--green)]">
-                        <Zap className="h-3 w-3 shrink-0" />
+                        <EnergyMark className="h-3 w-3 shrink-0" scale={1.16} />
                         ≈ {compactEstimate.costMin === compactEstimate.costMax
                           ? compactEstimate.costMin
                           : `${compactEstimate.costMin}\u2013${compactEstimate.costMax}`} Energy
@@ -875,7 +881,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                     </p>
                     {detailedEstimate && !detailedEstimate.unlimited && (
                       <p className="mt-2 flex items-center gap-1 text-sm font-medium tabular-nums text-[color:var(--ink)]">
-                        <Zap className="h-3 w-3 shrink-0" />
+                        <EnergyMark className="h-3 w-3 shrink-0" scale={1.16} />
                         ≈ {detailedEstimate.costMin === detailedEstimate.costMax
                           ? detailedEstimate.costMin
                           : `${detailedEstimate.costMin}\u2013${detailedEstimate.costMax}`} Energy
@@ -1062,7 +1068,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                         const analysisCost = formatEnergyRange(upcomingEnergyEstimate);
                         return analysisCost ? (
                           <span className="inline-flex items-center gap-1 text-sm tabular-nums text-muted-foreground">
-                            <Zap className="h-3 w-3 shrink-0" />
+                            <EnergyMark className="h-3 w-3 shrink-0" scale={1.16} />
                             {t('chat.attachHint.analysisCost', {
                               cost: analysisCost,
                               defaultValue: '≈ {{cost}} Energy to analyze',
@@ -1118,7 +1124,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                       >
                         {isUploading
                           ? <Loader2 className="h-4 w-4 animate-spin" />
-                          : <Paperclip className="h-4 w-4" />}
+                          : <AttachmentsMark className="h-4 w-4" />}
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent
@@ -1212,7 +1218,7 @@ export function ChatModal({ isOpen, onClose, prefillText, unitNumber }: ChatModa
                           })
                       : undefined}
                   >
-                    <Send className="h-4 w-4" />
+                    <SendMark className="h-4 w-4" />
                   </Button>
                 )}
               </div>

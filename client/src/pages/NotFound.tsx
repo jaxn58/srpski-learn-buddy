@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Home } from "lucide-react";
+import { HomeMark, NotFoundMark } from "@/components/illustrations/appMarks";
 import { useLocation } from "wouter";
 import { AppFooter } from "@/components/AppFooter";
 import { useTranslation } from "react-i18next";
@@ -21,7 +21,7 @@ export default function NotFound() {
             <div className="flex justify-center mb-6">
               <div className="relative">
                 <div className="absolute inset-0 bg-destructive/10 rounded-full animate-pulse" />
-                <AlertCircle className="relative h-16 w-16 text-destructive" />
+                <NotFoundMark className="relative h-16 w-16" />
               </div>
             </div>
 
@@ -40,7 +40,7 @@ export default function NotFound() {
               className="flex flex-col sm:flex-row gap-3 justify-center"
             >
               <Button onClick={handleGoHome}>
-                <Home className="w-4 h-4 mr-2" />
+                <HomeMark className="w-4 h-4 mr-2" />
                 {t("notFound.goHome")}
               </Button>
             </div>

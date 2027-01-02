@@ -1,6 +1,21 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Info, CheckCircle, CheckCircle2, Award, Unlock, Lightbulb, Target, TrendingUp, BarChart3, Check, Calendar, RotateCcw, Star, Activity } from "lucide-react";
+import { Check } from "lucide-react";
+import {
+  ActivityMark,
+  AwardMark,
+  CalendarMark,
+  ChartBarsMark,
+  CheckCircleMark,
+  CelebrateMark,
+  InfoMark,
+  LightbulbMark,
+  LockOpenMark,
+  MasteryStarMark,
+  RepeatMark,
+  TargetMark,
+  TrendUpMark,
+} from "@/components/illustrations/appMarks";
 
 interface GamificationModalProps {
   trigger?: React.ReactNode;
@@ -12,7 +27,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
       <DialogTrigger asChild>
         {trigger || (
           <Button variant="outline" size="sm" className="min-h-11 gap-2">
-            <Info className="h-4 w-4" />
+            <InfoMark className="h-4 w-4" />
             How does XP work?
           </Button>
         )}
@@ -30,7 +45,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
           {/* Progressive XP System */}
           <div>
             <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-[color:var(--blue)]" />
+              <TrendUpMark className="h-5 w-5" />
               Progressive XP System
             </h3>
             <p className="text-sm text-muted-foreground mb-4">
@@ -39,7 +54,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
             <div className="space-y-3">
               <div className="flex items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--green-soft)] p-3">
                 <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--paper)]">
-                  <CheckCircle className="h-5 w-5 text-[color:var(--green)]" />
+                  <CheckCircleMark className="h-5 w-5" />
                 </div>
                 <div className="flex-1">
                   <div className="font-semibold text-[color:var(--ink)]">First Time Correct</div>
@@ -48,7 +63,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
               </div>
               <div className="flex items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-3">
                 <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--paper)]">
-                  <CheckCircle2 className="h-5 w-5 text-[color:var(--blue)]" />
+                  <CheckCircleMark className="h-5 w-5" />
                 </div>
                 <div className="flex-1">
                   <div className="font-semibold text-[color:var(--ink)]">Second Time Correct</div>
@@ -57,7 +72,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
               </div>
               <div className="flex items-center gap-3 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-3">
                 <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[color:var(--paper)]">
-                  <Award className="h-5 w-5 text-[color:var(--gold-deep)]" />
+                  <AwardMark className="h-5 w-5" />
                 </div>
                 <div className="flex-1">
                   <div className="font-semibold text-[color:var(--ink)]">Third Time Correct (Mastered!)</div>
@@ -76,7 +91,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
           {/* How to Unlock the Next Unit - NEW */}
           <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4">
             <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold">
-              <Unlock className="h-5 w-5 text-[color:var(--gold-deep)]" />
+              <LockOpenMark className="h-5 w-5" />
               How to Unlock the Next Unit
             </h3>
             <div className="space-y-2 text-sm">
@@ -104,7 +119,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
           {/* Why Progressive XP? */}
           <div>
             <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-              <Lightbulb className="h-5 w-5 text-[color:var(--blue)]" />
+              <LightbulbMark className="h-5 w-5" />
               Why Progressive XP?
             </h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
@@ -130,7 +145,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
           {/* Example */}
           <div className="rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--paper)] p-4">
             <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold">
-              <BarChart3 className="h-5 w-5 text-[color:var(--blue)]" />
+              <ChartBarsMark className="h-5 w-5" />
               Example: Unit 1 (23 Words)
             </h3>
             <div className="space-y-2 text-sm">
@@ -152,7 +167,7 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
               </div>
               <div className="flex justify-between border-t border-[color:var(--line-soft)] pt-2 text-lg font-bold text-[color:var(--ink)]">
                 <span>Total Possible XP:</span>
-                <span>805 XP! 🎉</span>
+                <span className="inline-flex items-center gap-1">805 XP! <CelebrateMark className="h-[22px] w-[22px]" /></span>
               </div>
             </div>
           </div>
@@ -160,24 +175,24 @@ export function GamificationModal({ trigger }: GamificationModalProps) {
           {/* Tips */}
           <div>
             <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-              <Target className="h-5 w-5 text-[color:var(--green)]" />
+              <TargetMark className="h-5 w-5" />
               Pro Tips
             </h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <Calendar className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
+                <CalendarMark className="mt-0.5 h-4 w-4 flex-shrink-0" />
                 <span>Practice daily for best results - consistency is key!</span>
               </li>
               <li className="flex items-start gap-2">
-                <RotateCcw className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--ink-soft)]" />
+                <RepeatMark className="mt-0.5 h-4 w-4 flex-shrink-0" />
                 <span>Review words multiple times to earn maximum XP</span>
               </li>
               <li className="flex items-start gap-2">
-                <Star className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--gold-deep)]" />
+                <MasteryStarMark className="mt-0.5 h-4 w-4 flex-shrink-0" />
                 <span>Master all words in a unit to unlock full XP potential</span>
               </li>
               <li className="flex items-start gap-2">
-                <Activity className="h-4 w-4 text-[color:var(--green)] flex-shrink-0 mt-0.5" />
+                <ActivityMark className="h-4 w-4 flex-shrink-0 mt-0.5" />
                 <span>Watch your XP grow - every correct answer counts!</span>
               </li>
             </ul>

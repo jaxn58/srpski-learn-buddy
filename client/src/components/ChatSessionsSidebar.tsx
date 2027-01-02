@@ -5,7 +5,15 @@ import { Input } from "@/components/ui/input";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc } from "../../../convex/_generated/dataModel";
-import { MessageSquarePlus, MessageSquare, Archive, RotateCcw, Trash2, MoreHorizontal, Pencil, CheckSquare, FileDown, Folder, Library } from "lucide-react";
+import { RotateCcw, Trash2, MoreHorizontal, Pencil, CheckSquare } from "lucide-react";
+import {
+  ArchiveMark,
+  ExportPdfMark,
+  FeedbackMark,
+  NewChatMark,
+  StorageMark,
+} from "@/components/illustrations/appMarks";
+import { KnowledgeBaseMark } from "@/components/illustrations/featureMarks";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatDateEU } from "@/lib/utils";
 import { toast } from "sonner";
@@ -255,14 +263,14 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
           className="min-h-11 w-full bg-primary text-sm text-primary-foreground hover:bg-primary/90"
           size="sm"
         >
-          <MessageSquarePlus className="h-4 w-4 mr-2" />
+          <NewChatMark className="h-4 w-4 mr-2" />
           {t("chatSessions.button.newChat")}
         </Button>
 
         {canUseLibrary && (
           <Button variant="outline" className="min-h-11 w-full text-sm" size="sm" asChild>
             <Link href="/library">
-              <Library className="h-4 w-4 mr-2" />
+              <KnowledgeBaseMark className="h-4 w-4 mr-2" scale={1.26} />
               {t("sidebar.myLibrary")}
             </Link>
           </Button>
@@ -271,7 +279,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
         {canUseLibrary && folders && folders.length > 0 && (
           <Select value={folderFilter} onValueChange={setFolderFilter}>
             <SelectTrigger className="h-11 text-sm">
-              <Folder className="h-3.5 w-3.5 mr-2 shrink-0" />
+              <StorageMark className="h-3.5 w-3.5 mr-2 shrink-0" />
               <SelectValue placeholder={t("chatLibrary.sidebar.filterFolders")} />
             </SelectTrigger>
             <SelectContent>
@@ -295,7 +303,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
           className="min-h-11 w-full text-sm"
           size="sm"
         >
-          <Archive className="h-3 w-3 mr-2" />
+          <ArchiveMark className="h-3 w-3 mr-2" />
           {showArchived ? t("chatSessions.toggle.hideArchive") : t("chatSessions.toggle.showArchive")}
         </Button>
       </div>
@@ -332,7 +340,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
                 )}
                 onClick={() => !isRenaming && !isProcessing && handleSelect(id)}
               >
-                <MessageSquare
+                <FeedbackMark
                   className={cn(
                     "h-4 w-4 flex-shrink-0",
                     isActive ? "text-[color:var(--on-gold)]" : "text-muted-foreground"
@@ -396,7 +404,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
                         onSelect={() => void exportSession(session._id, session.title)}
                         className="cursor-pointer"
                       >
-                        <FileDown className="h-4 w-4 mr-2" />
+                        <ExportPdfMark className="h-4 w-4 mr-2" />
                         {t("chatLibrary.export.action")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
@@ -411,7 +419,7 @@ export function ChatSessionsSidebar({ currentSessionId, onSelectSession, onNewCh
                         onSelect={() => handleDelete(id)}
                         className="cursor-pointer text-destructive focus:text-destructive"
                       >
-                        <Archive className="h-4 w-4 mr-2" />
+                        <ArchiveMark className="h-4 w-4 mr-2" />
                         {t("chatSessions.action.archive", "Archive")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>

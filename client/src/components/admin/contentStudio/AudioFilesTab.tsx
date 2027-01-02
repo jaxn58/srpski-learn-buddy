@@ -22,7 +22,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
-import { Loader2, Trash2, Volume2, MessageSquare, Music } from "lucide-react";
+import { Loader2, Trash2, MessageSquare, Music } from "lucide-react";
+import { AudioMark } from "@/components/illustrations/featureMarks";
 
 // Local shapes for Convex query results (return types are lost through
 // TS2589 @ts-ignore workarounds in convex/audioAdmin.ts).
@@ -149,7 +150,7 @@ export function AudioFilesTab() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <Volume2 className="h-3.5 w-3.5" /> {t("admin.contentStudio.audio.vocabularyAudio", "Vocabulary audio")}
+                <AudioMark className="h-3.5 w-3.5" scale={1.2} /> {t("admin.contentStudio.audio.vocabularyAudio", "Vocabulary audio")}
               </span>
             </CardTitle>
           </CardHeader>
@@ -185,7 +186,7 @@ export function AudioFilesTab() {
                 </span>
                 <div className="flex items-center gap-2 ml-auto mr-4">
                   <Badge variant="secondary" className="text-xs">
-                    <Volume2 className="h-3 w-3 mr-1" />
+                    <AudioMark className="h-3 w-3 mr-1" scale={1.15} />
                     {mod.totalVocabAudio}
                   </Badge>
                   <Badge variant="secondary" className="text-xs">
@@ -224,7 +225,7 @@ export function AudioFilesTab() {
                             </span>
                             <div className="flex items-center gap-2 ml-auto mr-4">
                               <Badge variant="outline" className="text-[11px]">
-                                <Volume2 className="h-3 w-3 mr-1" />
+                                <AudioMark className="h-3 w-3 mr-1" scale={1.15} />
                                 {unit.vocabWithAudio}/{unit.vocabTotal}
                               </Badge>
                               <Badge variant="outline" className="text-[11px]">
@@ -410,7 +411,7 @@ function UnitAudioDetail({
       {data.vocabAudio.length > 0 && (
         <div>
           <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
-            <Volume2 className="h-4 w-4" />
+            <AudioMark className="h-4 w-4" scale={1.15} />
             {t("admin.contentStudio.audio.vocabularyAudioWithCount", {
               defaultValue: "Vocabulary audio ({{n}})",
               n: data.vocabAudio.length,

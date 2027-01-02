@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { HardDrive } from "lucide-react";
+import { StorageMark } from "@/components/illustrations/appMarks";
 import { toast } from "sonner";
 
 const MB = 1024 * 1024;
@@ -83,7 +83,7 @@ export function StorageQuotaConfigCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <HardDrive className="h-4 w-4 text-muted-foreground" />
+          <StorageMark className="h-4 w-4" />
           {t("adminStorage.quotaConfig.title")}
         </CardTitle>
         <CardDescription>{t("adminStorage.quotaConfig.subtitle")}</CardDescription>

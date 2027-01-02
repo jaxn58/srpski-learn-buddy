@@ -48,24 +48,16 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn, formatDateEU } from "@/lib/utils";
 import { getFolderMoveOptions, type LibraryFolder } from "@/lib/libraryTree";
 import {
-  FileText,
-  FolderInput,
-  Image,
   Loader2,
   MoreHorizontal,
   Pencil,
-  Search,
   Trash2,
 } from "lucide-react";
+import { DictionaryMark, SearchMark, StorageMark } from "@/components/illustrations/appMarks";
 import { useIsMobile } from "@/hooks/useMobile";
 
 const ALLOWED_EXTENSIONS = [".pdf", ".txt", ".md", ".jpg", ".jpeg", ".png", ".webp"];
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
-
-function fileIcon(fileType: string) {
-  if (fileType.startsWith("image/")) return Image;
-  return FileText;
-}
 
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -274,7 +266,7 @@ export function DocumentList({
       <div className="flex flex-col gap-2 px-4 py-2 shrink-0">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative flex-1 min-w-0">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+            <SearchMark className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2" />
             <Input
               className="h-11 pl-8 text-sm"
               placeholder={t("knowledgeBase.searchPlaceholder")}
@@ -350,7 +342,7 @@ export function DocumentList({
 
       {!results.length ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-2 min-h-[240px] text-center px-6">
-          <FileText className="h-10 w-10 text-muted-foreground/40" />
+          <DictionaryMark className="h-10 w-10" />
           <p className="text-sm font-medium text-foreground">{t("knowledgeBase.empty.title")}</p>
           <p className="text-sm text-muted-foreground max-w-sm">{t("knowledgeBase.empty.hint")}</p>
           {uploadInputId && !uploadDisabled ? (
@@ -376,7 +368,7 @@ export function DocumentList({
           <ScrollArea className="flex-1 min-h-0">
             <Table>
               <TableHeader className="sticky top-0 z-10 bg-muted/30 backdrop-blur-sm">
-                <TableRow className="h-10 hover:bg-transparent border-0">
+                <TableRow className="h-10 hover:bg-transparent border-b border-[color:var(--line)]">
                   <TableHead className="w-8">
                     <Checkbox
                       checked={allSelected ? true : indeterminate ? "indeterminate" : false}
@@ -409,7 +401,6 @@ export function DocumentList({
               <TableBody>
                 {results.map((doc) => {
                   const idStr = doc._id as string;
-                  const Icon = fileIcon(doc.fileType);
                   const isSelected = selectedDocumentId === idStr;
                   const isRenaming = renamingId === idStr;
                   const isDragging = dragDocumentId === idStr;
@@ -440,12 +431,6 @@ export function DocumentList({
                       </TableCell>
                       <TableCell className="py-2.5">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <Icon
-                            className={cn(
-                              "h-4 w-4 shrink-0",
-                              isSelected ? "text-[color:var(--blue)]" : "text-muted-foreground"
-                            )}
-                          />
                           {isRenaming ? (
                             <Input
                               value={renameValue}
@@ -464,7 +449,7 @@ export function DocumentList({
                             <span className="truncate text-sm font-medium">{doc.fileName}</span>
                           )}
                         </div>
-                        <p className="sm:hidden text-sm text-muted-foreground mt-1 pl-6">
+                        <p className="sm:hidden text-sm text-muted-foreground mt-1">
                           {formatSize(doc.fileSizeBytes)} · {formatDateEU(doc._creationTime)}
                         </p>
                       </TableCell>
@@ -516,7 +501,7 @@ export function DocumentList({
                             </DropdownMenuItem>
                             <DropdownMenuSub>
                               <DropdownMenuSubTrigger>
-                                <FolderInput className="h-4 w-4 mr-2" />
+                                <StorageMark className="h-4 w-4 mr-2" />
                                 {t("knowledgeBase.actions.moveToFolder")}
                               </DropdownMenuSubTrigger>
                               <DropdownMenuSubContent>

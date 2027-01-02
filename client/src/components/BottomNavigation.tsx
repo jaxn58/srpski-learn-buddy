@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Layers, LayoutDashboard, TrendingUp } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
+import { HomeMark, TrendUpMark } from "@/components/illustrations/appMarks";
+import { CourseMark, VocabularyMark } from "@/components/illustrations/featureMarks";
 import { useFeatureAccess, canUseBuddy, canUseLearning } from "@/hooks/useFeatureAccess";
 import {
   isPrimaryNavItemActive,
@@ -12,11 +13,11 @@ import {
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<PrimaryNavId, ReactNode> = {
-  home: <LayoutDashboard className="h-5 w-5" aria-hidden="true" />,
-  learn: <Layers className="h-5 w-5" aria-hidden="true" />,
-  vocabulary: <BookOpen className="h-5 w-5" aria-hidden="true" />,
+  home: <HomeMark className="h-5 w-5" />,
+  learn: <CourseMark className="h-5 w-5" scale={1.31} />,
+  vocabulary: <VocabularyMark className="h-5 w-5" scale={1.14} />,
   aiBuddy: <BrainMark className="h-5 w-6" />,
-  progress: <TrendingUp className="h-5 w-5" aria-hidden="true" />,
+  progress: <TrendUpMark className="h-5 w-5" />,
 };
 
 export function BottomNavigation() {

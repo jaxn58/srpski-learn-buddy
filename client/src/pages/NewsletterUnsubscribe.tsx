@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import { api } from "../../../convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertTriangle, Check, Loader2, Home, MailX } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
+import { HomeMark, WarningMark } from "@/components/illustrations/appMarks";
 import { Link } from "wouter";
 import { AppFooter } from "@/components/AppFooter";
 
@@ -103,12 +104,12 @@ export default function NewsletterUnsubscribe() {
               )}
               {lng && bundleReady && status === "confirm" && (
                 <div className="rounded-full bg-[color:var(--gold-soft)] p-3">
-                  <MailX className="h-12 w-12 text-[color:var(--gold-deep)]" />
+                  <WarningMark className="h-12 w-12" />
                 </div>
               )}
               {lng && bundleReady && status === "error" && (
                 <div className="rounded-full bg-[color:var(--red-soft)] p-3">
-                  <AlertTriangle className="h-12 w-12 text-[color:var(--red-deep)]" />
+                  <WarningMark className="h-12 w-12" />
                 </div>
               )}
             </div>
@@ -184,7 +185,7 @@ export default function NewsletterUnsubscribe() {
 
             <Link href="/">
               <Button variant="outline" className="w-full">
-                <Home className="mr-2 h-4 w-4" />
+                <HomeMark className="mr-2 h-4 w-4" />
                 {tr("newsletter.unsubscribe.backHome")}
               </Button>
             </Link>

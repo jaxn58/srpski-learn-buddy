@@ -12,7 +12,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { SparklesMark } from "@/components/illustrations/appMarks";
 import { toast } from "sonner";
 import { BRIEF_EXPERT_FIELD_IDS, parseBriefText, renderBriefText, type BriefFields } from "@shared/contentStudio/briefTemplate";
 
@@ -108,7 +109,7 @@ export function BriefAssistant({ unitNumber, moduleNumber, currentBrief, onApply
       {!hideHeader && (
         <div className="min-w-0">
           <Label className="flex items-center gap-2 text-base font-semibold">
-            <Sparkles className="h-4 w-4 text-primary" />
+            <SparklesMark className="h-4 w-4" />
             {t(`${I18N}.title`, "Briefing assistant")}
           </Label>
           <p className="text-sm text-muted-foreground mt-0.5">{t(`${I18N}.subtitle`)}</p>
@@ -117,7 +118,7 @@ export function BriefAssistant({ unitNumber, moduleNumber, currentBrief, onApply
 
       <div className="flex items-center gap-3 flex-wrap">
         <Button className="h-11" onClick={() => run(false)} disabled={disabled || busy || !numbersValid || !fieldsReady}>
-          {busy && questions.length === 0 ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+          {busy && questions.length === 0 ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <SparklesMark className="mr-2 h-4 w-4" />}
           {hasExpertFields ? t(`${I18N}.update`, "Update briefing") : t(`${I18N}.draft`, "Create briefing")}
         </Button>
         {!numbersValid && <span className="text-sm text-muted-foreground">{t(`${I18N}.needNumbers`, "Set module and unit number first.")}</span>}

@@ -6,7 +6,8 @@ import { Progress } from "@/components/ui/progress";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "wouter";
-import { Lock, BookOpen, Star } from "lucide-react";
+import { CourseMark } from "@/components/illustrations/featureMarks";
+import { MasteryStarMark, UnitLockMark } from "@/components/illustrations/appMarks";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { AnimatedPage, AnimatedItem } from "@/components/AnimatedPage";
@@ -302,7 +303,7 @@ export default function Units() {
                       </Badge>
                       {isModuleLocked && (
                         <Badge variant="outline" className="gap-1 bg-muted/20 px-2 py-1 text-sm text-[color:var(--ink-soft)]">
-                          <Lock className="h-3 w-3" />
+                          <UnitLockMark className="h-3 w-3" />
                           {t("units.locked")}
                         </Badge>
                       )}
@@ -399,7 +400,7 @@ export default function Units() {
                                       )}
                                       {isMastered && !locked && (
                                         <Badge className="border-[color:var(--gold)] bg-[color:var(--gold)] text-[color:var(--on-gold)] hover:bg-[color:var(--gold)]">
-                                          <Star className="mr-1 h-3 w-3 text-[color:var(--on-gold)]" fill="currentColor" strokeWidth={0} />
+                                          <MasteryStarMark className="mr-1 h-3 w-3" />
                                           {t("common.mastered")}
                                         </Badge>
                                       )}
@@ -408,7 +409,7 @@ export default function Units() {
                                       )}
                                       {locked && (
                                         <Badge variant="outline" className="gap-1 text-[color:var(--ink-soft)]">
-                                          <Lock className="h-3 w-3" />
+                                          <UnitLockMark className="h-3 w-3" />
                                           {t("units.locked")}
                                         </Badge>
                                       )}
@@ -429,7 +430,7 @@ export default function Units() {
                                     </ul>
                                     {locked && (
                                       <div className="flex items-center gap-2 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--bg)] p-2 text-sm text-[color:var(--ink-soft)]">
-                                        <BookOpen className="h-4 w-4 text-[color:var(--ink-soft)]" />
+                                        <CourseMark className="h-4 w-4" scale={1.31} />
                                         <span>{t("units.unlockBeta")}</span>
                                       </div>
                                     )}

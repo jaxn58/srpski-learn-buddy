@@ -1,4 +1,5 @@
-﻿import { ChevronRight, MessageCircle } from "lucide-react";
+﻿import { ChevronRight } from "lucide-react";
+import { FeedbackMark } from "@/components/illustrations/appMarks";
 import { BrainMark } from "@/components/illustrations/BrainMark";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -73,7 +74,7 @@ export function BuddyHelpHint(props: BuddyHelpHintProps) {
           onKeyDown={(e) => e.key === "Enter" && openBuddyModal("", parsedUnit)}
           className="mt-3 inline-flex items-center gap-2 rounded-lg border border-muted bg-muted/30 px-3 py-2 cursor-pointer hover:bg-muted/50 transition-colors"
         >
-          <MessageCircle className="h-4 w-4 text-muted-foreground shrink-0" />
+          <FeedbackMark className="h-4 w-4 text-muted-foreground shrink-0" />
           <p className="text-xs text-muted-foreground leading-tight">
             {t("buddy.alreadyAsked", "Already explained by Learn Buddy")}
           </p>

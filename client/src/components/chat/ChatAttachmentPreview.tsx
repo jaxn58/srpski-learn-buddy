@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "convex/react";
 import { useTranslation } from "react-i18next";
-import { FileText } from "lucide-react";
+import { DictionaryMark } from "@/components/illustrations/appMarks";
 import { api } from "../../../../convex/_generated/api";
 import type { Id } from "../../../../convex/_generated/dataModel";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -119,7 +119,7 @@ export function ChatAttachmentPreview({
         className
       )}
     >
-      <FileText className="h-3.5 w-3.5 shrink-0 opacity-80" />
+      <DictionaryMark className="h-3.5 w-3.5 shrink-0" />
       <span className="truncate max-w-[200px]">{displayName}</span>
     </a>
   );
@@ -172,7 +172,7 @@ export function ChatPendingAttachment({
           : "bg-muted text-foreground"
       )}
     >
-      <FileText className="h-3 w-3 shrink-0" />
+      <DictionaryMark className="h-3 w-3 shrink-0" />
       <span className="truncate max-w-[180px]">{fileName}</span>
       <button
         type="button"
@@ -207,7 +207,7 @@ export function ChatUploadChip({
 
   return (
     <div className="flex items-center gap-1.5 rounded-full bg-[color:var(--blue-soft)] px-3 py-1 text-sm text-[color:var(--ink)]">
-      <FileText className="h-3 w-3 shrink-0" />
+      <DictionaryMark className="h-3 w-3 shrink-0" />
       {failed ? (
         <button
           type="button"

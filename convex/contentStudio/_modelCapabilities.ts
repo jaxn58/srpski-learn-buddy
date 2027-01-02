@@ -22,6 +22,8 @@
  *     Gemini 2.5 Flash-Lite. Gemini 3.x rejects both.
  *   - Gemini 3.x thinking is controlled with `thinking_level`. On the
  *     OpenAI-compatible endpoint, `reasoning_effort` maps onto that level.
+ *     `reasoning_effort` and a custom `thinking_config` overlap, so a request
+ *     may carry only one of them.
  *   - Starting with Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.8 Flash
  *     and later models, `temperature` is deprecated and must not be sent.
  *     Gemini 3.1 models still accept it; Google recommends leaving the default.
@@ -151,13 +153,6 @@ function thinkingLevelForEffort(
 
 export type GeminiThinkingRequestParams = {
   reasoning_effort?: ReasoningEffort;
-  extra_body?: {
-    google: {
-      thinking_config: {
-        thinking_level: GeminiThinkingLevel;
-      };
-    };
-  };
 };
 
 /**
@@ -166,8 +161,10 @@ export type GeminiThinkingRequestParams = {
  * provider, non-thinking model, or an unsupported "none" request).
  *
  * Gemini 2.5 uses `reasoning_effort` (mapped to thinking_budget).
- * Gemini 3.x uses `thinking_level`; `reasoning_effort` is also set because the
- * compatibility layer maps that field onto `thinking_level`.
+ * Gemini 3.x also uses `reasoning_effort`, which the compatibility layer maps
+ * onto `thinking_level`. A custom `thinking_config` is not added: Google
+ * rejects a request that carries both fields.
+ * Source: https://ai.google.dev/gemini-api/docs/openai ("Thinking")
  */
 export function buildReasoningParams(
   provider: string,
@@ -183,14 +180,7 @@ export function buildReasoningParams(
   if (isGemini3Model(provider, resolved)) {
     const level = thinkingLevelForEffort(resolved, reasoningEffort);
     if (!level) return {};
-    return {
-      reasoning_effort: level,
-      extra_body: {
-        google: {
-          thinking_config: { thinking_level: level },
-        },
-      },
-    };
+    return { reasoning_effort: level };
   }
   if (reasoningEffort === "minimal") {
     return { reasoning_effort: "low" };

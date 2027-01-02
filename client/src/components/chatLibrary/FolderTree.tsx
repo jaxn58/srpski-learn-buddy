@@ -6,18 +6,12 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   ChevronRight,
-  Folder,
-  FolderOpen,
-  FolderPlus,
-  FolderSymlink,
-  Inbox,
   Pencil,
   Trash2,
   MoreHorizontal,
-  FileDown,
   Loader2,
-  Archive,
 } from "lucide-react";
+import { ArchiveMark, ExportPdfMark, InboxMark, StorageMark } from "@/components/illustrations/appMarks";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "@/hooks/useMobile";
 import {
@@ -29,12 +23,17 @@ import {
 import {
   buildFolderTree,
   canDeleteFolder,
+  getFolderPath,
   isRootFolder,
   nextDefaultFolderName,
   type FolderTreeNode,
   type LibraryFolder,
 } from "@/lib/libraryTree";
-import { LibraryTreeRow, LibraryTreeSectionLabel } from "@/components/library/LibraryTreeRow";
+import {
+  LibraryTreeRow,
+  LibraryTreeSectionLabel,
+  libraryTreeMenuButtonClass,
+} from "@/components/library/LibraryTreeRow";
 
 export type { LibraryFolder as ChatFolder };
 
@@ -115,6 +114,12 @@ function FolderRow({
   const [expanded, setExpanded] = useState(true);
   const idStr = node._id;
   const isSelected = sectionActive && selectedFolderId === node._id;
+  const isAncestor =
+    sectionActive &&
+    !isSelected &&
+    selectedFolderId !== "uncategorized" &&
+    selectedFolderId !== "__archived__" &&
+    getFolderPath(selectedFolderId, folders).some((seg) => seg.id === node._id);
   const count = itemCounts[idStr] ?? 0;
   const deletable = canDeleteFolder(idStr, folders, directItemCounts);
   const directCount = directItemCounts[idStr] ?? 0;
@@ -152,16 +157,19 @@ function FolderRow({
         isMobile={isMobile}
         rowClassName={cn(
           isSelected
-            ? "library-accent-bg text-[color:var(--blue)] font-medium"
-            : "text-foreground/90 hover:bg-muted/70",
+            ? "library-tree-row-selected"
+            : isAncestor
+              ? "library-tree-row-ancestor"
+              : "text-foreground/90",
           isDragOver &&
             "ring-2 library-accent-ring ring-inset bg-[color-mix(in_oklch,var(--serbian-blue-from)_5%,transparent)]"
         )}
         chevronHidden={!hasChildren}
+        icon={<StorageMark className="h-4 w-4 shrink-0" />}
         chevron={
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-sm hover:bg-muted/80 md:h-5 md:w-5"
+            className="flex h-11 w-3.5 items-center justify-center rounded-sm hover:bg-muted/80 md:h-5 md:w-3.5"
             onClick={(e) => {
               e.stopPropagation();
               setExpanded((v) => !v);
@@ -175,15 +183,6 @@ function FolderRow({
               )}
             />
           </button>
-        }
-        icon={
-          isSelected ? (
-            <FolderOpen className="h-4 w-4 shrink-0 text-[color:var(--blue)]" />
-          ) : isMainFolder ? (
-            <Folder className="h-4 w-4 shrink-0 text-muted-foreground" />
-          ) : (
-            <FolderSymlink className="h-4 w-4 shrink-0 text-muted-foreground" />
-          )
         }
         label={
           <button
@@ -220,8 +219,9 @@ function FolderRow({
                   variant="ghost"
                   size="icon"
                   className={cn(
-                    "shrink-0 focus-visible:opacity-100",
-                    isMobile ? "h-11 w-11 opacity-60" : "h-6 w-6 opacity-0 group-hover:opacity-100"
+                    libraryTreeMenuButtonClass(isMobile),
+                    "focus-visible:opacity-100",
+                    isMobile ? "opacity-60" : "opacity-0 group-hover:opacity-100"
                   )}
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -236,7 +236,7 @@ function FolderRow({
                       onCreateSubfolder(node._id);
                     }}
                   >
-                    <FolderSymlink className="h-4 w-4 mr-2" />
+                    <StorageMark className="h-4 w-4 mr-2" />
                     {t("chatLibrary.folder.newSubfolder")}
                   </DropdownMenuItem>
                 )}
@@ -255,7 +255,7 @@ function FolderRow({
                     {isExporting ? (
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                     ) : (
-                      <FileDown className="h-4 w-4 mr-2" />
+                      <ExportPdfMark className="h-4 w-4 mr-2" />
                     )}
                     {isExporting
                       ? t("chatLibrary.export.bulkProgress")
@@ -406,7 +406,7 @@ export function FolderTree({
             )}
             onClick={() => void handleInstantCreate(undefined)}
           >
-            <FolderPlus className="h-3.5 w-3.5" />
+            <StorageMark className="h-3.5 w-3.5" />
             {t("chatLibrary.folder.newMainFolder")}
           </Button>
         </div>
@@ -416,23 +416,25 @@ export function FolderTree({
         className={cn(
           "flex-1",
           "[&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full",
-          embedded ? "px-0" : "px-2",
+          embedded
+            ? "px-0 [&>[data-slot=scroll-area-viewport]]:pr-0"
+            : "px-2",
           compact && !embedded ? "max-h-none" : embedded ? "max-h-none" : "max-h-[420px]"
         )}
       >
-        <div role="tree" aria-label={t("chatLibrary.foldersHeading")} className="w-full min-w-0 max-w-full space-y-0.5 pb-2">
+        <div role="tree" aria-label={t("chatLibrary.foldersHeading")} className="w-full min-w-0 max-w-full pb-2">
           <LibraryTreeRow
             role="treeitem"
             depth={0}
             isMobile={isMobile}
             chevronHidden
+            icon={<InboxMark className="h-4 w-4 shrink-0" />}
             rowClassName={cn(
               isUncategorizedSelected
-                ? "library-accent-bg text-[color:var(--blue)] font-medium"
-                : "text-foreground/90 hover:bg-muted/70",
+                ? "library-tree-row-selected"
+                : "text-foreground/90",
               isUncategorizedDragOver && "ring-2 library-accent-ring ring-inset"
             )}
-            icon={<Inbox className="h-4 w-4 shrink-0 text-muted-foreground" />}
             label={<span className="truncate">{t("chatLibrary.uncategorized")}</span>}
             count={uncategorizedCount}
             actions={
@@ -443,8 +445,9 @@ export function FolderTree({
                       variant="ghost"
                       size="icon"
                       className={cn(
-                        "shrink-0 focus-visible:opacity-100",
-                        isMobile ? "h-11 w-11 opacity-60" : "h-6 w-6 opacity-0 group-hover:opacity-100"
+                        libraryTreeMenuButtonClass(isMobile),
+                        "focus-visible:opacity-100",
+                        isMobile ? "opacity-60" : "opacity-0 group-hover:opacity-100"
                       )}
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -464,7 +467,7 @@ export function FolderTree({
                       {isExportingUncategorized ? (
                         <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                       ) : (
-                        <FileDown className="h-4 w-4 mr-2" />
+                        <ExportPdfMark className="h-4 w-4 mr-2" />
                       )}
                       {isExportingUncategorized
                         ? t("chatLibrary.export.bulkProgress")
@@ -530,12 +533,12 @@ export function FolderTree({
                 depth={0}
                 isMobile={isMobile}
                 chevronHidden
+                icon={<ArchiveMark className="h-4 w-4 shrink-0" />}
                 rowClassName={cn(
                   sectionActive && selectedFolderId === archiveEntry.id
-                    ? "library-accent-bg text-[color:var(--blue)] font-medium"
-                    : "text-foreground/90 hover:bg-muted/70"
+                    ? "library-tree-row-selected"
+                    : "text-foreground/90"
                 )}
-                icon={<Archive className="h-4 w-4 shrink-0 text-muted-foreground" />}
                 label={<span className="truncate">{archiveEntry.label}</span>}
                 count={archiveEntry.count}
                 onClick={() => onSelectFolder(archiveEntry.id)}

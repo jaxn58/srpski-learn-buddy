@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
+import { WarningMark } from "@/components/illustrations/appMarks";
 import { Component, ReactNode } from "react";
 import i18n from "@/i18n";
 
@@ -27,10 +28,7 @@ class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="flex items-center justify-center min-h-screen p-8 bg-background">
           <div className="flex flex-col items-center w-full max-w-2xl p-8">
-            <AlertTriangle
-              size={48}
-              className="text-destructive mb-6 flex-shrink-0"
-            />
+            <WarningMark className="mb-6 h-12 w-12 flex-shrink-0" />
 
             <h2 className="text-xl mb-4">{i18n.t("errors.unexpected.title")}</h2>
 

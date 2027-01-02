@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Archive, FolderInput, Loader2, Trash2, X } from "lucide-react";
+import { Loader2, Trash2, X } from "lucide-react";
+import { StorageMark } from "@/components/illustrations/appMarks";
+import { ArchiveMark } from "@/components/illustrations/appMarks";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -51,7 +53,7 @@ export function LibraryBulkBar({
 
   if (selectedCount === 0) return null;
 
-  const DeleteIcon = deleteIcon === "archive" ? Archive : Trash2;
+  const DeleteIcon = deleteIcon === "archive" ? ArchiveMark : Trash2;
 
   return (
     <div
@@ -85,7 +87,7 @@ export function LibraryBulkBar({
               {isProcessing ? (
                 <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
               ) : (
-                <FolderInput className="h-3.5 w-3.5 mr-1.5" />
+                <StorageMark className="h-3.5 w-3.5 mr-1.5" />
               )}
               {t("myLibrary.bulk.moveToFolder")}
             </Button>

@@ -1,6 +1,14 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { treeRowPaddingLeft } from "@/components/library/libraryTreeLayout";
+import {
+  TREE_CHEVRON_SLOT,
+  TREE_COUNT_WIDTH,
+  TREE_ICON_NAME_GAP,
+  TREE_ICON_SIZE,
+  TREE_MENU_SIZE,
+  TREE_MENU_SIZE_MOBILE,
+  treeNestedPaddingLeft,
+} from "@/components/library/libraryTreeLayout";
 
 type LibraryTreeRowProps = {
   depth?: number;
@@ -9,7 +17,7 @@ type LibraryTreeRowProps = {
   isMobile?: boolean;
   chevron?: ReactNode;
   chevronHidden?: boolean;
-  icon: ReactNode;
+  icon?: ReactNode;
   label: ReactNode;
   count?: ReactNode;
   actions?: ReactNode;
@@ -20,6 +28,42 @@ type LibraryTreeRowProps = {
   role?: string;
   "aria-expanded"?: boolean;
 };
+
+export function libraryTreeMenuButtonClass(isMobile: boolean): string {
+  return cn(
+    "shrink-0 text-muted-foreground hover:text-foreground",
+    isMobile ? "h-11 w-11" : "h-7 w-7"
+  );
+}
+
+export function LibraryTreeCount({ children }: { children: ReactNode }) {
+  return (
+    <span
+      className="library-tree-count shrink-0 pr-2 text-right text-sm font-normal tabular-nums text-[color:var(--ink-soft)]"
+      style={{ width: TREE_COUNT_WIDTH }}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function LibraryTreeMenuSlot({
+  isMobile,
+  children,
+}: {
+  isMobile: boolean;
+  children?: ReactNode;
+}) {
+  const size = isMobile ? TREE_MENU_SIZE_MOBILE : TREE_MENU_SIZE;
+  return (
+    <span
+      className="flex shrink-0 items-center justify-center"
+      style={{ width: size, height: size }}
+    >
+      {children}
+    </span>
+  );
+}
 
 export function LibraryTreeRow({
   depth = 0,
@@ -44,11 +88,11 @@ export function LibraryTreeRow({
       {...(role !== undefined ? { role } : {})}
       {...(ariaExpanded !== undefined ? { "aria-expanded": ariaExpanded } : {})}
       className={cn(
-        "group flex h-11 w-full min-w-0 items-center gap-0.5 rounded-[10px] pr-1 text-sm transition-colors duration-200 ease-out cursor-default select-none md:h-10 md:text-[13px]",
+        "library-tree-row group mt-0.5 flex h-11 w-full min-w-0 items-center gap-0 rounded-[8px] pr-1 text-sm transition-colors duration-200 ease-out cursor-default select-none md:h-10 md:text-[13px]",
         rowClassName,
         className
       )}
-      style={{ paddingLeft: `${treeRowPaddingLeft(depth)}px` }}
+      style={{ paddingLeft: `${treeNestedPaddingLeft(depth)}px` }}
       onClick={onClick}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
@@ -56,25 +100,41 @@ export function LibraryTreeRow({
     >
       <span
         className={cn(
-          "flex shrink-0 items-center justify-center",
-          chevronHidden ? "h-11 w-5 md:h-5 md:w-5" : "h-11 w-11 md:h-5 md:w-5",
+          "flex h-11 shrink-0 items-center justify-center md:h-5",
           chevronHidden && "invisible"
         )}
+        style={{ width: TREE_CHEVRON_SLOT }}
       >
         {chevron}
       </span>
 
-      <span className="shrink-0 flex h-4 w-4 items-center justify-center">{icon}</span>
-
-      <div className="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-left">{label}</div>
-
-      {count !== undefined && count !== null && (
-        <span className="shrink-0 pr-0.5 text-sm tabular-nums text-muted-foreground">
-          {count}
+      {icon ? (
+        <span
+          className="library-tree-icon flex shrink-0 items-center justify-center"
+          style={{ width: TREE_ICON_SIZE, height: TREE_ICON_SIZE }}
+        >
+          {icon}
         </span>
-      )}
+      ) : null}
 
-      {actions}
+      <div
+        className="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-left"
+        style={{ marginLeft: TREE_ICON_NAME_GAP }}
+      >
+        {label}
+      </div>
+
+      <span className="flex shrink-0">
+        <LibraryTreeMenuSlot isMobile={isMobile}>{actions}</LibraryTreeMenuSlot>
+      </span>
+
+      <span className="ml-0.5 flex shrink-0">
+        {count !== undefined && count !== null ? (
+          <LibraryTreeCount>{count}</LibraryTreeCount>
+        ) : (
+          <LibraryTreeCount>{null}</LibraryTreeCount>
+        )}
+      </span>
     </div>
   );
 }
@@ -86,8 +146,8 @@ type LibraryTreeSectionLabelProps = {
 
 export function LibraryTreeSectionLabel({ children, className }: LibraryTreeSectionLabelProps) {
   return (
-    <div className={cn("px-2 pt-2 pb-1", className)}>
-      <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+    <div className={cn("mt-1 border-t border-[color:var(--line)] px-2 pt-2 pb-1", className)}>
+      <p className="text-sm font-semibold uppercase tracking-wider text-[color:var(--ink-soft)]">
         {children}
       </p>
     </div>

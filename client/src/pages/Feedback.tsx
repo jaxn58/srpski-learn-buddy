@@ -8,7 +8,17 @@ import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 // Sidebar import removed
-import { ChevronDown, ChevronUp, MessageSquare } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import type { ReactNode } from "react";
+import {
+  BugMark,
+  CelebrateMark,
+  FeedbackMark,
+  LightbulbMark,
+  MasteryStarMark,
+  NoteMark,
+  SparklesMark,
+} from "@/components/illustrations/appMarks";
 import { useState } from "react";
 import { Link } from "wouter";
 import {
@@ -119,6 +129,7 @@ export default function Feedback() {
       toast.success(t('feedback.success.title'), {
         description: t('feedback.success.desc'),
         duration: 5000,
+        icon: <CelebrateMark className="h-5 w-5" />,
       });
 
       setFeedback({ type: "other", title: "", description: "" });
@@ -130,11 +141,11 @@ export default function Feedback() {
     }
   };
 
-  const typeLabels: Record<string, string> = {
-    bug: `🐛 ${t('feedback.type.bug')}`,
-    feature: `✨ ${t('feedback.type.feature')}`,
-    improvement: `💡 ${t('feedback.type.improvement')}`,
-    other: `📝 ${t('feedback.type.other')}`
+  const typeLabels: Record<string, ReactNode> = {
+    bug: <span className="inline-flex items-center gap-1"><BugMark className="h-4 w-4" />{t('feedback.type.bug')}</span>,
+    feature: <span className="inline-flex items-center gap-1"><SparklesMark className="h-4 w-4" />{t('feedback.type.feature')}</span>,
+    improvement: <span className="inline-flex items-center gap-1"><LightbulbMark className="h-4 w-4" />{t('feedback.type.improvement')}</span>,
+    other: <span className="inline-flex items-center gap-1"><NoteMark className="h-4 w-4" />{t('feedback.type.other')}</span>,
   };
 
   const statusColors: Record<string, string> = {
@@ -180,7 +191,7 @@ export default function Feedback() {
       <div className="mx-auto max-w-6xl space-y-8">
         <div className="space-y-2">
           <div className="flex items-center gap-3">
-            <MessageSquare className="h-7 w-7 text-primary" />
+            <FeedbackMark className="h-7 w-7" />
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">{t('feedback.title')}</h1>
           </div>
           <p className="text-sm md:text-base text-muted-foreground max-w-2xl">
@@ -459,7 +470,7 @@ export default function Feedback() {
           <div className="grid gap-4 lg:col-span-2 lg:self-start lg:sticky lg:top-24">
             <Card className="border bg-muted/20">
               <CardHeader>
-                <div className="text-3xl mb-2">💡</div>
+                <LightbulbMark className="mb-2 h-8 w-8" />
                 <CardTitle className="text-lg">{t('feedback.suggestions.title')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
@@ -477,7 +488,7 @@ export default function Feedback() {
 
             <Card className="border bg-muted/20">
               <CardHeader>
-                <div className="text-3xl mb-2">🐛</div>
+                <BugMark className="mb-2 h-8 w-8" />
                 <CardTitle className="text-lg">{t('feedback.bugReports.title')}</CardTitle>
               </CardHeader>
               <CardContent>
@@ -489,7 +500,7 @@ export default function Feedback() {
 
             <Card className="border bg-muted/20">
               <CardHeader>
-                <div className="text-3xl mb-2">⭐</div>
+                <MasteryStarMark className="mb-2 h-8 w-8" />
                 <CardTitle className="text-lg">{t('feedback.general.title')}</CardTitle>
               </CardHeader>
               <CardContent>

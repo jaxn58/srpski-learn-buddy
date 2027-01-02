@@ -17,7 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Shield, Eye } from "lucide-react";
+import { Eye } from "lucide-react";
+import { ShieldMark } from "@/components/illustrations/appMarks";
 import { Link } from "wouter";
 import { toast } from "sonner";
 import { formatDateTimeEU } from "@/lib/utils";
@@ -139,7 +140,7 @@ export default function WishlistManagement() {
         <div className="container py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Shield className="h-6 w-6 text-primary" />
+              <ShieldMark className="h-6 w-6" />
               <h1 className="text-xl font-bold">{t("wishlistManagement.title")}</h1>
             </div>
             <Link href="/admin">

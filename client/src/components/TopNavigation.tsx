@@ -4,29 +4,34 @@ import { useTranslation } from "react-i18next";
 import {
   BookOpen,
   ChevronDown,
-  Database,
   FileText,
-  LayoutDashboard,
   LogOut,
   Mail,
   Menu,
-  MessageCircle,
-  MessageSquare,
   ScrollText,
   Send,
-  Sparkles,
-  Trophy,
-  TrendingUp,
-  UserCircle,
-  Users,
-  Layers,
-  Moon,
   Sun,
-  Lock,
   ListTodo,
   ChevronRight,
-  Library,
 } from "lucide-react";
+import {
+  DarkModeMark,
+  DictionaryMark,
+  FeedbackMark,
+  HomeMark,
+  SparklesMark,
+  StorageMark,
+  TrendUpMark,
+  UnitLockMark,
+  UserMark,
+  WishlistMark,
+} from "@/components/illustrations/appMarks";
+import {
+  CourseMark,
+  KnowledgeBaseMark,
+  ProgressMark,
+  VocabularyMark,
+} from "@/components/illustrations/featureMarks";
 
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useFeatureAccess, canUseLearning, canUseBuddy, canUseChatLibrary } from "@/hooks/useFeatureAccess";
@@ -81,11 +86,11 @@ type NavItem = {
 };
 
 const PRIMARY_NAV_ICONS: Record<PrimaryNavId, ReactNode> = {
-  home: <LayoutDashboard className="h-4 w-4" />,
-  learn: <Layers className="h-4 w-4" />,
-  vocabulary: <BookOpen className="h-4 w-4" />,
+  home: <HomeMark className="h-4 w-4" />,
+  learn: <CourseMark className="h-4 w-4" scale={1.31} />,
+  vocabulary: <VocabularyMark className="h-4 w-4" scale={1.14} />,
   aiBuddy: <BrainMark className="h-5 w-6" />,
-  progress: <TrendingUp className="h-4 w-4" />,
+  progress: <TrendUpMark className="h-4 w-4" />,
 };
 
 type DbModuleForQuickSwitch = {
@@ -326,22 +331,22 @@ export function TopNavigation() {
       {
         label: t("sidebar.viewAllWords"),
         href: "/vocabulary-list",
-        icon: <FileText className="h-4 w-4" />,
+        icon: <DictionaryMark className="h-4 w-4" />,
       },
       {
         label: t("sidebar.leaderboards"),
         href: "/leaderboards",
-        icon: <Trophy className="h-4 w-4" />,
+        icon: <ProgressMark className="h-4 w-4" />,
       },
       {
         label: t("sidebar.sendFeedback"),
         href: "/feedback",
-        icon: <MessageSquare className="h-4 w-4" />,
+        icon: <FeedbackMark className="h-4 w-4" />,
       },
       {
         label: t("sidebar.wishlist"),
         href: "/wishlist",
-        icon: <ListTodo className="h-4 w-4" />,
+        icon: <WishlistMark className="h-4 w-4" />,
       },
     ],
     [t]
@@ -351,14 +356,14 @@ export function TopNavigation() {
     () => [
       {
         title: t("sidebar.userManagement"),
-        icon: <Users className="h-4 w-4" />,
+        icon: <UserMark className="h-4 w-4" />,
         items: [
-          { label: t("sidebar.userManagement"), href: "/admin", icon: <Users className="h-4 w-4" /> },
-          { label: t("sidebar.waitlist"), href: "/admin/waitlist", icon: <Users className="h-4 w-4" /> },
+          { label: t("sidebar.userManagement"), href: "/admin", icon: <UserMark className="h-4 w-4" /> },
+          { label: t("sidebar.waitlist"), href: "/admin/waitlist", icon: <UserMark className="h-4 w-4" /> },
           {
             label: t("sidebar.subscriptionAnalytics"),
             href: "/admin/subscription-analytics",
-            icon: <TrendingUp className="h-4 w-4" />,
+            icon: <TrendUpMark className="h-4 w-4" />,
           },
         ],
       },
@@ -368,21 +373,21 @@ export function TopNavigation() {
         items: [
           { label: t("sidebar.emailTemplates"), href: "/admin/email-templates", icon: <Mail className="h-4 w-4" /> },
           { label: t("sidebar.newsletter"), href: "/admin/newsletter", icon: <Send className="h-4 w-4" /> },
-          { label: t("sidebar.feedback"), href: "/admin/feedback", icon: <MessageCircle className="h-4 w-4" /> },
+          { label: t("sidebar.feedback"), href: "/admin/feedback", icon: <FeedbackMark className="h-4 w-4" /> },
           { label: t("sidebar.wishlist"), href: "/admin/wishlist", icon: <ListTodo className="h-4 w-4" /> },
         ],
       },
       {
         title: t("sidebar.contentAndSystem"),
-        icon: <Database className="h-4 w-4" />,
+        icon: <StorageMark className="h-4 w-4" />,
         items: [
-          { label: t("sidebar.promptAdmin"), href: "/admin/prompt", icon: <Sparkles className="h-4 w-4" /> },
-          { label: t("sidebar.chatAdmin", "Chat Admin"), href: "/admin/chat", icon: <MessageCircle className="h-4 w-4" /> },
+          { label: t("sidebar.promptAdmin"), href: "/admin/prompt", icon: <SparklesMark className="h-4 w-4" /> },
+          { label: t("sidebar.chatAdmin", "Chat Admin"), href: "/admin/chat", icon: <FeedbackMark className="h-4 w-4" /> },
           { label: t("sidebar.knowledgeBase", "Knowledge Base"), href: "/admin/knowledge", icon: <BookOpen className="h-4 w-4" /> },
           { label: t("sidebar.translationCoverage"), href: "/admin/translation-coverage", icon: <FileText className="h-4 w-4" /> },
-          { label: t("sidebar.contentStudio"), href: "/admin/content-studio", icon: <Sparkles className="h-4 w-4" /> },
+          { label: t("sidebar.contentStudio"), href: "/admin/content-studio", icon: <SparklesMark className="h-4 w-4" /> },
           { label: t("sidebar.changelog"), href: "/admin/changelog", icon: <ScrollText className="h-4 w-4" /> },
-          { label: t("sidebar.databaseBackups"), href: "/admin/backup", icon: <Database className="h-4 w-4" /> },
+          { label: t("sidebar.databaseBackups"), href: "/admin/backup", icon: <StorageMark className="h-4 w-4" /> },
         ],
       },
     ],
@@ -411,7 +416,7 @@ export function TopNavigation() {
   }, [visibleMoreItems, location]);
 
   return (
-    <header className="lw-nav sticky top-0 z-50 w-full">
+    <header className="lw-nav @container sticky top-0 z-50 w-full min-w-0">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 md:px-6 lg:px-8">
         <div className="flex items-center gap-2">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -419,7 +424,7 @@ export function TopNavigation() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-11 md:hidden"
+                className="lw-nav-menu size-11 md:hidden"
                 aria-label={t("topNav.openMenu")}
               >
                 <Menu className="h-5 w-5" />
@@ -519,7 +524,7 @@ export function TopNavigation() {
           </div>
         </div>
 
-        <nav className="hidden md:flex flex-1 items-center justify-center gap-1">
+        <nav className="lw-nav-desktop hidden md:flex flex-1 items-center justify-center gap-1">
           {mainItems.map((item) => {
             const active = isItemActive(item);
             const isUnitsItem = item.href === "/units";
@@ -636,7 +641,7 @@ export function TopNavigation() {
                                               </span>
                                             ) : null}
                                             {locked ? (
-                                              <Lock className="h-3.5 w-3.5 opacity-60" />
+                                              <UnitLockMark className="h-3.5 w-3.5 opacity-60" />
                                             ) : null}
                                           </span>
                                         </SelectItem>
@@ -684,7 +689,7 @@ export function TopNavigation() {
           </DropdownMenu>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:ml-auto">
           {/* Dark Mode Toggle - Visible */}
           {switchable && toggleTheme && (
             <Button
@@ -697,7 +702,7 @@ export function TopNavigation() {
               {theme === "dark" ? (
                 <Sun className="h-4 w-4" />
               ) : (
-                <Moon className="h-4 w-4" />
+                <DarkModeMark className="h-4 w-4" />
               )}
             </Button>
           )}
@@ -715,14 +720,14 @@ export function TopNavigation() {
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuItem asChild>
                   <Link href="/profile" className="cursor-pointer">
-                    <UserCircle className="mr-2 h-4 w-4" />
+                    <UserMark className="mr-2 h-4 w-4" />
                     <span>{t("sidebar.profile")}</span>
                   </Link>
                 </DropdownMenuItem>
                 {showChatLibrary && (
                   <DropdownMenuItem asChild>
                     <Link href="/library" className="cursor-pointer">
-                      <Library className="mr-2 h-4 w-4" />
+                      <KnowledgeBaseMark className="mr-2 h-4 w-4" scale={1.26} />
                       <span>{t("sidebar.myLibrary")}</span>
                     </Link>
                   </DropdownMenuItem>

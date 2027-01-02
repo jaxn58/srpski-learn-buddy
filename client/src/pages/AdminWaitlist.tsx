@@ -17,7 +17,8 @@ import {
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { Mail, Users, CheckCircle, Clock, Bell, Loader2, Download, Trash2 } from "lucide-react";
+import { Mail, CheckCircle, Bell, Loader2, Download, Trash2 } from "lucide-react";
+import { ClockMark, UserMark } from "@/components/illustrations/appMarks";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
 import { formatDateEU, formatDateTimeEU, formatTimeEU } from "@/lib/utils";
@@ -173,7 +174,7 @@ export default function AdminWaitlist() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "pending":
-        return <Badge variant="outline" className="bg-[color:var(--gold-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]"><Clock className="h-3 w-3 mr-1" />Pending</Badge>;
+        return <Badge variant="outline" className="bg-[color:var(--gold-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]"><ClockMark className="h-3 w-3 mr-1" />Pending</Badge>;
       case "confirmed":
         return <Badge variant="outline" className="bg-[color:var(--green-soft)] text-[color:var(--ink)] border-[color:var(--line-soft)]"><CheckCircle className="h-3 w-3 mr-1" />Confirmed</Badge>;
       case "notified":
@@ -241,7 +242,7 @@ export default function AdminWaitlist() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+            <UserMark className="h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats?.total || 0}</div>
@@ -252,7 +253,7 @@ export default function AdminWaitlist() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Pending</CardTitle>
-            <Clock className="h-4 w-4 text-[color:var(--ink)]" />
+            <ClockMark className="h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats?.pending || 0}</div>

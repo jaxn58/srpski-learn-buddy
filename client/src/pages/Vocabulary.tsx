@@ -7,7 +7,23 @@ import { Progress } from "@/components/ui/progress";
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { BookOpen, CheckCircle, XCircle, RotateCcw, ArrowRight, Info, ChevronDown, Star, Volume2, Loader2, Calendar, PenTool, MessageSquare, Target } from "lucide-react";
+import { XCircle, ArrowRight, ChevronDown, Loader2 } from "lucide-react";
+import {
+  AudioMark,
+  VocabularyMark,
+  VocabularyQuizMark,
+} from "@/components/illustrations/featureMarks";
+import {
+  CalendarMark,
+  CheckCircleMark,
+  ExercisesMark,
+  FeedbackMark,
+  InfoMark,
+  LightbulbMark,
+  MasteryStarMark,
+  RepeatMark,
+  TargetMark,
+} from "@/components/illustrations/appMarks";
 import { BrainMark } from "@/components/illustrations/BrainMark";
 import { Input } from "@/components/ui/input";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -21,12 +37,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { SupportedLanguage } from "@shared/const";
 // Sidebar import removed
 import { AnimatedPage, AnimatedItem } from "@/components/AnimatedPage";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { MasteryIndicator } from "@/components/vocabulary/VocabularyDictionaryIndicators";
 import { toast } from "sonner";
 import { GamificationModal } from "@/components/GamificationModal";
 import { BuddyHelpHint } from "@/components/BuddyHelpHint";
 import { gradeVocabularyAnswer } from "@/lib/vocabQuizAnswer";
+import { VocabNoteText } from "@/components/vocabulary/VocabNoteText";
 import { whenAudioCanPlayThrough } from "@/lib/whenAudioCanPlayThrough";
 import { cumulativeSpacedRepetitionXp } from "../../../convex/gamification";
 
@@ -1058,7 +1075,7 @@ export default function Vocabulary() {
                   }}
                   className="min-h-11 flex-1 gap-2"
                 >
-                  <BookOpen className="h-4 w-4" />
+                  <VocabularyMark className="h-4 w-4" scale={1.14} />
                   {t('vocabulary.learnMode')}
                 </Button>
                 <Button
@@ -1073,7 +1090,7 @@ export default function Vocabulary() {
                       : "min-h-11 flex-1 gap-2 border-[color:var(--accent)] text-foreground hover:bg-[color:var(--accent)]/10 hover:border-[color:var(--accent)]"
                   }
                 >
-                  <Star className={mode === "quiz" ? "h-4 w-4" : "h-4 w-4 text-[color:var(--accent)]"} />
+                  <VocabularyQuizMark className="h-4 w-4" scale={1.2} />
                   {t('vocabulary.quizMode')}
                 </Button>
               </div>
@@ -1153,7 +1170,7 @@ export default function Vocabulary() {
                       }}
                     >
                       {mastered && (
-                        <Star className={`mr-1.5 h-4 w-4 ${isSelected ? "text-primary-foreground fill-primary-foreground" : "fill-current"}`} />
+                        <MasteryStarMark className="mr-1.5 h-4 w-4" />
                       )}
                       {t('vocabulary.unit', { number: unit })}
                     </Button>
@@ -1221,7 +1238,11 @@ export default function Vocabulary() {
                           {loadingAudioId === displayWord._id ? (
                             <Loader2 className="h-5 w-5 animate-spin" />
                           ) : (
-                            <Volume2 className={`h-5 w-5 ${playingAudioId === displayWord._id ? "text-primary" : ""}`} />
+                            <AudioMark
+                              className="h-5 w-5"
+                              scale={1.56}
+                              playing={playingAudioId === displayWord._id}
+                            />
                           )}
                         </Button>
                       </div>
@@ -1258,9 +1279,11 @@ export default function Vocabulary() {
                       const word = answeredWord || displayWord;
                       const note = noteForLanguage(word, userLanguage);
                       return note ? (
-                        <p className="mt-2 text-sm italic text-muted-foreground">
-                          {note}
-                        </p>
+                        <VocabNoteText
+                          note={note}
+                          language={userLanguage}
+                          className="mt-2 text-sm italic text-muted-foreground"
+                        />
                       ) : null;
                     })()}
                     {/* Uebersetzung nur im Learn-Mode anzeigen (im Quiz-Modus wird sie im Feedback-Bereich angezeigt) */}
@@ -1276,9 +1299,11 @@ export default function Vocabulary() {
                           const word = showAnswer && answeredWord ? answeredWord : displayWord;
                           const note = noteForLanguage(word, userLanguage);
                           return note ? (
-                            <p className="mt-2 text-sm italic text-muted-foreground">
-                              {note}
-                            </p>
+                            <VocabNoteText
+                              note={note}
+                              language={userLanguage}
+                              className="mt-2 text-sm italic text-muted-foreground"
+                            />
                           ) : null;
                         })()}
                       </>
@@ -1397,7 +1422,7 @@ export default function Vocabulary() {
                           >
                             {isCorrect ? (
                               <>
-                                <CheckCircle className="h-7 w-7 text-[color:var(--green)]" />
+                                <CheckCircleMark className="h-7 w-7" />
                                 <span className="text-xl font-semibold text-[color:var(--green)]">{t('vocabulary.correct')}</span>
                                 {/* Show XP earned for this answer */}
                                 {mode === 'quiz' && (() => {
@@ -1447,7 +1472,13 @@ export default function Vocabulary() {
                                   const note = noteForLanguage(word, userLanguage);
                                   return note ? (
                                     <span className="text-muted-foreground italic text-sm ml-2">
-                                      ({note})
+                                      (
+                                      <VocabNoteText
+                                        note={note}
+                                        language={userLanguage}
+                                        inline
+                                      />
+                                      )
                                     </span>
                                   ) : null;
                                 })()}
@@ -1483,9 +1514,11 @@ export default function Vocabulary() {
                                   const word = answeredWord || currentWord;
                                   const note = noteForLanguage(word, userLanguage);
                                   return note ? (
-                                    <div className="text-muted-foreground mt-2 italic text-sm">
-                                      {note}
-                                    </div>
+                                    <VocabNoteText
+                                      note={note}
+                                      language={userLanguage}
+                                      className="text-muted-foreground mt-2 italic text-sm"
+                                    />
                                   ) : null;
                                 })()}
                               </motion.div>
@@ -1556,7 +1589,7 @@ export default function Vocabulary() {
                         className="h-auto min-h-11 py-2 text-sm text-muted-foreground hover:text-foreground"
                       >
                         <div className="flex items-center gap-1.5">
-                          <Info className="h-3.5 w-3.5" />
+                          <InfoMark className="h-3.5 w-3.5" />
                           <span>{t('vocabulary.quizInstructions.title')}</span>
                           <ChevronDown className="h-3.5 w-3.5" />
                         </div>
@@ -1571,7 +1604,12 @@ export default function Vocabulary() {
                       </div>
                       <div className="flex items-start gap-1.5">
                         <span className="min-w-[1rem]">2.</span>
-                        <span>{t('vocabulary.quizInstructions.step2')}</span>
+                        <span>
+                          <Trans
+                            i18nKey="vocabulary.quizInstructions.step2"
+                            components={{ star: <MasteryStarMark className="inline-block h-3.5 w-3.5 align-[-2px]" /> }}
+                          />
+                        </span>
                       </div>
                       <div className="flex items-start gap-1.5">
                         <span className="min-w-[1rem]">3.</span>
@@ -1582,7 +1620,13 @@ export default function Vocabulary() {
                         <span>{t('vocabulary.quizInstructions.step4')}</span>
                       </div>
                       <div className="mt-1.5 border-t pt-1.5 text-sm italic">
-                        {t('vocabulary.quizInstructions.tip')}
+                        <Trans
+                          i18nKey="vocabulary.quizInstructions.tip"
+                          components={{
+                            bulb: <LightbulbMark className="inline-block h-3.5 w-3.5 align-[-2px] mr-1" />,
+                            star: <MasteryStarMark className="inline-block h-3.5 w-3.5 align-[-2px]" />,
+                          }}
+                        />
                       </div>
                     </div>
                   </CollapsibleContent>
@@ -1642,7 +1686,7 @@ export default function Vocabulary() {
                 <div className="flex gap-4 justify-center flex-wrap">
                   {!selectedUnitMastered && (
                     <Button onClick={handleReset}>
-                      <Star className="mr-2 h-4 w-4" />
+                      <MasteryStarMark className="mr-2 h-4 w-4" />
                       {t('vocabulary.continueToMastery')}
                     </Button>
                   )}
@@ -1677,7 +1721,7 @@ export default function Vocabulary() {
                 </p>
                 <div className="flex gap-4 justify-center flex-wrap">
                   <Button onClick={handleReset}>
-                    <RotateCcw className="mr-2 h-4 w-4" />
+                    <RepeatMark className="mr-2 h-4 w-4" />
                     {t('vocabulary.continuePracticing')}
                   </Button>
                   <Link href="/dashboard">
@@ -1697,30 +1741,30 @@ export default function Vocabulary() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-[color:var(--ink)]">
-                <Target className="h-5 w-5" />
+                <TargetMark className="h-5 w-5" />
                 {t('vocabulary.tips')}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
-                  <Calendar className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
+                  <CalendarMark className="mt-0.5 h-4 w-4 flex-shrink-0" />
                   <span>{t('vocabulary.tip1')}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Volume2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
+                  <AudioMark className="mt-0.5 h-4 w-4 flex-shrink-0" scale={1.48} />
                   <span>{t('vocabulary.tip2')}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <PenTool className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
+                  <ExercisesMark className="mt-0.5 h-4 w-4 flex-shrink-0" />
                   <span>{t('vocabulary.tip3')}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <RotateCcw className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
+                  <RepeatMark className="mt-0.5 h-4 w-4 flex-shrink-0" />
                   <span>{t('vocabulary.tip4')}</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <MessageSquare className="mt-0.5 h-4 w-4 flex-shrink-0 text-[color:var(--blue)]" />
+                  <FeedbackMark className="mt-0.5 h-4 w-4 flex-shrink-0" />
                   <span>{t('vocabulary.tip5')}</span>
                 </li>
               </ul>

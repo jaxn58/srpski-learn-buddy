@@ -1,10 +1,11 @@
 ﻿import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import { SpeakerMark } from "@/components/illustrations/marks";
+import { AudioMark } from "@/components/illustrations/featureMarks";
 import { useTranslation } from "react-i18next";
 import { useBuddyModal } from "@/contexts/BuddyModalContext";
 import { MasteryIndicator, MistakesIndicator } from "@/components/vocabulary/VocabularyDictionaryIndicators";
+import { VocabNoteText } from "@/components/vocabulary/VocabNoteText";
 
 export type VocabularyDictionaryRow = {
   id: string;
@@ -56,7 +57,7 @@ export function VocabularyDictionaryTable({
       {/* Column header */}
       <div className="grid grid-cols-[44px_1fr_56px] sm:grid-cols-[40px_1fr_160px_120px_56px] items-center gap-3 bg-muted/25 px-4 py-2 text-sm font-semibold text-[color:var(--ink-soft)]">
         <div className="flex items-center justify-center" title="Audio">
-          <SpeakerMark className="h-4 w-4" />
+          <AudioMark className="h-4 w-4" scale={1.48} />
         </div>
         <div title="Word & meaning">{t("unit.vocabTable.header")}</div>
         <div className="hidden sm:block text-center" title="Progress toward mastery (3 correct)">
@@ -99,7 +100,11 @@ export function VocabularyDictionaryTable({
               {isLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <SpeakerMark className="h-[22px] w-[22px]" />
+                <AudioMark
+                  className="h-[22px] w-[22px]"
+                  scale={1.26}
+                  playing={isPlaying}
+                />
               )}
             </Button>
 
@@ -111,7 +116,11 @@ export function VocabularyDictionaryTable({
                 <span>{row.translation}</span>
               </div>
               {row.note && row.note.trim() && (
-                <div className="mt-1 text-sm text-muted-foreground italic">{row.note}</div>
+                <VocabNoteText
+                  note={row.note}
+                  language={contentLanguage}
+                  className="mt-1 text-sm text-muted-foreground italic"
+                />
               )}
               {/* Compact mastery/mistakes only visible on mobile */}
               <div className="mt-1 flex items-start gap-3 sm:hidden">

@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { MessageSquare, Send } from "lucide-react";
+import { BugMark, FeedbackMark, SendMark, SparklesMark } from "@/components/illustrations/appMarks";
 import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { toast } from "sonner";
@@ -57,7 +57,7 @@ export function FeedbackForm() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
-          <MessageSquare className="mr-2 h-4 w-4" />
+          <FeedbackMark className="mr-2 h-4 w-4" />
           Send Feedback
         </Button>
       </DialogTrigger>
@@ -77,8 +77,8 @@ export function FeedbackForm() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="bug">🐛 Bug Report</SelectItem>
-                <SelectItem value="feature">✨ Feature Request</SelectItem>
+                <SelectItem value="bug"><span className="inline-flex items-center gap-1"><BugMark className="h-4 w-4" />Bug Report</span></SelectItem>
+                <SelectItem value="feature"><span className="inline-flex items-center gap-1"><SparklesMark className="h-4 w-4" />Feature Request</span></SelectItem>
                 <SelectItem value="improvement">🚀 Improvement Suggestion</SelectItem>
                 <SelectItem value="other">💬 Other</SelectItem>
               </SelectContent>
@@ -117,7 +117,7 @@ export function FeedbackForm() {
               Cancel
             </Button>
             <Button type="submit" disabled={isSubmitting}>
-              <Send className="mr-2 h-4 w-4" />
+              <SendMark className="mr-2 h-4 w-4" />
               {isSubmitting ? 'Submitting...' : 'Submit Feedback'}
             </Button>
           </div>

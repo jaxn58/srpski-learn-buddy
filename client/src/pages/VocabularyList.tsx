@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Search, Filter, Star } from "lucide-react";
+import { FilterMark, MasteryStarMark, SearchMark } from "@/components/illustrations/appMarks";
 import { Link } from "wouter";
 import { useState, useMemo, useEffect } from "react";
 // Sidebar import removed
@@ -256,7 +256,7 @@ export default function VocabularyList() {
             <CardContent className="space-y-6">
               {/* Search */}
               <div className="relative max-w-xl">
-                <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                <SearchMark className="absolute left-3 top-3 h-4 w-4" />
                 <Input
                   placeholder={t('vocabularyList.searchPlaceholder')}
                   value={searchTerm}
@@ -268,7 +268,7 @@ export default function VocabularyList() {
               {/* Unit Filter */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2">
-                  <Filter className="h-4 w-4 text-muted-foreground" />
+                  <FilterMark className="h-4 w-4" />
                   <span className="text-sm font-medium">{t('vocabularyList.filterByUnit')}</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -296,7 +296,7 @@ export default function VocabularyList() {
                         onClick={() => setSelectedUnit(unit)}
                       >
                         {mastered && (
-                          <Star className="h-4 w-4 mr-1.5 fill-[color:var(--accent)] text-[color:var(--accent)]" />
+                          <MasteryStarMark className="h-4 w-4 mr-1.5" />
                         )}
                         {t('vocabularyList.unit', { number: unit })}
                       </Button>

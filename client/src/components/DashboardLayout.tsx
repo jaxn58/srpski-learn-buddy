@@ -41,23 +41,18 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  Database,
   ListTodo,
   Mail,
   Megaphone,
-  MessageCircle,
   PanelLeft,
   PanelRight,
   ScrollText,
   Send,
   Shield,
-  Sparkles,
-  TrendingUp,
   Upload,
-  Users,
-  Zap,
-  HardDrive,
 } from "lucide-react";
+import { FeedbackMark, SparklesMark, StorageMark, TrendUpMark, UserMark } from "@/components/illustrations/appMarks";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 
 type AdminNavItem = {
   label: string;
@@ -85,10 +80,10 @@ function AdminSidebar() {
     () => [
       {
         title: t("sidebar.userManagement"),
-        icon: <Users className="h-4 w-4" />,
+        icon: <UserMark className="h-4 w-4" />,
         items: [
-          { label: t("sidebar.userManagement"), path: "/admin", icon: <Users className="h-4 w-4" /> },
-          { label: t("sidebar.waitlist"), path: "/admin/waitlist", icon: <Users className="h-4 w-4" /> },
+          { label: t("sidebar.userManagement"), path: "/admin", icon: <UserMark className="h-4 w-4" /> },
+          { label: t("sidebar.waitlist"), path: "/admin/waitlist", icon: <UserMark className="h-4 w-4" /> },
           {
             label: t("sidebar.dashboardAnnouncements"),
             path: "/admin/dashboard-announcements",
@@ -97,7 +92,7 @@ function AdminSidebar() {
           {
             label: t("sidebar.subscriptionAnalytics"),
             path: "/admin/subscription-analytics",
-            icon: <TrendingUp className="h-4 w-4" />,
+            icon: <TrendUpMark className="h-4 w-4" />,
           },
         ],
       },
@@ -107,22 +102,22 @@ function AdminSidebar() {
         items: [
           { label: t("sidebar.emailTemplates"), path: "/admin/email-templates", icon: <Mail className="h-4 w-4" /> },
           { label: t("sidebar.newsletter"), path: "/admin/newsletter", icon: <Send className="h-4 w-4" /> },
-          { label: t("sidebar.feedback"), path: "/admin/feedback", icon: <MessageCircle className="h-4 w-4" /> },
+          { label: t("sidebar.feedback"), path: "/admin/feedback", icon: <FeedbackMark className="h-4 w-4" /> },
           { label: t("sidebar.wishlist"), path: "/admin/wishlist", icon: <ListTodo className="h-4 w-4" /> },
         ],
       },
       {
         title: t("sidebar.contentAndSystem"),
-        icon: <Database className="h-4 w-4" />,
+        icon: <StorageMark className="h-4 w-4" />,
         items: [
-          { label: t("sidebar.promptAdmin"), path: "/admin/prompt", icon: <Sparkles className="h-4 w-4" /> },
-          { label: t("sidebar.chatAdmin", "Chat Admin"), path: "/admin/chat", icon: <MessageCircle className="h-4 w-4" /> },
-          { label: t("sidebar.aiEnergyConfig", "AI Energy Config"), path: "/admin/energy", icon: <Zap className="h-4 w-4" /> },
-          { label: t("sidebar.storageOverview", "Storage Overview"), path: "/admin/storage", icon: <HardDrive className="h-4 w-4" /> },
+          { label: t("sidebar.promptAdmin"), path: "/admin/prompt", icon: <SparklesMark className="h-4 w-4" /> },
+          { label: t("sidebar.chatAdmin", "Chat Admin"), path: "/admin/chat", icon: <FeedbackMark className="h-4 w-4" /> },
+          { label: t("sidebar.aiEnergyConfig", "AI Energy Config"), path: "/admin/energy", icon: <EnergyMark className="h-4 w-4" scale={1.16} /> },
+          { label: t("sidebar.storageOverview", "Storage Overview"), path: "/admin/storage", icon: <StorageMark className="h-4 w-4" /> },
           { label: t("sidebar.knowledgeBase", "Knowledge Base"), path: "/admin/knowledge", icon: <BookOpen className="h-4 w-4" /> },
-          { label: t("sidebar.contentStudio"), path: "/admin/content-studio", icon: <Sparkles className="h-4 w-4" /> },
+          { label: t("sidebar.contentStudio"), path: "/admin/content-studio", icon: <SparklesMark className="h-4 w-4" /> },
           { label: t("sidebar.changelog"), path: "/admin/changelog", icon: <ScrollText className="h-4 w-4" /> },
-          { label: t("sidebar.databaseBackups"), path: "/admin/backup", icon: <Database className="h-4 w-4" /> },
+          { label: t("sidebar.databaseBackups"), path: "/admin/backup", icon: <StorageMark className="h-4 w-4" /> },
         ],
       },
     ],
@@ -265,24 +260,34 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     if (hideBuddyButton) return;
 
+    // Admin desktop wraps TopNavigation in SidebarInset, which is itself a <main>.
+    // Padding must land on the page frame, otherwise the header shrinks with the content.
     const frame = () =>
-      document.querySelector<HTMLElement>("main") ??
-      document.querySelector<HTMLElement>("[data-slot='sidebar-inset'] > div");
+      document.querySelector<HTMLElement>("[data-slot='sidebar-inset'] > div") ??
+      document.querySelector<HTMLElement>("main");
 
     const update = () => {
       const el = frame();
       const buddy = document.querySelector<HTMLElement>("[data-ai-buddy]");
       if (!el) return;
-      if (!buddy) {
+      // prefers-reduced-motion transitions every property. Padding changes must apply
+      // immediately, otherwise the clearance is measured and painted from a stale value.
+      el.style.setProperty("transition-property", "none", "important");
+      // Below md the page keeps the normal 16px side inset. The buddy is cleared
+      // by the existing bottom padding, so the last content can scroll above it.
+      if (!buddy || window.innerWidth < 768) {
         if (el.style.paddingRight) el.style.paddingRight = "";
         return;
       }
-      const pad = parseFloat(getComputedStyle(el).paddingRight) || 0;
-      const inlinePad = parseFloat(el.style.paddingRight) || 0;
-      const contentRight = el.getBoundingClientRect().right - pad;
-      const buddyLeft = buddy.getBoundingClientRect().left;
-      const nextInline = Math.max(0, Math.ceil(inlinePad + (contentRight - buddyLeft)));
-      const nextValue = nextInline > 0 ? `${nextInline}px` : "";
+      // Inline padding replaces the frame's stylesheet padding, so the clearance
+      // has to be measured from the frame edge, not added on top of the class padding.
+      el.style.paddingRight = "";
+      const basePad = parseFloat(getComputedStyle(el).paddingRight) || 0;
+      const needed = Math.max(
+        0,
+        Math.ceil(el.getBoundingClientRect().right - buddy.getBoundingClientRect().left)
+      );
+      const nextValue = needed > basePad ? `${needed}px` : "";
       if (el.style.paddingRight !== nextValue) el.style.paddingRight = nextValue;
     };
 
@@ -298,7 +303,10 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
       resizeObserver.disconnect();
       window.removeEventListener("resize", update);
       const el = frame();
-      if (el) el.style.paddingRight = "";
+      if (el) {
+        el.style.paddingRight = "";
+        el.style.removeProperty("transition-property");
+      }
     };
   }, [hideBuddyButton, location, isMobile]);
 

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ListTodo } from "lucide-react";
+import { WishlistMark } from "@/components/illustrations/appMarks";
 import { toast } from "sonner";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
@@ -100,7 +100,7 @@ export default function WishlistNew() {
         <div className="mx-auto max-w-3xl space-y-6">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-3">
-              <ListTodo className="h-7 w-7 text-primary" />
+              <WishlistMark className="h-7 w-7" />
               <div>
                 <h1 className="text-3xl md:text-4xl font-bold">{t("wishlistNew.title")}</h1>
                 <p className="text-sm text-muted-foreground">{t("wishlistNew.checking")}</p>
@@ -133,7 +133,7 @@ export default function WishlistNew() {
         <div className="mx-auto max-w-3xl space-y-6">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-3">
-              <ListTodo className="h-7 w-7 text-primary" />
+              <WishlistMark className="h-7 w-7" />
               <div>
                 <h1 className="text-3xl md:text-4xl font-bold">{t("wishlistNew.title")}</h1>
                 <p className="text-sm text-muted-foreground">{t("wishlistNew.cooldown.subtitle")}</p>
@@ -257,7 +257,7 @@ export default function WishlistNew() {
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-3">
-            <ListTodo className="h-7 w-7 text-primary" />
+            <WishlistMark className="h-7 w-7" />
             <div>
               <h1 className="text-3xl md:text-4xl font-bold">{t("wishlistNew.title")}</h1>
               <p className="text-sm text-muted-foreground">

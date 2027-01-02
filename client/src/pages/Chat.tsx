@@ -15,9 +15,16 @@ import {
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { Send, Sparkles, Info, ArrowLeft, Square, Languages, Globe, LifeBuoy, Paperclip, Loader2, FileDown, Zap, Shield } from "lucide-react";
+import { ArrowLeft, Square, Languages, Globe, LifeBuoy, Loader2 } from "lucide-react";
+import {
+  ExportPdfMark,
+  InfoMark,
+  SendMark,
+  ShieldMark,
+  SparklesMark,
+} from "@/components/illustrations/appMarks";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import { EnergyMark } from "@/components/illustrations/featureMarks";
+import { AttachmentsMark, EnergyMark } from "@/components/illustrations/featureMarks";
 import { useIsMobile } from "@/hooks/useMobile";
 import { useFeatureAccess, canUseChatAttachments, canUseChatLibrary } from "@/hooks/useFeatureAccess";
 import { ChatMobileSheet } from "@/components/ChatMobileSheet";
@@ -44,7 +51,7 @@ import {
 import { ChatMessageFeedback, getChatFeedbackPrompt } from "@/components/chat/ChatMessageFeedback";
 import { useChatPdfExport } from "@/hooks/useChatPdfExport";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageFolderTabs } from "@/components/PageFolderTabs";
 import { UnifiedLibraryExplorer } from "@/components/library/UnifiedLibraryExplorer";
 
 type ChatMessageDoc = Doc<"chatMessages">;
@@ -315,9 +322,20 @@ export default function Chat() {
   const feedbackPrompt = useMemo(() => getChatFeedbackPrompt(t, user), [t, user]);
 
   const scrollRafRef = useRef(0);
+  const chatWasEmptyRef = useRef(true);
+  const emptyChatRef = useRef(true);
+  emptyChatRef.current = messages.length === 0;
   useEffect(() => {
-    if (!scrollRef.current) return;
+    const scroller = scrollRef.current;
+    if (!scroller) return;
     cancelAnimationFrame(scrollRafRef.current);
+    // Leerer neuer Chat bleibt oben, damit der Begruessungskreis nicht unter die Tabs scrollt.
+    if (messages.length === 0) {
+      if (!chatWasEmptyRef.current) scroller.scrollTop = 0;
+      chatWasEmptyRef.current = true;
+      return;
+    }
+    chatWasEmptyRef.current = false;
     scrollRafRef.current = requestAnimationFrame(() => {
       scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
     });
@@ -674,6 +692,11 @@ export default function Chat() {
     if (!isMobile) return;
     // Warte auf Tastatur-Animation, dann scrolle Input ins Sichtfeld
     setTimeout(() => {
+      // Leerer Chat bleibt oben. Der Autofokus darf den Begruessungskreis nicht unter die Tabs schieben.
+      if (emptyChatRef.current) {
+        if (scrollRef.current) scrollRef.current.scrollTop = 0;
+        return;
+      }
       inputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
       if (scrollRef.current) {
         scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -759,30 +782,30 @@ export default function Chat() {
             aria-label={t('chat.usage.title')}
             onClick={() => setUsageOpen(true)}
           >
-            <Info className="h-5 w-5" />
+            <InfoMark className="h-5 w-5" />
           </Button>
         </div>
       )}
 
       {canUseLibrary && (
-        <div className="px-3 pt-2 sm:px-0">
-          <Tabs
+        <div className="px-3 pt-2 sm:px-4 sm:pt-3">
+          <PageFolderTabs
             value={buddyTab}
             onValueChange={(value) => {
               setLocation(value === "library" ? "/chat?tab=library" : "/chat");
             }}
-          >
-            <TabsList aria-label={t("sidebar.aiBuddy")}>
-              <TabsTrigger value="chat">{t("chat.tab.chat")}</TabsTrigger>
-              <TabsTrigger value="library">{t("chat.tab.library")}</TabsTrigger>
-            </TabsList>
-          </Tabs>
+            label={t("sidebar.aiBuddy")}
+            items={[
+              { value: "chat", label: t("chat.tab.chat") },
+              { value: "library", label: t("chat.tab.library") },
+            ]}
+          />
         </div>
       )}
 
       {buddyTab === "library" ? (
-        <div className="flex-1 min-h-0 overflow-y-auto pt-3">
-          <UnifiedLibraryExplorer />
+        <div className="flex-1 min-h-0 overflow-y-auto px-3 pt-3 sm:px-4">
+          <UnifiedLibraryExplorer routeBase="/chat" />
         </div>
       ) : (
       <div className="flex w-full gap-6 flex-1 min-h-0">
@@ -809,19 +832,19 @@ export default function Chat() {
                   )
                 }
               >
-                <FileDown className="h-4 w-4" />
+                <ExportPdfMark className="h-4 w-4" />
                 <span className="hidden sm:inline">{t("chatLibrary.export.action")}</span>
               </Button>
             )}
             <Button variant="outline" size="sm" className="gap-2" onClick={() => setUsageOpen(true)}>
-              <Info className="h-4 w-4" />
+              <InfoMark className="h-4 w-4" />
               <span className="hidden sm:inline">{t('chat.usage.title')}</span>
             </Button>
           </div>
           {/* Beta Banner */}
           {betaBannerVisible && (
             <div className="mx-3 mt-2 flex items-start gap-2 rounded-[10px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] px-3 py-2 text-sm text-[color:var(--ink)] sm:mx-4">
-              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[color:var(--blue)]" />
+              <SparklesMark className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span className="flex-1 leading-relaxed">{t('chat.beta.banner')}</span>
               <button
                 type="button"
@@ -840,7 +863,7 @@ export default function Chat() {
           >
             {messages.length === 0 && (() => {
               return (
-                <div className="flex flex-col items-center justify-center h-full text-center space-y-4 sm:space-y-6">
+                <div className="flex flex-col items-center justify-center min-h-full text-center space-y-4 sm:space-y-6">
                   <div className="h-14 w-14 sm:h-20 sm:w-20 rounded-full bg-[color:var(--red-soft)] flex items-center justify-center">
                     <BrainMark className="h-10 w-12 sm:h-12 sm:w-14" />
                   </div>
@@ -999,7 +1022,7 @@ export default function Chat() {
                   const analysisCost = formatEnergyRange(upcomingEnergyEstimate);
                   return analysisCost ? (
                     <span className="inline-flex items-center gap-1 text-sm tabular-nums text-muted-foreground">
-                      <Zap className="h-3 w-3 shrink-0" />
+                      <EnergyMark className="h-3 w-3 shrink-0" scale={1.16} />
                       {t('chat.attachHint.analysisCost', {
                         cost: analysisCost,
                         defaultValue: '≈ {{cost}} Energy to analyze',
@@ -1055,7 +1078,7 @@ export default function Chat() {
                     >
                       {isUploading
                         ? <Loader2 className="h-4 w-4 animate-spin" />
-                        : <Paperclip className="h-4 w-4" />}
+                        : <AttachmentsMark className="h-4 w-4" />}
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent side="top" align="end" collisionPadding={12} className="max-w-[240px] px-2.5 py-1.5">
@@ -1143,7 +1166,7 @@ export default function Chat() {
                           })
                       : undefined}
                   >
-                    <Send className="h-4 w-4" />
+                    <SendMark className="h-4 w-4" />
                   </Button>
                 )}
               </div>
@@ -1179,7 +1202,7 @@ export default function Chat() {
         <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Info className="h-5 w-5 text-primary" />
+              <InfoMark className="h-5 w-5" />
               {t('chat.usage.title')}
             </DialogTitle>
             <DialogDescription>
@@ -1228,7 +1251,7 @@ export default function Chat() {
             {/* Section 3: Spam protection */}
             <div className="space-y-2 rounded-[16px] border border-[color:var(--line-soft)] bg-[color:var(--blue-soft)] p-4">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-[color:var(--ink)]">
-                <Shield className="h-4 w-4" />
+                <ShieldMark className="h-4 w-4" />
                 {t('chat.usage.spam.title')}
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground">

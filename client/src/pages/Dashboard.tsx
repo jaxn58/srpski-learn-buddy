@@ -17,24 +17,25 @@ type DashboardWishlistItem = NonNullable<
   FunctionReturnType<typeof api.wishlist.listWishlistItems>
 >[number];
 import {
-  BookOpen,
   ChevronRight,
   ChevronUp,
-  Flame,
-  Lock,
-  Paperclip,
   Loader2,
   X,
   Gift,
-  Folder,
-  FileText,
 } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import { KnowledgeBaseMark, VocabularyMark, VocabularyQuizMark } from "@/components/illustrations/featureMarks";
+import {
+  AttachmentsMark,
+  AudioMark,
+  CourseMark,
+  KnowledgeBaseMark,
+  VocabularyMark,
+  VocabularyQuizMark,
+} from "@/components/illustrations/featureMarks";
+import { DictionaryMark, StorageMark, StreakMark, UnitLockMark } from "@/components/illustrations/appMarks";
 import {
   CoffeeScene,
   HeroShapes,
-  SpeakerMark,
 } from "@/components/illustrations/marks";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
@@ -475,7 +476,7 @@ export default function Dashboard() {
                 </div>
 
                 <div className="flex items-center gap-3 border-[color:var(--line)] py-1 sm:border-l sm:px-5 dark:border-[color:var(--line-soft)]">
-                  <Flame className="h-[22px] w-[22px] shrink-0 text-[color:var(--ink)]" strokeWidth={1.75} />
+                  <StreakMark className="h-[22px] w-[22px] shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="text-[14px] font-semibold text-[color:var(--ink-soft)]">
                       {t("dashboard.header.streak")}
@@ -534,7 +535,7 @@ export default function Dashboard() {
               <CardContent className="relative z-10 flex flex-wrap items-center gap-3 pt-2">
                 <Link href={`/unit/${safeCurrentUnit}`}>
                   <Button size="lg" className="lw-continue h-11 gap-2 bg-[color:var(--primary)] text-white">
-                    <BookOpen className="h-4 w-4" />
+                    <CourseMark className="h-4 w-4" scale={1.31} />
                     {t("dashboard.hero.continueCta")}
                   </Button>
                 </Link>
@@ -566,7 +567,7 @@ export default function Dashboard() {
                   <span>{t("dashboard.tools.buddy.chip.explanations")}</span>
                   {hasChatAttachments && (
                     <span className="inline-flex items-center gap-1">
-                      <Paperclip className="h-3.5 w-3.5" />
+                      <AttachmentsMark className="h-3.5 w-3.5" />
                       {t("dashboard.tools.buddy.chip.upload")}
                     </span>
                   )}
@@ -631,7 +632,7 @@ export default function Dashboard() {
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="flex items-center gap-2 font-heading text-[22px] font-bold">
-                    <SpeakerMark />
+                    <AudioMark className="h-5 w-5" scale={1.32} />
                     {t("dashboard.practicePreview.audio.title")}
                   </CardTitle>
                   <div className="flex shrink-0 gap-1.5">
@@ -696,7 +697,11 @@ export default function Dashboard() {
                               {isLoading ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                               ) : (
-                                <SpeakerMark className="h-4 w-4" />
+                                <AudioMark
+                                  className="h-4 w-4"
+                                  scale={1.48}
+                                  playing={isPlaying}
+                                />
                               )}
                             </span>
                           </div>
@@ -743,8 +748,8 @@ export default function Dashboard() {
                             key={folder._id}
                             className="flex h-10 items-center gap-2 px-1 text-sm"
                           >
-                            <Folder className="h-3.5 w-3.5 shrink-0 text-[color:var(--blue)]" />
-                            <span className="truncate font-medium">{folder.name}</span>
+                            <StorageMark className="h-4 w-4 shrink-0" />
+                            <span className="min-w-0 truncate font-medium">{folder.name}</span>
                           </div>
                         ))
                       ) : (
@@ -754,8 +759,8 @@ export default function Dashboard() {
                       )}
                       {hasKnowledgeRack && libraryHubStats && libraryHubStats.documentCount > 0 && (
                         <div className="flex h-10 items-center gap-2 px-1 text-sm">
-                          <FileText className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                          <span className="truncate">
+                          <DictionaryMark className="h-3.5 w-3.5 shrink-0" />
+                          <span className="min-w-0 truncate">
                             {t("dashboard.libraryPreview.documents", { count: libraryHubStats.documentCount })}
                           </span>
                         </div>
@@ -784,8 +789,8 @@ export default function Dashboard() {
                   <div className="space-y-0 opacity-80">
                     {(["demo1", "demo2", "demo3"] as const).map((key) => (
                       <div key={key} className="flex h-10 items-center gap-2 px-1 text-sm">
-                        <Folder className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                        <span className="truncate text-muted-foreground">
+                        <StorageMark className="h-4 w-4 shrink-0" />
+                        <span className="min-w-0 truncate text-muted-foreground">
                           {t(`dashboard.libraryPreview.${key}`)}
                         </span>
                       </div>
@@ -801,7 +806,7 @@ export default function Dashboard() {
         <AnimatedItem className="mb-8">
           {sortedUnits.length === 0 ? (
             <EmptyState
-              icon={BookOpen}
+              icon={CourseMark}
               title={t("dashboard.emptyLearning.title")}
               description={t("dashboard.emptyLearning.desc")}
               action={{
@@ -851,7 +856,7 @@ export default function Dashboard() {
                           <div className="h-full rounded-[10px] bg-[color:var(--bg)] p-4 opacity-80">
                             <div className="mb-2 flex flex-wrap items-center gap-2">
                               <span className="text-sm font-semibold text-[color:var(--ink-soft)]">{unitMetaLabel}</span>
-                              <Lock className="h-[22px] w-[22px] text-[color:var(--ink)]" strokeWidth={1.75} />
+                              <UnitLockMark className="h-[22px] w-[22px]" />
                               <span className="text-sm font-semibold text-[color:var(--ink-soft)]">
                                 {t("dashboard.locked")}
                               </span>
@@ -937,9 +942,9 @@ export default function Dashboard() {
             </span>
           </div>
 
-          <AnimatedStagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatedStagger className="grid min-w-0 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {/* Top-5 Leaderboard */}
-            <AnimatedItem>
+            <AnimatedItem className="min-w-0">
               <Card className="flex h-full flex-col">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
@@ -998,7 +1003,7 @@ export default function Dashboard() {
                             ) : (
                               <div className="h-6 w-6 rounded-full bg-muted shrink-0" />
                             )}
-                            <span className="truncate font-medium text-sm flex-1">
+                            <span className="min-w-0 truncate font-medium text-sm flex-1">
                               {entry.nickname}
                             </span>
                             <span className="text-sm tabular-nums text-muted-foreground shrink-0">
@@ -1025,7 +1030,7 @@ export default function Dashboard() {
                         <div className="mt-2 pt-2 border-t border-dashed border-border">
                           <div className="flex h-10 items-center gap-2 rounded-[10px] bg-[color:var(--gold-soft)] px-2 text-sm">
                             <RankPill rank={leaderboardTop5.self.rank} />
-                            <span className="truncate flex-1 font-medium">
+                            <span className="min-w-0 truncate flex-1 font-medium">
                               {t("dashboard.community.leaderboard.yourRank", {
                                 rank: leaderboardTop5.self.rank,
                                 xp: leaderboardTop5.self.xp.toLocaleString(),
@@ -1047,7 +1052,7 @@ export default function Dashboard() {
             </AnimatedItem>
 
             {/* Wunschliste */}
-            <AnimatedItem>
+            <AnimatedItem className="min-w-0">
               <Card className="flex h-full flex-col">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
@@ -1121,7 +1126,7 @@ export default function Dashboard() {
             </AnimatedItem>
 
             {/* Feedback-CTA */}
-            <AnimatedItem>
+            <AnimatedItem className="min-w-0">
               <Card className="flex h-full flex-col">
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-2">

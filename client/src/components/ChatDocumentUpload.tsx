@@ -8,7 +8,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Paperclip, FileText, Image, Trash2, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Image, Trash2, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { AttachmentsMark } from "@/components/illustrations/featureMarks";
+import { DictionaryMark } from "@/components/illustrations/appMarks";
 import { toast } from "sonner";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
@@ -105,7 +107,7 @@ export default function ChatDocumentUpload() {
           {isUploading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
-            <Paperclip className="h-4 w-4" />
+            <AttachmentsMark className="h-4 w-4" />
           )}
           {docCount > 0 && (
             <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-sm text-primary-foreground">
@@ -132,7 +134,7 @@ export default function ChatDocumentUpload() {
                     {statusIcon(doc.status)}
                     {IMAGE_EXTENSIONS.some((ext) => doc.fileName.toLowerCase().endsWith(ext))
                       ? <Image className="h-3 w-3 shrink-0 text-muted-foreground" />
-                      : <FileText className="h-3 w-3 shrink-0 text-muted-foreground" />
+                      : <DictionaryMark className="h-3 w-3 shrink-0" />
                     }
                     <span className="truncate">{doc.fileName}</span>
                   </div>
@@ -167,7 +169,7 @@ export default function ChatDocumentUpload() {
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading || docCount >= 5}
           >
-            <Paperclip className="h-3 w-3" />
+            <AttachmentsMark className="h-3 w-3" />
             {docCount >= 5 ? "Document limit reached" : "Upload Document"}
           </Button>
           <p className="text-center text-sm leading-tight text-muted-foreground">

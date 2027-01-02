@@ -449,11 +449,49 @@
   }
 
   .library-accent-bg {
-    background: color-mix(in oklch, var(--serbian-blue-from) 12%, transparent);
+    background: var(--gold-soft);
+    box-shadow: inset 3px 0 0 var(--blue);
   }
 
   .library-accent-bar {
     background: var(--serbian-blue-from);
+  }
+
+  .library-places-sidebar .library-tree-row,
+  .library-places-sidebar .library-drive-row {
+    border-radius: 8px;
+    box-shadow: none;
+    border-left-width: 0;
+  }
+
+  .library-places-sidebar .library-tree-row-selected {
+    background: var(--gold-soft);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .library-places-sidebar .library-tree-row-ancestor {
+    background: transparent;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .library-places-sidebar .library-tree-row-selected .library-tree-icon,
+  .library-places-sidebar .library-tree-row-ancestor .library-tree-icon,
+  .library-places-sidebar .library-tree-row-selected .library-tree-icon svg,
+  .library-places-sidebar .library-tree-row-ancestor .library-tree-icon svg {
+    color: var(--ink);
+  }
+
+  .library-places-sidebar .library-tree-row:not(.library-tree-row-selected):hover,
+  .library-places-sidebar .library-drive-row:not(.library-tree-row-selected):hover {
+    background: color-mix(in srgb, var(--gold-soft) 45%, transparent);
+    border-radius: 8px;
+  }
+
+  .library-places-sidebar .library-tree-count {
+    color: var(--ink-soft);
+    font-weight: 400;
   }
 
   .library-accent-ring {
@@ -692,6 +730,11 @@
   color: var(--destructive);
 }
 
+/* State recolor for marks that opt in via tone="current". Only contours change. */
+.mark-tone-current :is(path, rect, circle, line, polyline, polygon)[stroke]:not([stroke="none"]) {
+  stroke: currentColor;
+}
+
 /* Playful visual foundation */
 .lw-card {
   background: var(--paper);
@@ -710,6 +753,19 @@
 .lw-nav {
   background: var(--nav);
   border-bottom: 1px solid var(--line-soft);
+}
+/* Users keep the md menu switch. The admin sidebar can narrow the header
+   below the desktop nav width; only then the existing compact menu returns.
+   Below md the compact header stays unchanged. */
+@media (width >= 48rem) {
+  @container (width < 62rem) {
+    [data-slot="sidebar-inset"] .lw-nav-menu {
+      display: inline-flex;
+    }
+    [data-slot="sidebar-inset"] .lw-nav-desktop {
+      display: none;
+    }
+  }
 }
 .lw-continue {
   box-shadow: var(--shadow-continue);

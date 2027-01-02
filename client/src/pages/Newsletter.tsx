@@ -5,9 +5,10 @@ import { Button } from "../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
 import {
-  Plus, Send, Eye, Trash2, Users, Mail, UserCheck, UserX, Pencil,
-  ArrowLeft, Code, Type, Copy, AlertTriangle, ImagePlus,
+  Plus, Send, Eye, Trash2, Mail, UserCheck, UserX, Pencil,
+  ArrowLeft, Code, Type, Copy, ImagePlus,
 } from "lucide-react";
+import { UserMark, WarningMark } from "@/components/illustrations/appMarks";
 import {
   Dialog,
   DialogContent,
@@ -995,7 +996,7 @@ function CampaignEditorView({
                 {!hasSignaturePlaceholder && (
                   <div className="mb-4 rounded-lg border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-3">
                     <div className="flex items-start gap-3">
-                      <AlertTriangle className="h-5 w-5 text-[color:var(--ink)] mt-0.5" />
+                      <WarningMark className="h-5 w-5 mt-0.5" />
                       <div className="flex-1">
                         <p className="text-sm font-medium text-[color:var(--ink)]">Signature placeholder missing</p>
                         <p className="text-sm text-[color:var(--ink)] mt-1">
@@ -1320,7 +1321,7 @@ function ContactsTab() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Contacts</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+            <UserMark className="h-4 w-4" />
           </CardHeader>
           <CardContent><div className="text-2xl font-bold">{stats.totalContacts}</div></CardContent>
         </Card>

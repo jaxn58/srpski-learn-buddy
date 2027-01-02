@@ -1,7 +1,9 @@
 import { useMemo, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, FolderPlus, HardDrive, MoreHorizontal } from "lucide-react";
+import { ChevronRight, MoreHorizontal } from "lucide-react";
+import { InboxMark, StorageMark } from "@/components/illustrations/appMarks";
+import { KnowledgeBaseMark } from "@/components/illustrations/featureMarks";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
@@ -14,7 +16,17 @@ import {
 import { FolderTree } from "@/components/chatLibrary/FolderTree";
 import { StoragePieInline } from "@/components/library/StoragePieIndicator";
 import { buildAggregatedItemCounts, nextDefaultFolderName, type LibraryFolder } from "@/lib/libraryTree";
-import { treeRowPaddingLeft } from "@/components/library/libraryTreeLayout";
+import {
+  TREE_CHEVRON_SLOT,
+  TREE_ICON_NAME_GAP,
+  TREE_ICON_SIZE,
+  treeRowPaddingLeft,
+} from "@/components/library/libraryTreeLayout";
+import {
+  LibraryTreeCount,
+  LibraryTreeMenuSlot,
+  libraryTreeMenuButtonClass,
+} from "@/components/library/LibraryTreeRow";
 import { useIsMobile } from "@/hooks/useMobile";
 import type { LibrarySection } from "@/components/library/UnifiedLibraryExplorer";
 
@@ -31,6 +43,7 @@ type DriveSectionProps = {
   expandLabel: string;
   collapseLabel: string;
   onNewRootFolder?: () => void;
+  icon: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -47,6 +60,7 @@ function DriveSection({
   expandLabel,
   collapseLabel,
   onNewRootFolder,
+  icon,
   children,
 }: DriveSectionProps) {
   const { t } = useTranslation();
@@ -64,14 +78,15 @@ function DriveSection({
     >
       <div
         className={cn(
-          "flex h-11 min-w-0 items-center gap-0.5 pr-1 text-sm transition-colors duration-200 select-none md:h-10 md:text-[13px]",
-          isActive ? "library-accent-bg" : "hover:bg-muted/40"
+          "library-drive-row flex h-11 min-w-0 items-center gap-0 rounded-[8px] pr-1 text-sm transition-colors duration-200 select-none md:h-10 md:text-[13px]",
+          isActive && "library-tree-row-ancestor"
         )}
-        style={{ paddingLeft: `${treeRowPaddingLeft(0)}px` }}
+        style={{ paddingLeft: `${treeRowPaddingLeft()}px` }}
       >
         <button
           type="button"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm hover:bg-muted/80 md:h-5 md:w-5"
+          className="flex h-11 shrink-0 items-center justify-center rounded-sm hover:bg-muted/80 md:h-5"
+          style={{ width: TREE_CHEVRON_SLOT }}
           onClick={(e) => {
             e.stopPropagation();
             if (expanded) {
@@ -92,75 +107,63 @@ function DriveSection({
 
         <button
           type="button"
-          className="flex min-h-11 min-w-0 flex-1 items-center gap-2 py-0.5 pl-0.5 text-left md:min-h-10"
+          className="flex min-h-11 min-w-0 flex-1 items-center gap-0 py-0.5 text-left md:min-h-10"
           onClick={onActivate}
         >
           <span
-            className={cn(
-              "w-0.5 self-stretch rounded-full shrink-0 my-0.5",
-              isActive ? "library-accent-bar" : "bg-transparent"
-            )}
-            aria-hidden
-          />
-          <HardDrive
-            className={cn(
-              "h-4 w-4 shrink-0",
-              isActive ? "text-[color:var(--blue)]" : "text-muted-foreground"
-            )}
-          />
+            className="library-tree-icon flex shrink-0 items-center justify-center"
+            style={{ width: TREE_ICON_SIZE, height: TREE_ICON_SIZE }}
+          >
+            {icon}
+          </span>
           <span
             className={cn(
               "shrink-0",
-              isActive ? "font-semibold text-foreground" : "text-muted-foreground"
+              isActive ? "font-bold text-[color:var(--ink)]" : "text-muted-foreground"
             )}
+            style={{ marginLeft: TREE_ICON_NAME_GAP }}
           >
             {label}
           </span>
           {storagePercent !== undefined && storageLabel && (
-            <span className="hidden min-w-0 flex-1 lg:inline-flex items-center gap-1 text-sm text-muted-foreground tabular-nums">
+            <span className="ml-2 hidden min-w-0 flex-1 lg:inline-flex items-center gap-1 text-sm md:text-[13px] text-muted-foreground tabular-nums">
               <StoragePieInline percentUsed={storagePercent ?? null} />
               <span className="min-w-0 truncate" title={storageLabel}>{storageLabel}</span>
             </span>
           )}
         </button>
 
-        {onNewRootFolder && (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className={cn(
-                  "shrink-0 h-7 w-7 text-muted-foreground hover:text-foreground",
-                  isMobile && "h-11 w-11"
-                )}
-                onClick={(e) => e.stopPropagation()}
-                aria-label={t("chatLibrary.folder.new")}
-              >
-                <MoreHorizontal className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuItem
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onNewRootFolder();
-                }}
-              >
-                <FolderPlus className="h-4 w-4 mr-2" />
-                {t("chatLibrary.folder.new")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
+        <LibraryTreeMenuSlot isMobile={isMobile}>
+          {onNewRootFolder ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className={libraryTreeMenuButtonClass(isMobile)}
+                  onClick={(e) => e.stopPropagation()}
+                  aria-label={t("chatLibrary.folder.new")}
+                >
+                  <MoreHorizontal className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onNewRootFolder();
+                  }}
+                >
+                  <StorageMark className="h-4 w-4 mr-2" />
+                  {t("chatLibrary.folder.new")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
+        </LibraryTreeMenuSlot>
 
-        <span
-          className={cn(
-            "shrink-0 pr-2 text-sm tabular-nums",
-            isActive ? "text-foreground/70" : "text-muted-foreground"
-          )}
-        >
-          {totalCount}
+        <span className="ml-0.5 flex shrink-0">
+          <LibraryTreeCount>{totalCount}</LibraryTreeCount>
         </span>
       </div>
 
@@ -316,15 +319,15 @@ export function LibraryPlacesSidebar({
   const docSectionActive = activeSection === "documents";
 
   return (
-    <div className="flex flex-col min-h-0 h-full">
+    <div className="library-places-sidebar flex flex-col min-h-0 h-full">
       <div className="px-2 pt-3 pb-2 shrink-0">
-        <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        <p className="text-sm font-semibold uppercase tracking-wider text-[color:var(--ink-soft)]">
           {t("chatLibrary.tree.locations")}
         </p>
       </div>
 
-      <ScrollArea className="flex-1 min-h-0 [&_[data-slot=scroll-area-viewport]]:pr-1.5 [&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full">
-        <div role="tree" aria-label={t("myLibrary.title")} className="box-border w-full min-w-0 max-w-full space-y-2 px-1.5 pb-3 pt-0.5">
+      <ScrollArea className="flex-1 min-h-0 [&>[data-slot=scroll-area-viewport]]:pr-1.5 [&_[data-slot=scroll-area-viewport]>div]:!block [&_[data-slot=scroll-area-viewport]>div]:!w-full [&_[data-slot=scroll-area-viewport]>div]:!min-w-0 [&_[data-slot=scroll-area-viewport]>div]:!max-w-full">
+        <div role="tree" aria-label={t("myLibrary.title")} className="box-border w-full min-w-0 max-w-full space-y-2 pl-0 pr-1.5 pb-3 pt-0.5">
           <DriveSection
             driveId="chats"
             label={t("myLibrary.chatArchive.title")}
@@ -336,6 +339,7 @@ export function LibraryPlacesSidebar({
             expandLabel={expandLabel}
             collapseLabel={collapseLabel}
             onNewRootFolder={() => void handleCreateChatRootFolder()}
+            icon={<InboxMark className="h-4 w-4" />}
           >
             <FolderTree
               embedded
@@ -364,38 +368,41 @@ export function LibraryPlacesSidebar({
           </DriveSection>
 
           {showKnowledgeBase && (
-            <DriveSection
-              driveId="documents"
-              label={t("myLibrary.knowledgeBase.title")}
-              expanded={expandedDrives.documents}
-              isActive={docSectionActive}
-              totalCount={docTotal}
-              storagePercent={storagePercent}
-              storageLabel={storageCompactLabel}
-              onToggleExpand={() => onToggleDrive("documents")}
-              onActivate={() => onActivateDrive("documents")}
-              expandLabel={expandLabel}
-              collapseLabel={collapseLabel}
-              onNewRootFolder={() => void handleCreateDocRootFolder()}
-            >
-              <FolderTree
-                embedded
-                compact
-                sectionActive={docSectionActive}
-                forcedRenamingFolderId={docForcedRenamingId}
-                folders={docFolders}
-                selectedFolderId={selectedDocFolderId}
-                itemCounts={docAggregated}
-                directItemCounts={docCounts}
-                onSelectFolder={onSelectDocFolder}
-                onCreateFolder={onCreateDocFolder}
-                onRenameFolder={onRenameDocFolder}
-                onDeleteFolder={onDeleteDocFolder}
-                dragOverFolderId={dragOverDocFolderId}
-                onDragOverFolder={onDragOverDocFolder}
-                onDropOnFolder={onDropOnDocFolder}
-              />
-            </DriveSection>
+            <div className="border-t border-[color:var(--line)] pt-2">
+              <DriveSection
+                driveId="documents"
+                label={t("myLibrary.knowledgeBase.title")}
+                expanded={expandedDrives.documents}
+                isActive={docSectionActive}
+                totalCount={docTotal}
+                storagePercent={storagePercent}
+                storageLabel={storageCompactLabel}
+                onToggleExpand={() => onToggleDrive("documents")}
+                onActivate={() => onActivateDrive("documents")}
+                expandLabel={expandLabel}
+                collapseLabel={collapseLabel}
+                onNewRootFolder={() => void handleCreateDocRootFolder()}
+                icon={<KnowledgeBaseMark className="h-4 w-4" />}
+              >
+                <FolderTree
+                  embedded
+                  compact
+                  sectionActive={docSectionActive}
+                  forcedRenamingFolderId={docForcedRenamingId}
+                  folders={docFolders}
+                  selectedFolderId={selectedDocFolderId}
+                  itemCounts={docAggregated}
+                  directItemCounts={docCounts}
+                  onSelectFolder={onSelectDocFolder}
+                  onCreateFolder={onCreateDocFolder}
+                  onRenameFolder={onRenameDocFolder}
+                  onDeleteFolder={onDeleteDocFolder}
+                  dragOverFolderId={dragOverDocFolderId}
+                  onDragOverFolder={onDragOverDocFolder}
+                  onDropOnFolder={onDropOnDocFolder}
+                />
+              </DriveSection>
+            </div>
           )}
         </div>
       </ScrollArea>

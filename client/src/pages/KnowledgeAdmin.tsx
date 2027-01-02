@@ -21,7 +21,8 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Send, FileText, ArrowLeft, Languages, Loader2, Upload } from "lucide-react";
+import { Plus, Pencil, Trash2, Send, FileText, ArrowLeft, Languages, Loader2 } from "lucide-react";
+import { UploadMark } from "@/components/illustrations/appMarks";
 import { AnimatedPage } from "@/components/AnimatedPage";
 import { useTranslation } from "react-i18next";
 
@@ -315,7 +316,7 @@ export default function KnowledgeAdmin() {
               <Plus className="h-4 w-4" /> {t('admin.knowledge.newArticle')}
             </Button>
             <Button variant="outline" onClick={() => setUploadOpen(true)} className="gap-2 w-full sm:w-auto">
-              <Upload className="h-4 w-4" /> {t('admin.knowledge.uploadDocument')}
+              <UploadMark className="h-4 w-4" /> {t('admin.knowledge.uploadDocument')}
             </Button>
           </div>
         )}
@@ -374,7 +375,7 @@ export default function KnowledgeAdmin() {
             >
               {isUploading
                 ? <><Loader2 className="h-4 w-4 animate-spin" /> Processing...</>
-                : <><Upload className="h-4 w-4" /> Choose File &amp; Upload</>}
+                : <><UploadMark className="h-4 w-4" /> Choose File &amp; Upload</>}
             </Button>
             <p className="text-xs text-muted-foreground text-center">
               PDF, TXT, MD, JPG, PNG, WebP · max 10 MB

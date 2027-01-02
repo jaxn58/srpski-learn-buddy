@@ -5,16 +5,19 @@ type FeatureMarkProps = {
   className?: string;
   /** Optical scale of the drawing. The CSS box stays the layout size. */
   scale?: number;
+  /** Recolor contours with currentColor. Fills stay Nina's colors. */
+  tone?: "current";
 };
 
 function FeatureMarkSvg({
   className,
   scale = 1,
+  tone,
   children,
 }: FeatureMarkProps & { children: React.ReactNode }) {
   return (
     <svg
-      className={cn("inline-block max-w-full", className)}
+      className={cn("inline-block max-w-full", tone === "current" && "mark-tone-current", className)}
       viewBox="0 0 64 52"
       fill="none"
       role="presentation"
@@ -117,10 +120,17 @@ export function PlansMark({ className, scale }: FeatureMarkProps) {
 }
 
 /** Lightning bolt for AI Energy display and top-ups. */
-export function EnergyMark({ className, scale }: FeatureMarkProps) {
+export function EnergyMark({ className, scale, contour = false }: FeatureMarkProps & { contour?: boolean }) {
   return (
     <FeatureMarkSvg className={className} scale={scale}>
-      <path d="M40 0.5 L8.5 30.5 h15 L21 51.5 L55.5 20 H40 Z" fill="#FDF3D6" stroke="none" />
+      <path
+        d="M40 0.5 L8.5 30.5 h15 L21 51.5 L55.5 20 H40 Z"
+        fill="#FDF3D6"
+        stroke={contour ? "var(--stroke)" : "none"}
+        strokeWidth={contour ? 1.6 : undefined}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
       <path d="M39 2.5 L11.5 30 h13.5 L23 50 L52.5 21 H38.5 Z" fill="var(--gold-soft)" stroke="none" />
       <path d="M37.5 5.5 L16.5 29 h11.3 L26 46.5 L47.5 22.5 H36.2 Z" fill="var(--gold)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
       <path d="M34.8 10.5 L23.5 24.5" fill="none" stroke="var(--gold-soft)" strokeWidth="2.2" strokeLinecap="round" />
@@ -157,17 +167,19 @@ export function VocabularyQuizMark({ className, scale }: FeatureMarkProps) {
 }
 
 /** Speaker with sound waves for audio and pronunciation. */
-export function AudioMark({ className, scale }: FeatureMarkProps) {
+export function AudioMark({ className, scale, tone, playing = false }: FeatureMarkProps & { playing?: boolean }) {
+  const speakerFill = playing ? "var(--primary)" : "var(--flag-blue)";
+  const speakerStroke = playing ? "var(--primary)" : "var(--stroke)";
   return (
-    <FeatureMarkSvg className={className} scale={scale}>
+    <FeatureMarkSvg className={className} scale={scale} tone={playing ? undefined : tone}>
       <path d="M42 4.5h15c1.7 0 3 1.3 3 3v6c0 1.7-1.3 3-3 3h-7.5l-4 3.3.6-3.3H42c-1.7 0-3-1.3-3-3v-6c0-1.7 1.3-3 3-3z" fill="var(--brain)" stroke="var(--stroke)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
       <circle cx="45.5" cy="10.5" r="1.2" fill="var(--stroke)" />
       <circle cx="49.5" cy="10.5" r="1.2" fill="var(--stroke)" />
       <circle cx="53.5" cy="10.5" r="1.2" fill="var(--stroke)" />
-      <path d="M6.5 24c0-1.1.9-2 2-2h6L25.5 13.6c1.2-1 3-.1 3 1.4v25c0 1.5-1.8 2.4-3 1.4L14.5 33h-6c-1.1 0-2-.9-2-2z" fill="var(--flag-blue)" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M6.5 24c0-1.1.9-2 2-2h6L25.5 13.6c1.2-1 3-.1 3 1.4v25c0 1.5-1.8 2.4-3 1.4L14.5 33h-6c-1.1 0-2-.9-2-2z" fill={speakerFill} stroke={speakerStroke} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
       <path d="M9 24.5h4.5" fill="none" stroke="var(--blue-soft)" strokeWidth="2" strokeLinecap="round" />
-      <path d="M34.5 22.5a8 8 0 0 1 0 12" fill="none" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
-      <path d="M40 18a14.5 14.5 0 0 1 0 21" fill="none" stroke="var(--stroke)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M34.5 22.5a8 8 0 0 1 0 12" fill="none" stroke={speakerStroke} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M40 18a14.5 14.5 0 0 1 0 21" fill="none" stroke={speakerStroke} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
     </FeatureMarkSvg>
   );
 }

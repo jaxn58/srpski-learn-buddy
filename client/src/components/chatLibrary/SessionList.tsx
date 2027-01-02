@@ -40,17 +40,19 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn, formatDateEU } from "@/lib/utils";
 import { getFolderMoveOptions } from "@/lib/libraryTree";
 import {
-  Archive,
-  FileDown,
-  FileText,
-  FolderInput,
   Loader2,
-  MessageSquare,
   MoreHorizontal,
-  Paperclip,
   Pencil,
   Trash2,
 } from "lucide-react";
+import {
+  ArchiveMark,
+  DictionaryMark,
+  ExportPdfMark,
+  FeedbackMark,
+  StorageMark,
+} from "@/components/illustrations/appMarks";
+import { AttachmentsMark } from "@/components/illustrations/featureMarks";
 import { useChatPdfExport } from "@/hooks/useChatPdfExport";
 import { useIsMobile } from "@/hooks/useMobile";
 import type { ChatFolder } from "./FolderTree";
@@ -237,7 +239,7 @@ export function SessionList({
   if (!results.length) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-2 min-h-[240px] text-center px-6">
-        <FileText className="h-10 w-10 text-muted-foreground/40" />
+        <DictionaryMark className="h-10 w-10" />
         <p className="text-sm font-medium text-foreground">{t("chatLibrary.sessions.emptyTitle")}</p>
         <p className="text-sm text-muted-foreground max-w-sm">{t("chatLibrary.sessions.emptyHint")}</p>
       </div>
@@ -264,7 +266,7 @@ export function SessionList({
       <ScrollArea className="flex-1 min-h-0">
         <Table>
           <TableHeader className="sticky top-0 z-10 bg-muted/30 backdrop-blur-sm">
-            <TableRow className="hover:bg-transparent border-b border-border/80">
+            <TableRow className="hover:bg-transparent border-b border-[color:var(--line)]">
               <TableHead className="w-8">
                 <Checkbox
                   checked={allSelected ? true : indeterminate ? "indeterminate" : false}
@@ -323,12 +325,6 @@ export function SessionList({
                   </TableCell>
                   <TableCell className="py-2.5">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <MessageSquare
-                        className={cn(
-                          "h-4 w-4 shrink-0",
-                          isSelected ? "text-[color:var(--blue)]" : "text-muted-foreground"
-                        )}
-                      />
                       {isRenaming ? (
                         <input
                           value={renameValue}
@@ -353,14 +349,14 @@ export function SessionList({
                                 count: session.attachmentCount,
                               })}
                             >
-                              <Paperclip className="h-3 w-3" />
+                              <AttachmentsMark className="h-3 w-3" />
                               {session.attachmentCount}
                             </span>
                           )}
                         </div>
                       )}
                     </div>
-                    <p className="sm:hidden text-sm text-muted-foreground mt-1 pl-6">
+                    <p className="sm:hidden text-sm text-muted-foreground mt-1">
                       {formatDateEU(session._creationTime)} ·{" "}
                       {t("chatLibrary.sessions.messageCount", { count: session.messageCount })}
                     </p>
@@ -388,7 +384,7 @@ export function SessionList({
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-48" onClick={(e) => e.stopPropagation()}>
                         <DropdownMenuItem onSelect={() => openSession(idStr)}>
-                          <MessageSquare className="h-4 w-4 mr-2" />
+                          <FeedbackMark className="h-4 w-4 mr-2" />
                           {t("chatLibrary.sessions.open")}
                         </DropdownMenuItem>
                         <DropdownMenuItem
@@ -398,7 +394,7 @@ export function SessionList({
                           {isExporting ? (
                             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                           ) : (
-                            <FileDown className="h-4 w-4 mr-2" />
+                            <ExportPdfMark className="h-4 w-4 mr-2" />
                           )}
                           {t("chatLibrary.export.action")}
                         </DropdownMenuItem>
@@ -413,7 +409,7 @@ export function SessionList({
                         </DropdownMenuItem>
                         <DropdownMenuSub>
                           <DropdownMenuSubTrigger>
-                            <FolderInput className="h-4 w-4 mr-2" />
+                            <StorageMark className="h-4 w-4 mr-2" />
                             {t("chatLibrary.sessions.moveToFolder")}
                           </DropdownMenuSubTrigger>
                           <DropdownMenuSubContent>
@@ -451,7 +447,7 @@ export function SessionList({
                             className="text-destructive focus:text-destructive"
                             onSelect={() => setConfirmArchive(session)}
                           >
-                            <Archive className="h-4 w-4 mr-2" />
+                            <ArchiveMark className="h-4 w-4 mr-2" />
                             {t("chatSessions.action.archive", "Archive")}
                           </DropdownMenuItem>
                         )}

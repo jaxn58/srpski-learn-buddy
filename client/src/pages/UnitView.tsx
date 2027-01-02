@@ -7,9 +7,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { BookOpen, CheckCircle2, Lightbulb, Star, MessageSquare, Mic, PenTool, ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
 import { BrainMark } from "@/components/illustrations/BrainMark";
-import { cn } from "@/lib/utils";
+import { VocabularyMark } from "@/components/illustrations/featureMarks";
+import {
+  CheckCircleMark,
+  DialoguesMark,
+  ExercisesMark,
+  FeedbackMark,
+  GrammarMark,
+  LightbulbMark,
+  MasteryStarMark,
+} from "@/components/illustrations/appMarks";
 import { Link, useLocation, useParams } from "wouter";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { UnitContentAudioMarkdown } from "@/components/UnitContentAudioMarkdown";
@@ -217,17 +226,37 @@ function UnitTabContinueButton({
       const button = row.querySelector("button");
       if (!buddy || !button || row.getClientRects().length === 0) {
         if (row.style.paddingRight) row.style.paddingRight = "";
+        if (row.style.marginRight) row.style.marginRight = "";
         return;
       }
       const currentPad = parseFloat(row.style.paddingRight) || 0;
+      const currentMargin = parseFloat(row.style.marginRight) || 0;
       const buttonRight = button.getBoundingClientRect().right;
-      const targetRight = buddy.getBoundingClientRect().left - 24;
-      const nextPad = Math.max(0, Math.ceil(currentPad + (buttonRight - targetRight)));
-      const nextValue = nextPad > 0 ? `${nextPad}px` : "";
-      if (row.style.paddingRight !== nextValue) row.style.paddingRight = nextValue;
+      // Padding moves a right-aligned button left. A negative margin moves it right.
+      // Add both back so a later measurement still sees the uncorrected edge.
+      const naturalRight = buttonRight + currentPad + currentMargin;
+      const idealRight = buddy.getBoundingClientRect().left - 24;
+      const rightAligned = window.matchMedia("(min-width: 768px)").matches;
+      // Desktop row is right-aligned: a gap larger than 24px is closed by
+      // shifting the row toward the buddy. Mobile keeps padding-only clearance,
+      // because a negative margin would widen the page.
+      const delta = naturalRight - idealRight;
+      if (delta > 0.5) {
+        const nextPad = `${Math.ceil(delta)}px`;
+        if (row.style.paddingRight !== nextPad) row.style.paddingRight = nextPad;
+        if (row.style.marginRight) row.style.marginRight = "";
+      } else if (rightAligned && delta < -0.5) {
+        const nextMargin = `${Math.floor(delta)}px`;
+        if (row.style.marginRight !== nextMargin) row.style.marginRight = nextMargin;
+        if (row.style.paddingRight) row.style.paddingRight = "";
+      } else {
+        if (row.style.paddingRight) row.style.paddingRight = "";
+        if (row.style.marginRight) row.style.marginRight = "";
+      }
     };
 
     updateClearance();
+    const frame = window.requestAnimationFrame(() => updateClearance());
     const observer = new MutationObserver(updateClearance);
     observer.observe(document.body, { childList: true, subtree: true });
     const resizeObserver = new ResizeObserver(updateClearance);
@@ -237,10 +266,12 @@ function UnitTabContinueButton({
     if (row.parentElement) resizeObserver.observe(row.parentElement);
     window.addEventListener("resize", updateClearance);
     return () => {
+      window.cancelAnimationFrame(frame);
       observer.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("resize", updateClearance);
       row.style.paddingRight = "";
+      row.style.marginRight = "";
     };
   }, []);
 
@@ -532,7 +563,6 @@ export default function UnitView() {
   const unitAccess = useQuery(api.units.getUnitAccess, unitNumberValid ? { unitNumber } : "skip");
   const accessInfo = useQuery(api.subscriptions.getAccessibleUnits);
   const unitCatalog = useQuery(api.units.getAllUnitsMetadata, { language: contentLng });
-  const [isScrolled, setIsScrolled] = React.useState(false);
   const [activeTab, setActiveTab] = React.useState<UnitTabValue>("overview");
 
   const goToUnitTab = React.useCallback((tab: UnitTabValue) => {
@@ -564,15 +594,6 @@ export default function UnitView() {
   const nextWithinCap = betaCap === null || nextCandidate <= betaCap;
   const nextUnit = nextExists && nextWithinCap ? nextCandidate : null;
   const prevUnit = unitNumber > 1 ? unitNumber - 1 : null;
-
-  // Track scroll state for breadcrumb styling
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   React.useEffect(() => {
     if (!unitAccess || unitAccess.allowed) return;
@@ -608,14 +629,7 @@ export default function UnitView() {
   return (
     <AnimatedPage className="md:[&_[data-slot=card-header]]:px-9 md:[&_[data-slot=card-content]]:px-9 md:[&_[data-slot=card-footer]]:px-9">
       <header
-        className={cn(
-          "sticky top-16 z-40 -mx-4 -mt-4 px-4 md:-mx-6 md:-mt-6 md:px-6 lg:-mx-8 lg:-mt-8 lg:px-8 transition-all duration-200",
-          "max-md:mb-0 max-md:flex max-md:h-16 max-md:items-center max-md:bg-background",
-          "md:mb-6 md:pt-4 md:pb-2",
-          isScrolled
-            ? "md:bg-gradient-to-b md:from-background/95 md:via-background/90 md:to-background/0 md:backdrop-blur supports-[backdrop-filter]:md:backdrop-blur"
-            : "md:bg-transparent"
-        )}
+        className="sticky top-16 z-40 -mx-4 -mt-4 bg-background px-4 md:-mx-6 md:-mt-6 md:px-6 lg:-mx-8 lg:-mt-8 lg:px-8 transition-all duration-200 max-md:mb-0 max-md:flex max-md:h-16 max-md:items-center md:mb-6 md:pt-4 md:pb-2"
       >
         <div className="hidden md:flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center text-sm text-muted-foreground">
@@ -753,12 +767,12 @@ export default function UnitView() {
               <div className="flex gap-2">
                 {isCompleted && (
                   <Badge>
-                    <CheckCircle2 className="w-4 h-4 mr-1" /> {t("unit.completed")}
+                    <CheckCircleMark className="w-4 h-4 mr-1" /> {t("unit.completed")}
                   </Badge>
                 )}
                 {isMastered && (
                   <Badge>
-                    <Star className="w-4 h-4 mr-1" /> {t('unit.mastered')}
+                    <MasteryStarMark className="w-4 h-4 mr-1" /> {t('unit.mastered')}
                   </Badge>
                 )}
               </div>
@@ -775,12 +789,12 @@ export default function UnitView() {
           className="w-full"
         >
           <TabsList className="grid h-auto w-full grid-cols-3 gap-1 bg-muted p-1 md:grid-cols-6">
-            <TabsTrigger value="overview" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><Lightbulb className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.overview")}</span></TabsTrigger>
-            <TabsTrigger value="vocabulary" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><BookOpen className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.vocabulary")}</span></TabsTrigger>
-            <TabsTrigger value="grammar" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><BrainMark className="h-5 w-6 shrink-0 md:h-6 md:w-7"/> <span className="md:truncate">{tUnit("unit.tab.grammar")}</span></TabsTrigger>
-            <TabsTrigger value="phrases" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><MessageSquare className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.phrases")}</span></TabsTrigger>
-            <TabsTrigger value="dialogues" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><Mic className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.dialogues")}</span></TabsTrigger>
-            <TabsTrigger value="test" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><PenTool className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.exercises")}</span></TabsTrigger>
+            <TabsTrigger value="overview" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><LightbulbMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.overview")}</span></TabsTrigger>
+            <TabsTrigger value="vocabulary" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><VocabularyMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4" scale={1.14}/> <span className="md:truncate">{tUnit("unit.tab.vocabulary")}</span></TabsTrigger>
+            <TabsTrigger value="grammar" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><GrammarMark className="h-5 w-6 shrink-0 md:h-6 md:w-7"/> <span className="md:truncate">{tUnit("unit.tab.grammar")}</span></TabsTrigger>
+            <TabsTrigger value="phrases" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><FeedbackMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.phrases")}</span></TabsTrigger>
+            <TabsTrigger value="dialogues" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><DialoguesMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.dialogues")}</span></TabsTrigger>
+            <TabsTrigger value="test" className="h-auto min-h-11 flex-none gap-1 whitespace-normal px-1.5 py-2 text-sm md:h-[calc(100%-1px)] md:min-h-0 md:flex-1 md:gap-2 md:whitespace-nowrap md:px-3 md:py-1 md:text-sm"><ExercisesMark className="w-3.5 h-3.5 shrink-0 md:w-4 md:h-4"/> <span className="md:truncate">{tUnit("unit.tab.exercises")}</span></TabsTrigger>
           </TabsList>
 
           <div className="mt-3 space-y-2 md:hidden">
@@ -800,12 +814,12 @@ export default function UnitView() {
               <div className="flex flex-wrap gap-2">
                 {isCompleted && (
                   <Badge>
-                    <CheckCircle2 className="w-4 h-4 mr-1" /> {t("unit.completed")}
+                    <CheckCircleMark className="w-4 h-4 mr-1" /> {t("unit.completed")}
                   </Badge>
                 )}
                 {isMastered && (
                   <Badge>
-                    <Star className="w-4 h-4 mr-1" /> {t("unit.mastered")}
+                    <MasteryStarMark className="w-4 h-4 mr-1" /> {t("unit.mastered")}
                   </Badge>
                 )}
               </div>

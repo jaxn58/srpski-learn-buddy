@@ -13,7 +13,8 @@ import {
  * Locks the Gemini thinking rules used by callAiJson/callAiText:
  *   - all remaining 2.5 and 3.x models think (budget must be inflated),
  *   - thinking can only be switched off on 2.5 Flash-Lite,
- *   - Gemini 3.x requests carry thinking_level,
+ *   - Gemini 3.x requests carry reasoning_effort mapped to thinking_level,
+ *     without a second custom thinking_config,
  *   - shut-down 2.5 Flash / Pro ids resolve to their replacements,
  *   - non-Gemini providers never receive reasoning params.
  */
@@ -89,14 +90,15 @@ describe("buildReasoningParams", () => {
     });
   });
 
-  it("sends thinking_level for Gemini 3.x", () => {
+  it("sends only reasoning_effort for Gemini 3.x", () => {
     expect(buildReasoningParams("gemini", "gemini-3.8-flash", "low")).toEqual({
       reasoning_effort: "low",
-      extra_body: { google: { thinking_config: { thinking_level: "low" } } },
     });
     expect(buildReasoningParams("gemini", "gemini-3.5-flash-lite", "high")).toEqual({
       reasoning_effort: "high",
-      extra_body: { google: { thinking_config: { thinking_level: "high" } } },
+    });
+    expect(buildReasoningParams("gemini", "gemini-3.8-flash", "minimal")).toEqual({
+      reasoning_effort: "low",
     });
   });
 

@@ -22,6 +22,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import {
   getChildFolders,
@@ -33,14 +39,16 @@ import { useIsMobile } from "@/hooks/useMobile";
 import {
   ArrowLeft,
   ChevronRight,
-  FolderSymlink,
   Loader2,
-  MessageSquare,
-  PanelLeft,
-  Upload,
 } from "lucide-react";
+import {
+  FeedbackMark,
+  SidebarPanelMark,
+  UploadMark,
+} from "@/components/illustrations/appMarks";
 import JSZip from "jszip";
 import { exportChatToPdfBlob } from "@/lib/exportChatPdf";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 
 export type LibrarySection = "chats" | "documents";
 
@@ -48,6 +56,8 @@ export const LIBRARY_UPLOAD_INPUT_ID = "library-knowledge-upload";
 
 type UnifiedLibraryExplorerProps = {
   openUploadOnMount?: boolean;
+  /** Path that owns the explorer query string when the library is embedded. */
+  routeBase?: "/library" | "/chat" | "/profile";
 };
 
 function parseSectionFromSearch(
@@ -60,16 +70,40 @@ function parseSectionFromSearch(
   return "chats";
 }
 
+function libraryPathForLocation(
+  location: string,
+  routeBase?: UnifiedLibraryExplorerProps["routeBase"]
+): "/library" | "/chat" | "/profile" {
+  if (routeBase) return routeBase;
+  if (location === "/chat" || location.startsWith("/chat/")) return "/chat";
+  if (location === "/profile" || location.startsWith("/profile")) return "/profile";
+  return "/library";
+}
+
+function withLibraryRouteParams(
+  params: URLSearchParams,
+  libraryPath: "/library" | "/chat" | "/profile"
+) {
+  if (libraryPath === "/chat") params.set("tab", "library");
+  return params;
+}
+
+const BREADCRUMB_LINK_CLASS =
+  "cursor-pointer text-[color:var(--ink-soft)] hover:text-[color:var(--blue)] hover:underline focus-visible:text-[color:var(--blue)] focus-visible:underline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--blue)]";
+
+const BREADCRUMB_PAGE_CLASS =
+  "font-semibold text-[color:var(--ink)]";
+
 export function UnifiedLibraryExplorer({
   openUploadOnMount = false,
+  routeBase,
 }: UnifiedLibraryExplorerProps) {
   const { t, i18n } = useTranslation();
   const convex = useConvex();
   const isMobile = useIsMobile();
   const [location, setLocation] = useLocation();
   const searchString = useSearch();
-  const libraryPath =
-    location === "/chat" || location.startsWith("/chat/") ? "/chat" : "/library";
+  const libraryPath = libraryPathForLocation(location, routeBase);
   const featureAccess = useFeatureAccess();
   const showKnowledgeBase = canUseKnowledgeRack(featureAccess);
 
@@ -81,10 +115,9 @@ export function UnifiedLibraryExplorer({
   const setActiveSection = useCallback(
     (section: LibrarySection) => {
       if (section === "documents" && !showKnowledgeBase) return;
-      const params = new URLSearchParams(searchString);
+      const params = withLibraryRouteParams(new URLSearchParams(searchString), libraryPath);
       params.set("section", section);
       params.delete("upload");
-      if (libraryPath === "/chat") params.set("tab", "library");
       setLocation(`${libraryPath}?${params.toString()}`);
       setExpandedDrives((prev) => ({ ...prev, [section]: true }));
     },
@@ -400,6 +433,44 @@ export function UnifiedLibraryExplorer({
     [activeSection, handleSelectChatFolder, handleSelectDocFolder]
   );
 
+  const handleBreadcrumbLibraryRoot = useCallback(() => {
+    const params = withLibraryRouteParams(new URLSearchParams(), libraryPath);
+    params.delete("section");
+    params.delete("upload");
+    const next = params.toString();
+    setLocation(next ? `${libraryPath}?${next}` : libraryPath);
+    setSelectedChatFolderId("uncategorized");
+    setSelectedDocFolderId("uncategorized");
+    setSelectedSessionId(null);
+    setSelectedDocumentId(null);
+    setExpandedDrives({ chats: true, documents: false });
+    setSidebarCollapsed(false);
+    setMobileShowContent(false);
+  }, [libraryPath, setLocation]);
+
+  const folderBreadcrumbs = breadcrumbPath.filter((seg) => seg.id !== "uncategorized");
+  const sectionIsCurrent = folderBreadcrumbs.length === 0;
+  const mobileCurrentLabel = sectionIsCurrent
+    ? sectionLabel
+    : folderBreadcrumbs[folderBreadcrumbs.length - 1]?.name ?? sectionLabel;
+  const mobileAncestors = [
+    { key: "library", label: t("myLibrary.title"), onSelect: handleBreadcrumbLibraryRoot },
+    ...(sectionIsCurrent
+      ? []
+      : [
+          {
+            key: "section",
+            label: sectionLabel,
+            onSelect: () => activateDrive(activeSection),
+          },
+          ...folderBreadcrumbs.slice(0, -1).map((seg) => ({
+            key: String(seg.id),
+            label: seg.name,
+            onSelect: () => handleSelectFolder(seg.id as string),
+          })),
+        ]),
+  ];
+
   const exportChatFolderAsZip = useCallback(
     async (folderId: string | "uncategorized") => {
       setExportingFolderId(folderId);
@@ -544,14 +615,14 @@ export function UnifiedLibraryExplorer({
     if (shouldUpload && showKnowledgeBase && activeSection === "documents" && !uploadDisabled) {
       document.getElementById(LIBRARY_UPLOAD_INPUT_ID)?.click();
       params.delete("upload");
-      if (libraryPath === "/chat") params.set("tab", "library");
+      withLibraryRouteParams(params, libraryPath);
       const next = params.toString();
       setLocation(
         next
           ? `${libraryPath}?${next}`
           : libraryPath === "/chat"
             ? "/chat?tab=library&section=documents"
-            : "/library?section=documents"
+            : `${libraryPath}?section=documents`
       );
     }
   }, [libraryPath, openUploadOnMount, searchString, showKnowledgeBase, activeSection, setLocation, uploadDisabled]);
@@ -599,7 +670,10 @@ export function UnifiedLibraryExplorer({
       <AnimatedItem>
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">{t("myLibrary.title")}</h1>
+            <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+              <BrainMark className="h-[23px] w-[34px]" />
+              {t("myLibrary.title")}
+            </h1>
             <p className="text-sm text-muted-foreground">{t("myLibrary.explorerSubtitle")}</p>
           </div>
         </div>
@@ -620,10 +694,10 @@ export function UnifiedLibraryExplorer({
             "flex flex-col rounded-[16px] border border-[color:var(--line-soft)] bg-card shadow-none",
             isMobile
               ? "min-h-[60vh] max-h-[calc(100vh-8rem)]"
-              : "min-h-[min(70vh,720px)] max-h-[calc(100vh-10rem)]"
+              : "min-h-[min(70vh,720px)] max-h-[calc(100vh-10rem)]",
           )}
         >
-          <div className="flex flex-wrap items-center gap-2 px-3 py-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 border-b border-[color:var(--line)] px-3 py-2 shrink-0">
             {isMobile && mobileShowContent && (
               <Button
                 variant="ghost"
@@ -643,33 +717,92 @@ export function UnifiedLibraryExplorer({
                 onClick={() => setSidebarCollapsed((v) => !v)}
                 aria-label={t("chatLibrary.tree.toggleSidebar")}
               >
-                <PanelLeft className="h-4 w-4" />
+                <SidebarPanelMark className="h-4 w-4" />
               </Button>
             )}
 
             <Breadcrumb className="min-w-0 flex-1">
+              {isMobile ? (
+                <BreadcrumbList className="flex-nowrap overflow-hidden text-sm">
+                  {mobileAncestors.length > 0 && (
+                    <>
+                      <BreadcrumbItem className="shrink-0">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <button
+                              type="button"
+                              className={BREADCRUMB_LINK_CLASS}
+                              aria-label={t("myLibrary.breadcrumb.previousLevels")}
+                            >
+                              …
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="start">
+                            {mobileAncestors.map((ancestor) => (
+                              <DropdownMenuItem
+                                key={ancestor.key}
+                                className="cursor-pointer"
+                                onSelect={ancestor.onSelect}
+                              >
+                                {ancestor.label}
+                              </DropdownMenuItem>
+                            ))}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </BreadcrumbItem>
+                      <BreadcrumbSeparator />
+                    </>
+                  )}
+                  <BreadcrumbItem className="min-w-0 flex-1">
+                    <BreadcrumbPage
+                      className={`block min-w-0 truncate ${BREADCRUMB_PAGE_CLASS}`}
+                      title={mobileCurrentLabel}
+                    >
+                      {mobileCurrentLabel}
+                    </BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              ) : (
               <BreadcrumbList className="flex-nowrap overflow-hidden text-sm">
                 <BreadcrumbItem>
-                  <BreadcrumbPage className="truncate font-medium">
-                    {t("myLibrary.title")}
-                  </BreadcrumbPage>
+                  <BreadcrumbLink asChild className={BREADCRUMB_LINK_CLASS}>
+                    <button
+                      type="button"
+                      className="truncate"
+                      onClick={handleBreadcrumbLibraryRoot}
+                    >
+                      {t("myLibrary.title")}
+                    </button>
+                  </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbPage className="truncate">{sectionLabel}</BreadcrumbPage>
+                  {sectionIsCurrent ? (
+                    <BreadcrumbPage className={`truncate ${BREADCRUMB_PAGE_CLASS}`}>
+                      {sectionLabel}
+                    </BreadcrumbPage>
+                  ) : (
+                    <BreadcrumbLink asChild className={BREADCRUMB_LINK_CLASS}>
+                      <button
+                        type="button"
+                        className="truncate"
+                        onClick={() => activateDrive(activeSection)}
+                      >
+                        {sectionLabel}
+                      </button>
+                    </BreadcrumbLink>
+                  )}
                 </BreadcrumbItem>
-                {breadcrumbPath
-                  .filter((seg) => seg.id !== "uncategorized")
-                  .map((seg, index, arr) => (
+                {folderBreadcrumbs.map((seg, index, arr) => (
                     <span key={seg.id as string} className="contents">
                       <BreadcrumbSeparator />
                       <BreadcrumbItem>
                         {index === arr.length - 1 ? (
-                          <BreadcrumbPage className="truncate max-w-[140px] sm:max-w-[240px]">
+                          <BreadcrumbPage className={`truncate max-w-[140px] sm:max-w-[240px] ${BREADCRUMB_PAGE_CLASS}`}>
                             {seg.name}
                           </BreadcrumbPage>
                         ) : (
-                          <BreadcrumbLink asChild>
+                          <BreadcrumbLink asChild className={BREADCRUMB_LINK_CLASS}>
                             <button
                               type="button"
                               className="truncate max-w-[100px] sm:max-w-[180px]"
@@ -683,13 +816,14 @@ export function UnifiedLibraryExplorer({
                     </span>
                   ))}
               </BreadcrumbList>
+              )}
             </Breadcrumb>
 
             <div className="flex items-center gap-1.5 ml-auto shrink-0">
               {activeSection === "chats" && selectedSessionId && (
                 <Button variant="default" size="sm" className="h-11 text-sm" asChild>
                   <Link href={`/chat?session=${selectedSessionId}`}>
-                    <MessageSquare className="h-3.5 w-3.5 mr-1.5" />
+                    <FeedbackMark className="h-3.5 w-3.5 mr-1.5" />
                     {t("chatLibrary.sessions.open")}
                   </Link>
                 </Button>
@@ -706,7 +840,7 @@ export function UnifiedLibraryExplorer({
                     {isUploading ? (
                       <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
                     ) : (
-                      <Upload className="h-3.5 w-3.5 mr-1.5" />
+                      <UploadMark className="h-3.5 w-3.5 mr-1.5" />
                     )}
                     {t("myLibrary.uploadFile")}
                   </Button>
@@ -724,7 +858,7 @@ export function UnifiedLibraryExplorer({
                       {isUploading ? (
                         <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
                       ) : (
-                        <Upload className="h-3.5 w-3.5 mr-1.5" />
+                        <UploadMark className="h-3.5 w-3.5 mr-1.5" />
                       )}
                       {t("myLibrary.uploadFile")}
                     </label>
@@ -739,7 +873,11 @@ export function UnifiedLibraryExplorer({
               <aside
                 className={cn(
                   "relative z-[1] shrink-0 bg-transparent flex flex-col min-h-0 min-w-0 overflow-hidden",
-                  isMobile ? "w-full" : sidebarCollapsed ? "hidden" : "w-[280px] lg:w-[304px]"
+                  isMobile
+                    ? "w-full"
+                    : sidebarCollapsed
+                      ? "hidden"
+                      : "w-[280px] border-r border-[color:var(--line)] lg:w-[328px]"
                 )}
               >
                 <LibraryPlacesSidebar
@@ -802,7 +940,6 @@ export function UnifiedLibraryExplorer({
                               onDoubleClick={() => handleSelectFolder(folder._id)}
                               onClick={() => handleSelectFolder(folder._id)}
                             >
-                              <FolderSymlink className="h-4 w-4 shrink-0 text-muted-foreground" />
                               <span className="truncate flex-1 font-medium">{folder.name}</span>
                               <span className="text-sm tabular-nums text-muted-foreground">
                                 {t(subfolderCountKey, { count: subCount })}
