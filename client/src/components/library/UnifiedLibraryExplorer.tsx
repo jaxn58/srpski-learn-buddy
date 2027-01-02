@@ -22,6 +22,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import {
   getChildFolders,
@@ -444,6 +450,26 @@ export function UnifiedLibraryExplorer({
 
   const folderBreadcrumbs = breadcrumbPath.filter((seg) => seg.id !== "uncategorized");
   const sectionIsCurrent = folderBreadcrumbs.length === 0;
+  const mobileCurrentLabel = sectionIsCurrent
+    ? sectionLabel
+    : folderBreadcrumbs[folderBreadcrumbs.length - 1]?.name ?? sectionLabel;
+  const mobileAncestors = [
+    { key: "library", label: t("myLibrary.title"), onSelect: handleBreadcrumbLibraryRoot },
+    ...(sectionIsCurrent
+      ? []
+      : [
+          {
+            key: "section",
+            label: sectionLabel,
+            onSelect: () => activateDrive(activeSection),
+          },
+          ...folderBreadcrumbs.slice(0, -1).map((seg) => ({
+            key: String(seg.id),
+            label: seg.name,
+            onSelect: () => handleSelectFolder(seg.id as string),
+          })),
+        ]),
+  ];
 
   const exportChatFolderAsZip = useCallback(
     async (folderId: string | "uncategorized") => {
@@ -696,6 +722,47 @@ export function UnifiedLibraryExplorer({
             )}
 
             <Breadcrumb className="min-w-0 flex-1">
+              {isMobile ? (
+                <BreadcrumbList className="flex-nowrap overflow-hidden text-sm">
+                  {mobileAncestors.length > 0 && (
+                    <>
+                      <BreadcrumbItem className="shrink-0">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <button
+                              type="button"
+                              className={BREADCRUMB_LINK_CLASS}
+                              aria-label={t("myLibrary.breadcrumb.previousLevels")}
+                            >
+                              …
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="start">
+                            {mobileAncestors.map((ancestor) => (
+                              <DropdownMenuItem
+                                key={ancestor.key}
+                                className="cursor-pointer"
+                                onSelect={ancestor.onSelect}
+                              >
+                                {ancestor.label}
+                              </DropdownMenuItem>
+                            ))}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </BreadcrumbItem>
+                      <BreadcrumbSeparator />
+                    </>
+                  )}
+                  <BreadcrumbItem className="min-w-0 flex-1">
+                    <BreadcrumbPage
+                      className={`block min-w-0 truncate ${BREADCRUMB_PAGE_CLASS}`}
+                      title={mobileCurrentLabel}
+                    >
+                      {mobileCurrentLabel}
+                    </BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              ) : (
               <BreadcrumbList className="flex-nowrap overflow-hidden text-sm">
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild className={BREADCRUMB_LINK_CLASS}>
@@ -749,6 +816,7 @@ export function UnifiedLibraryExplorer({
                     </span>
                   ))}
               </BreadcrumbList>
+              )}
             </Breadcrumb>
 
             <div className="flex items-center gap-1.5 ml-auto shrink-0">
