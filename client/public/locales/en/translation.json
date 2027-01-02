@@ -1449,6 +1449,7 @@
   "chatLibrary.sidebar.filterFolders": "Filter by folder",
   "chatLibrary.sidebar.allFolders": "All chats",
   "myLibrary.title": "My Library",
+  "myLibrary.breadcrumb.previousLevels": "Previous levels",
   "myLibrary.subtitle": "Manage your chat archive and personal knowledge base in one place.",
   "myLibrary.open": "Open",
   "myLibrary.upload": "Upload",

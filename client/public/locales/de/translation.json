@@ -1386,6 +1386,7 @@
   "chatLibrary.sidebar.filterFolders": "Nach Ordner filtern",
   "chatLibrary.sidebar.allFolders": "Alle Chats",
   "myLibrary.title": "Meine Bibliothek",
+  "myLibrary.breadcrumb.previousLevels": "Vorherige Ebenen",
   "myLibrary.subtitle": "Chat-Archiv und persönliche Wissensbasis an einem Ort verwalten.",
   "myLibrary.open": "Öffnen",
   "myLibrary.upload": "Hochladen",
