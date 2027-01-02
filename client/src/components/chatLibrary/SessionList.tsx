@@ -40,7 +40,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn, formatDateEU } from "@/lib/utils";
 import { getFolderMoveOptions } from "@/lib/libraryTree";
 import {
-  FolderInput,
   Loader2,
   MoreHorizontal,
   Pencil,
@@ -51,6 +50,7 @@ import {
   DictionaryMark,
   ExportPdfMark,
   FeedbackMark,
+  StorageMark,
 } from "@/components/illustrations/appMarks";
 import { AttachmentsMark } from "@/components/illustrations/featureMarks";
 import { useChatPdfExport } from "@/hooks/useChatPdfExport";
@@ -409,7 +409,7 @@ export function SessionList({
                         </DropdownMenuItem>
                         <DropdownMenuSub>
                           <DropdownMenuSubTrigger>
-                            <FolderInput className="h-4 w-4 mr-2" />
+                            <StorageMark className="h-4 w-4 mr-2" />
                             {t("chatLibrary.sessions.moveToFolder")}
                           </DropdownMenuSubTrigger>
                           <DropdownMenuSubContent>

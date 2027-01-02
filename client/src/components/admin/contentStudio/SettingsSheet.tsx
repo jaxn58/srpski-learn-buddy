@@ -40,7 +40,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Info } from "lucide-react";
+import { InfoMark } from "@/components/illustrations/appMarks";
 import type { Dispatch, SetStateAction, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { Provider, SettingsTab, StageKey } from "./types";
@@ -274,7 +274,7 @@ export function SettingsSheet(props: SettingsSheetProps) {
                             className="text-muted-foreground hover:text-foreground"
                             aria-label={tr("admin.contentStudio.settings.creatorHelp", "Creator help")}
                           >
-                            <Info className="h-4 w-4" />
+                            <InfoMark className="h-4 w-4" />
                           </button>
                         </TooltipTrigger>
                         <TooltipContent sideOffset={6}>{STAGE_HELP.specialist}</TooltipContent>
@@ -381,7 +381,7 @@ export function SettingsSheet(props: SettingsSheetProps) {
                             className="text-muted-foreground hover:text-foreground"
                             aria-label={tr("admin.contentStudio.settings.lectorHelp", "Lector help")}
                           >
-                            <Info className="h-4 w-4" />
+                            <InfoMark className="h-4 w-4" />
                           </button>
                         </TooltipTrigger>
                         <TooltipContent sideOffset={6}>{STAGE_HELP.auditor}</TooltipContent>

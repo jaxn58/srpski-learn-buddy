@@ -6,8 +6,6 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   ChevronRight,
-  FolderPlus,
-  FolderSymlink,
   Pencil,
   Trash2,
   MoreHorizontal,
@@ -238,7 +236,7 @@ function FolderRow({
                       onCreateSubfolder(node._id);
                     }}
                   >
-                    <FolderSymlink className="h-4 w-4 mr-2" />
+                    <StorageMark className="h-4 w-4 mr-2" />
                     {t("chatLibrary.folder.newSubfolder")}
                   </DropdownMenuItem>
                 )}
@@ -408,7 +406,7 @@ export function FolderTree({
             )}
             onClick={() => void handleInstantCreate(undefined)}
           >
-            <FolderPlus className="h-3.5 w-3.5" />
+            <StorageMark className="h-3.5 w-3.5" />
             {t("chatLibrary.folder.newMainFolder")}
           </Button>
         </div>

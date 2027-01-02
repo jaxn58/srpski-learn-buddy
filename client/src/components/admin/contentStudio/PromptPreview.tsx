@@ -1,7 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { PenTool, Wrench, Shield, Layers, ExternalLink, AlertTriangle } from "lucide-react";
+import { PenTool, Wrench, Shield, Layers, ExternalLink } from "lucide-react";
+import { WarningMark } from "@/components/illustrations/appMarks";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
@@ -59,12 +60,12 @@ function PromptStatusRow({ icon, label, dbKey, source, charCount }: PromptStatus
           </Badge>
         ) : isMissing ? (
           <Badge variant="outline" className="text-[10px] border-[color:var(--line-soft)] text-[color:var(--ink)] bg-[color:var(--red-soft)] flex items-center gap-1">
-            <AlertTriangle className="h-2.5 w-2.5" />
+            <WarningMark className="h-2.5 w-2.5" />
             {t("admin.contentStudio.promptPreview.missing", "Missing")}
           </Badge>
         ) : (
           <Badge variant="outline" className="text-[10px] border-[color:var(--line-soft)] text-[color:var(--ink)] bg-[color:var(--gold-soft)] flex items-center gap-1">
-            <AlertTriangle className="h-2.5 w-2.5" />
+            <WarningMark className="h-2.5 w-2.5" />
             {t("admin.contentStudio.promptPreview.unknown", "Unknown")}
           </Badge>
         )}
@@ -104,7 +105,7 @@ export function PromptPreview({ promptPreview }: PromptPreviewProps) {
     <div className="space-y-4">
       {hasMissing && (
         <div className="flex items-start gap-2 rounded-lg border border-[color:var(--line-soft)] bg-[color:var(--red-soft)] p-3 text-xs text-[color:var(--ink)]">
-          <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+          <WarningMark className="h-3.5 w-3.5 shrink-0 mt-0.5" />
           <span>
             {t(
               "admin.contentStudio.promptPreview.missingWarning",

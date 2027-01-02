@@ -12,6 +12,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   BugMark,
+  CelebrateMark,
   FeedbackMark,
   LightbulbMark,
   MasteryStarMark,
@@ -128,6 +129,7 @@ export default function Feedback() {
       toast.success(t('feedback.success.title'), {
         description: t('feedback.success.desc'),
         duration: 5000,
+        icon: <CelebrateMark className="h-5 w-5" />,
       });
 
       setFeedback({ type: "other", title: "", description: "" });

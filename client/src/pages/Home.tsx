@@ -29,6 +29,7 @@ import {
   ShieldMark,
   SparklesMark,
   StorageMark,
+  StreakMark,
   TargetMark,
   TrendUpMark,
 } from "@/components/illustrations/appMarks";
@@ -603,7 +604,8 @@ export default function Home() {
         <HomeHeroShapes />
         <div className="container relative z-10 py-12 sm:py-16 md:py-20">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <a href="#beta-registration" className="mb-4 inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-[color:var(--ink-soft)] transition-opacity hover:opacity-80">
+          <a href="#beta-registration" className="mb-4 inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-semibold text-[color:var(--ink-soft)] transition-opacity hover:opacity-80">
+            <StreakMark className="h-4 w-4 shrink-0" />
             {t('home.hero.badge')}
           </a>
           <h2 className="font-heading text-[44px] font-bold tracking-tight">

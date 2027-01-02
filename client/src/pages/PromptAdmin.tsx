@@ -29,7 +29,6 @@ import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { useTranslation } from "react-i18next";
 import { 
-  Sparkles, 
   History, 
   Eye, 
   RotateCcw, 
@@ -42,6 +41,7 @@ import {
   Save,
   Undo2
 } from "lucide-react";
+import { SparklesMark } from "@/components/illustrations/appMarks";
 import { Link } from "wouter";
 import { cn } from "@/lib/utils";
 
@@ -320,7 +320,7 @@ export default function PromptAdmin() {
       <header className="border-b bg-card px-6 py-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
           <div className="bg-primary/10 p-2 rounded-lg">
-            <Sparkles className="h-5 w-5 text-primary" />
+            <SparklesMark className="h-5 w-5" />
           </div>
           <div>
             <h1 className="text-lg font-bold leading-none">Prompt Administration</h1>

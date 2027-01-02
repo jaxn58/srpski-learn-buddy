@@ -19,6 +19,7 @@ import {
   ExercisesMark,
   FeedbackMark,
   InfoMark,
+  LightbulbMark,
   MasteryStarMark,
   RepeatMark,
   TargetMark,
@@ -36,7 +37,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { SupportedLanguage } from "@shared/const";
 // Sidebar import removed
 import { AnimatedPage, AnimatedItem } from "@/components/AnimatedPage";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { MasteryIndicator } from "@/components/vocabulary/VocabularyDictionaryIndicators";
 import { toast } from "sonner";
 import { GamificationModal } from "@/components/GamificationModal";
@@ -1603,7 +1604,12 @@ export default function Vocabulary() {
                       </div>
                       <div className="flex items-start gap-1.5">
                         <span className="min-w-[1rem]">2.</span>
-                        <span>{t('vocabulary.quizInstructions.step2')}</span>
+                        <span>
+                          <Trans
+                            i18nKey="vocabulary.quizInstructions.step2"
+                            components={{ star: <MasteryStarMark className="inline-block h-3.5 w-3.5 align-[-2px]" /> }}
+                          />
+                        </span>
                       </div>
                       <div className="flex items-start gap-1.5">
                         <span className="min-w-[1rem]">3.</span>
@@ -1614,7 +1620,13 @@ export default function Vocabulary() {
                         <span>{t('vocabulary.quizInstructions.step4')}</span>
                       </div>
                       <div className="mt-1.5 border-t pt-1.5 text-sm italic">
-                        {t('vocabulary.quizInstructions.tip')}
+                        <Trans
+                          i18nKey="vocabulary.quizInstructions.tip"
+                          components={{
+                            bulb: <LightbulbMark className="inline-block h-3.5 w-3.5 align-[-2px] mr-1" />,
+                            star: <MasteryStarMark className="inline-block h-3.5 w-3.5 align-[-2px]" />,
+                          }}
+                        />
                       </div>
                     </div>
                   </CollapsibleContent>

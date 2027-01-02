@@ -2,6 +2,7 @@ import * as React from "react";
 import type { LandingCounts, LandingModuleCard } from "./landingData";
 import { FlagMark } from "../../components/illustrations/FlagMark";
 import { IllustrationDefs } from "../../components/illustrations/IllustrationDefs";
+import { StreakMark } from "../../components/illustrations/appMarks";
 import { HomeHeroShapes } from "../../components/illustrations/marks";
 import { HomeFeaturesSection } from "./HomeFeaturesSection";
 
@@ -65,7 +66,8 @@ export function LandingSsg(props: {
           <HomeHeroShapes />
           <div className="container relative z-10 py-12 sm:py-16 md:py-20">
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <a href="#beta-registration" className="mb-4 inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-[color:var(--ink-soft)]">
+            <a href="#beta-registration" className="mb-4 inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-semibold text-[color:var(--ink-soft)]">
+              <StreakMark className="h-4 w-4 shrink-0" />
               {t("home.hero.badge")}
             </a>
 

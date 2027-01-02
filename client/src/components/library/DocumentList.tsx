@@ -48,13 +48,12 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn, formatDateEU } from "@/lib/utils";
 import { getFolderMoveOptions, type LibraryFolder } from "@/lib/libraryTree";
 import {
-  FolderInput,
   Loader2,
   MoreHorizontal,
   Pencil,
   Trash2,
 } from "lucide-react";
-import { DictionaryMark, SearchMark } from "@/components/illustrations/appMarks";
+import { DictionaryMark, SearchMark, StorageMark } from "@/components/illustrations/appMarks";
 import { useIsMobile } from "@/hooks/useMobile";
 
 const ALLOWED_EXTENSIONS = [".pdf", ".txt", ".md", ".jpg", ".jpeg", ".png", ".webp"];
@@ -502,7 +501,7 @@ export function DocumentList({
                             </DropdownMenuItem>
                             <DropdownMenuSub>
                               <DropdownMenuSubTrigger>
-                                <FolderInput className="h-4 w-4 mr-2" />
+                                <StorageMark className="h-4 w-4 mr-2" />
                                 {t("knowledgeBase.actions.moveToFolder")}
                               </DropdownMenuSubTrigger>
                               <DropdownMenuSubContent>

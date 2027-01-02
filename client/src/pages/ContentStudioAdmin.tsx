@@ -19,8 +19,10 @@ import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from "
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { cn, errorMessageOf } from "@/lib/utils";
-import { Sparkles, Loader2, Settings, Plus, LayoutList, PanelLeft, PanelRight, Brain, FolderTree } from "lucide-react";
+import { Loader2, Settings, Plus, LayoutList, PanelLeft, PanelRight } from "lucide-react";
 import { AudioMark } from "@/components/illustrations/featureMarks";
+import { SparklesMark, StorageMark } from "@/components/illustrations/appMarks";
+import { BrainMark } from "@/components/illustrations/BrainMark";
 import { Progress } from "@/components/ui/progress";
 import {
   Sheet,
@@ -2809,7 +2811,7 @@ export default function ContentStudioAdmin() {
               className="h-7 text-xs"
               onClick={() => setStudioView("drafts")}
             >
-              <Sparkles className="mr-1.5 h-3.5 w-3.5" />
+              <SparklesMark className="mr-1.5 h-3.5 w-3.5" />
               {t("admin.contentStudio.page.tabGenerator", "Generator")}
             </Button>
             <Button
@@ -2818,7 +2820,7 @@ export default function ContentStudioAdmin() {
               className="h-7 text-xs"
               onClick={() => setStudioView("modules")}
             >
-              <FolderTree className="mr-1.5 h-3.5 w-3.5" />
+              <StorageMark className="mr-1.5 h-3.5 w-3.5" />
               {t("admin.contentStudio.page.tabModules", "Modules")}
             </Button>
             <Button
@@ -2845,7 +2847,7 @@ export default function ContentStudioAdmin() {
               className="h-7 text-xs"
               onClick={() => setStudioView("validatorMemory")}
             >
-              <Brain className="mr-1.5 h-3.5 w-3.5" />
+              <BrainMark className="mr-1.5 h-3.5 w-3.5" />
               {t("admin.contentStudio.page.tabValidatorMemory", "Validator memory")}
             </Button>
           </div>

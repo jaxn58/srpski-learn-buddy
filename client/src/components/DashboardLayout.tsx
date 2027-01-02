@@ -41,23 +41,18 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  Database,
   ListTodo,
   Mail,
   Megaphone,
-  MessageCircle,
   PanelLeft,
   PanelRight,
   ScrollText,
   Send,
   Shield,
-  Sparkles,
-  TrendingUp,
   Upload,
-  Users,
-  Zap,
-  HardDrive,
 } from "lucide-react";
+import { FeedbackMark, SparklesMark, StorageMark, TrendUpMark, UserMark } from "@/components/illustrations/appMarks";
+import { EnergyMark } from "@/components/illustrations/featureMarks";
 
 type AdminNavItem = {
   label: string;
@@ -85,10 +80,10 @@ function AdminSidebar() {
     () => [
       {
         title: t("sidebar.userManagement"),
-        icon: <Users className="h-4 w-4" />,
+        icon: <UserMark className="h-4 w-4" />,
         items: [
-          { label: t("sidebar.userManagement"), path: "/admin", icon: <Users className="h-4 w-4" /> },
-          { label: t("sidebar.waitlist"), path: "/admin/waitlist", icon: <Users className="h-4 w-4" /> },
+          { label: t("sidebar.userManagement"), path: "/admin", icon: <UserMark className="h-4 w-4" /> },
+          { label: t("sidebar.waitlist"), path: "/admin/waitlist", icon: <UserMark className="h-4 w-4" /> },
           {
             label: t("sidebar.dashboardAnnouncements"),
             path: "/admin/dashboard-announcements",
@@ -97,7 +92,7 @@ function AdminSidebar() {
           {
             label: t("sidebar.subscriptionAnalytics"),
             path: "/admin/subscription-analytics",
-            icon: <TrendingUp className="h-4 w-4" />,
+            icon: <TrendUpMark className="h-4 w-4" />,
           },
         ],
       },
@@ -107,22 +102,22 @@ function AdminSidebar() {
         items: [
           { label: t("sidebar.emailTemplates"), path: "/admin/email-templates", icon: <Mail className="h-4 w-4" /> },
           { label: t("sidebar.newsletter"), path: "/admin/newsletter", icon: <Send className="h-4 w-4" /> },
-          { label: t("sidebar.feedback"), path: "/admin/feedback", icon: <MessageCircle className="h-4 w-4" /> },
+          { label: t("sidebar.feedback"), path: "/admin/feedback", icon: <FeedbackMark className="h-4 w-4" /> },
           { label: t("sidebar.wishlist"), path: "/admin/wishlist", icon: <ListTodo className="h-4 w-4" /> },
         ],
       },
       {
         title: t("sidebar.contentAndSystem"),
-        icon: <Database className="h-4 w-4" />,
+        icon: <StorageMark className="h-4 w-4" />,
         items: [
-          { label: t("sidebar.promptAdmin"), path: "/admin/prompt", icon: <Sparkles className="h-4 w-4" /> },
-          { label: t("sidebar.chatAdmin", "Chat Admin"), path: "/admin/chat", icon: <MessageCircle className="h-4 w-4" /> },
-          { label: t("sidebar.aiEnergyConfig", "AI Energy Config"), path: "/admin/energy", icon: <Zap className="h-4 w-4" /> },
-          { label: t("sidebar.storageOverview", "Storage Overview"), path: "/admin/storage", icon: <HardDrive className="h-4 w-4" /> },
+          { label: t("sidebar.promptAdmin"), path: "/admin/prompt", icon: <SparklesMark className="h-4 w-4" /> },
+          { label: t("sidebar.chatAdmin", "Chat Admin"), path: "/admin/chat", icon: <FeedbackMark className="h-4 w-4" /> },
+          { label: t("sidebar.aiEnergyConfig", "AI Energy Config"), path: "/admin/energy", icon: <EnergyMark className="h-4 w-4" scale={1.16} /> },
+          { label: t("sidebar.storageOverview", "Storage Overview"), path: "/admin/storage", icon: <StorageMark className="h-4 w-4" /> },
           { label: t("sidebar.knowledgeBase", "Knowledge Base"), path: "/admin/knowledge", icon: <BookOpen className="h-4 w-4" /> },
-          { label: t("sidebar.contentStudio"), path: "/admin/content-studio", icon: <Sparkles className="h-4 w-4" /> },
+          { label: t("sidebar.contentStudio"), path: "/admin/content-studio", icon: <SparklesMark className="h-4 w-4" /> },
           { label: t("sidebar.changelog"), path: "/admin/changelog", icon: <ScrollText className="h-4 w-4" /> },
-          { label: t("sidebar.databaseBackups"), path: "/admin/backup", icon: <Database className="h-4 w-4" /> },
+          { label: t("sidebar.databaseBackups"), path: "/admin/backup", icon: <StorageMark className="h-4 w-4" /> },
         ],
       },
     ],

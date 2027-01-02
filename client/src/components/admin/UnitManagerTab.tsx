@@ -45,7 +45,8 @@ import {
   shortVerifierErrorMessage,
 } from "@/components/admin/contentStudio/utils/parseTranslatorGuardError";
 import { BetaUnitsLimitCard } from "@/components/admin/BetaUnitsLimitCard";
-import { Search, ExternalLink, Eye, ArrowUpCircle, XCircle, Loader2, WifiOff, Wifi, Trash2, AlertTriangle, Languages, ChevronDown, ChevronRight } from "lucide-react";
+import { ExternalLink, Eye, ArrowUpCircle, XCircle, Loader2, WifiOff, Wifi, Trash2, Languages, ChevronDown, ChevronRight } from "lucide-react";
+import { SearchMark, WarningMark } from "@/components/illustrations/appMarks";
 import {
   Accordion,
   AccordionContent,
@@ -782,7 +783,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
       {/* Filters row */}
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative">
-          <Search className="absolute left-2 top-2 h-4 w-4 text-muted-foreground" />
+          <SearchMark className="absolute left-2 top-2 h-4 w-4" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -888,7 +889,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                           : <Badge variant="outline" className="text-muted-foreground text-[10px]">missing</Badge>
                         }
                         {u.deTranslationStale && (
-                          <AlertTriangle className="h-3 w-3 text-[color:var(--ink)] shrink-0" aria-label="DE translation outdated" />
+                          <WarningMark className="h-3 w-3 shrink-0" />
                         )}
                         {isRecent && (
                           <Badge variant="outline" className="text-[10px] px-1 py-0 border-[color:var(--line-soft)] text-[color:var(--ink)]">NEW</Badge>
@@ -1125,7 +1126,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                     <div className="space-y-0.5">
                       {(translatePreviewInfo as any).warnings.map((w: string, i: number) => (
                         <div key={i} className="text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] flex items-start gap-1">
-                          <AlertTriangle className="h-3 w-3 shrink-0 mt-0.5" />
+                          <WarningMark className="h-3 w-3 shrink-0 mt-0.5" />
                           {w}
                         </div>
                       ))}
@@ -1303,7 +1304,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                                 key={j}
                                 className="text-[color:var(--ink)] dark:text-[color:var(--gold-deep)] flex items-start gap-2"
                               >
-                                <AlertTriangle className="h-3 w-3 shrink-0 mt-0.5" />
+                                <WarningMark className="h-3 w-3 shrink-0 mt-0.5" />
                                 <div className="flex-1 min-w-0 space-y-1">
                                   <div>{issue}</div>
                                   {terms.length > 0 && (
@@ -1356,7 +1357,7 @@ export function UnitManagerTab({ recentlyTranslatedUnits, onTranslationComplete 
                           <span className="w-20 shrink-0" />
                         )}
                         {s.qualityIssues.length > 0 && (
-                          <AlertTriangle className="h-3 w-3 text-[color:var(--ink)] shrink-0" />
+                          <WarningMark className="h-3 w-3 shrink-0" />
                         )}
                       </div>
                     ))}
@@ -1490,7 +1491,7 @@ function PublishRemovalsPreview({
   return (
     <div className="flex flex-col gap-1.5 text-xs text-[color:var(--ink)] bg-[color:var(--gold-soft)] rounded p-2">
       <div className="flex items-center gap-1.5 font-medium">
-        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+        <WarningMark className="h-3.5 w-3.5 shrink-0" />
         <span>
           {data.removals.length} vocabulary{" "}
           {data.removals.length === 1 ? "entry" : "entries"} will be removed
@@ -1838,7 +1839,7 @@ function InlineDetailCard({
                             <AccordionItem value="danger-delete" className="border-destructive/40">
                               <AccordionTrigger className="text-sm font-medium text-destructive hover:text-destructive px-4 py-3 rounded-t border border-destructive/30 bg-destructive/5 hover:no-underline hover:bg-destructive/10">
                                 <div className="flex items-center gap-2">
-                                  <AlertTriangle className="h-4 w-4" />
+                                  <WarningMark className="h-4 w-4" />
                                   Danger Zone — Unit vollstaendig loeschen
                                 </div>
                               </AccordionTrigger>
@@ -1942,7 +1943,7 @@ function InlineDetailCard({
 
                               {publishMode === "replace" && (
                                 <div className="flex items-start gap-1.5 text-xs text-[color:var(--ink)] bg-[color:var(--gold-soft)] rounded p-2">
-                                  <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                                  <WarningMark className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                                   <span>Replace mode will archive old content and <strong>reset all user progress</strong> (XP, mastery) for this unit.</span>
                                 </div>
                               )}

@@ -12,18 +12,20 @@ import { useAction, useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
 import {
-  Bug,
   Eye,
-  MessageCircle,
   MessageSquare,
   Rocket,
-  Sparkles,
   Trash2,
-  User,
   Building2,
-  Lock,
   Undo2,
 } from "lucide-react";
+import {
+  BugMark,
+  FeedbackMark,
+  SparklesMark,
+  UnitLockMark,
+  UserMark,
+} from "@/components/illustrations/appMarks";
 import { Link } from "wouter";
 import { toast } from "sonner";
 import { cn, formatDateTimeEU } from "@/lib/utils";
@@ -151,10 +153,10 @@ export default function FeedbackManagement() {
   const TypeGlyph = ({ type }: { type: FeedbackType | string }) => {
     const cls = "h-5 w-5 shrink-0 text-muted-foreground";
     switch (type) {
-      case "bug":        return <Bug className={cls} aria-hidden />;
-      case "feature":    return <Sparkles className={cls} aria-hidden />;
+      case "bug":        return <BugMark className={cls} />;
+      case "feature":    return <SparklesMark className={cls} />;
       case "improvement":return <Rocket className={cls} aria-hidden />;
-      default:           return <MessageCircle className={cls} aria-hidden />;
+      default:           return <FeedbackMark className={cls} />;
     }
   };
 
@@ -478,13 +480,13 @@ export default function FeedbackManagement() {
                                                 <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
                                                   {m.isInternal ? (
                                                     <span className="inline-flex items-center gap-1 font-semibold text-[color:var(--ink)] dark:text-[color:var(--gold-deep)]">
-                                                      <Lock className="h-3 w-3" aria-hidden />
+                                                      <UnitLockMark className="h-3 w-3" />
                                                       {t("admin.feedback.thread.internalBadge")}
                                                     </span>
                                                   ) : (
                                                     <span className="inline-flex items-center gap-1 font-semibold text-foreground">
                                                       {isLearner ? (
-                                                        <User className="h-3 w-3" aria-hidden />
+                                                        <UserMark className="h-3 w-3" />
                                                       ) : (
                                                         <Building2 className="h-3 w-3" aria-hidden />
                                                       )}
@@ -723,7 +725,7 @@ export default function FeedbackManagement() {
                                           id="fb-internal-heading"
                                           className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
                                         >
-                                          <Lock className="h-3.5 w-3.5" aria-hidden />
+                                          <UnitLockMark className="h-3.5 w-3.5" />
                                           {t("admin.feedback.section.internal")}
                                         </h3>
                                         <p className="mb-3 text-xs text-muted-foreground">

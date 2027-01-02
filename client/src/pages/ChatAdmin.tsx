@@ -27,17 +27,13 @@ import {
   Loader2,
   Save,
   Undo2,
-  ThumbsUp,
-  ThumbsDown,
   Download,
-  TrendingUp,
   BarChart3,
-  Users,
-  Filter,
   DollarSign,
   Activity,
   RefreshCw,
 } from "lucide-react";
+import { FilterMark, ThumbsDownMark, ThumbsUpMark, TrendUpMark, UserMark } from "@/components/illustrations/appMarks";
 
 const PROVIDER_OPTIONS = [
   { value: "google", label: "Google (Gemini)" },
@@ -493,7 +489,7 @@ export default function ChatAdmin() {
                   <StatsCard
                     label="Active Users Today"
                     value={usageStats.today.activeUsers}
-                    icon={<Users className="h-4 w-4" />}
+                    icon={<UserMark className="h-4 w-4" />}
                   />
                   <StatsCard
                     label="Messages (7d)"
@@ -508,7 +504,7 @@ export default function ChatAdmin() {
                   <StatsCard
                     label="Est. Monthly (extrapolated)"
                     value={`$${(usageStats.estimatedMonthlyCostCents / 100).toFixed(2)}`}
-                    icon={<TrendingUp className="h-4 w-4" />}
+                    icon={<TrendUpMark className="h-4 w-4" />}
                   />
                 </div>
 
@@ -553,7 +549,7 @@ export default function ChatAdmin() {
                   <Card className="border">
                     <CardHeader className="pb-2 border-b bg-muted/10">
                       <p className="text-sm font-bold flex items-center gap-2">
-                        <Users className="h-4 w-4 text-muted-foreground" />
+                        <UserMark className="h-4 w-4" />
                         Top Users by Message Count
                       </p>
                     </CardHeader>
@@ -611,7 +607,7 @@ export default function ChatAdmin() {
                 <StatsCard
                   label="Satisfaction Rate"
                   value={feedbackStats.satisfactionRate != null ? `${feedbackStats.satisfactionRate}%` : "–"}
-                  icon={<TrendingUp className="h-4 w-4" />}
+                  icon={<TrendUpMark className="h-4 w-4" />}
                   accent={
                     feedbackStats.satisfactionRate != null
                       ? feedbackStats.satisfactionRate >= 70 ? "green" : feedbackStats.satisfactionRate >= 40 ? "amber" : "red"
@@ -623,12 +619,12 @@ export default function ChatAdmin() {
                   value={feedbackStats.last7Days.total > 0
                     ? `${feedbackStats.last7Days.rate}% (${feedbackStats.last7Days.total})`
                     : "–"}
-                  icon={<ThumbsUp className="h-4 w-4" />}
+                  icon={<ThumbsUpMark className="h-4 w-4" />}
                 />
                 <StatsCard
                   label="Unique Users"
                   value={feedbackStats.uniqueUsers}
-                  icon={<Users className="h-4 w-4" />}
+                  icon={<UserMark className="h-4 w-4" />}
                 />
               </div>
             )}
@@ -639,7 +635,7 @@ export default function ChatAdmin() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Thumbs Up</span>
-                      <ThumbsUp className="h-4 w-4 text-[color:var(--ink)]" />
+                      <ThumbsUpMark className="h-4 w-4" />
                     </div>
                     <div className="flex items-end gap-2">
                       <span className="text-2xl font-bold text-[color:var(--ink)]">{feedbackStats.totalUp}</span>
@@ -656,7 +652,7 @@ export default function ChatAdmin() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Thumbs Down</span>
-                      <ThumbsDown className="h-4 w-4 text-[color:var(--ink)]" />
+                      <ThumbsDownMark className="h-4 w-4" />
                     </div>
                     <div className="flex items-end gap-2">
                       <span className="text-2xl font-bold text-[color:var(--ink)]">{feedbackStats.totalDown}</span>
@@ -677,7 +673,7 @@ export default function ChatAdmin() {
               <CardHeader className="pb-3 border-b bg-muted/10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Filter className="h-4 w-4 text-muted-foreground" />
+                    <FilterMark className="h-4 w-4" />
                     <p className="text-sm font-bold">Recent Feedback</p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -710,7 +706,7 @@ export default function ChatAdmin() {
               <CardContent className="p-0">
                 {!feedbackDetails || feedbackDetails.length === 0 ? (
                   <div className="text-center py-16">
-                    <ThumbsUp className="h-10 w-10 text-muted-foreground/20 mx-auto mb-3" />
+                    <ThumbsUpMark className="h-10 w-10 mx-auto mb-3" />
                     <p className="text-muted-foreground text-sm">No feedback data yet.</p>
                     <p className="text-muted-foreground/60 text-xs mt-1">Feedback will appear here as users rate chat responses.</p>
                   </div>
@@ -730,9 +726,9 @@ export default function ChatAdmin() {
                           <TableRow key={fb._id}>
                             <TableCell>
                               {fb.rating === "up" ? (
-                                <ThumbsUp className="h-4 w-4 text-[color:var(--ink)]" />
+                                <ThumbsUpMark className="h-4 w-4" />
                               ) : (
-                                <ThumbsDown className="h-4 w-4 text-[color:var(--ink)]" />
+                                <ThumbsDownMark className="h-4 w-4" />
                               )}
                             </TableCell>
                             <TableCell className="text-xs">{formatDateTimeEU(fb.createdAt)}</TableCell>

@@ -30,7 +30,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FolderTree, Languages, Loader2, Pencil, Trash2 } from "lucide-react";
+import { Languages, Loader2, Pencil, Trash2 } from "lucide-react";
+import { StorageMark } from "@/components/illustrations/appMarks";
 
 type LearningOfferItem = {
   canDoId: string;
@@ -283,7 +284,7 @@ export function ModulesTab() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FolderTree className="h-5 w-5" />
+            <StorageMark className="h-5 w-5" />
             {t("admin.contentStudio.modules.createTitle", "Create module")}
           </CardTitle>
           <CardDescription>
@@ -397,7 +398,7 @@ export function ModulesTab() {
               }
               className="gap-2"
             >
-              {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <FolderTree className="h-4 w-4" />}
+              {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <StorageMark className="h-4 w-4" />}
               {t("admin.contentStudio.modules.createButton", "Create module")}
             </Button>
             <Button variant="outline" onClick={resetNewModuleForm} disabled={creating}>

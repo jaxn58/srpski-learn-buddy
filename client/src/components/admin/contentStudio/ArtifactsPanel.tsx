@@ -27,7 +27,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { AlertTriangle, CheckCircle2, Eye, Loader2, PlusCircle, Sparkles, Undo2 } from "lucide-react";
+import { CheckCircle2, Eye, Loader2, PlusCircle, Undo2 } from "lucide-react";
+import { SparklesMark, WarningMark } from "@/components/illustrations/appMarks";
 import { countOpenFindings, isLectorStale, lastFailedRunAfterSnapshot, reviewSeverity } from "./utils/draftReviewState";
 import { useAiRunStageLabel } from "./AiRunMeta";
 import { toast } from "sonner";
@@ -267,7 +268,7 @@ export function ArtifactsPanel({
                 {reviewState === "clean" ? (
                   <Eye className="h-3.5 w-3.5 mr-1.5" />
                 ) : (
-                  <AlertTriangle className="h-3.5 w-3.5 mr-1.5" />
+                  <WarningMark className="h-3.5 w-3.5 mr-1.5" />
                 )}
                 {creatingPreview
                   ? t("admin.contentStudio.artifacts.creatingPreview", "Creating preview…")
@@ -373,7 +374,7 @@ export function ArtifactsPanel({
                   (pendingBySection.size > 0 ? (
                     <div className="rounded-lg border-2 border-primary/40 bg-primary/5 px-3 py-3 text-xs space-y-2">
                       <div className="flex items-center gap-1.5 font-semibold text-primary">
-                        <Sparkles className="h-3.5 w-3.5" />
+                        <SparklesMark className="h-3.5 w-3.5" />
                         {pendingBySection.size === 1
                           ? t("admin.contentStudio.artifacts.revisedOne", "1 section revised — not yet in the Briefing")
                           : t("admin.contentStudio.artifacts.revisedMany", {
@@ -489,7 +490,7 @@ export function ArtifactsPanel({
                                     instruction: pending.instruction,
                                   })}
                                 >
-                                  <Sparkles className="h-3 w-3" />
+                                  <SparklesMark className="h-3 w-3" />
                                   {t("admin.contentStudio.artifacts.justRevised", "Just revised")}
                                 </Badge>
                               )}

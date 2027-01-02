@@ -22,8 +22,8 @@ import {
 import { cn } from "@/lib/utils";
 import { briefingStampAllowsCreator, type BriefingCheckStamp } from "@shared/contentStudio/briefingCheck";
 import { isLectorStale } from "./utils/draftReviewState";
-import { Check, ChevronDown, ChevronRight, FilePlus2, GitBranch, Search, Trash2 } from "lucide-react";
-import { StorageMark } from "@/components/illustrations/appMarks";
+import { Check, ChevronDown, ChevronRight, FilePlus2, GitBranch, Trash2 } from "lucide-react";
+import { SearchMark, StorageMark } from "@/components/illustrations/appMarks";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DRAFT_STATUS_LABEL } from "./constants";
@@ -232,7 +232,7 @@ export function DraftList({
 
           <div className="grid gap-2">
             <div className="relative">
-              <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+              <SearchMark className="absolute left-2 top-2.5 h-4 w-4" />
               <Input
                 value={draftsSearch}
                 onChange={(e) => setDraftsSearch(e.target.value)}

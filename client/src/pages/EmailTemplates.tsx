@@ -23,7 +23,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { Mail, Eye, Trash2, Edit, Plus, CheckCircle, XCircle, ArrowLeft, Code, Eye as EyeIcon, MoreHorizontal, Copy, AlertTriangle, Type } from "lucide-react";
+import { Mail, Eye, Trash2, Edit, Plus, CheckCircle, XCircle, ArrowLeft, Code, Eye as EyeIcon, MoreHorizontal, Copy, Type } from "lucide-react";
+import { WarningMark } from "@/components/illustrations/appMarks";
 import { Link } from "wouter";
 import { toast } from "sonner";
 import { formatDateEU } from "@/lib/utils";
@@ -1172,7 +1173,7 @@ export default function EmailTemplates() {
                         {!hasSignaturePlaceholder && (
                           <div className="mb-4 rounded-lg border border-[color:var(--line-soft)] bg-[color:var(--gold-soft)] p-3">
                             <div className="flex items-start gap-3">
-                              <AlertTriangle className="h-5 w-5 text-[color:var(--ink)] mt-0.5" />
+                              <WarningMark className="h-5 w-5 mt-0.5" />
                               <div className="flex-1">
                                 <p className="text-sm font-medium text-[color:var(--ink)]">
                                   Signature placeholder is missing
@@ -1791,7 +1792,7 @@ export default function EmailTemplates() {
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <span className="text-[10px] font-semibold bg-[color:var(--gold-soft)] text-[color:var(--ink)] px-2 py-0.5 rounded flex items-center gap-1 cursor-default">
-                                    <AlertTriangle className="h-3 w-3" />
+                                    <WarningMark className="h-3 w-3" />
                                     DE
                                   </span>
                                 </TooltipTrigger>
@@ -1851,7 +1852,7 @@ export default function EmailTemplates() {
                                         disabled={translatingDeId === template._id}
                                         className="text-[color:var(--ink)] focus:text-[color:var(--ink)]"
                                       >
-                                        <AlertTriangle className="h-4 w-4 mr-2" />
+                                        <WarningMark className="h-4 w-4 mr-2" />
                                         {translatingDeId === template._id
                                           ? "Translating DE…"
                                           : "Translate DE (update)"}
